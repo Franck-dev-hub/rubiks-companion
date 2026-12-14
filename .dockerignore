@@ -1,0 +1,17 @@
+.git
+.gitignore
+.idea
+.vscode
+.env
+**/node_modules
+**/.pnpm-store
+apps/frontend/dist
+apps/frontend/.angular
+apps/api/vendor
+apps/api/var
+apps/api/public/bundles
+README.md
+LICENSE
+castor.php
+.castor/
+docs/
