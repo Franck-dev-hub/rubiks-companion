@@ -92,6 +92,15 @@ describe('TimerPage', () => {
       expect(element.querySelector('.timer-page__number')?.textContent).toBe('1');
     });
 
+    it('colours the time while the space bar is held', () => {
+      key('keydown', 1_000);
+      fixture.detectChanges();
+
+      expect(
+        element.querySelector('.timer-page__time--holding, .timer-page__time--armed'),
+      ).not.toBeNull();
+    });
+
     it('prevents the page from scrolling on the space bar', () => {
       expect(key('keydown', 1_000).defaultPrevented).toBe(true);
     });
@@ -110,7 +119,7 @@ describe('TimerPage', () => {
       expect(element.querySelector('.timer-page__time')?.textContent).toBe('12.00+');
     });
     it('leaves the keys to the settings while they are open', () => {
-      (element.querySelector('.timer-page__icon-button') as HTMLButtonElement).click();
+      (element.querySelector('[aria-label="Timer settings"]') as HTMLButtonElement).click();
       key('keydown', 1_000);
       key('keyup', 1_500);
       fixture.detectChanges();
@@ -119,7 +128,7 @@ describe('TimerPage', () => {
     });
 
     it('starts at once after the settings close', () => {
-      (element.querySelector('.timer-page__icon-button') as HTMLButtonElement).click();
+      (element.querySelector('[aria-label="Timer settings"]') as HTMLButtonElement).click();
       (element.querySelector('.settings-sheet__close') as HTMLButtonElement).click();
       key('keydown', 1_000);
       fixture.detectChanges();
@@ -200,6 +209,18 @@ describe('TimerPage', () => {
     fixture.detectChanges();
 
     expect(element.querySelector('.timer-page__time')?.textContent).toBe('0.00');
+  });
+
+  it('draws a new scramble on request', async () => {
+    let calls = 0;
+    await createPage(async () => (++calls === 1 ? 'F R U' : 'B L D'));
+
+    (element.querySelector('[aria-label="New scramble"]') as HTMLButtonElement).click();
+
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(element.querySelector('.timer-page__scramble')?.textContent).toContain('B L D');
+    });
   });
 
   it('offers a retry when no scramble can be generated', async () => {

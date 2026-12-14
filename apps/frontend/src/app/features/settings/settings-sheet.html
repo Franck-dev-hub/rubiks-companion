@@ -26,6 +26,7 @@
         role="switch"
         class="settings-sheet__switch"
         aria-labelledby="inspection-label"
+        [class.settings-sheet__switch--checked]="timer.inspection()"
         [attr.aria-checked]="timer.inspection()"
         (click)="timer.inspection.set(!timer.inspection())"
       >
@@ -46,6 +47,7 @@
           role="switch"
           class="settings-sheet__switch"
           aria-labelledby="countdown-label"
+          [class.settings-sheet__switch--checked]="timer.countdown()"
           [attr.aria-checked]="timer.countdown()"
           (click)="timer.countdown.set(!timer.countdown())"
         >
@@ -61,6 +63,7 @@
           <button
             type="button"
             class="settings-sheet__segment"
+            [class.settings-sheet__segment--pressed]="timer.scrambles() === option.value"
             [attr.aria-pressed]="timer.scrambles() === option.value"
             (click)="timer.scrambles.set(option.value)"
           >
@@ -77,6 +80,7 @@
           <button
             type="button"
             class="settings-sheet__segment"
+            [class.settings-sheet__segment--pressed]="theme.choice() === option.value"
             [attr.aria-pressed]="theme.choice() === option.value"
             (click)="theme.choice.set(option.value)"
           >
@@ -94,6 +98,7 @@
             type="button"
             class="settings-sheet__option"
             [attr.lang]="option.value"
+            [class.settings-sheet__option--pressed]="language.language() === option.value"
             [attr.aria-pressed]="language.language() === option.value"
             (click)="language.language.set(option.value)"
           >

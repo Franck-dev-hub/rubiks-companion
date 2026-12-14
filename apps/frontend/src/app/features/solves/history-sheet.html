@@ -64,6 +64,7 @@
                   <label class="history-sheet__check">
                     <input
                       type="checkbox"
+                      class="history-sheet__checkbox"
                       [checked]="selected().has(numbered.solve.id)"
                       (change)="toggle(numbered.solve.id)"
                     />
@@ -86,6 +87,7 @@
                   <button
                     type="button"
                     class="history-sheet__penalty"
+                    [class.history-sheet__penalty--pressed]="numbered.solve.penalty === '+2'"
                     [attr.aria-pressed]="numbered.solve.penalty === '+2'"
                     [attr.aria-label]="'timer.plusTwoFor' | transloco: { number: numbered.number }"
                     (click)="togglePenalty(numbered.solve, '+2')"
@@ -95,6 +97,7 @@
                   <button
                     type="button"
                     class="history-sheet__penalty"
+                    [class.history-sheet__penalty--pressed]="numbered.solve.penalty === 'DNF'"
                     [attr.aria-pressed]="numbered.solve.penalty === 'DNF'"
                     [attr.aria-label]="'timer.dnfFor' | transloco: { number: numbered.number }"
                     (click)="togglePenalty(numbered.solve, 'DNF')"
@@ -139,6 +142,7 @@
           <button
             type="button"
             class="history-sheet__mark"
+            [class.history-sheet__mark--current]="currentMark() === mark.day"
             [attr.aria-current]="currentMark() === mark.day ? 'true' : null"
             (click)="jumpTo(mark)"
           >

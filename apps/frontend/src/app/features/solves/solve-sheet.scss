@@ -146,7 +146,7 @@
     text-align: left;
     cursor: pointer;
 
-    &[aria-checked='true'] {
+    &--checked {
       border-color: var(--color-ink);
       background: var(--color-surface-raised);
     }

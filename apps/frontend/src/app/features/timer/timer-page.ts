@@ -89,6 +89,7 @@ export class TimerPage implements OnDestroy {
   protected readonly formatResult = formatResult;
   protected readonly phase = computed(() => this.state().phase);
   protected readonly armed = computed(() => isArmed(this.state(), this.now()));
+  protected readonly holding = computed(() => this.phase() === 'holding' && !this.armed());
   protected readonly focused = computed(() =>
     ['inspecting', 'holding', 'running'].includes(this.phase()),
   );
@@ -189,7 +190,7 @@ export class TimerPage implements OnDestroy {
     this.dispatch({ type: 'cancel' });
   }
 
-  protected retryScramble(): void {
+  protected newScramble(): void {
     void this.nextScramble();
   }
 

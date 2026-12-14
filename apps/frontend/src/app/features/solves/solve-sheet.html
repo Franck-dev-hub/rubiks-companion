@@ -66,6 +66,7 @@
                 type="button"
                 role="radio"
                 class="solve-sheet__target"
+                [class.solve-sheet__target--checked]="target() === option.session.id"
                 [attr.aria-checked]="target() === option.session.id"
                 (click)="target.set(option.session.id)"
               >

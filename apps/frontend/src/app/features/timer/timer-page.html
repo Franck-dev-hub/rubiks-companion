@@ -34,6 +34,29 @@
     } @else {
       <span class="timer-page__brand">Rubik's Companion</span>
     }
+    @if (settings.scrambles() === 'generated' && cubes.event() !== null) {
+      <button
+        type="button"
+        class="timer-page__icon-button timer-page__icon-button--push"
+        [attr.aria-label]="'timer.newScramble' | transloco"
+        (click)="newScramble()"
+      >
+        <svg
+          aria-hidden="true"
+          width="22"
+          height="22"
+          viewBox="0 0 22 22"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M18 11a7 7 0 1 1-2.05-4.95" />
+          <path d="M18 3.5v4h-4" />
+        </svg>
+      </button>
+    }
     <button
       type="button"
       class="timer-page__icon-button"
@@ -62,7 +85,7 @@
       <p class="timer-page__scramble" aria-live="polite">
         @if (scrambleFailed()) {
           {{ 'timer.scrambleFailed' | transloco }}
-          <button type="button" class="timer-page__link" (click)="retryScramble()">
+          <button type="button" class="timer-page__link" (click)="newScramble()">
             {{ 'timer.retry' | transloco }}
           </button>
         } @else {
@@ -107,6 +130,7 @@
                   <button
                     type="button"
                     class="timer-page__layer"
+                    [class.timer-page__layer--pressed]="layer() === option"
                     [attr.aria-pressed]="layer() === option"
                     (click)="layer.set(option)"
                   >
@@ -140,7 +164,7 @@
 
   <div
     class="timer-page__pad"
-    [class.timer-page__pad--holding]="phase() === 'holding' && !armed()"
+    [class.timer-page__pad--holding]="holding()"
     [class.timer-page__pad--armed]="armed()"
     [class.timer-page__pad--inspecting]="phase() === 'inspecting'"
     (pointerdown)="onPointerDown($event)"
@@ -159,7 +183,12 @@
           }
         </span>
       } @else {
-        <span class="timer-page__time timer-page__time--{{ view.stage }}" role="timer">
+        <span
+          class="timer-page__time timer-page__time--{{ view.stage }}"
+          [class.timer-page__time--holding]="holding()"
+          [class.timer-page__time--armed]="armed()"
+          role="timer"
+        >
           {{ display() }}
         </span>
       }
@@ -175,16 +204,30 @@
             ></span>
           </span>
           <span class="timer-page__countdown-marks">
-            <span style="left: 0">0 s</span>
-            <span style="left: 47%">8 s</span>
-            <span style="left: 70.6%">12 s</span>
-            <span class="timer-page__countdown-mark--plus-two" style="left: 85%">+2</span>
-            <span class="timer-page__countdown-mark--dnf" style="right: 0">DNF</span>
+            <span class="timer-page__countdown-mark" style="left: 0">0 s</span>
+            <span class="timer-page__countdown-mark" style="left: 47%">8 s</span>
+            <span class="timer-page__countdown-mark" style="left: 70.6%">12 s</span>
+            <span
+              class="timer-page__countdown-mark timer-page__countdown-mark--plus-two"
+              style="left: 85%"
+              >+2</span
+            >
+            <span
+              class="timer-page__countdown-mark timer-page__countdown-mark--dnf"
+              style="right: 0"
+              >DNF</span
+            >
           </span>
         </div>
       }
     } @else {
-      <span class="timer-page__time" role="timer">{{ display() }}</span>
+      <span
+        class="timer-page__time"
+        [class.timer-page__time--holding]="holding()"
+        [class.timer-page__time--armed]="armed()"
+        role="timer"
+        >{{ display() }}</span
+      >
       <span class="timer-page__hint">
         {{ (phase() === 'running' ? 'timer.stopHint' : 'timer.hint') | transloco }}
       </span>
@@ -195,16 +238,16 @@
     <app-undo-toast class="timer-page__toast" />
     <dl class="timer-page__stats">
       <div class="timer-page__stat">
-        <dt>{{ solves.rankingAverage().kind }}</dt>
-        <dd>{{ formatResult(solves.rankingAverage().value) }}</dd>
+        <dt class="timer-page__stat-label">{{ solves.rankingAverage().kind }}</dt>
+        <dd class="timer-page__stat-value">{{ formatResult(solves.rankingAverage().value) }}</dd>
       </div>
       <div class="timer-page__stat">
-        <dt>ao12</dt>
-        <dd>{{ formatResult(solves.averageOf12()) }}</dd>
+        <dt class="timer-page__stat-label">ao12</dt>
+        <dd class="timer-page__stat-value">{{ formatResult(solves.averageOf12()) }}</dd>
       </div>
       <div class="timer-page__stat timer-page__stat--best">
-        <dt>{{ 'timer.best' | transloco }}</dt>
-        <dd>{{ formatResult(solves.best()) }}</dd>
+        <dt class="timer-page__stat-label">{{ 'timer.best' | transloco }}</dt>
+        <dd class="timer-page__stat-value">{{ formatResult(solves.best()) }}</dd>
       </div>
     </dl>
 
@@ -222,6 +265,7 @@
             <button
               type="button"
               class="timer-page__penalty"
+              [class.timer-page__penalty--pressed]="numbered.solve.penalty === '+2'"
               [attr.aria-pressed]="numbered.solve.penalty === '+2'"
               [attr.aria-label]="'timer.plusTwoFor' | transloco: { number: numbered.number }"
               (click)="togglePenalty(numbered.solve, '+2')"
@@ -231,6 +275,7 @@
             <button
               type="button"
               class="timer-page__penalty"
+              [class.timer-page__penalty--pressed]="numbered.solve.penalty === 'DNF'"
               [attr.aria-pressed]="numbered.solve.penalty === 'DNF'"
               [attr.aria-label]="'timer.dnfFor' | transloco: { number: numbered.number }"
               (click)="togglePenalty(numbered.solve, 'DNF')"

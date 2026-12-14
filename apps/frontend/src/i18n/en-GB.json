@@ -4,6 +4,7 @@
     "scrambleLoading": "Generating a scramble…",
     "scrambleFailed": "No scramble could be generated.",
     "retry": "Retry",
+    "newScramble": "New scramble",
     "hint": "Hold anywhere or the space bar, release to start",
     "stopHint": "Tap anywhere or press a key to stop",
     "best": "Best",
@@ -143,6 +144,7 @@
     "createSession": "Create",
     "puzzle": "Puzzle",
     "smartHint": "Pair it using Bluetooth",
+    "smartUnsupported": "Pairing needs Chrome or Edge: this browser has no Bluetooth for web pages",
     "addCubeAction": "Add cube",
     "sessionOptions": "Options for {name}",
     "save": "Save",
@@ -164,13 +166,14 @@
     "iconHint": "Pick a colour, then tap the squares to paint them.",
     "iconSquare": "Icon square {number}",
     "brush": "Paint colour",
-    "iconReset": "Use the front face",
+    "iconReset": "Reset",
     "colours": "Colours, used by the scramble preview",
     "face": "Face",
     "colourOf": "Colour of the face",
     "customColour": "Custom colour, #rrggbb or rgb(r, g, b)",
+    "customBrush": "Custom brush colour, #rrggbb or rgb(r, g, b)",
     "colourInvalid": "Type a colour as #rrggbb or rgb(r, g, b).",
-    "coloursReset": "Back to the standard colours"
+    "coloursReset": "Reset"
   },
   "faces": {
     "U": "Up face",

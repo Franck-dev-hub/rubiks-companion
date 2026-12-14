@@ -4,6 +4,7 @@
     "scrambleLoading": "Generando una mezcla…",
     "scrambleFailed": "No se ha podido generar ninguna mezcla.",
     "retry": "Reintentar",
+    "newScramble": "Nueva mezcla",
     "hint": "Mantén pulsada la pantalla o la barra espaciadora, suelta para empezar",
     "stopHint": "Toca la pantalla o pulsa una tecla para parar",
     "best": "Mejor",
@@ -143,6 +144,7 @@
     "createSession": "Crear",
     "puzzle": "Puzle",
     "smartHint": "Vincúlalo por Bluetooth",
+    "smartUnsupported": "La vinculación requiere Chrome o Edge: este navegador no tiene Bluetooth para páginas web",
     "addCubeAction": "Añadir el cubo",
     "sessionOptions": "Opciones de {name}",
     "save": "Guardar",
@@ -164,13 +166,14 @@
     "iconHint": "Elige un color y toca las casillas para pintarlas.",
     "iconSquare": "Casilla {number} del icono",
     "brush": "Color del pincel",
-    "iconReset": "Usar la cara frontal",
+    "iconReset": "Restablecer",
     "colours": "Colores, para la vista previa de la mezcla",
     "face": "Cara",
     "colourOf": "Color de la cara",
     "customColour": "Color personalizado, #rrggbb o rgb(r, g, b)",
+    "customBrush": "Color personalizado del pincel, #rrggbb o rgb(r, g, b)",
     "colourInvalid": "Escribe un color como #rrggbb o rgb(r, g, b).",
-    "coloursReset": "Volver a los colores estándar"
+    "coloursReset": "Restablecer"
   },
   "faces": {
     "U": "Cara superior",

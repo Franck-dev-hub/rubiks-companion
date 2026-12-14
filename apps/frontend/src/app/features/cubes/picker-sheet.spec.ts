@@ -277,7 +277,9 @@ describe('PickerSheet', () => {
     click('.picker-sheet__swatch-button[aria-label="#d0343b"]');
     click('[aria-label="Icon square 5"]');
     click('[aria-label="Up face"]');
-    const text = element.querySelector('.picker-sheet__input--small') as HTMLInputElement;
+    const text = element.querySelector(
+      '[aria-label="Custom colour, #rrggbb or rgb(r, g, b)"][type="text"]',
+    ) as HTMLInputElement;
     text.value = 'rgb(255, 0, 16)';
     text.dispatchEvent(new Event('input'));
     fixture.detectChanges();
@@ -287,12 +289,61 @@ describe('PickerSheet', () => {
     await vi.waitFor(() => expect(cubes.cubes()[0].colours?.U).toBe('#ff0010'));
     expect(cubes.cubes()[0].colours?.F).toBe('#16a05a');
     expect(cubes.cubes()[0].icon?.[4]).toBe('#d0343b');
-    expect(cubes.cubes()[0].icon?.[0]).toBe('#16a05a');
+    expect(cubes.cubes()[0].icon?.[0]).toBe('#ffffff');
+  });
+
+  it('paints and picks faces with the keyboard alone', async () => {
+    click('[aria-label="Options for 3x3x3"]');
+    const key = (selector: string, value: string): void => {
+      element
+        .querySelector(selector)
+        ?.dispatchEvent(new KeyboardEvent('keydown', { key: value, bubbles: true }));
+      fixture.detectChanges();
+    };
+
+    key('.picker-sheet__area', 'ArrowDown');
+    expect(document.activeElement?.getAttribute('aria-label')).toBe('Icon square 4');
+    key('.picker-sheet__area', '4');
+    key('.picker-sheet__area[tabindex="0"]', 'Enter');
+    key('.picker-sheet__face', 'b');
+    expect(element.querySelector('[aria-label="Back face"]')?.getAttribute('tabindex')).toBe('0');
+    key('.picker-sheet__face[tabindex="0"]', '8');
+
+    click('.picker-sheet__primary');
+
+    await vi.waitFor(() => expect(cubes.cubes()[0].colours?.B).toBe('#7a4fd0'));
+    expect(cubes.cubes()[0].icon?.[3]).toBe('#f07a1a');
+  });
+
+  it('keeps the brushes still when a face colour changes, and paints a custom colour', async () => {
+    click('[aria-label="Options for 3x3x3"]');
+    const brushes = (): string[] =>
+      [
+        ...element.querySelectorAll('.picker-sheet__paint')[0].querySelectorAll('[role="radio"]'),
+      ].map((swatch) => swatch.getAttribute('aria-label') ?? '');
+    const before = brushes();
+    click('[aria-label="Front face"]');
+    click('.picker-sheet__swatch-button[aria-label="Blue"]');
+    expect(brushes()).toEqual(before);
+
+    const text = element.querySelector(
+      '[aria-label="Custom brush colour, #rrggbb or rgb(r, g, b)"][type="text"]',
+    ) as HTMLInputElement;
+    text.value = '#123456';
+    text.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    click('[aria-label="Icon square 1"]');
+    click('.picker-sheet__primary');
+
+    await vi.waitFor(() => expect(cubes.cubes()[0].icon?.[0]).toBe('#123456'));
+    expect(cubes.cubes()[0].colours?.F).toBe('#2361d1');
   });
 
   it('refuses a colour it cannot read, and says the format', () => {
     click('[aria-label="Options for 3x3x3"]');
-    const text = element.querySelector('.picker-sheet__input--small') as HTMLInputElement;
+    const text = element.querySelector(
+      '[aria-label="Custom colour, #rrggbb or rgb(r, g, b)"][type="text"]',
+    ) as HTMLInputElement;
     text.value = 'red; background: url(x)';
     text.dispatchEvent(new Event('input'));
     fixture.detectChanges();
@@ -308,6 +359,14 @@ describe('PickerSheet', () => {
 
     expect(element.querySelector('.picker-sheet__canvas')).not.toBeNull();
     expect(element.querySelector('.picker-sheet__net')).toBeNull();
+  });
+
+  it('says pairing needs Chrome or Edge where the browser has no Web Bluetooth', () => {
+    click('[aria-label="Options for 3x3x3"]');
+
+    expect(texts('.picker-sheet__detail')).toContain(
+      'Pairing needs Chrome or Edge: this browser has no Bluetooth for web pages',
+    );
   });
 
   it('names a cube left blank after its puzzle', async () => {

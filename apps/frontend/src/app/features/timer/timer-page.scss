@@ -96,6 +96,11 @@
     border-radius: 14px;
     background: var(--color-surface);
     cursor: pointer;
+
+    // Pushes the buttons that follow to the end of the bar, beside the picker.
+    &--push {
+      margin-left: auto;
+    }
   }
 
   &__scramble {
@@ -129,14 +134,6 @@
     touch-action: none;
     user-select: none;
     cursor: pointer;
-
-    &--holding .timer-page__time {
-      color: var(--color-holding);
-    }
-
-    &--armed .timer-page__time {
-      color: var(--color-armed);
-    }
   }
 
   &__typed {
@@ -200,7 +197,7 @@
     font-size: 15px;
     font-weight: 600;
 
-    &[aria-pressed='true'] {
+    &--pressed {
       border-color: var(--color-ink);
       background: var(--color-ink);
       color: var(--color-ground);
@@ -325,20 +322,20 @@
     color: var(--color-muted);
     font-size: 12px;
     font-variant-numeric: tabular-nums;
+  }
 
-    span {
-      position: absolute;
+  &__countdown-mark {
+    position: absolute;
+
+    &--plus-two {
+      color: var(--color-plus-two);
+      font-weight: 620;
     }
-  }
 
-  &__countdown-mark--plus-two {
-    color: var(--color-plus-two);
-    font-weight: 620;
-  }
-
-  &__countdown-mark--dnf {
-    color: var(--color-dnf);
-    font-weight: 620;
+    &--dnf {
+      color: var(--color-dnf);
+      font-weight: 620;
+    }
   }
 
   &__time {
@@ -348,6 +345,15 @@
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.02em;
     line-height: 1;
+
+    // Declared after the stage modifiers, so holding and armed win over them.
+    &--holding {
+      color: var(--color-holding);
+    }
+
+    &--armed {
+      color: var(--color-armed);
+    }
   }
 
   &__hint {
@@ -373,19 +379,19 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
     margin: 0 0 8px;
+  }
 
-    dt {
-      color: var(--color-muted);
-      font-size: 13px;
-    }
+  &__stat-label {
+    color: var(--color-muted);
+    font-size: 13px;
+  }
 
-    dd {
-      margin: 0;
-      font-size: 30px;
-      font-weight: 700;
-      font-stretch: 75%;
-      font-variant-numeric: tabular-nums;
-    }
+  &__stat-value {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 700;
+    font-stretch: 75%;
+    font-variant-numeric: tabular-nums;
   }
 
   &__empty {
@@ -446,7 +452,7 @@
     font-weight: 650;
     cursor: pointer;
 
-    &[aria-pressed='true'] {
+    &--pressed {
       border-color: var(--color-ink);
     }
   }

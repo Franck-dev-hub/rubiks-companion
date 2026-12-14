@@ -133,13 +133,13 @@
     gap: 10px;
     min-height: 52px;
     cursor: pointer;
+  }
 
-    input {
-      width: 22px;
-      height: 22px;
-      margin: 0 8px 0 4px;
-      accent-color: var(--color-primary);
-    }
+  &__checkbox {
+    width: 22px;
+    height: 22px;
+    margin: 0 8px 0 4px;
+    accent-color: var(--color-primary);
   }
 
   &__number {
@@ -177,7 +177,7 @@
     font-weight: 650;
     cursor: pointer;
 
-    &[aria-pressed='true'] {
+    &--pressed {
       border-color: var(--color-ink);
     }
   }
@@ -221,7 +221,7 @@
     line-height: 1.1;
     cursor: pointer;
 
-    &[aria-current='true'] {
+    &--current {
       background: var(--color-ground);
       color: var(--color-ink);
       font-weight: 700;

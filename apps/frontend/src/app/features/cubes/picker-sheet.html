@@ -29,7 +29,11 @@
                 class="picker-sheet__session"
                 cdkDrag
                 cdkDragPreviewContainer="parent"
+                cdkDragPreviewClass="picker-sheet__session--preview"
                 cdkDragBoundary=".picker-sheet__list"
+                [class.picker-sheet__session--sorting]="dragging()"
+                (cdkDragStarted)="onDragStarted($event)"
+                (cdkDragEnded)="dragging.set(false)"
                 [cdkDragDisabled]="reordering() !== 'cubes'"
               >
                 @if (reordering() === 'cubes') {
@@ -52,6 +56,7 @@
                 <button
                   type="button"
                   class="picker-sheet__option picker-sheet__option--grow"
+                  [class.picker-sheet__option--pressed]="cube.id === cubeId()"
                   [attr.aria-pressed]="cube.id === cubeId()"
                   (click)="pickCube(cube)"
                 >
@@ -178,6 +183,7 @@
                 <button
                   type="button"
                   class="picker-sheet__segment"
+                  [class.picker-sheet__segment--pressed]="event.id === eventId()"
                   [attr.aria-pressed]="event.id === eventId()"
                   (click)="pickEvent(event.id)"
                 >
@@ -209,7 +215,11 @@
                 class="picker-sheet__session"
                 cdkDrag
                 cdkDragPreviewContainer="parent"
+                cdkDragPreviewClass="picker-sheet__session--preview"
                 cdkDragBoundary=".picker-sheet__list"
+                [class.picker-sheet__session--sorting]="dragging()"
+                (cdkDragStarted)="onDragStarted($event)"
+                (cdkDragEnded)="dragging.set(false)"
                 [cdkDragDisabled]="reordering() !== 'sessions'"
               >
                 @if (reordering() === 'sessions') {
@@ -232,6 +242,7 @@
                 <button
                   type="button"
                   class="picker-sheet__option picker-sheet__option--grow"
+                  [class.picker-sheet__option--current]="option.session.id === cubes.session()?.id"
                   [attr.aria-current]="option.session.id === cubes.session()?.id ? 'true' : null"
                   (click)="pickSession(option.session)"
                 >
@@ -373,20 +384,29 @@
               <span class="picker-sheet__name" id="cube-smart-label">{{
                 'picker.smartCube' | transloco
               }}</span>
-              <span class="picker-sheet__detail">{{ 'picker.smartHint' | transloco }}</span>
+              <span class="picker-sheet__detail">{{
+                (bluetooth ? 'picker.smartHint' : 'picker.smartUnsupported') | transloco
+              }}</span>
             </span>
             <button
               type="button"
               role="switch"
               class="picker-sheet__switch"
               aria-labelledby="cube-smart-label"
+              [class.picker-sheet__switch--checked]="smart()"
               [attr.aria-checked]="smart()"
               (click)="smart.set(!smart())"
             >
               <span class="picker-sheet__knob"></span>
             </button>
           </div>
-          <details class="picker-sheet__fold">
+          <details
+            #iconFold
+            class="picker-sheet__fold"
+            [class.picker-sheet__fold--open]="iconFoldOpen()"
+            [open]="iconFoldOpen()"
+            (toggle)="iconFoldOpen.set(iconFold.open)"
+          >
             <summary class="picker-sheet__fold-head">
               <span class="picker-sheet__fold-title">{{ 'picker.icon' | transloco }}</span>
               <svg class="picker-sheet__fold-preview" viewBox="-3 -3 38 38" aria-hidden="true">
@@ -402,7 +422,11 @@
                   <path [attr.d]="area.path" [style.fill]="area.colour" />
                 }
               </svg>
-              <span class="picker-sheet__fold-chevron" aria-hidden="true"></span>
+              <span
+                class="picker-sheet__fold-chevron"
+                [class.picker-sheet__fold-chevron--open]="iconFoldOpen()"
+                aria-hidden="true"
+              ></span>
             </summary>
             <div class="picker-sheet__paint">
               <svg
@@ -423,10 +447,12 @@
                   <path
                     class="picker-sheet__area"
                     role="button"
-                    tabindex="0"
+                    [attr.tabindex]="$index === focusedArea() ? 0 : -1"
                     [attr.d]="area.path"
                     [style.fill]="area.colour"
                     [attr.aria-label]="'picker.iconSquare' | transloco: { number: $index + 1 }"
+                    (focus)="focusedArea.set($index)"
+                    (keydown)="onAreaKey($event)"
                     (click)="paint($index)"
                     (keydown.enter)="paint($index)"
                     (keydown.space)="$event.preventDefault(); paint($index)"
@@ -446,14 +472,44 @@
                       role="radio"
                       class="picker-sheet__swatch-button"
                       [style.background]="hex"
+                      [class.picker-sheet__swatch-button--checked]="hex === brush()"
                       [attr.aria-checked]="hex === brush()"
+                      (keydown)="onSwatchKey($event, 'brush')"
+                      [attr.tabindex]="$index === brushIndex() ? 0 : -1"
                       [attr.aria-label]="hex"
-                      (click)="brush.set(hex)"
+                      (click)="pickBrush(hex)"
                     ></button>
                   }
                 </div>
               </div>
             </div>
+            <div class="picker-sheet__custom">
+              <input
+                type="color"
+                class="picker-sheet__colour-input"
+                [value]="brush()"
+                [attr.aria-label]="'picker.customBrush' | transloco"
+                (input)="onBrushPicker($event)"
+              />
+              <input
+                type="text"
+                class="picker-sheet__input picker-sheet__input--small"
+                spellcheck="false"
+                autocapitalize="off"
+                [placeholder]="brush()"
+                [value]="brushText()"
+                [attr.aria-label]="'picker.customBrush' | transloco"
+                [class.picker-sheet__input--invalid]="brushInvalid()"
+                [attr.aria-invalid]="brushInvalid()"
+                [attr.aria-describedby]="brushInvalid() ? 'brush-error' : null"
+                (input)="onBrushText($event)"
+              />
+            </div>
+            @if (brushInvalid()) {
+              <p id="brush-error" class="picker-sheet__error">
+                {{ 'picker.colourInvalid' | transloco }}
+              </p>
+            }
             @if (iconSquares() !== null) {
               <button
                 type="button"
@@ -466,15 +522,28 @@
           </details>
 
           @if (hasFaces(cube.puzzle)) {
-            <details class="picker-sheet__fold">
+            <details
+              #coloursFold
+              class="picker-sheet__fold picker-sheet__fold--joined"
+              [class.picker-sheet__fold--open]="coloursFoldOpen()"
+              [open]="coloursFoldOpen()"
+              (toggle)="coloursFoldOpen.set(coloursFold.open)"
+            >
               <summary class="picker-sheet__fold-head">
                 <span class="picker-sheet__fold-title">{{ 'picker.colours' | transloco }}</span>
                 <span class="picker-sheet__fold-faces" aria-hidden="true">
                   @for (face of faces; track face) {
-                    <span [style.background]="faceColour(face)"></span>
+                    <span
+                      class="picker-sheet__fold-face"
+                      [style.background]="faceColour(face)"
+                    ></span>
                   }
                 </span>
-                <span class="picker-sheet__fold-chevron" aria-hidden="true"></span>
+                <span
+                  class="picker-sheet__fold-chevron"
+                  [class.picker-sheet__fold-chevron--open]="coloursFoldOpen()"
+                  aria-hidden="true"
+                ></span>
               </summary>
               <div class="picker-sheet__paint">
                 <div
@@ -486,9 +555,12 @@
                     <button
                       type="button"
                       role="radio"
-                      class="picker-sheet__face picker-sheet__face--{{ face }}"
+                      class="picker-sheet__face picker-sheet__face--{{ face.toLowerCase() }}"
+                      [class.picker-sheet__face--checked]="face === this.face()"
                       [style.background]="faceColour(face)"
                       [attr.aria-checked]="face === this.face()"
+                      (keydown)="onFaceKey($event)"
+                      [attr.tabindex]="face === this.face() ? 0 : -1"
                       [attr.aria-label]="'faces.' + face | transloco"
                       (click)="pickFace(face)"
                     ></button>
@@ -507,7 +579,10 @@
                         role="radio"
                         class="picker-sheet__swatch-button"
                         [style.background]="colour.hex"
+                        [class.picker-sheet__swatch-button--checked]="colour.hex === faceHex()"
                         [attr.aria-checked]="colour.hex === faceHex()"
+                        (keydown)="onSwatchKey($event, 'face')"
+                        [attr.tabindex]="$index === paletteIndex() ? 0 : -1"
                         [attr.aria-label]="'colours.' + colour.name | transloco"
                         (click)="setFaceColour(colour.hex)"
                       ></button>
@@ -531,6 +606,7 @@
                   [placeholder]="faceHex()"
                   [value]="colourText()"
                   [attr.aria-label]="'picker.customColour' | transloco"
+                  [class.picker-sheet__input--invalid]="colourInvalid()"
                   [attr.aria-invalid]="colourInvalid()"
                   [attr.aria-describedby]="colourInvalid() ? 'colour-error' : null"
                   (input)="onColourText($event)"
@@ -558,7 +634,7 @@
           </button>
           @if (canDeleteCube()) {
             <section class="picker-sheet__loss" aria-labelledby="loss-title">
-              <h3 id="loss-title" class="picker-sheet__legend">
+              <h3 id="loss-title" class="picker-sheet__legend picker-sheet__legend--loss">
                 {{ 'picker.deleteWhat' | transloco }}
               </h3>
               <ul class="picker-sheet__loss-list">
@@ -569,7 +645,10 @@
                 <li class="picker-sheet__loss-item">
                   <span class="picker-sheet__stripes" aria-hidden="true">
                     @for (colour of cubeContents().colours; track $index) {
-                      <span [style.background]="'var(--sticker-' + colour + ')'"></span>
+                      <span
+                        class="picker-sheet__stripe"
+                        [style.background]="'var(--sticker-' + colour + ')'"
+                      ></span>
                     }
                   </span>
                   {{ 'picker.sessionCount' | transloco: { count: cubeContents().sessions } }}
@@ -704,6 +783,7 @@
                 type="button"
                 role="radio"
                 class="picker-sheet__colour"
+                [class.picker-sheet__colour--checked]="option === colour()"
                 [attr.aria-checked]="option === colour()"
                 (click)="colour.set(option)"
               >
@@ -755,9 +835,23 @@
               <button
                 type="button"
                 class="picker-sheet__puzzle"
+                [class.picker-sheet__puzzle--pressed]="option === puzzle()"
                 [attr.aria-pressed]="option === puzzle()"
                 (click)="puzzle.set(option)"
               >
+                <svg class="picker-sheet__puzzle-icon" viewBox="-3 -3 38 38" aria-hidden="true">
+                  <rect
+                    x="-3"
+                    y="-3"
+                    width="38"
+                    height="38"
+                    rx="7"
+                    class="picker-sheet__canvas-body"
+                  />
+                  @for (area of shapes[option]; track $index) {
+                    <path class="picker-sheet__puzzle-area" [attr.d]="area" />
+                  }
+                </svg>
                 {{ 'puzzles.' + option | transloco }}
               </button>
             }
@@ -768,13 +862,16 @@
             <span class="picker-sheet__name" id="smart-label">{{
               'picker.smartCube' | transloco
             }}</span>
-            <span class="picker-sheet__detail">{{ 'picker.smartHint' | transloco }}</span>
+            <span class="picker-sheet__detail">{{
+              (bluetooth ? 'picker.smartHint' : 'picker.smartUnsupported') | transloco
+            }}</span>
           </span>
           <button
             type="button"
             role="switch"
             class="picker-sheet__switch"
             aria-labelledby="smart-label"
+            [class.picker-sheet__switch--checked]="smart()"
             [attr.aria-checked]="smart()"
             (click)="smart.set(!smart())"
           >

@@ -4,6 +4,7 @@
     "scrambleLoading": "Mélange en cours de génération…",
     "scrambleFailed": "Aucun mélange n'a pu être généré.",
     "retry": "Réessayer",
+    "newScramble": "Nouveau mélange",
     "hint": "Maintenez l'écran ou la barre d'espace, relâchez pour lancer",
     "stopHint": "Touchez l'écran ou une touche pour arrêter",
     "best": "Meilleur",
@@ -143,6 +144,7 @@
     "createSession": "Créer",
     "puzzle": "Puzzle",
     "smartHint": "À appairer en Bluetooth",
+    "smartUnsupported": "L'appairage demande Chrome ou Edge : ce navigateur n'a pas le Bluetooth pour les pages web",
     "addCubeAction": "Ajouter le cube",
     "sessionOptions": "Options de {name}",
     "save": "Enregistrer",
@@ -164,13 +166,14 @@
     "iconHint": "Choisissez une couleur, puis touchez les cases pour les peindre.",
     "iconSquare": "Case {number} de l'icône",
     "brush": "Couleur du pinceau",
-    "iconReset": "Reprendre la face avant",
+    "iconReset": "Réinitialiser",
     "colours": "Couleurs, pour l'aperçu du mélange",
     "face": "Face",
     "colourOf": "Couleur de la face",
     "customColour": "Couleur personnalisée, #rrggbb ou rgb(r, g, b)",
+    "customBrush": "Couleur personnalisée du pinceau, #rrggbb ou rgb(r, g, b)",
     "colourInvalid": "Saisissez une couleur au format #rrggbb ou rgb(r, g, b).",
-    "coloursReset": "Revenir aux couleurs standard"
+    "coloursReset": "Réinitialiser"
   },
   "faces": {
     "U": "Face du haut",

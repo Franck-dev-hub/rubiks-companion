@@ -1,4 +1,10 @@
-import { CdkDrag, CdkDragDrop, CdkDragHandle, CdkDropList } from '@angular/cdk/drag-drop';
+import {
+  CdkDrag,
+  CdkDragDrop,
+  CdkDragHandle,
+  CdkDragStart,
+  CdkDropList,
+} from '@angular/cdk/drag-drop';
 import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { NOW } from '../../core/clock';
@@ -9,12 +15,14 @@ import { Cube, Face, FaceColours, STICKER_COLOURS, Session, StickerColour } from
 import {
   FACES,
   PALETTE,
+  STICKER_HEX,
   STANDARD_STICKERS,
   hasFaces,
   parseColour,
   standardColours,
 } from './colour';
 import { fitsShape, regionsOf } from './puzzle-shape';
+import { digitIndex, faceForKey, gridMove, iconColumns } from './keyboard';
 import { CubeIcon } from './cube-icon';
 import { CubesService } from './cubes.service';
 import { EventId, PUZZLES, Puzzle, WcaEvent, eventById, eventsOf, mainEventOf } from './events';
@@ -40,6 +48,8 @@ export class PickerSheet {
   );
   // The list whose order is being changed, with arrows in place of the options.
   protected readonly reordering = signal<'cubes' | 'sessions' | null>(null);
+  // A row is being dragged, so the others slide out of its way.
+  protected readonly dragging = signal(false);
   protected readonly cubeId = signal<string | null>(null);
   protected readonly eventId = signal<EventId | null>(null);
   // The session whose options are open.
@@ -73,15 +83,26 @@ export class PickerSheet {
 
     return regions.map((path, index) => ({
       path,
-      colour: painted?.[index] ?? this.faceColour('F'),
+      colour: painted?.[index] ?? 'var(--sticker-white)',
     }));
   });
-  // The brushes: the cube's own colours first, then the rest of the palette.
-  protected readonly brushes = computed(() => {
-    const own = Object.values(this.faceColours() ?? standardColours());
-
-    return [...new Set([...own, ...PALETTE.map((colour) => colour.hex)])];
-  });
+  protected readonly paletteHexes = PALETTE.map((colour) => colour.hex);
+  // The palette, then the colours already painted and the custom brush: the face colours never move it.
+  protected readonly brushes = computed(() => [
+    ...new Set([...this.paletteHexes, ...(this.iconSquares() ?? []), this.brush()]),
+  ]);
+  protected readonly brushText = signal('');
+  protected readonly brushInvalid = signal(false);
+  // Each radio group keeps one stop in the tab order: the checked swatch, else the first.
+  protected readonly brushIndex = computed(() => Math.max(0, this.brushes().indexOf(this.brush())));
+  protected readonly paletteIndex = computed(() =>
+    Math.max(0, this.paletteHexes.indexOf(this.faceHex())),
+  );
+  // The icon area that holds the tab stop, moved with the arrows.
+  protected readonly focusedArea = signal(0);
+  // Mirrors each fold's open state, for its style.
+  protected readonly iconFoldOpen = signal(false);
+  protected readonly coloursFoldOpen = signal(false);
 
   // A cube takes its sessions and solves with it: a second tap confirms.
   protected readonly confirmingDelete = signal(false);
@@ -91,7 +112,12 @@ export class PickerSheet {
   protected readonly puzzle = signal<Puzzle>('333');
   protected readonly smart = signal(false);
 
+  // Firefox and Safari have no Web Bluetooth: the cube is marked smart, but pairs in Chrome or Edge.
+  protected readonly bluetooth = 'bluetooth' in navigator;
   protected readonly puzzles = PUZZLES;
+  protected readonly shapes = Object.fromEntries(
+    PUZZLES.map((puzzle) => [puzzle, regionsOf(puzzle)]),
+  ) as Record<Puzzle, string[]>;
   protected readonly colours = STICKER_COLOURS;
   protected readonly nameMaxLength = NAME_MAX_LENGTH;
 
@@ -221,6 +247,12 @@ export class PickerSheet {
     }
   }
 
+  // The CDK clones the row for the placeholder before this event, so the clone takes its class by hand.
+  protected onDragStarted(event: CdkDragStart): void {
+    event.source.getPlaceholderElement().classList.add('picker-sheet__session--placeholder');
+    this.dragging.set(true);
+  }
+
   protected async dropCube(drop: CdkDragDrop<unknown>): Promise<void> {
     await this.moveCube(drop.previousIndex, drop.currentIndex);
   }
@@ -235,8 +267,13 @@ export class PickerSheet {
     this.faceColours.set(cube.colours);
     this.iconSquares.set(fitsShape(cube.puzzle, cube.icon) ? cube.icon : null);
     this.face.set('F');
+    this.focusedArea.set(0);
+    this.iconFoldOpen.set(false);
+    this.coloursFoldOpen.set(false);
     this.colourText.set('');
     this.colourInvalid.set(false);
+    this.brushText.set('');
+    this.brushInvalid.set(false);
     this.name.set(cube.name ?? '');
     this.smart.set(cube.smart);
     this.step.set('cube');
@@ -307,9 +344,77 @@ export class PickerSheet {
     }
   }
 
+  protected pickBrush(hex: string): void {
+    this.brush.set(hex);
+    this.brushText.set('');
+    this.brushInvalid.set(false);
+  }
+
+  protected onBrushPicker(event: Event): void {
+    this.pickBrush((event.target as HTMLInputElement).value);
+  }
+
+  protected onBrushText(event: Event): void {
+    const text = (event.target as HTMLInputElement).value;
+    const hex = parseColour(text);
+    this.brushText.set(text);
+    this.brushInvalid.set(hex === null && text.trim() !== '');
+    if (hex !== null) {
+      this.brush.set(hex);
+    }
+  }
+
+  protected onFaceKey(event: KeyboardEvent): void {
+    const colour = digitIndex(event.key);
+    if (colour !== null && colour < this.paletteHexes.length) {
+      event.preventDefault();
+      this.setFaceColour(this.paletteHexes[colour]);
+      return;
+    }
+    const face = faceForKey(event.key, this.face());
+    if (face !== null) {
+      event.preventDefault();
+      this.pickFace(face);
+      focusItem(event, '[role="radio"]', FACES.indexOf(face));
+    }
+  }
+
+  protected onSwatchKey(event: KeyboardEvent, target: 'brush' | 'face'): void {
+    const hexes = target === 'brush' ? this.brushes() : this.paletteHexes;
+    const current = target === 'brush' ? this.brushIndex() : this.paletteIndex();
+    const index = digitIndex(event.key) ?? gridMove(event.key, current, hexes.length, 4);
+    if (index === null || index >= hexes.length) {
+      return;
+    }
+    event.preventDefault();
+    if (target === 'brush') {
+      this.brush.set(hexes[index]);
+    } else {
+      this.setFaceColour(hexes[index]);
+    }
+    focusItem(event, '[role="radio"]', index);
+  }
+
+  protected onAreaKey(event: KeyboardEvent): void {
+    const brush = digitIndex(event.key);
+    if (brush !== null && brush < this.brushes().length) {
+      event.preventDefault();
+      this.brush.set(this.brushes()[brush]);
+      return;
+    }
+    const count = this.areas().length;
+    const index = gridMove(event.key, this.focusedArea(), count, iconColumns(count));
+    if (index !== null) {
+      event.preventDefault();
+      this.focusedArea.set(index);
+      focusItem(event, '.picker-sheet__area', index);
+    }
+  }
+
   protected paint(index: number): void {
-    const front = (this.faceColours() ?? standardColours()).F;
-    const squares = [...(this.iconSquares() ?? Array<string>(this.areas().length).fill(front))];
+    const squares = [
+      ...(this.iconSquares() ?? Array<string>(this.areas().length).fill(STICKER_HEX.white)),
+    ];
     squares[index] = this.brush();
     this.iconSquares.set(squares);
   }
@@ -417,4 +522,9 @@ export class PickerSheet {
   private freeColour(): StickerColour {
     return this.colours.find((colour) => !this.colourUsers().has(colour)) ?? 'blue';
   }
+}
+
+function focusItem(event: KeyboardEvent, selector: string, index: number): void {
+  const group = (event.currentTarget as Element).closest('[role="group"], [role="radiogroup"]');
+  group?.querySelectorAll<HTMLElement | SVGElement>(selector)[index]?.focus();
 }

@@ -4,6 +4,7 @@
     "scrambleLoading": "Generazione della mescolata…",
     "scrambleFailed": "Impossibile generare una mescolata.",
     "retry": "Riprova",
+    "newScramble": "Nuova mescolata",
     "hint": "Tieni premuto lo schermo o la barra spaziatrice, rilascia per iniziare",
     "stopHint": "Tocca lo schermo o premi un tasto per fermare",
     "best": "Migliore",
@@ -143,6 +144,7 @@
     "createSession": "Crea",
     "puzzle": "Puzzle",
     "smartHint": "Abbinalo via Bluetooth",
+    "smartUnsupported": "L'abbinamento richiede Chrome o Edge: questo browser non ha il Bluetooth per le pagine web",
     "addCubeAction": "Aggiungi il cubo",
     "sessionOptions": "Opzioni di {name}",
     "save": "Salva",
@@ -164,13 +166,14 @@
     "iconHint": "Scegli un colore, poi tocca le caselle per dipingerle.",
     "iconSquare": "Casella {number} dell'icona",
     "brush": "Colore del pennello",
-    "iconReset": "Usa la faccia frontale",
+    "iconReset": "Ripristina",
     "colours": "Colori, per l'anteprima della mescolata",
     "face": "Faccia",
     "colourOf": "Colore della faccia",
     "customColour": "Colore personalizzato, #rrggbb o rgb(r, g, b)",
+    "customBrush": "Colore personalizzato del pennello, #rrggbb o rgb(r, g, b)",
     "colourInvalid": "Scrivi un colore come #rrggbb o rgb(r, g, b).",
-    "coloursReset": "Torna ai colori standard"
+    "coloursReset": "Ripristina"
   },
   "faces": {
     "U": "Faccia superiore",
