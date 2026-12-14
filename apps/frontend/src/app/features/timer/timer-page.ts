@@ -1,4 +1,6 @@
-import { Component, OnDestroy, computed, inject, signal } from '@angular/core';
+import { Component, OnDestroy, computed, inject, signal, viewChild } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { SettingsSheet } from '../settings/settings-sheet';
 import { Penalty, Solve } from '../solves/solve';
 import { formatCentiseconds, formatResult, resultOf } from '../solves/solve-time';
 import { SolvesService } from '../solves/solves.service';
@@ -16,6 +18,7 @@ import {
 
 @Component({
   selector: 'app-timer-page',
+  imports: [TranslocoPipe, SettingsSheet],
   templateUrl: './timer-page.html',
   styleUrl: './timer-page.scss',
   host: {
@@ -27,7 +30,7 @@ import {
 })
 export class TimerPage implements OnDestroy {
   protected readonly solves = inject(SolvesService);
-  protected readonly inspection = inject(InspectionSettingService);
+  private readonly inspection = inject(InspectionSettingService);
   private readonly scrambles = inject(ScrambleService);
 
   protected readonly state = signal<TimerState>(INITIAL_TIMER_STATE);
@@ -35,6 +38,7 @@ export class TimerPage implements OnDestroy {
   protected readonly scrambleFailed = signal(false);
   private readonly now = signal(0);
   private frame: number | null = null;
+  private readonly settings = viewChild.required(SettingsSheet);
 
   protected readonly formatResult = formatResult;
   protected readonly phase = computed(() => this.state().phase);
@@ -43,6 +47,11 @@ export class TimerPage implements OnDestroy {
     ['inspecting', 'holding', 'running'].includes(this.phase()),
   );
   protected readonly display = computed(() => this.displayOf(this.state(), this.now()));
+  protected readonly recentSolves = computed(() => this.solves.solves().slice(0, 5));
+  // Penalties apply to the solve just made, once the timer is at rest.
+  protected readonly lastSolve = computed(() =>
+    this.phase() === 'stopped' ? (this.solves.solves()[0] ?? null) : null,
+  );
 
   constructor() {
     void this.solves.load();
@@ -56,6 +65,10 @@ export class TimerPage implements OnDestroy {
   }
 
   protected onKeyDown(event: KeyboardEvent): void {
+    if (this.settings().isOpen()) {
+      return;
+    }
+
     if (event.key === 'Escape') {
       this.cancel();
 
@@ -75,6 +88,10 @@ export class TimerPage implements OnDestroy {
   }
 
   protected onKeyUp(event: KeyboardEvent): void {
+    if (this.settings().isOpen()) {
+      return;
+    }
+
     if (event.code === 'Space') {
       event.preventDefault();
       this.dispatch({ type: 'release', at: event.timeStamp });
@@ -106,8 +123,9 @@ export class TimerPage implements OnDestroy {
     void this.nextScramble();
   }
 
-  protected toggleInspection(): void {
-    this.inspection.enabled.update((enabled) => !enabled);
+  protected openSettings(): void {
+    this.cancel();
+    this.settings().open();
   }
 
   protected togglePenalty(solve: Solve, penalty: Exclude<Penalty, 'none'>): void {
@@ -122,7 +140,7 @@ export class TimerPage implements OnDestroy {
     const result = resultOf(solve.timeMs, solve.penalty);
 
     if (result === 'DNF') {
-      return `DNF (${formatCentiseconds(Math.floor(solve.timeMs / 10))})`;
+      return 'DNF';
     }
 
     return formatCentiseconds(result) + (solve.penalty === '+2' ? '+' : '');
@@ -193,10 +211,17 @@ export class TimerPage implements OnDestroy {
       }
       case 'running':
         return formatCentiseconds(Math.floor(Math.max(0, now - state.startedAt) / 10));
-      case 'stopped':
+      case 'stopped': {
+        // Once stored, the solve may have got a penalty since the stop.
+        const latest = this.solves.solves()[0];
+        if (latest?.timeMs === state.timeMs) {
+          return this.solveLabel(latest);
+        }
+
         return (
           formatResult(resultOf(state.timeMs, state.penalty)) + (state.penalty === '+2' ? '+' : '')
         );
+      }
     }
   }
 }

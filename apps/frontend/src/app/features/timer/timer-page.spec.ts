@@ -4,6 +4,11 @@ import { openSolveStore } from '../solves/solve-store';
 import { SOLVE_STORE, SolvesService } from '../solves/solves.service';
 import { SCRAMBLE_GENERATOR } from './scramble.service';
 import { TimerPage } from './timer-page';
+import {
+  stubDialog,
+  translocoTesting,
+  translocoTestingProviders,
+} from '../../../testing/transloco-testing';
 
 function key(type: 'keydown' | 'keyup', timeStamp: number, code = 'Space'): KeyboardEvent {
   const event = new KeyboardEvent(type, {
@@ -26,7 +31,7 @@ describe('TimerPage', () => {
   async function expectText(selector: string, text: string): Promise<void> {
     await vi.waitFor(() => {
       fixture.detectChanges();
-      expect(element.querySelector(selector)?.textContent).toBe(text);
+      expect(element.querySelector(selector)?.textContent?.trim()).toBe(text);
     });
   }
 
@@ -37,8 +42,9 @@ describe('TimerPage', () => {
     generator: () => Promise<string> = async () => "R U R' U'",
   ): Promise<void> {
     TestBed.configureTestingModule({
-      imports: [TimerPage],
+      imports: [TimerPage, ...translocoTesting()],
       providers: [
+        ...translocoTestingProviders,
         {
           provide: SOLVE_STORE,
           useValue: openSolveStore(`timer-${crypto.getRandomValues(new Uint32Array(1))[0]}`),
@@ -51,6 +57,7 @@ describe('TimerPage', () => {
     await fixture.whenStable();
   }
 
+  beforeAll(stubDialog);
   beforeEach(() => localStorage.clear());
 
   describe('with a scramble', () => {
@@ -68,13 +75,14 @@ describe('TimerPage', () => {
 
       await expectText('.timer-page__solve-time', '12.34');
       expect(element.querySelector('.timer-page__time')?.textContent).toBe('12.34');
+      expect(element.querySelector('.timer-page__caption')?.textContent).toContain('1 solve');
     });
 
     it('prevents the page from scrolling on the space bar', () => {
       expect(key('keydown', 1_000).defaultPrevented).toBe(true);
     });
 
-    it('marks a solve +2 from the history', async () => {
+    it('marks the last solve +2', async () => {
       key('keydown', 1_000);
       key('keyup', 1_500);
       key('keydown', 11_500);
@@ -84,8 +92,27 @@ describe('TimerPage', () => {
       (element.querySelector('.timer-page__action') as HTMLButtonElement).click();
 
       await expectText('.timer-page__solve-time', '12.00+');
-      expect(element.querySelector('.timer-page__stat dd')?.textContent).toBe('12.00');
+      expect(element.querySelector('.timer-page__stat--best dd')?.textContent).toBe('12.00');
+      expect(element.querySelector('.timer-page__time')?.textContent).toBe('12.00+');
     });
+    it('leaves the keys to the settings while they are open', () => {
+      (element.querySelector('.timer-page__icon-button') as HTMLButtonElement).click();
+      key('keydown', 1_000);
+      key('keyup', 1_500);
+      fixture.detectChanges();
+
+      expect(element.querySelector('.timer-page--focused')).toBeNull();
+    });
+
+    it('starts at once after the settings close', () => {
+      (element.querySelector('.timer-page__icon-button') as HTMLButtonElement).click();
+      (element.querySelector('.settings-sheet__close') as HTMLButtonElement).click();
+      key('keydown', 1_000);
+      fixture.detectChanges();
+
+      expect(element.querySelector('.timer-page--focused')).not.toBeNull();
+    });
+
     it('does not arm a hold cut by the window losing focus', async () => {
       key('keydown', 1_000);
       window.dispatchEvent(new Event('blur'));
@@ -117,7 +144,7 @@ describe('TimerPage', () => {
     key('keyup', 1_500);
     key('keydown', 3_000, 'KeyA');
     key('keyup', 3_100);
-    await expectText('.timer-page__scramble', ' scramble 2 ');
+    await expectText('.timer-page__scramble', 'scramble 2');
 
     key('keydown', 4_000);
     key('keyup', 4_500);
@@ -142,7 +169,9 @@ describe('TimerPage', () => {
     key('keydown', 4_000);
     fixture.detectChanges();
 
-    expect(element.querySelector('.timer-page__pad--holding, .timer-page__pad--armed')).not.toBeNull();
+    expect(
+      element.querySelector('.timer-page__pad--holding, .timer-page__pad--armed'),
+    ).not.toBeNull();
   });
 
   it('ignores a hold while the scramble is not ready', async () => {
