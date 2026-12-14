@@ -1,7 +1,8 @@
 # Rubik's Companion
 
-Rubik's Companion times and records Rubik's cube solves made on a smart cube connected over Bluetooth.\
-The cube starts and stops the timer by itself, every move is kept, and the history syncs between devices.
+Rubik's Companion times and records Rubik's cube solves, and syncs the history between devices.\
+The timer runs from the keyboard or a touch screen.\
+With a smart cube connected over Bluetooth, the cube starts and stops the timer by itself and every move is kept.
 
 Status: skeleton, nothing usable yet.\
 The plan is in the [roadmap](docs/roadmap/index.md).
@@ -9,7 +10,7 @@ The plan is in the [roadmap](docs/roadmap/index.md).
 ## Stack
 
 Symfony and API Platform for the API, Angular for the web app, PostgreSQL, all in Docker behind Caddy.\
-The cube talks to the browser through Web Bluetooth, so it works in Chrome on a computer or on Android.
+A smart cube talks to the browser through Web Bluetooth, so it works in Chrome on a computer or on Android.
 
 ## Start
 

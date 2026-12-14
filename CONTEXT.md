@@ -1,6 +1,6 @@
 # Rubik's Companion
 
-Rubik's Companion times and records solves made on a smart cube.\
+Rubik's Companion times and records solves, with or without a smart cube.\
 This file is the glossary: one word per concept, and the word used here wins.
 
 ## Cube
@@ -27,18 +27,27 @@ _Avoid_: position, facelets
 The sequence of moves that mixes the cube before a solve.
 
 **Solve**:\
-One timed attempt, from the first move after the scramble to the solved cube state.\
-It keeps its scramble, its moves, its time and its penalty.\
+One timed attempt on a scrambled cube, from the start signal to the stop signal of its timing source.\
+It keeps its scramble, its time, its penalty and its timing source, and its moves when a smart cube timed it.\
 _Avoid_: attempt, run
+
+**Timing source**:\
+What sends the start and stop signals of a solve: `manual` (keyboard or touch) or `smart-cube`.\
+_Avoid_: input, mode
+
+**Inspection**:\
+The optional 15 seconds to look at the scrambled cube before a solve, with a `+2` from 15 seconds and a `DNF` from 17.
 
 **Penalty**:\
 `+2` or `DNF` (did not finish), the only change a solve accepts once recorded.
 
 **Session**:\
-A group of solves the user makes together, which the averages are computed on.
+A group of solves the user makes together, which the averages are computed on.\
+Until several sessions exist, every solve belongs to the default one.
 
 **Average of N (aoN)**:\
-The mean of the last N solves of a session, without the best and the worst one.
+The mean of the last N solves of a session, without the best and the worst one.\
+A `DNF` counts as the worst, and two make the average a `DNF`.
 
 ## Sync
 

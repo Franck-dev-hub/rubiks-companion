@@ -14,3 +14,4 @@ Not planned in detail, in no fixed order.
 - Phase analysis: split each CFOP solve into cross, F2L, OLL and PLL, with the time of each.
 - Algorithm training: show an OLL or PLL case, check the moves on the cube.
 - Replay of a solve, move by move.
+- Several sessions, and other puzzles than the 3x3x3.
