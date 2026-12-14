@@ -1,0 +1,32 @@
+import { Solve } from './solve';
+import { Result, resultOf } from './solve-time';
+
+export function bestSingle(solves: readonly Solve[]): number | null {
+  const times = solves
+    .map((solve) => resultOf(solve.timeMs, solve.penalty))
+    .filter((result): result is number => result !== 'DNF');
+
+  return times.length === 0 ? null : Math.min(...times);
+}
+
+// The last `count` solves, newest first, without the best and worst 5% (one each for ao5 and ao12).
+export function averageOf(count: number, newestFirst: readonly Solve[]): Result | null {
+  if (newestFirst.length < count) {
+    return null;
+  }
+
+  const trimmed = Math.ceil(count * 0.05);
+  const kept = newestFirst
+    .slice(0, count)
+    .map((solve) => resultOf(solve.timeMs, solve.penalty))
+    .map((result) => (result === 'DNF' ? Number.POSITIVE_INFINITY : result))
+    .sort((a, b) => a - b)
+    .slice(trimmed, count - trimmed);
+
+  if (kept.some((time) => time === Number.POSITIVE_INFINITY)) {
+    return 'DNF';
+  }
+
+  // WCA Regulation 9f1: an average is rounded to the nearest hundredth.
+  return Math.round(kept.reduce((sum, time) => sum + time, 0) / kept.length);
+}
