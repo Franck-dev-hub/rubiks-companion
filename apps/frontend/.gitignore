@@ -1,0 +1,12 @@
+# Compiled output
+/dist
+/tmp
+/out-tsc
+
+# Node
+/node_modules
+
+# Miscellaneous
+/.angular/cache
+/coverage
+__screenshots__/
