@@ -177,6 +177,218 @@
     color: #fff;
   }
 
+  &__subtitle {
+    margin: 0;
+    font-weight: 400;
+  }
+
+  &__fold {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-top: 1px solid var(--color-line);
+
+    &[open] {
+      padding-bottom: 8px;
+    }
+
+    // Folded rows read as one list, so the body gap stays out from between them.
+    & + & {
+      margin-top: -18px;
+    }
+  }
+
+  &__fold-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  &__fold-title {
+    flex: 1;
+    min-width: 0;
+    color: var(--color-muted);
+    font-size: 14px;
+  }
+
+  &__fold-preview {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+
+  &__fold-faces {
+    display: flex;
+    gap: 3px;
+
+    span {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      box-shadow: inset 0 0 0 1px var(--color-line);
+    }
+  }
+
+  &__fold-chevron {
+    width: 8px;
+    height: 8px;
+    margin: 0 6px 4px;
+    border-right: 2px solid var(--color-muted);
+    border-bottom: 2px solid var(--color-muted);
+    transform: rotate(45deg);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform 150ms ease;
+    }
+  }
+
+  &__fold[open] &__fold-chevron {
+    margin-bottom: -4px;
+    transform: rotate(-135deg);
+  }
+
+  &__paint {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__canvas {
+    flex-shrink: 0;
+    width: 140px;
+    height: 140px;
+  }
+
+  &__canvas-body {
+    fill: var(--color-cube-body);
+  }
+
+  &__area {
+    cursor: pointer;
+    outline: none;
+
+    &:focus-visible {
+      stroke: var(--color-accent);
+      stroke-width: 1.2;
+    }
+  }
+
+  &__net {
+    display: grid;
+    flex-shrink: 0;
+    grid-template-columns: repeat(4, 34px);
+    grid-template-rows: repeat(3, 34px);
+    gap: 4px;
+    padding: 6px;
+    border-radius: 10px;
+    background: var(--color-cube-body);
+  }
+
+  &__face {
+    border: 0;
+    border-radius: 5px;
+    cursor: pointer;
+
+    &[aria-checked='true'] {
+      box-shadow: 0 0 0 3px var(--color-surface);
+    }
+
+    &--U {
+      grid-area: 1 / 2;
+    }
+    &--L {
+      grid-area: 2 / 1;
+    }
+    &--F {
+      grid-area: 2 / 2;
+    }
+    &--R {
+      grid-area: 2 / 3;
+    }
+    &--B {
+      grid-area: 2 / 4;
+    }
+    &--D {
+      grid-area: 3 / 2;
+    }
+  }
+
+  &__brushes {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+
+    .picker-sheet__detail,
+    .picker-sheet__name {
+      margin: 0;
+    }
+  }
+
+  &__swatches {
+    display: grid;
+    grid-template-columns: repeat(4, 32px);
+    gap: 6px;
+  }
+
+  &__swatch-button {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 1px var(--color-line-soft);
+    cursor: pointer;
+
+    &[aria-checked='true'] {
+      box-shadow:
+        0 0 0 2px var(--color-surface),
+        0 0 0 4px var(--color-ink);
+    }
+  }
+
+  &__custom {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__colour-input {
+    width: 52px;
+    height: 44px;
+    flex-shrink: 0;
+    padding: 0;
+    border: 2px solid var(--color-line);
+    border-radius: 12px;
+    background: none;
+    cursor: pointer;
+  }
+
+  &__input--small {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    font-size: 15px;
+    font-family: inherit;
+
+    &[aria-invalid='true'] {
+      border-color: var(--color-dnf);
+    }
+  }
+
+  &__error {
+    margin: 0;
+    color: var(--color-dnf);
+    font-size: 13px;
+  }
+
   &__links {
     display: flex;
     justify-content: space-between;

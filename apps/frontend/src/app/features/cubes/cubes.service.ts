@@ -131,7 +131,10 @@ export class CubesService {
     return session;
   }
 
-  async updateCube(id: string, changes: Pick<Partial<Cube>, 'name' | 'smart'>): Promise<void> {
+  async updateCube(
+    id: string,
+    changes: Pick<Partial<Cube>, 'name' | 'smart' | 'colours' | 'icon'>,
+  ): Promise<void> {
     const current = this.allCubes().find((cube) => cube.id === id);
     if (current !== undefined) {
       await this.saveCube({ ...current, ...changes, updatedAt: this.now() });

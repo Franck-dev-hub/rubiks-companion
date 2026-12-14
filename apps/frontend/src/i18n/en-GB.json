@@ -118,7 +118,9 @@
     "green": "Green",
     "orange": "Orange",
     "red": "Red",
-    "white": "White"
+    "white": "White",
+    "pink": "Pink",
+    "purple": "Purple"
   },
   "picker": {
     "open": "Change cube or session",
@@ -157,6 +159,25 @@
     "sessionCount": "{count, plural, one {# session} other {# sessions}}",
     "deleteCubeAction": "Delete the cube",
     "confirmDelete": "Yes, delete",
-    "keepCube": "Keep"
+    "keepCube": "Keep",
+    "icon": "Icon, shown in the cube list",
+    "iconHint": "Pick a colour, then tap the squares to paint them.",
+    "iconSquare": "Icon square {number}",
+    "brush": "Paint colour",
+    "iconReset": "Use the front face",
+    "colours": "Colours, used by the scramble preview",
+    "face": "Face",
+    "colourOf": "Colour of the face",
+    "customColour": "Custom colour, #rrggbb or rgb(r, g, b)",
+    "colourInvalid": "Type a colour as #rrggbb or rgb(r, g, b).",
+    "coloursReset": "Back to the standard colours"
+  },
+  "faces": {
+    "U": "Up face",
+    "L": "Left face",
+    "F": "Front face",
+    "R": "Right face",
+    "B": "Back face",
+    "D": "Down face"
   }
 }

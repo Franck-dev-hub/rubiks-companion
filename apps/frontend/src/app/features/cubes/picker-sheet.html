@@ -386,6 +386,173 @@
               <span class="picker-sheet__knob"></span>
             </button>
           </div>
+          <details class="picker-sheet__fold">
+            <summary class="picker-sheet__fold-head">
+              <span class="picker-sheet__fold-title">{{ 'picker.icon' | transloco }}</span>
+              <svg class="picker-sheet__fold-preview" viewBox="-3 -3 38 38" aria-hidden="true">
+                <rect
+                  x="-3"
+                  y="-3"
+                  width="38"
+                  height="38"
+                  rx="7"
+                  class="picker-sheet__canvas-body"
+                />
+                @for (area of areas(); track $index) {
+                  <path [attr.d]="area.path" [style.fill]="area.colour" />
+                }
+              </svg>
+              <span class="picker-sheet__fold-chevron" aria-hidden="true"></span>
+            </summary>
+            <div class="picker-sheet__paint">
+              <svg
+                class="picker-sheet__canvas"
+                viewBox="-3 -3 38 38"
+                role="group"
+                [attr.aria-label]="'picker.icon' | transloco"
+              >
+                <rect
+                  x="-3"
+                  y="-3"
+                  width="38"
+                  height="38"
+                  rx="5"
+                  class="picker-sheet__canvas-body"
+                />
+                @for (area of areas(); track $index) {
+                  <path
+                    class="picker-sheet__area"
+                    role="button"
+                    tabindex="0"
+                    [attr.d]="area.path"
+                    [style.fill]="area.colour"
+                    [attr.aria-label]="'picker.iconSquare' | transloco: { number: $index + 1 }"
+                    (click)="paint($index)"
+                    (keydown.enter)="paint($index)"
+                    (keydown.space)="$event.preventDefault(); paint($index)"
+                  />
+                }
+              </svg>
+              <div class="picker-sheet__brushes">
+                <p class="picker-sheet__detail">{{ 'picker.iconHint' | transloco }}</p>
+                <div
+                  class="picker-sheet__swatches"
+                  role="radiogroup"
+                  [attr.aria-label]="'picker.brush' | transloco"
+                >
+                  @for (hex of brushes(); track hex) {
+                    <button
+                      type="button"
+                      role="radio"
+                      class="picker-sheet__swatch-button"
+                      [style.background]="hex"
+                      [attr.aria-checked]="hex === brush()"
+                      [attr.aria-label]="hex"
+                      (click)="brush.set(hex)"
+                    ></button>
+                  }
+                </div>
+              </div>
+            </div>
+            @if (iconSquares() !== null) {
+              <button
+                type="button"
+                class="picker-sheet__link picker-sheet__link--start"
+                (click)="iconSquares.set(null)"
+              >
+                {{ 'picker.iconReset' | transloco }}
+              </button>
+            }
+          </details>
+
+          @if (hasFaces(cube.puzzle)) {
+            <details class="picker-sheet__fold">
+              <summary class="picker-sheet__fold-head">
+                <span class="picker-sheet__fold-title">{{ 'picker.colours' | transloco }}</span>
+                <span class="picker-sheet__fold-faces" aria-hidden="true">
+                  @for (face of faces; track face) {
+                    <span [style.background]="faceColour(face)"></span>
+                  }
+                </span>
+                <span class="picker-sheet__fold-chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="picker-sheet__paint">
+                <div
+                  class="picker-sheet__net"
+                  role="radiogroup"
+                  [attr.aria-label]="'picker.face' | transloco"
+                >
+                  @for (face of faces; track face) {
+                    <button
+                      type="button"
+                      role="radio"
+                      class="picker-sheet__face picker-sheet__face--{{ face }}"
+                      [style.background]="faceColour(face)"
+                      [attr.aria-checked]="face === this.face()"
+                      [attr.aria-label]="'faces.' + face | transloco"
+                      (click)="pickFace(face)"
+                    ></button>
+                  }
+                </div>
+                <div class="picker-sheet__brushes">
+                  <p class="picker-sheet__name">{{ 'faces.' + face() | transloco }}</p>
+                  <div
+                    class="picker-sheet__swatches"
+                    role="radiogroup"
+                    [attr.aria-label]="'picker.colourOf' | transloco"
+                  >
+                    @for (colour of palette; track colour.hex) {
+                      <button
+                        type="button"
+                        role="radio"
+                        class="picker-sheet__swatch-button"
+                        [style.background]="colour.hex"
+                        [attr.aria-checked]="colour.hex === faceHex()"
+                        [attr.aria-label]="'colours.' + colour.name | transloco"
+                        (click)="setFaceColour(colour.hex)"
+                      ></button>
+                    }
+                  </div>
+                </div>
+              </div>
+              <div class="picker-sheet__custom">
+                <input
+                  type="color"
+                  class="picker-sheet__colour-input"
+                  [value]="faceHex()"
+                  [attr.aria-label]="'picker.customColour' | transloco"
+                  (input)="onColourPicker($event)"
+                />
+                <input
+                  type="text"
+                  class="picker-sheet__input picker-sheet__input--small"
+                  spellcheck="false"
+                  autocapitalize="off"
+                  [placeholder]="faceHex()"
+                  [value]="colourText()"
+                  [attr.aria-label]="'picker.customColour' | transloco"
+                  [attr.aria-invalid]="colourInvalid()"
+                  [attr.aria-describedby]="colourInvalid() ? 'colour-error' : null"
+                  (input)="onColourText($event)"
+                />
+              </div>
+              @if (colourInvalid()) {
+                <p id="colour-error" class="picker-sheet__error">
+                  {{ 'picker.colourInvalid' | transloco }}
+                </p>
+              }
+              @if (faceColours() !== null) {
+                <button
+                  type="button"
+                  class="picker-sheet__link picker-sheet__link--start"
+                  (click)="faceColours.set(null)"
+                >
+                  {{ 'picker.coloursReset' | transloco }}
+                </button>
+              }
+            </details>
+          }
+
           <button type="button" class="picker-sheet__primary" (click)="saveCube()">
             {{ 'picker.save' | transloco }}
           </button>

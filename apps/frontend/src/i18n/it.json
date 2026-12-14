@@ -118,7 +118,9 @@
     "green": "Verde",
     "orange": "Arancione",
     "red": "Rosso",
-    "white": "Bianco"
+    "white": "Bianco",
+    "pink": "Rosa",
+    "purple": "Viola"
   },
   "picker": {
     "open": "Cambia cubo o sessione",
@@ -157,6 +159,25 @@
     "sessionCount": "{count, plural, one {# sessione} other {# sessioni}}",
     "deleteCubeAction": "Elimina il cubo",
     "confirmDelete": "Sì, elimina",
-    "keepCube": "Tieni"
+    "keepCube": "Tieni",
+    "icon": "Icona, nell'elenco dei cubi",
+    "iconHint": "Scegli un colore, poi tocca le caselle per dipingerle.",
+    "iconSquare": "Casella {number} dell'icona",
+    "brush": "Colore del pennello",
+    "iconReset": "Usa la faccia frontale",
+    "colours": "Colori, per l'anteprima della mescolata",
+    "face": "Faccia",
+    "colourOf": "Colore della faccia",
+    "customColour": "Colore personalizzato, #rrggbb o rgb(r, g, b)",
+    "colourInvalid": "Scrivi un colore come #rrggbb o rgb(r, g, b).",
+    "coloursReset": "Torna ai colori standard"
+  },
+  "faces": {
+    "U": "Faccia superiore",
+    "L": "Faccia sinistra",
+    "F": "Faccia frontale",
+    "R": "Faccia destra",
+    "B": "Faccia posteriore",
+    "D": "Faccia inferiore"
   }
 }

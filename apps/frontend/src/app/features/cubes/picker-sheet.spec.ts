@@ -20,13 +20,13 @@ describe('PickerSheet', () => {
     [...element.querySelectorAll(selector)].map((node) => node.textContent?.trim() ?? '');
 
   function click(selector: string, label?: string): void {
-    const buttons = [...element.querySelectorAll<HTMLButtonElement>(selector)];
+    const buttons = [...element.querySelectorAll<HTMLElement>(selector)];
     const button =
       label === undefined ? buttons[0] : buttons.find((b) => b.textContent?.includes(label));
     if (button === undefined) {
       throw new Error(`No ${selector} "${label}"`);
     }
-    button.click();
+    button.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     fixture.detectChanges();
   }
 
@@ -270,6 +270,44 @@ describe('PickerSheet', () => {
     await vi.waitFor(() =>
       expect(cubes.sessionsOf(first.id, '333').map((s) => s.name)).toEqual(['Roux', null]),
     );
+  });
+
+  it('paints the icon and sets face colours, saved with the cube', async () => {
+    click('[aria-label="Options for 3x3x3"]');
+    click('.picker-sheet__swatch-button[aria-label="#d0343b"]');
+    click('[aria-label="Icon square 5"]');
+    click('[aria-label="Up face"]');
+    const text = element.querySelector('.picker-sheet__input--small') as HTMLInputElement;
+    text.value = 'rgb(255, 0, 16)';
+    text.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+
+    click('.picker-sheet__primary');
+
+    await vi.waitFor(() => expect(cubes.cubes()[0].colours?.U).toBe('#ff0010'));
+    expect(cubes.cubes()[0].colours?.F).toBe('#16a05a');
+    expect(cubes.cubes()[0].icon?.[4]).toBe('#d0343b');
+    expect(cubes.cubes()[0].icon?.[0]).toBe('#16a05a');
+  });
+
+  it('refuses a colour it cannot read, and says the format', () => {
+    click('[aria-label="Options for 3x3x3"]');
+    const text = element.querySelector('.picker-sheet__input--small') as HTMLInputElement;
+    text.value = 'red; background: url(x)';
+    text.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+
+    expect(text.getAttribute('aria-invalid')).toBe('true');
+    expect(texts('.picker-sheet__error')).toEqual(['Type a colour as #rrggbb or rgb(r, g, b).']);
+  });
+
+  it('shows no face colours on a puzzle without U L F R B D faces', async () => {
+    await cubes.addCube('QiYi', 'pyram', false);
+    fixture.detectChanges();
+    click('[aria-label="Options for QiYi"]');
+
+    expect(element.querySelector('.picker-sheet__canvas')).not.toBeNull();
+    expect(element.querySelector('.picker-sheet__net')).toBeNull();
   });
 
   it('names a cube left blank after its puzzle', async () => {

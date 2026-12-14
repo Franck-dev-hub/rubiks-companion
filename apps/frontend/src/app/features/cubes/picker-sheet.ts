@@ -5,7 +5,16 @@ import { NOW } from '../../core/clock';
 import { UndoService } from '../../core/undo.service';
 import { UndoToast } from '../../core/undo-toast';
 import { SolvesService } from '../solves/solves.service';
-import { Cube, STICKER_COLOURS, Session, StickerColour } from './cube';
+import { Cube, Face, FaceColours, STICKER_COLOURS, Session, StickerColour } from './cube';
+import {
+  FACES,
+  PALETTE,
+  STANDARD_STICKERS,
+  hasFaces,
+  parseColour,
+  standardColours,
+} from './colour';
+import { fitsShape, regionsOf } from './puzzle-shape';
 import { CubeIcon } from './cube-icon';
 import { CubesService } from './cubes.service';
 import { EventId, PUZZLES, Puzzle, WcaEvent, eventById, eventsOf, mainEventOf } from './events';
@@ -37,6 +46,43 @@ export class PickerSheet {
   protected readonly editing = signal<Session | null>(null);
   // The cube whose options are open.
   protected readonly editingCube = signal<Cube | null>(null);
+  // The cube's colours and icon while they are edited, saved with its name.
+  protected readonly faceColours = signal<FaceColours | null>(null);
+  protected readonly iconSquares = signal<string[] | null>(null);
+  protected readonly face = signal<Face>('F');
+  protected readonly brush = signal(PALETTE[1].hex);
+  protected readonly colourText = signal('');
+  protected readonly colourInvalid = signal(false);
+  protected readonly faces = FACES;
+  protected readonly palette = PALETTE;
+  protected readonly hasFaces = hasFaces;
+
+  // A face shows its own colour, else the theme's sticker, so a default cube follows light and dark.
+  protected faceColour(face: Face): string {
+    return this.faceColours()?.[face] ?? `var(--sticker-${STANDARD_STICKERS[face]})`;
+  }
+
+  protected readonly faceHex = computed(
+    () => (this.faceColours() ?? standardColours())[this.face()],
+  );
+  // The areas of the puzzle's icon with the colour each is painted in.
+  protected readonly areas = computed(() => {
+    const cube = this.editingCube();
+    const regions = cube === null ? [] : regionsOf(cube.puzzle);
+    const painted = this.iconSquares();
+
+    return regions.map((path, index) => ({
+      path,
+      colour: painted?.[index] ?? this.faceColour('F'),
+    }));
+  });
+  // The brushes: the cube's own colours first, then the rest of the palette.
+  protected readonly brushes = computed(() => {
+    const own = Object.values(this.faceColours() ?? standardColours());
+
+    return [...new Set([...own, ...PALETTE.map((colour) => colour.hex)])];
+  });
+
   // A cube takes its sessions and solves with it: a second tap confirms.
   protected readonly confirmingDelete = signal(false);
 
@@ -186,6 +232,11 @@ export class PickerSheet {
   protected showCube(cube: Cube): void {
     this.editingCube.set(cube);
     this.confirmingDelete.set(false);
+    this.faceColours.set(cube.colours);
+    this.iconSquares.set(fitsShape(cube.puzzle, cube.icon) ? cube.icon : null);
+    this.face.set('F');
+    this.colourText.set('');
+    this.colourInvalid.set(false);
     this.name.set(cube.name ?? '');
     this.smart.set(cube.smart);
     this.step.set('cube');
@@ -194,7 +245,12 @@ export class PickerSheet {
   protected async saveCube(): Promise<void> {
     const cube = this.editingCube();
     if (cube !== null) {
-      await this.cubes.updateCube(cube.id, { name: this.cleanName(), smart: this.smart() });
+      await this.cubes.updateCube(cube.id, {
+        name: this.cleanName(),
+        smart: this.smart(),
+        colours: this.faceColours(),
+        icon: this.iconSquares(),
+      });
     }
     this.step.set('pick');
   }
@@ -223,6 +279,39 @@ export class PickerSheet {
       this.eventId.set(session?.event ?? null);
     }
     this.step.set('pick');
+  }
+
+  protected pickFace(face: Face): void {
+    this.face.set(face);
+    this.colourText.set('');
+    this.colourInvalid.set(false);
+  }
+
+  protected setFaceColour(hex: string): void {
+    this.faceColours.set({ ...(this.faceColours() ?? standardColours()), [this.face()]: hex });
+  }
+
+  protected onColourPicker(event: Event): void {
+    this.setFaceColour((event.target as HTMLInputElement).value);
+    this.colourText.set('');
+    this.colourInvalid.set(false);
+  }
+
+  protected onColourText(event: Event): void {
+    const text = (event.target as HTMLInputElement).value;
+    const hex = parseColour(text);
+    this.colourText.set(text);
+    this.colourInvalid.set(hex === null && text.trim() !== '');
+    if (hex !== null) {
+      this.setFaceColour(hex);
+    }
+  }
+
+  protected paint(index: number): void {
+    const front = (this.faceColours() ?? standardColours()).F;
+    const squares = [...(this.iconSquares() ?? Array<string>(this.areas().length).fill(front))];
+    squares[index] = this.brush();
+    this.iconSquares.set(squares);
   }
 
   protected showSession(session: Session): void {
