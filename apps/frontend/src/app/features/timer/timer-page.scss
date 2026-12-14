@@ -22,6 +22,7 @@
 
     .timer-page__bar,
     .timer-page__scramble,
+    .timer-page__typed,
     .timer-page__actions,
     .timer-page__panel {
       visibility: hidden;
@@ -93,10 +94,138 @@
     &--armed .timer-page__time {
       color: var(--color-armed);
     }
+  }
 
-    &--inspecting .timer-page__time {
-      color: var(--color-inspecting);
+  &__typed {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 20px 0;
+  }
+
+  &__typed-label {
+    color: var(--color-muted);
+    font-size: 13px;
+  }
+
+  &__typed-field {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid var(--color-line);
+    border-radius: 14px;
+    background: var(--color-surface);
+    color: inherit;
+    font: inherit;
+    font-size: 18px;
+    font-stretch: 92%;
+    line-height: 1.45;
+    word-spacing: 3px;
+    resize: none;
+
+    &:focus {
+      border-color: var(--color-ink);
+      outline: none;
     }
+  }
+
+  &__stage {
+    font-size: 15px;
+    font-weight: 620;
+
+    &--plus-two {
+      color: var(--color-plus-two);
+    }
+
+    &--dnf {
+      color: var(--color-dnf);
+    }
+  }
+
+  &__time--plus-two {
+    color: var(--color-plus-two);
+  }
+
+  &__time--dnf {
+    color: var(--color-dnf);
+  }
+
+  // As tall as the countdown digits, so nothing jumps when a call shows up.
+  &__call {
+    display: flex;
+    align-items: center;
+    min-height: clamp(5rem, 40vw, 13rem);
+    font-size: clamp(2.5rem, 14vw, 4rem);
+    font-weight: 760;
+    font-stretch: 66%;
+    line-height: 1;
+  }
+
+  // Pinned to the bottom of the full-screen pad, under the countdown.
+  &__countdown {
+    position: absolute;
+    right: 24px;
+    bottom: calc(56px + env(safe-area-inset-bottom));
+    left: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__countdown-track {
+    position: relative;
+    height: 10px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: var(--color-surface);
+
+    // The +2 zone starts at 15 of the 17 seconds.
+    &::after {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 88.2%;
+      width: 2px;
+      background: var(--color-ground);
+      content: '';
+    }
+  }
+
+  &__countdown-fill {
+    display: block;
+    height: 100%;
+    border-radius: 5px;
+    background: var(--color-ink);
+
+    &--plus-two {
+      background: var(--color-plus-two);
+    }
+
+    &--dnf {
+      background: var(--color-dnf);
+    }
+  }
+
+  &__countdown-marks {
+    position: relative;
+    height: 16px;
+    color: var(--color-muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+
+    span {
+      position: absolute;
+    }
+  }
+
+  &__countdown-mark--plus-two {
+    color: var(--color-plus-two);
+    font-weight: 620;
+  }
+
+  &__countdown-mark--dnf {
+    color: var(--color-dnf);
+    font-weight: 620;
   }
 
   &__time {

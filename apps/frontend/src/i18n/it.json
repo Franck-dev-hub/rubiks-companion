@@ -13,7 +13,18 @@
     "plusTwo": "+2",
     "dnf": "DNF",
     "delete": "Elimina",
-    "solveCount": "{count, plural, one {# risoluzione} other {# risoluzioni}}"
+    "solveCount": "{count, plural, one {# risoluzione} other {# risoluzioni}}",
+    "inspection": {
+      "inspecting": "Ispezione",
+      "plus-two": "Oltre 15 secondi",
+      "dnf": "Oltre 17 secondi",
+      "inspectingHint": "Tieni premuto lo schermo o la barra spaziatrice, rilascia per iniziare",
+      "plus-twoHint": "Parti ora: a questo tempo si aggiungono 2 secondi.",
+      "dnfHint": "L'ispezione è scaduta: questo tempo conta come DNF.",
+      "call": "{seconds} secondi"
+    },
+    "typedScramble": "La tua mescolata, salvata con il tempo",
+    "typedPlaceholder": "Scrivi o incolla una mescolata"
   },
   "settings": {
     "title": "Impostazioni",
@@ -24,6 +35,14 @@
     "themeSystem": "Come il dispositivo",
     "themeLight": "Chiaro",
     "themeDark": "Scuro",
-    "language": "Lingua"
+    "language": "Lingua",
+    "countdown": "Mostra il conto alla rovescia",
+    "countdownHint": "Disattivato, come in gara: compaiono solo gli avvisi a 8 e 12 secondi.",
+    "scrambles": {
+      "title": "Mescolate",
+      "generated": "Generate",
+      "typed": "Scritte da me",
+      "none": "Nessuna"
+    }
   }
 }

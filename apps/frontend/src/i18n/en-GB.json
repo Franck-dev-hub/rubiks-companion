@@ -13,7 +13,18 @@
     "plusTwo": "+2",
     "dnf": "DNF",
     "delete": "Delete",
-    "solveCount": "{count, plural, one {# solve} other {# solves}}"
+    "solveCount": "{count, plural, one {# solve} other {# solves}}",
+    "inspection": {
+      "inspecting": "Inspection",
+      "plus-two": "Over 15 seconds",
+      "dnf": "Over 17 seconds",
+      "inspectingHint": "Hold anywhere or the space bar, release to start",
+      "plus-twoHint": "Start now: 2 seconds are added to this solve.",
+      "dnfHint": "Inspection ran out: this solve counts as a DNF.",
+      "call": "{seconds} seconds"
+    },
+    "typedScramble": "Your scramble, saved with the time",
+    "typedPlaceholder": "Type or paste a scramble"
   },
   "settings": {
     "title": "Settings",
@@ -24,6 +35,14 @@
     "themeSystem": "Same as the device",
     "themeLight": "Light",
     "themeDark": "Dark",
-    "language": "Language"
+    "language": "Language",
+    "countdown": "Show the countdown",
+    "countdownHint": "Off, as in competition: only the calls at 8 and 12 seconds show.",
+    "scrambles": {
+      "title": "Scrambles",
+      "generated": "Generated",
+      "typed": "Typed by me",
+      "none": "None"
+    }
   }
 }

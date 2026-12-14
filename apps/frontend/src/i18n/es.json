@@ -13,7 +13,18 @@
     "plusTwo": "+2",
     "dnf": "DNF",
     "delete": "Eliminar",
-    "solveCount": "{count, plural, one {# resolución} other {# resoluciones}}"
+    "solveCount": "{count, plural, one {# resolución} other {# resoluciones}}",
+    "inspection": {
+      "inspecting": "Inspección",
+      "plus-two": "Más de 15 segundos",
+      "dnf": "Más de 17 segundos",
+      "inspectingHint": "Mantén pulsada la pantalla o la barra espaciadora, suelta para empezar",
+      "plus-twoHint": "Empieza ya: se suman 2 segundos a este tiempo.",
+      "dnfHint": "La inspección ha terminado: este tiempo cuenta como DNF.",
+      "call": "{seconds} segundos"
+    },
+    "typedScramble": "Tu mezcla, guardada con el tiempo",
+    "typedPlaceholder": "Escribe o pega una mezcla"
   },
   "settings": {
     "title": "Ajustes",
@@ -24,6 +35,14 @@
     "themeSystem": "Igual que el dispositivo",
     "themeLight": "Claro",
     "themeDark": "Oscuro",
-    "language": "Idioma"
+    "language": "Idioma",
+    "countdown": "Mostrar la cuenta atrás",
+    "countdownHint": "Desactivada, como en competición: solo aparecen los avisos a los 8 y 12 segundos.",
+    "scrambles": {
+      "title": "Mezclas",
+      "generated": "Generadas",
+      "typed": "Escritas por mí",
+      "none": "Ninguna"
+    }
   }
 }

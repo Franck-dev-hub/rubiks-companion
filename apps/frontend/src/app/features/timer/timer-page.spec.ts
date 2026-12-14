@@ -1,6 +1,7 @@
 import 'fake-indexeddb/auto';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { LOCAL_STORE, openLocalStore } from '../../core/local-store';
+import { CubesService } from '../cubes/cubes.service';
 import { SolvesService } from '../solves/solves.service';
 import { SCRAMBLE_GENERATOR } from './scramble.service';
 import { TimerPage } from './timer-page';
@@ -56,6 +57,8 @@ describe('TimerPage', () => {
     fixture = TestBed.createComponent(TimerPage);
     element = fixture.nativeElement as HTMLElement;
     await fixture.whenStable();
+    const cubes = TestBed.inject(CubesService);
+    await vi.waitFor(() => expect(cubes.session()).not.toBeNull());
     // The scramble comes once the session is read from IndexedDB, or fails.
     await vi.waitFor(() => {
       if (!waitForScramble) {
@@ -216,6 +219,101 @@ describe('TimerPage', () => {
     await vi.waitFor(() => {
       fixture.detectChanges();
       expect(element.querySelector('.timer-page__scramble')?.textContent).toContain('F R U');
+    });
+  });
+
+  describe('inspection', () => {
+    beforeEach(() => localStorage.setItem('rubiks-companion.inspection', 'on'));
+    afterEach(() => vi.restoreAllMocks());
+
+    async function inspectFor(elapsedMs: number): Promise<void> {
+      await createPage();
+      const clock = vi.spyOn(performance, 'now').mockReturnValue(1_000);
+      key('keydown', 1_000);
+      key('keyup', 1_100);
+      clock.mockReturnValue(1_000 + elapsedMs);
+    }
+
+    it('counts down the seconds left over a bar', async () => {
+      await inspectFor(6_000);
+
+      await expectText('.timer-page__time', '9');
+      expect(element.querySelector('.timer-page__countdown')).not.toBeNull();
+    });
+
+    it('shows only the judge calls without the countdown, as in competition', async () => {
+      localStorage.setItem('rubiks-companion.inspection-countdown', 'off');
+      await inspectFor(9_000);
+
+      await expectText('.timer-page__call', '8 seconds');
+      expect(element.querySelector('.timer-page__countdown')).toBeNull();
+    });
+
+    it('warns of the +2 after 15 seconds', async () => {
+      await inspectFor(15_500);
+
+      await expectText('.timer-page__stage', 'Over 15 seconds');
+      expect(element.querySelector('.timer-page__time')?.textContent?.trim()).toBe('+2');
+    });
+  });
+
+  describe('scramble modes', () => {
+    async function solve(): Promise<SolvesService> {
+      key('keydown', 1_000);
+      key('keyup', 1_500);
+      key('keydown', 3_000, 'KeyA');
+      key('keyup', 3_100, 'KeyA');
+      const solves = TestBed.inject(SolvesService);
+      await vi.waitFor(() => expect(solves.solves()).toHaveLength(1));
+
+      return solves;
+    }
+
+    it('times without any scramble in the "none" mode', async () => {
+      localStorage.setItem('rubiks-companion.scrambles', 'none');
+      await createPage(async () => {
+        throw new Error('no scramble should be asked for');
+      }, false);
+
+      const solves = await solve();
+
+      expect(element.querySelector('.timer-page__scramble')).toBeNull();
+      expect(solves.solves()[0].scramble).toBeNull();
+    });
+
+    it('records the typed scramble, then empties the field', async () => {
+      localStorage.setItem('rubiks-companion.scrambles', 'typed');
+      await createPage(undefined, false);
+      fixture.detectChanges();
+      const field = element.querySelector('textarea') as HTMLTextAreaElement;
+      field.value = "  R U R' U'  ";
+      field.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+
+      const solves = await solve();
+      fixture.detectChanges();
+
+      expect(solves.solves()[0].scramble).toEqual({ moves: "R U R' U'", source: 'typed' });
+      expect(field.value).toBe('');
+    });
+
+    it('leaves the space bar to the field while a scramble is typed', async () => {
+      localStorage.setItem('rubiks-companion.scrambles', 'typed');
+      await createPage(undefined, false);
+      fixture.detectChanges();
+      const field = element.querySelector('textarea') as HTMLTextAreaElement;
+
+      const event = new KeyboardEvent('keydown', {
+        code: 'Space',
+        key: ' ',
+        bubbles: true,
+        cancelable: true,
+      });
+      field.dispatchEvent(event);
+      fixture.detectChanges();
+
+      expect(event.defaultPrevented).toBe(false);
+      expect(element.querySelector('.timer-page--focused')).toBeNull();
     });
   });
 });

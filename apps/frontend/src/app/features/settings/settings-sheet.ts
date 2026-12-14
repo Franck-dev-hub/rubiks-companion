@@ -2,7 +2,11 @@ import { Component, ElementRef, inject, viewChild } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { LANGUAGES, Language, LanguageService } from '../../core/language.service';
 import { ThemeChoice, ThemeService } from '../../core/theme.service';
-import { InspectionSettingService } from '../timer/inspection-setting.service';
+import {
+  SCRAMBLE_MODES,
+  ScrambleMode,
+  TimerSettingsService,
+} from '../timer/timer-settings.service';
 
 // Each language named in itself, so a reader lost in another language finds theirs.
 const LANGUAGE_NAMES: Record<Language, string> = {
@@ -19,7 +23,7 @@ const LANGUAGE_NAMES: Record<Language, string> = {
   styleUrl: './settings-sheet.scss',
 })
 export class SettingsSheet {
-  protected readonly inspection = inject(InspectionSettingService);
+  protected readonly timer = inject(TimerSettingsService);
   protected readonly theme = inject(ThemeService);
   protected readonly language = inject(LanguageService);
 
@@ -28,6 +32,9 @@ export class SettingsSheet {
     { value: 'light', label: 'settings.themeLight' },
     { value: 'dark', label: 'settings.themeDark' },
   ];
+  protected readonly scrambleModes: { value: ScrambleMode; label: string }[] = SCRAMBLE_MODES.map(
+    (value) => ({ value, label: `settings.scrambles.${value}` }),
+  );
   protected readonly languages = LANGUAGES.map((value) => ({ value, name: LANGUAGE_NAMES[value] }));
 
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');

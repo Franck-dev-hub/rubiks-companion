@@ -26,12 +26,49 @@
         role="switch"
         class="settings-sheet__switch"
         aria-labelledby="inspection-label"
-        [attr.aria-checked]="inspection.enabled()"
-        (click)="inspection.enabled.set(!inspection.enabled())"
+        [attr.aria-checked]="timer.inspection()"
+        (click)="timer.inspection.set(!timer.inspection())"
       >
         <span class="settings-sheet__knob"></span>
       </button>
     </div>
+
+    @if (timer.inspection()) {
+      <div class="settings-sheet__row settings-sheet__row--nested">
+        <span class="settings-sheet__text">
+          <span class="settings-sheet__label" id="countdown-label">{{
+            'settings.countdown' | transloco
+          }}</span>
+          <span class="settings-sheet__hint">{{ 'settings.countdownHint' | transloco }}</span>
+        </span>
+        <button
+          type="button"
+          role="switch"
+          class="settings-sheet__switch"
+          aria-labelledby="countdown-label"
+          [attr.aria-checked]="timer.countdown()"
+          (click)="timer.countdown.set(!timer.countdown())"
+        >
+          <span class="settings-sheet__knob"></span>
+        </button>
+      </div>
+    }
+
+    <fieldset class="settings-sheet__group">
+      <legend class="settings-sheet__legend">{{ 'settings.scrambles.title' | transloco }}</legend>
+      <div class="settings-sheet__segments">
+        @for (option of scrambleModes; track option.value) {
+          <button
+            type="button"
+            class="settings-sheet__segment"
+            [attr.aria-pressed]="timer.scrambles() === option.value"
+            (click)="timer.scrambles.set(option.value)"
+          >
+            {{ option.label | transloco }}
+          </button>
+        }
+      </div>
+    </fieldset>
 
     <fieldset class="settings-sheet__group">
       <legend class="settings-sheet__legend">{{ 'settings.theme' | transloco }}</legend>

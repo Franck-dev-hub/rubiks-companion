@@ -24,16 +24,34 @@
     </button>
   </header>
 
-  <p class="timer-page__scramble" aria-live="polite">
-    @if (scrambleFailed()) {
-      {{ 'timer.scrambleFailed' | transloco }}
-      <button type="button" class="timer-page__link" (click)="retryScramble()">
-        {{ 'timer.retry' | transloco }}
-      </button>
-    } @else {
-      {{ scramble() ?? ('timer.scrambleLoading' | transloco) }}
+  @switch (settings.scrambles()) {
+    @case ('generated') {
+      <p class="timer-page__scramble" aria-live="polite">
+        @if (scrambleFailed()) {
+          {{ 'timer.scrambleFailed' | transloco }}
+          <button type="button" class="timer-page__link" (click)="retryScramble()">
+            {{ 'timer.retry' | transloco }}
+          </button>
+        } @else {
+          {{ scramble() ?? ('timer.scrambleLoading' | transloco) }}
+        }
+      </p>
     }
-  </p>
+    @case ('typed') {
+      <label class="timer-page__typed">
+        <span class="timer-page__typed-label">{{ 'timer.typedScramble' | transloco }}</span>
+        <textarea
+          class="timer-page__typed-field"
+          rows="2"
+          autocapitalize="characters"
+          spellcheck="false"
+          [placeholder]="'timer.typedPlaceholder' | transloco"
+          [value]="typedScramble()"
+          (input)="onTypedScramble($event)"
+        ></textarea>
+      </label>
+    }
+  }
 
   <div
     class="timer-page__pad"
@@ -45,10 +63,47 @@
     (pointercancel)="cancel()"
     (contextmenu)="$event.preventDefault()"
   >
-    <span class="timer-page__time" role="timer">{{ display() }}</span>
-    <span class="timer-page__hint">
-      {{ (phase() === 'running' ? 'timer.stopHint' : 'timer.hint') | transloco }}
-    </span>
+    @if (inspection(); as view) {
+      <span class="timer-page__stage timer-page__stage--{{ view.stage }}">
+        {{ 'timer.inspection.' + view.stage | transloco }}
+      </span>
+      @if (view.stage === 'inspecting' && view.secondsLeft === null) {
+        <span class="timer-page__call" aria-live="assertive">
+          @if (view.call !== null) {
+            {{ 'timer.inspection.call' | transloco: { seconds: view.call } }}
+          }
+        </span>
+      } @else {
+        <span class="timer-page__time timer-page__time--{{ view.stage }}" role="timer">
+          {{ display() }}
+        </span>
+      }
+      <span class="timer-page__hint">
+        {{ 'timer.inspection.' + view.stage + 'Hint' | transloco }}
+      </span>
+      @if (settings.countdown()) {
+        <div class="timer-page__countdown" aria-hidden="true">
+          <span class="timer-page__countdown-track">
+            <span
+              class="timer-page__countdown-fill timer-page__countdown-fill--{{ view.stage }}"
+              [style.width.%]="view.progress * 100"
+            ></span>
+          </span>
+          <span class="timer-page__countdown-marks">
+            <span style="left: 0">0 s</span>
+            <span style="left: 47%">8 s</span>
+            <span style="left: 70.6%">12 s</span>
+            <span class="timer-page__countdown-mark--plus-two" style="left: 85%">+2</span>
+            <span class="timer-page__countdown-mark--dnf" style="right: 0">DNF</span>
+          </span>
+        </div>
+      }
+    } @else {
+      <span class="timer-page__time" role="timer">{{ display() }}</span>
+      <span class="timer-page__hint">
+        {{ (phase() === 'running' ? 'timer.stopHint' : 'timer.hint') | transloco }}
+      </span>
+    }
   </div>
 
   @if (lastSolve(); as solve) {

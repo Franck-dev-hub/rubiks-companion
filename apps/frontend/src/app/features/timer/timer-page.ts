@@ -10,21 +10,14 @@ import {
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { SettingsSheet } from '../settings/settings-sheet';
-import { Penalty, Solve } from '../solves/solve';
+import { Penalty, Solve, SolveScramble } from '../solves/solve';
 import { formatCentiseconds, formatResult, resultOf } from '../solves/solve-time';
 import { CubesService } from '../cubes/cubes.service';
 import { SolvesService } from '../solves/solves.service';
-import { InspectionSettingService } from './inspection-setting.service';
+import { InspectionView, inspectionView } from './inspection-view';
 import { ScrambleService } from './scramble.service';
-import {
-  INITIAL_TIMER_STATE,
-  INSPECTION_LIMIT_MS,
-  INSPECTION_MS,
-  TimerEvent,
-  TimerState,
-  isArmed,
-  transition,
-} from './timer-machine';
+import { TimerSettingsService } from './timer-settings.service';
+import { INITIAL_TIMER_STATE, TimerEvent, TimerState, isArmed, transition } from './timer-machine';
 
 @Component({
   selector: 'app-timer-page',
@@ -41,15 +34,16 @@ import {
 export class TimerPage implements OnDestroy {
   protected readonly solves = inject(SolvesService);
   private readonly cubes = inject(CubesService);
-  private readonly inspection = inject(InspectionSettingService);
+  protected readonly settings = inject(TimerSettingsService);
   private readonly scrambles = inject(ScrambleService);
 
   protected readonly state = signal<TimerState>(INITIAL_TIMER_STATE);
   protected readonly scramble = signal<string | null>(null);
   protected readonly scrambleFailed = signal(false);
+  protected readonly typedScramble = signal('');
   private readonly now = signal(0);
   private frame: number | null = null;
-  private readonly settings = viewChild.required(SettingsSheet);
+  private readonly settingsSheet = viewChild.required(SettingsSheet);
 
   protected readonly formatResult = formatResult;
   protected readonly phase = computed(() => this.state().phase);
@@ -58,6 +52,13 @@ export class TimerPage implements OnDestroy {
     ['inspecting', 'holding', 'running'].includes(this.phase()),
   );
   protected readonly display = computed(() => this.displayOf(this.state(), this.now()));
+  protected readonly inspection = computed<InspectionView | null>(() => {
+    const state = this.state();
+
+    return state.phase === 'inspecting'
+      ? inspectionView(this.now() - state.inspectionStart, this.settings.countdown())
+      : null;
+  });
   protected readonly recentSolves = computed(() => this.solves.solves().slice(0, 5));
   // Penalties apply to the solve just made, once the timer is at rest.
   protected readonly lastSolve = computed(() =>
@@ -67,9 +68,9 @@ export class TimerPage implements OnDestroy {
   constructor() {
     void this.solves.load();
 
-    // A first scramble once the session is known, a new one each time its event changes.
+    // A first scramble once the session is known, a new one each time its event or the mode changes.
     effect(() => {
-      if (this.cubes.event() !== null) {
+      if (this.cubes.event() !== null && this.settings.scrambles() === 'generated') {
         untracked(() => void this.nextScramble());
       }
     });
@@ -82,7 +83,7 @@ export class TimerPage implements OnDestroy {
   }
 
   protected onKeyDown(event: KeyboardEvent): void {
-    if (this.settings().isOpen()) {
+    if (this.settingsSheet().isOpen() || isTyping(event)) {
       return;
     }
 
@@ -105,7 +106,7 @@ export class TimerPage implements OnDestroy {
   }
 
   protected onKeyUp(event: KeyboardEvent): void {
-    if (this.settings().isOpen()) {
+    if (this.settingsSheet().isOpen() || isTyping(event)) {
       return;
     }
 
@@ -142,7 +143,11 @@ export class TimerPage implements OnDestroy {
 
   protected openSettings(): void {
     this.cancel();
-    this.settings().open();
+    this.settingsSheet().open();
+  }
+
+  protected onTypedScramble(event: Event): void {
+    this.typedScramble.set((event.target as HTMLTextAreaElement).value);
   }
 
   protected togglePenalty(solve: Solve, penalty: Exclude<Penalty, 'none'>): void {
@@ -163,9 +168,12 @@ export class TimerPage implements OnDestroy {
     return formatCentiseconds(result) + (solve.penalty === '+2' ? '+' : '');
   }
 
-  // No new solve without a scramble to record with it.
+  // A solve needs its session to be recorded in, and a generated scramble shown to be recorded with.
   private press(at: number): void {
-    if (this.scramble() === null && this.phase() !== 'running') {
+    const waiting =
+      this.cubes.session() === null ||
+      (this.settings.scrambles() === 'generated' && this.scramble() === null);
+    if (waiting && this.phase() !== 'running') {
       return;
     }
 
@@ -173,27 +181,44 @@ export class TimerPage implements OnDestroy {
   }
 
   private dispatch(event: TimerEvent): void {
-    const { state, finished } = transition(this.state(), event, this.inspection.enabled());
+    const { state, finished } = transition(this.state(), event, this.settings.inspection());
     this.state.set(state);
     this.now.set(performance.now());
 
     if (finished !== null) {
-      // Read before nextScramble clears it: a press is only accepted with a scramble shown.
-      const scramble = this.scramble() as string;
+      // Read before nextScramble and the reset below clear it.
+      const scramble = this.scrambleOfSolve();
       void this.nextScramble();
-      void this.solves.add({
-        scramble: { moves: scramble, source: 'generated' },
-        ...finished,
-        source: 'manual',
-      });
+      this.typedScramble.set('');
+      void this.solves.add({ scramble, ...finished, source: 'manual' });
     }
 
     this.tick();
   }
 
+  private scrambleOfSolve(): SolveScramble | null {
+    switch (this.settings.scrambles()) {
+      case 'generated': {
+        const moves = this.scramble();
+
+        return moves === null ? null : { moves, source: 'generated' };
+      }
+      case 'typed': {
+        const moves = this.typedScramble().trim();
+
+        return moves === '' ? null : { moves, source: 'typed' };
+      }
+      case 'none':
+        return null;
+    }
+  }
+
   private async nextScramble(): Promise<void> {
     this.scramble.set(null);
     this.scrambleFailed.set(false);
+    if (this.settings.scrambles() !== 'generated') {
+      return;
+    }
 
     try {
       const event = this.cubes.event();
@@ -224,14 +249,15 @@ export class TimerPage implements OnDestroy {
       case 'holding':
         return formatCentiseconds(0);
       case 'inspecting': {
-        const elapsed = now - state.inspectionStart;
-        if (elapsed >= INSPECTION_LIMIT_MS) {
+        const view = inspectionView(now - state.inspectionStart, this.settings.countdown());
+        if (view.stage === 'dnf') {
           return 'DNF';
         }
+        if (view.stage === 'plus-two') {
+          return '+2';
+        }
 
-        return elapsed >= INSPECTION_MS
-          ? '+2'
-          : String(Math.ceil((INSPECTION_MS - elapsed) / 1000));
+        return view.secondsLeft === null ? '' : String(view.secondsLeft);
       }
       case 'running':
         return formatCentiseconds(Math.floor(Math.max(0, now - state.startedAt) / 10));
@@ -248,4 +274,9 @@ export class TimerPage implements OnDestroy {
       }
     }
   }
+}
+
+// Keys typed in a text field are text, not timer commands.
+function isTyping(event: KeyboardEvent): boolean {
+  return event.target instanceof Element && event.target.closest('textarea, input') !== null;
 }
