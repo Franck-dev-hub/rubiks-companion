@@ -11,9 +11,13 @@ export const STICKER_COLOURS: readonly StickerColour[] = [
   'white',
 ];
 
-export type Face = 'U' | 'L' | 'F' | 'R' | 'B' | 'D';
+// The six faces of the cube-shaped puzzles, in cube notation.
+export type CubeFace = 'U' | 'L' | 'F' | 'R' | 'B' | 'D';
 
-// Hex colours, '#rrggbb'.
+// A face of any puzzle, by the key its puzzle lists it under.
+export type Face = string;
+
+// Hex colours, '#rrggbb', by face key: a 3x3x3 stored before the other puzzles had faces loads as is.
 export type FaceColours = Record<Face, string>;
 
 // Same sync shape as a solve: UUIDv7 id, update date and tombstone.

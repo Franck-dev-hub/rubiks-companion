@@ -67,9 +67,7 @@ describe('PickerSheet', () => {
 
   it('starts on a new default session for an event that has none', async () => {
     click('.picker-sheet__segment', 'One-handed');
-    expect(texts('.picker-sheet__hint')).toEqual([
-      'No session for this event yet: one is made when you start.',
-    ]);
+    expect(texts('.picker-sheet__hint')).toEqual([]);
 
     click('.picker-sheet__primary');
 
@@ -302,8 +300,8 @@ describe('PickerSheet', () => {
 
     click('.picker-sheet__primary');
 
-    await vi.waitFor(() => expect(cubes.cubes()[0].colours?.U).toBe('#ff0010'));
-    expect(cubes.cubes()[0].colours?.F).toBe('#16a05a');
+    await vi.waitFor(() => expect(cubes.cubes()[0].colours?.['U']).toBe('#ff0010'));
+    expect(cubes.cubes()[0].colours?.['F']).toBe('#16a05a');
     expect(cubes.cubes()[0].icon?.[4]).toBe('#d0343b');
     expect(cubes.cubes()[0].icon?.[0]).toBe('#ffffff');
   });
@@ -327,7 +325,7 @@ describe('PickerSheet', () => {
 
     click('.picker-sheet__primary');
 
-    await vi.waitFor(() => expect(cubes.cubes()[0].colours?.B).toBe('#7a4fd0'));
+    await vi.waitFor(() => expect(cubes.cubes()[0].colours?.['B']).toBe('#7a4fd0'));
     expect(cubes.cubes()[0].icon?.[3]).toBe('#f07a1a');
   });
 
@@ -352,7 +350,7 @@ describe('PickerSheet', () => {
     click('.picker-sheet__primary');
 
     await vi.waitFor(() => expect(cubes.cubes()[0].icon?.[0]).toBe('#123456'));
-    expect(cubes.cubes()[0].colours?.F).toBe('#2361d1');
+    expect(cubes.cubes()[0].colours?.['F']).toBe('#2361d1');
   });
 
   it('refuses a colour it cannot read, and says the format', () => {
@@ -368,13 +366,25 @@ describe('PickerSheet', () => {
     expect(texts('.picker-sheet__error')).toEqual(['Type a colour as #rrggbb or rgb(r, g, b).']);
   });
 
-  it('shows no face colours on a puzzle without U L F R B D faces', async () => {
-    await cubes.addCube('QiYi', 'pyram', false);
+  it('colours each face of a megaminx, read as a grid from the keyboard', async () => {
+    await cubes.addCube('X-Man', 'minx', false);
     fixture.detectChanges();
-    click('[aria-label="Options for QiYi"]');
+    click('[aria-label="Options for X-Man"]');
 
-    expect(element.querySelector('.picker-sheet__canvas')).not.toBeNull();
-    expect(element.querySelector('.picker-sheet__net')).toBeNull();
+    const faces = [...element.querySelectorAll<HTMLButtonElement>('.picker-sheet__face')];
+    expect(faces.map((face) => face.getAttribute('aria-label'))).toEqual(
+      Array.from({ length: 12 }, (_, index) => `Face ${index + 1}`),
+    );
+    faces[0].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }));
+    fixture.detectChanges();
+    expect(element.querySelector('.picker-sheet__face--checked')?.getAttribute('aria-label')).toBe(
+      'Face 5',
+    );
+    click('.picker-sheet__swatch-button[aria-label="Grey"]');
+    click('.picker-sheet__primary');
+
+    await vi.waitFor(() => expect(cubes.cubes()[1].colours?.['BR']).toBe('#8a929c'));
+    expect(Object.keys(cubes.cubes()[1].colours ?? {})).toHaveLength(12);
   });
 
   it('says pairing needs Chrome or Edge where the browser has no Web Bluetooth', () => {

@@ -122,7 +122,11 @@
     "red": "Rojo",
     "white": "Blanco",
     "pink": "Rosa",
-    "purple": "Morado"
+    "purple": "Morado",
+    "cream": "Crema",
+    "sky": "Azul cielo",
+    "lime": "Verde lima",
+    "grey": "Gris"
   },
   "picker": {
     "open": "Cambiar de cubo o de sesión",
@@ -133,7 +137,6 @@
     "addCube": "Añadir un cubo",
     "event": "Prueba",
     "sessions": "Sesiones de este cubo",
-    "noSession": "Aún no hay sesión para esta prueba: se creará al empezar.",
     "newSession": "Nueva sesión",
     "start": "Empezar",
     "back": "Volver",
@@ -184,6 +187,9 @@
     "F": "Cara frontal",
     "R": "Cara derecha",
     "B": "Cara trasera",
-    "D": "Cara inferior"
+    "D": "Cara inferior",
+    "numbered": "Cara {number}",
+    "clockFront": "Lado delantero",
+    "clockBack": "Lado trasero"
   }
 }

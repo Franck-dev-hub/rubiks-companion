@@ -122,7 +122,11 @@
     "red": "Red",
     "white": "White",
     "pink": "Pink",
-    "purple": "Purple"
+    "purple": "Purple",
+    "cream": "Cream",
+    "sky": "Sky blue",
+    "lime": "Lime",
+    "grey": "Grey"
   },
   "picker": {
     "open": "Change cube or session",
@@ -133,7 +137,6 @@
     "addCube": "Add a cube",
     "event": "Event",
     "sessions": "Sessions on this cube",
-    "noSession": "No session for this event yet: one is made when you start.",
     "newSession": "New session",
     "start": "Start solving",
     "back": "Back",
@@ -184,6 +187,9 @@
     "F": "Front face",
     "R": "Right face",
     "B": "Back face",
-    "D": "Down face"
+    "D": "Down face",
+    "numbered": "Face {number}",
+    "clockFront": "Front side",
+    "clockBack": "Back side"
   }
 }

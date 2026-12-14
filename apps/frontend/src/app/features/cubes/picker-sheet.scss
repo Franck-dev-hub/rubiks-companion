@@ -344,9 +344,13 @@
     flex-shrink: 0;
   }
 
+  // Six faces to a row: a megaminx's twelve take two, and the title keeps its line.
   &__fold-faces {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
     gap: 3px;
+    max-width: 87px;
   }
 
   &__fold-face {
@@ -409,6 +413,17 @@
     padding: 8px;
     border-radius: 10px;
     background: var(--color-cube-body);
+
+    // The same box as the cube's cross, so the palette beside it never moves.
+    &--list {
+      box-sizing: border-box;
+      width: 176px;
+      height: 134px;
+      grid-template-rows: none;
+      grid-auto-rows: 34px;
+      align-content: center;
+      justify-content: center;
+    }
   }
 
   &__face {
@@ -425,25 +440,6 @@
 
     &:focus-visible {
       outline-offset: 7px;
-    }
-
-    &--u {
-      grid-area: 1 / 2;
-    }
-    &--l {
-      grid-area: 2 / 1;
-    }
-    &--f {
-      grid-area: 2 / 2;
-    }
-    &--r {
-      grid-area: 2 / 3;
-    }
-    &--b {
-      grid-area: 2 / 4;
-    }
-    &--d {
-      grid-area: 3 / 2;
     }
   }
 
@@ -480,6 +476,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
+    margin-top: 10px;
   }
 
   &__colour-input {

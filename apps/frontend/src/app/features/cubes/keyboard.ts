@@ -1,5 +1,5 @@
-import { Face } from './cube';
-import { FACES } from './colour';
+import { CubeFace } from './cube';
+import { CUBE_FACES } from './colour';
 
 // The index an arrow, Home or End key reaches in a grid read left to right, or null for any other key.
 export function gridMove(
@@ -34,7 +34,7 @@ export function iconColumns(count: number): number {
 }
 
 // Arrows turn around the cube from a face to the one beside it, as on the cube in hand.
-const NEIGHBOURS: Record<Face, Record<string, Face>> = {
+const NEIGHBOURS: Record<CubeFace, Record<string, CubeFace>> = {
   F: { ArrowUp: 'U', ArrowDown: 'D', ArrowLeft: 'L', ArrowRight: 'R' },
   U: { ArrowUp: 'B', ArrowDown: 'F', ArrowLeft: 'L', ArrowRight: 'R' },
   D: { ArrowUp: 'F', ArrowDown: 'B', ArrowLeft: 'L', ArrowRight: 'R' },
@@ -44,10 +44,10 @@ const NEIGHBOURS: Record<Face, Record<string, Face>> = {
 };
 
 // The face a key picks: its letter in cube notation, or an arrow from the current face.
-export function faceForKey(key: string, current: Face): Face | null {
+export function faceForKey(key: string, current: CubeFace): CubeFace | null {
   const letter = key.toUpperCase();
-  if (key.length === 1 && (FACES as readonly string[]).includes(letter)) {
-    return letter as Face;
+  if (key.length === 1 && (CUBE_FACES as readonly string[]).includes(letter)) {
+    return letter as CubeFace;
   }
 
   return NEIGHBOURS[current][key] ?? null;

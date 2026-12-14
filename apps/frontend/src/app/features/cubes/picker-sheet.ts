@@ -11,15 +11,16 @@ import { NOW } from '../../core/clock';
 import { UndoService } from '../../core/undo.service';
 import { UndoToast } from '../../core/undo-toast';
 import { SolvesService } from '../solves/solves.service';
-import { Cube, Face, FaceColours, STICKER_COLOURS, Session, StickerColour } from './cube';
+import { Cube, CubeFace, Face, FaceColours, STICKER_COLOURS, Session, StickerColour } from './cube';
 import {
-  FACES,
   PALETTE,
   STICKER_HEX,
-  STANDARD_STICKERS,
-  hasFaces,
+  faceLabel,
+  facesOf,
+  isCubeShaped,
   parseColour,
   standardColours,
+  standardTone,
 } from './colour';
 import { fitsShape, regionsOf } from './puzzle-shape';
 import { digitIndex, faceForKey, gridMove, iconColumns } from './keyboard';
@@ -63,17 +64,38 @@ export class PickerSheet {
   protected readonly brush = signal(PALETTE[1].hex);
   protected readonly colourText = signal('');
   protected readonly colourInvalid = signal(false);
-  protected readonly faces = FACES;
   protected readonly palette = PALETTE;
-  protected readonly hasFaces = hasFaces;
+  private readonly editedPuzzle = computed(() => this.editingCube()?.puzzle ?? '333');
+  protected readonly faces = computed(() => {
+    const puzzle = this.editedPuzzle();
+
+    return facesOf(puzzle).map((key) => ({ key, label: faceLabel(puzzle, key) }));
+  });
+  protected readonly cubeShaped = computed(() => isCubeShaped(this.editedPuzzle()));
+  // The other puzzles' faces fill rows of four, or one row when fewer.
+  protected readonly faceColumns = computed(() =>
+    this.cubeShaped() ? null : `repeat(${Math.min(this.faces().length, 4)}, 34px)`,
+  );
+  // Where each cube face sits in the cross-shaped net.
+  protected readonly netArea: Record<Face, string> = {
+    U: '1 / 2',
+    L: '2 / 1',
+    F: '2 / 2',
+    R: '2 / 3',
+    B: '2 / 4',
+    D: '3 / 2',
+  };
+  protected readonly faceName = computed(() => faceLabel(this.editedPuzzle(), this.face()));
 
   // A face shows its own colour, else the theme's sticker, so a default cube follows light and dark.
   protected faceColour(face: Face): string {
-    return this.faceColours()?.[face] ?? `var(--sticker-${STANDARD_STICKERS[face]})`;
+    return (
+      this.faceColours()?.[face] ?? `var(--sticker-${standardTone(this.editedPuzzle(), face)})`
+    );
   }
 
   protected readonly faceHex = computed(
-    () => (this.faceColours() ?? standardColours())[this.face()],
+    () => (this.faceColours() ?? standardColours(this.editedPuzzle()))[this.face()],
   );
   // The areas of the puzzle's icon with the colour each is painted in.
   protected readonly areas = computed(() => {
@@ -259,7 +281,7 @@ export class PickerSheet {
     this.confirmingDelete.set(false);
     this.faceColours.set(cube.colours);
     this.iconSquares.set(fitsShape(cube.puzzle, cube.icon) ? cube.icon : null);
-    this.face.set('F');
+    this.face.set(isCubeShaped(cube.puzzle) ? 'F' : facesOf(cube.puzzle)[0]);
     this.focusedArea.set(0);
     this.iconFoldOpen.set(false);
     this.coloursFoldOpen.set(false);
@@ -319,7 +341,10 @@ export class PickerSheet {
   }
 
   protected setFaceColour(hex: string): void {
-    this.faceColours.set({ ...(this.faceColours() ?? standardColours()), [this.face()]: hex });
+    this.faceColours.set({
+      ...(this.faceColours() ?? standardColours(this.editedPuzzle())),
+      [this.face()]: hex,
+    });
   }
 
   protected onColourPicker(event: Event): void {
@@ -365,11 +390,15 @@ export class PickerSheet {
       this.setFaceColour(this.paletteHexes[colour]);
       return;
     }
-    const face = faceForKey(event.key, this.face());
-    if (face !== null) {
+    const faces = this.faces().map((face) => face.key);
+    // The cube's faces turn as in hand and take their letters; the others are read as a grid.
+    const face = this.cubeShaped()
+      ? faceForKey(event.key, this.face() as CubeFace)
+      : faces[gridMove(event.key, faces.indexOf(this.face()), faces.length, 4) ?? -1];
+    if (face !== null && face !== undefined) {
       event.preventDefault();
       this.pickFace(face);
-      focusItem(event, '[role="radio"]', FACES.indexOf(face));
+      focusItem(event, '[role="radio"]', faces.indexOf(face));
     }
   }
 

@@ -122,7 +122,11 @@
     "red": "Rouge",
     "white": "Blanc",
     "pink": "Rose",
-    "purple": "Violet"
+    "purple": "Violet",
+    "cream": "Crème",
+    "sky": "Bleu ciel",
+    "lime": "Vert clair",
+    "grey": "Gris"
   },
   "picker": {
     "open": "Changer de cube ou de session",
@@ -133,7 +137,6 @@
     "addCube": "Ajouter un cube",
     "event": "Épreuve",
     "sessions": "Sessions sur ce cube",
-    "noSession": "Pas encore de session pour cette épreuve : elle sera créée au lancement.",
     "newSession": "Nouvelle session",
     "start": "Commencer",
     "back": "Retour",
@@ -184,6 +187,9 @@
     "F": "Face avant",
     "R": "Face de droite",
     "B": "Face arrière",
-    "D": "Face du bas"
+    "D": "Face du bas",
+    "numbered": "Face {number}",
+    "clockFront": "Côté avant",
+    "clockBack": "Côté arrière"
   }
 }
