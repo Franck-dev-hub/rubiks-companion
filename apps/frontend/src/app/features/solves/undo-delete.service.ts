@@ -1,35 +1,24 @@
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { UndoService } from '../../core/undo.service';
 import { NumberedSolve } from './solve-sheet';
 import { SolvesService } from './solves.service';
 
-const UNDO_MS = 6_000;
-
-// The last deleted solves, offered back for a few seconds.
+// Deletes solves, offering them back.
 @Injectable({ providedIn: 'root' })
 export class UndoDeleteService {
   private readonly solves = inject(SolvesService);
-  private timer: ReturnType<typeof setTimeout> | null = null;
-
-  readonly deleted = signal<NumberedSolve[]>([]);
+  private readonly undo = inject(UndoService);
 
   async remove(numbered: readonly NumberedSolve[]): Promise<void> {
-    this.clearTimer();
-    this.deleted.set([...numbered]);
-    this.timer = setTimeout(() => this.deleted.set([]), UNDO_MS);
-    await Promise.all(numbered.map(({ solve }) => this.solves.remove(solve.id)));
-  }
-
-  async undo(): Promise<void> {
-    const deleted = this.deleted();
-    this.clearTimer();
-    this.deleted.set([]);
-    await Promise.all(deleted.map(({ solve }) => this.solves.restore(solve.id)));
-  }
-
-  private clearTimer(): void {
-    if (this.timer !== null) {
-      clearTimeout(this.timer);
-      this.timer = null;
-    }
+    const ids = numbered.map(({ solve }) => solve.id);
+    this.undo.offer({
+      ...(numbered.length === 1
+        ? { message: 'undo.deletedOne', params: { number: numbered[0].number } }
+        : { message: 'undo.deletedMany', params: { count: numbered.length } }),
+      undo: async () => {
+        await Promise.all(ids.map((id) => this.solves.restore(id)));
+      },
+    });
+    await Promise.all(ids.map((id) => this.solves.remove(id)));
   }
 }

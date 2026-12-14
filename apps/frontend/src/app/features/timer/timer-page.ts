@@ -10,10 +10,12 @@ import {
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { SettingsSheet } from '../settings/settings-sheet';
+import { CubeIcon } from '../cubes/cube-icon';
+import { PickerSheet } from '../cubes/picker-sheet';
 import { HistorySheet } from '../solves/history-sheet';
 import { NumberedSolve, SolveSheet } from '../solves/solve-sheet';
 import { UndoDeleteService } from '../solves/undo-delete.service';
-import { UndoToast } from '../solves/undo-toast';
+import { UndoToast } from '../../core/undo-toast';
 import { Penalty, Solve, SolveScramble } from '../solves/solve';
 import { formatCentiseconds, formatResult, formatSolve, resultOf } from '../solves/solve-time';
 import { CubesService } from '../cubes/cubes.service';
@@ -27,7 +29,15 @@ import { INITIAL_TIMER_STATE, TimerEvent, TimerState, isArmed, transition } from
 
 @Component({
   selector: 'app-timer-page',
-  imports: [TranslocoPipe, SettingsSheet, SolveSheet, HistorySheet, UndoToast],
+  imports: [
+    TranslocoPipe,
+    SettingsSheet,
+    SolveSheet,
+    HistorySheet,
+    UndoToast,
+    PickerSheet,
+    CubeIcon,
+  ],
   templateUrl: './timer-page.html',
   styleUrl: './timer-page.scss',
   host: {
@@ -39,7 +49,7 @@ import { INITIAL_TIMER_STATE, TimerEvent, TimerState, isArmed, transition } from
 })
 export class TimerPage implements OnDestroy {
   protected readonly solves = inject(SolvesService);
-  private readonly cubes = inject(CubesService);
+  protected readonly cubes = inject(CubesService);
   protected readonly settings = inject(TimerSettingsService);
   private readonly scrambles = inject(ScrambleService);
   private readonly checkScramble = inject(SCRAMBLE_CHECKER);
@@ -73,6 +83,7 @@ export class TimerPage implements OnDestroy {
   private readonly settingsSheet = viewChild.required(SettingsSheet);
   private readonly solveSheet = viewChild.required(SolveSheet);
   private readonly historySheet = viewChild.required(HistorySheet);
+  private readonly pickerSheet = viewChild.required(PickerSheet);
   private readonly undo = inject(UndoDeleteService);
 
   protected readonly formatResult = formatResult;
@@ -184,7 +195,10 @@ export class TimerPage implements OnDestroy {
 
   private sheetOpen(): boolean {
     return (
-      this.settingsSheet().isOpen() || this.solveSheet().isOpen() || this.historySheet().isOpen()
+      this.settingsSheet().isOpen() ||
+      this.solveSheet().isOpen() ||
+      this.historySheet().isOpen() ||
+      this.pickerSheet().isOpen()
     );
   }
 
@@ -221,6 +235,11 @@ export class TimerPage implements OnDestroy {
   protected openSolve(numbered: NumberedSolve): void {
     this.cancel();
     this.solveSheet().open(numbered);
+  }
+
+  protected openPicker(): void {
+    this.cancel();
+    this.pickerSheet().open();
   }
 
   protected openHistory(): void {

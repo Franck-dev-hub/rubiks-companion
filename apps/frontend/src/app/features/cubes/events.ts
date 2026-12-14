@@ -1,50 +1,44 @@
 export type Puzzle =
   '222' | '333' | '444' | '555' | '666' | '777' | 'pyram' | 'minx' | 'skewb' | 'sq1' | 'clock';
 
-// WCA event ids, as cubing.js names them. Fewest moves and multi-blind are not timed results.
-export type EventId =
-  | '222'
-  | '333'
-  | '444'
-  | '555'
-  | '666'
-  | '777'
-  | '333oh'
-  | '333bf'
-  | '444bf'
-  | '555bf'
-  | 'pyram'
-  | 'minx'
-  | 'skewb'
-  | 'sq1'
-  | 'clock';
+export type EventKind = 'standard' | 'oh' | 'bf';
+
+// Every puzzle solved normally, one-handed or blindfolded: the WCA holds only some of them.
+export type EventId = Puzzle | `${Puzzle}oh` | `${Puzzle}bf`;
 
 export type RankingAverage = 'ao5' | 'mo3';
 
 export interface WcaEvent {
   id: EventId;
   puzzle: Puzzle;
-  // WCA Regulations 9b: the average an event is ranked on.
+  kind: EventKind;
+  // WCA Regulations 9b for an official event: the average it is ranked on.
   average: RankingAverage;
+  official: boolean;
+  // cubing.js draws scrambles only for official events: the others take their puzzle's.
+  scrambleEvent: EventId;
 }
 
-export const EVENTS: readonly WcaEvent[] = [
-  { id: '333', puzzle: '333', average: 'ao5' },
-  { id: '333oh', puzzle: '333', average: 'ao5' },
-  { id: '333bf', puzzle: '333', average: 'ao5' },
-  { id: '222', puzzle: '222', average: 'ao5' },
-  { id: '444', puzzle: '444', average: 'ao5' },
-  { id: '444bf', puzzle: '444', average: 'mo3' },
-  { id: '555', puzzle: '555', average: 'ao5' },
-  { id: '555bf', puzzle: '555', average: 'mo3' },
-  { id: '666', puzzle: '666', average: 'mo3' },
-  { id: '777', puzzle: '777', average: 'mo3' },
-  { id: 'pyram', puzzle: 'pyram', average: 'ao5' },
-  { id: 'minx', puzzle: 'minx', average: 'ao5' },
-  { id: 'skewb', puzzle: 'skewb', average: 'ao5' },
-  { id: 'sq1', puzzle: 'sq1', average: 'ao5' },
-  { id: 'clock', puzzle: 'clock', average: 'ao5' },
-];
+// Fewest moves and multi-blind are left out: they are not timed results.
+const OFFICIAL: Partial<Record<EventId, RankingAverage>> = {
+  '333': 'ao5',
+  '333oh': 'ao5',
+  '333bf': 'ao5',
+  '222': 'ao5',
+  '444': 'ao5',
+  '444bf': 'mo3',
+  '555': 'ao5',
+  '555bf': 'mo3',
+  '666': 'mo3',
+  '777': 'mo3',
+  pyram: 'ao5',
+  minx: 'ao5',
+  skewb: 'ao5',
+  sq1: 'ao5',
+  clock: 'ao5',
+};
+
+const SUFFIX: Record<EventKind, '' | 'oh' | 'bf'> = { standard: '', oh: 'oh', bf: 'bf' };
 
 export const PUZZLES: readonly Puzzle[] = [
   '222',
@@ -59,6 +53,23 @@ export const PUZZLES: readonly Puzzle[] = [
   'sq1',
   'clock',
 ];
+
+// An unofficial event is ranked like its puzzle solved normally, or on a mean of 3 blindfolded.
+export const EVENTS: readonly WcaEvent[] = PUZZLES.flatMap((puzzle) =>
+  (['standard', 'oh', 'bf'] as const).map((kind): WcaEvent => {
+    const id = `${puzzle}${SUFFIX[kind]}` as EventId;
+    const official = OFFICIAL[id];
+
+    return {
+      id,
+      puzzle,
+      kind,
+      average: official ?? (kind === 'bf' ? 'mo3' : (OFFICIAL[puzzle] ?? 'ao5')),
+      official: official !== undefined,
+      scrambleEvent: official === undefined ? puzzle : id,
+    };
+  }),
+);
 
 export function eventsOf(puzzle: Puzzle): WcaEvent[] {
   return EVENTS.filter((event) => event.puzzle === puzzle);

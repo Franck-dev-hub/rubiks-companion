@@ -94,6 +94,33 @@ export class SolvesService {
     await this.update(id, { deletedAt: null });
   }
 
+  async removeSession(sessionId: string, at: number): Promise<void> {
+    await this.removeWhere((solve) => solve.sessionId === sessionId, at);
+  }
+
+  async restoreSession(sessionId: string, at: number): Promise<void> {
+    await this.restoreWhere((solve) => solve.sessionId === sessionId, at);
+  }
+
+  async removeCube(cubeId: string, at: number): Promise<void> {
+    await this.removeWhere((solve) => solve.cubeId === cubeId, at);
+  }
+
+  async restoreCube(cubeId: string, at: number): Promise<void> {
+    await this.restoreWhere((solve) => solve.cubeId === cubeId, at);
+  }
+
+  private async removeWhere(match: (solve: Solve) => boolean, at: number): Promise<void> {
+    const live = this.allSolves().filter((solve) => match(solve) && solve.deletedAt === null);
+    await Promise.all(live.map((solve) => this.update(solve.id, { deletedAt: at })));
+  }
+
+  // Only the solves deleted at that time: those deleted before stay deleted.
+  private async restoreWhere(match: (solve: Solve) => boolean, at: number): Promise<void> {
+    const removed = this.allSolves().filter((solve) => match(solve) && solve.deletedAt === at);
+    await Promise.all(removed.map((solve) => this.update(solve.id, { deletedAt: null })));
+  }
+
   // Only to a session of the same cube and event: those two never change on a solve.
   async moveTo(id: string, sessionId: string): Promise<boolean> {
     const solve = this.allSolves().find((candidate) => candidate.id === id);

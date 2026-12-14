@@ -2,6 +2,15 @@ import { EventId, Puzzle } from './events';
 
 export type StickerColour = 'white' | 'yellow' | 'red' | 'orange' | 'blue' | 'green';
 
+export const STICKER_COLOURS: readonly StickerColour[] = [
+  'blue',
+  'yellow',
+  'green',
+  'orange',
+  'red',
+  'white',
+];
+
 export type Face = 'U' | 'L' | 'F' | 'R' | 'B' | 'D';
 
 // Hex colours, '#rrggbb'.
@@ -15,7 +24,12 @@ interface Synced {
   deletedAt: number | null;
 }
 
-export interface Cube extends Synced {
+// Lists show cubes and sessions by this, the user's own order.
+interface Ordered {
+  order: number;
+}
+
+export interface Cube extends Synced, Ordered {
   // Null for the cube the app creates: shown as the puzzle name, in the user's language.
   name: string | null;
   puzzle: Puzzle;
@@ -26,10 +40,10 @@ export interface Cube extends Synced {
   icon: string[] | null;
 }
 
-export interface Session extends Synced {
+export interface Session extends Synced, Ordered {
   cubeId: string;
   event: EventId;
-  // Null for the session the app creates: shown as "Default session", in the user's language.
+  // Null for the session the app creates: shown as "Default", in the user's language.
   name: string | null;
   colour: StickerColour;
 }

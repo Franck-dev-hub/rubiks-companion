@@ -66,12 +66,15 @@
     "noTarget": "Ce cube n'a pas encore d'autre session pour cette épreuve."
   },
   "sessions": {
-    "default": "Session par défaut"
+    "default": "Défaut"
   },
   "undo": {
     "deletedOne": "Résolution {number} supprimée",
     "deletedMany": "{count} résolutions supprimées",
-    "undo": "Annuler"
+    "undo": "Annuler",
+    "sessionDeleted": "Session {name} supprimée",
+    "defaultSessionDeleted": "Session Défaut supprimée",
+    "cubeDeleted": "Cube {name} supprimé"
   },
   "history": {
     "open": "{count, plural, one {# résolution} other {Toutes les # résolutions}}",
@@ -90,5 +93,70 @@
     "delete": "Supprimer",
     "selectAll": "Tout sélectionner",
     "deselectAll": "Tout désélectionner"
+  },
+  "puzzles": {
+    "222": "2x2x2",
+    "333": "3x3x3",
+    "444": "4x4x4",
+    "555": "5x5x5",
+    "666": "6x6x6",
+    "777": "7x7x7",
+    "pyram": "Pyraminx",
+    "minx": "Megaminx",
+    "skewb": "Skewb",
+    "sq1": "Square-1",
+    "clock": "Clock"
+  },
+  "events": {
+    "standard": "Standard",
+    "oh": "À une main",
+    "bf": "À l'aveugle"
+  },
+  "colours": {
+    "blue": "Bleu",
+    "yellow": "Jaune",
+    "green": "Vert",
+    "orange": "Orange",
+    "red": "Rouge",
+    "white": "Blanc"
+  },
+  "picker": {
+    "open": "Changer de cube ou de session",
+    "title": "Résoudre avec",
+    "close": "Fermer",
+    "cube": "Cube",
+    "smartCube": "Cube connecté",
+    "addCube": "Ajouter un cube",
+    "event": "Épreuve",
+    "sessions": "Sessions sur ce cube",
+    "noSession": "Pas encore de session pour cette épreuve : elle sera créée au lancement.",
+    "newSession": "Nouvelle session",
+    "start": "Commencer",
+    "back": "Retour",
+    "on": "Sur {cube}, {event}",
+    "name": "Nom",
+    "sessionPlaceholder": "CFOP, Roux, Entraînement…",
+    "colour": "Couleur, pour la repérer dans les graphiques",
+    "usedBy": "Prise par {name}",
+    "createSession": "Créer",
+    "puzzle": "Puzzle",
+    "smartHint": "À appairer en Bluetooth",
+    "addCubeAction": "Ajouter le cube",
+    "sessionOptions": "Options de {name}",
+    "save": "Enregistrer",
+    "deleteSession": "{count, plural, =0 {Supprimer cette session} one {Supprimer cette session et sa résolution} other {Supprimer cette session et ses # résolutions}}",
+    "lastSession": "C'est la seule session du cube : un cube en garde une. Supprimez le cube pour l'enlever.",
+    "cubeOptions": "Options de {name}",
+    "reorder": "Réorganiser",
+    "reorderDone": "Terminé",
+    "moveUp": "Monter",
+    "moveDown": "Descendre",
+    "lastCube": "C'est votre seul cube : l'application en garde un pour enregistrer. Ajoutez-en un autre d'abord.",
+    "unofficial": "Hors épreuves WCA.",
+    "deleteWhat": "Ce qui sera supprimé",
+    "sessionCount": "{count, plural, one {# session} other {# sessions}}",
+    "deleteCubeAction": "Supprimer le cube",
+    "confirmDelete": "Oui, supprimer",
+    "keepCube": "Garder"
   }
 }

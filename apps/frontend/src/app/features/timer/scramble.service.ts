@@ -1,5 +1,5 @@
 import { Injectable, InjectionToken, inject } from '@angular/core';
-import { EventId } from '../cubes/events';
+import { EventId, eventById } from '../cubes/events';
 
 export type ScrambleGenerator = (event: EventId) => Promise<string>;
 
@@ -14,7 +14,7 @@ export const SCRAMBLE_GENERATOR = new InjectionToken<ScrambleGenerator>('Scrambl
     // The esbuild path is the one that works in Angular's build, and logPerf warns on each scramble.
     setSearchDebug({ logPerf: false, prioritizeEsbuildWorkaroundForWorkerInstantiation: true });
 
-    return (await randomScrambleForEvent(event)).toString();
+    return (await randomScrambleForEvent(eventById(event).scrambleEvent)).toString();
   },
 });
 

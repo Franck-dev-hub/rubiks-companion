@@ -1,6 +1,39 @@
 <main class="timer-page" [class.timer-page--focused]="focused()">
   <header class="timer-page__bar">
-    <span class="timer-page__brand">Rubik's Companion</span>
+    @if (cubes.cube(); as cube) {
+      <button
+        type="button"
+        class="timer-page__picker"
+        aria-haspopup="dialog"
+        [attr.aria-label]="'picker.open' | transloco"
+        (click)="openPicker()"
+      >
+        <app-cube-icon class="timer-page__cube-icon" [cube]="cube" />
+        <span class="timer-page__picked">
+          <span class="timer-page__cube-name">{{
+            cube.name ?? ('puzzles.' + cube.puzzle | transloco)
+          }}</span>
+          <span class="timer-page__session-name">{{
+            cubes.session()?.name ?? ('sessions.default' | transloco)
+          }}</span>
+        </span>
+        <svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M4 6l4 4 4-4" />
+        </svg>
+      </button>
+    } @else {
+      <span class="timer-page__brand">Rubik's Companion</span>
+    }
     <button
       type="button"
       class="timer-page__icon-button"
@@ -236,5 +269,6 @@
 </main>
 
 <app-settings-sheet />
+<app-picker-sheet />
 <app-solve-sheet (removed)="removeSolve($event)" (moved)="onMoved()" />
 <app-history-sheet (openSolve)="openSolve($event)" (moveSolves)="moveSolves($event)" />

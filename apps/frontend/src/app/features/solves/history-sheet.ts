@@ -8,7 +8,7 @@ import { NumberedSolve } from './solve-sheet';
 import { formatCentiseconds, formatSolve } from './solve-time';
 import { SolvesService } from './solves.service';
 import { UndoDeleteService } from './undo-delete.service';
-import { UndoToast } from './undo-toast';
+import { UndoToast } from '../../core/undo-toast';
 
 // Every solve of the session, by day, with a scrubber to jump back and a multi-select.
 @Component({

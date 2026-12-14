@@ -1,0 +1,285 @@
+import 'fake-indexeddb/auto';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { LOCAL_STORE, openLocalStore } from '../../core/local-store';
+import {
+  stubDialog,
+  translocoTesting,
+  translocoTestingProviders,
+} from '../../../testing/transloco-testing';
+import { UndoService } from '../../core/undo.service';
+import { SolvesService } from '../solves/solves.service';
+import { CubesService } from './cubes.service';
+import { PickerSheet } from './picker-sheet';
+
+describe('PickerSheet', () => {
+  let fixture: ComponentFixture<PickerSheet>;
+  let element: HTMLElement;
+  let cubes: CubesService;
+
+  const texts = (selector: string): string[] =>
+    [...element.querySelectorAll(selector)].map((node) => node.textContent?.trim() ?? '');
+
+  function click(selector: string, label?: string): void {
+    const buttons = [...element.querySelectorAll<HTMLButtonElement>(selector)];
+    const button =
+      label === undefined ? buttons[0] : buttons.find((b) => b.textContent?.includes(label));
+    if (button === undefined) {
+      throw new Error(`No ${selector} "${label}"`);
+    }
+    button.click();
+    fixture.detectChanges();
+  }
+
+  function type(value: string): void {
+    const input = element.querySelector('input') as HTMLInputElement;
+    input.value = value;
+    input.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+  }
+
+  beforeAll(stubDialog);
+
+  beforeEach(async () => {
+    localStorage.clear();
+    TestBed.configureTestingModule({
+      imports: [PickerSheet, ...translocoTesting()],
+      providers: [
+        ...translocoTestingProviders,
+        {
+          provide: LOCAL_STORE,
+          useValue: openLocalStore(`picker-${crypto.getRandomValues(new Uint32Array(1))[0]}`),
+        },
+      ],
+    });
+    cubes = TestBed.inject(CubesService);
+    await cubes.load();
+    fixture = TestBed.createComponent(PickerSheet);
+    element = fixture.nativeElement as HTMLElement;
+    fixture.componentInstance.open();
+    fixture.detectChanges();
+  });
+
+  it('shows the cubes, the events of the picked cube and its sessions', () => {
+    expect(texts('.picker-sheet__option .picker-sheet__name')).toEqual(['3x3x3', 'Default']);
+    expect(texts('.picker-sheet__segment')).toEqual(['Standard', 'One-handed', 'Blindfolded']);
+    expect(texts('.picker-sheet__option .picker-sheet__detail')).toContain('0 solves');
+  });
+
+  it('starts on a new default session for an event that has none', async () => {
+    click('.picker-sheet__segment', 'One-handed');
+    expect(texts('.picker-sheet__hint')).toEqual([
+      'No session for this event yet: one is made when you start.',
+    ]);
+
+    click('.picker-sheet__primary');
+
+    await vi.waitFor(() => expect(cubes.session()?.event).toBe('333oh'));
+    expect(cubes.session()?.name).toBeNull();
+  });
+
+  it('creates a named session in the first colour no other session wears', async () => {
+    click('.picker-sheet__link', 'New session');
+    expect(texts('.picker-sheet__colour[aria-checked="true"] .picker-sheet__colour-name')).toEqual([
+      'Yellow',
+    ]);
+    expect(texts('.picker-sheet__used')[0]).toBe('Used by Default');
+    type('  Roux  ');
+
+    click('.picker-sheet__primary');
+
+    await vi.waitFor(() => expect(cubes.session()?.name).toBe('Roux'));
+    expect(cubes.session()).toMatchObject({ event: '333', colour: 'yellow' });
+    fixture.detectChanges();
+    expect(fixture.componentInstance.isOpen()).toBe(true);
+    expect(texts('.picker-sheet__option[aria-current="true"] .picker-sheet__name')).toEqual([
+      'Roux',
+    ]);
+  });
+
+  it('adds a cube, then comes back with it picked', async () => {
+    click('.picker-sheet__link', 'Add a cube');
+    type('QiYi');
+    click('.picker-sheet__puzzle', 'Pyraminx');
+    click('.picker-sheet__switch');
+
+    click('.picker-sheet__primary');
+
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(texts('.picker-sheet__option[aria-pressed="true"] .picker-sheet__name')).toEqual([
+        'QiYi',
+      ]);
+      expect(texts('.picker-sheet__option[aria-current="true"] .picker-sheet__name')).toEqual([
+        'Default',
+      ]);
+    });
+    expect(texts('.picker-sheet__detail')[1]).toBe('Pyraminx, Smart cube');
+    expect(texts('.picker-sheet__segment')).toEqual(['Standard', 'One-handed', 'Blindfolded']);
+    expect(texts('.picker-sheet__detail')).not.toContain('Not a WCA event.');
+    click('.picker-sheet__segment', 'One-handed');
+    expect(texts('.picker-sheet__detail')).toContain('Not a WCA event.');
+  });
+
+  it('loads the session last used on a picked cube and event at once', async () => {
+    const first = cubes.session()!;
+    const qiyi = await cubes.addCube('QiYi', 'pyram', false);
+    const training = await cubes.addSession(qiyi.id, 'pyram', 'Training', 'green');
+    const blind = await cubes.addSession(qiyi.id, 'pyrambf', 'Blind', 'red');
+    cubes.select(training.id);
+    cubes.select(first.id);
+    fixture.componentInstance.open();
+    fixture.detectChanges();
+
+    click('.picker-sheet__option', 'QiYi');
+    expect(cubes.session()?.id).toBe(training.id);
+
+    click('.picker-sheet__segment', 'Blindfolded');
+    expect(cubes.session()?.id).toBe(blind.id);
+
+    click('.picker-sheet__option', '3x3x3');
+    click('.picker-sheet__option', 'QiYi');
+    expect(cubes.session()?.id).toBe(blind.id);
+
+    click('.picker-sheet__segment', 'Standard');
+    expect(cubes.session()?.id).toBe(training.id);
+
+    click('.picker-sheet__segment', 'One-handed');
+    expect(cubes.session()?.id).toBe(training.id);
+    expect(element.querySelector('.picker-sheet__primary')).not.toBeNull();
+  });
+
+  it('loads a session on a tap and stays open, with no start button', async () => {
+    const other = await cubes.addSession(cubes.cubes()[0].id, '333', 'Roux', 'green');
+    fixture.detectChanges();
+    expect(element.querySelector('.picker-sheet__primary')).toBeNull();
+
+    click('.picker-sheet__option', 'Roux');
+
+    expect(cubes.session()?.id).toBe(other.id);
+    expect(fixture.componentInstance.isOpen()).toBe(true);
+    expect(texts('.picker-sheet__option[aria-current="true"] .picker-sheet__name')).toEqual([
+      'Roux',
+    ]);
+  });
+
+  it('renames a session', async () => {
+    click('[aria-label="Options for Default"]');
+    type('Roux');
+
+    click('.picker-sheet__primary');
+
+    await vi.waitFor(() => expect(cubes.session()?.name).toBe('Roux'));
+  });
+
+  it('keeps the last session of a cube', () => {
+    click('[aria-label="Options for Default"]');
+
+    expect(element.querySelector('.picker-sheet__danger')).toBeNull();
+    expect(texts('.picker-sheet__hint')[0]).toContain('only session');
+  });
+
+  it('deletes a session with its solves, and undo brings back only those', async () => {
+    const solves = TestBed.inject(SolvesService);
+    const first = cubes.session()!;
+    const roux = await cubes.addSession(first.cubeId, '333', 'Roux', 'green');
+    cubes.select(roux.id);
+    const solve = { scramble: null, timeMs: 1000, penalty: 'none', source: 'manual' } as const;
+    await solves.add(solve);
+    const before = await solves.add(solve);
+    await solves.remove(before!.id);
+    fixture.detectChanges();
+
+    click('[aria-label="Options for Roux"]');
+    click('.picker-sheet__danger');
+
+    await vi.waitFor(() => expect(cubes.sessions().map((s) => s.id)).toEqual([first.id]));
+    expect(cubes.session()?.id).toBe(first.id);
+    fixture.detectChanges();
+    expect(texts('.undo-toast__text')).toEqual(['Session Roux deleted']);
+
+    await TestBed.inject(UndoService).undo();
+
+    expect(cubes.sessions().map((s) => s.id)).toEqual([first.id, roux.id]);
+    expect(solves.counts().get(roux.id)).toBe(1);
+  });
+
+  it('edits a cube, and keeps the last one', async () => {
+    click('[aria-label="Options for 3x3x3"]');
+    expect(element.querySelector('.picker-sheet__danger')).toBeNull();
+    type('GAN 356');
+    click('.picker-sheet__switch');
+
+    click('.picker-sheet__primary');
+
+    await vi.waitFor(() =>
+      expect(cubes.cubes()[0]).toMatchObject({ name: 'GAN 356', smart: true }),
+    );
+  });
+
+  it('deletes a cube with its sessions and solves, and undo brings them back', async () => {
+    const solves = TestBed.inject(SolvesService);
+    const first = cubes.session()!;
+    const qiyi = await cubes.addCube('QiYi', 'pyram', false);
+    const solve = { scramble: null, timeMs: 1000, penalty: 'none', source: 'manual' } as const;
+    await solves.add(solve);
+    await cubes.addSession(qiyi.id, 'pyram', 'Training', 'green');
+    fixture.detectChanges();
+
+    click('[aria-label="Options for QiYi"]');
+    expect(texts('.picker-sheet__loss-item')).toEqual(['QiYi', '2 sessions', '1 solve']);
+    click('.picker-sheet__danger');
+    click('.picker-sheet__keep');
+    expect(cubes.cubes()).toHaveLength(2);
+    click('.picker-sheet__danger');
+    click('.picker-sheet__confirm-delete');
+
+    await vi.waitFor(() => expect(cubes.cubes().map((c) => c.name)).toEqual([null]));
+    expect(cubes.session()?.id).toBe(first.id);
+    fixture.detectChanges();
+    expect(texts('.undo-toast__text')).toEqual(['Cube QiYi deleted']);
+
+    await TestBed.inject(UndoService).undo();
+
+    expect(cubes.cubes().map((c) => c.name)).toEqual([null, 'QiYi']);
+    expect(cubes.sessions().filter((s) => s.cubeId === qiyi.id)).toHaveLength(2);
+    expect(solves.counts().get(cubes.sessionsOf(qiyi.id, 'pyram')[0].id)).toBe(1);
+  });
+
+  it('reorders cubes and sessions with arrows', async () => {
+    const first = cubes.cubes()[0];
+    const defaultSession = cubes.session()!;
+    await cubes.addCube('QiYi', 'pyram', false);
+    await cubes.addSession(first.id, '333', 'Roux', 'green');
+    cubes.select(defaultSession.id);
+    fixture.componentInstance.open();
+    fixture.detectChanges();
+
+    click('.picker-sheet__link', 'Reorder');
+    click('[aria-label="Move down"]');
+    await vi.waitFor(() => expect(cubes.cubes().map((c) => c.name)).toEqual(['QiYi', null]));
+
+    click('.picker-sheet__link', 'Done');
+    const sessionLinks = [...element.querySelectorAll<HTMLButtonElement>('.picker-sheet__link')];
+    sessionLinks
+      .filter((b) => b.textContent?.includes('Reorder'))
+      .at(-1)!
+      .click();
+    fixture.detectChanges();
+    [...element.querySelectorAll<HTMLButtonElement>('[aria-label="Move up"]')].at(-1)!.click();
+
+    await vi.waitFor(() =>
+      expect(cubes.sessionsOf(first.id, '333').map((s) => s.name)).toEqual(['Roux', null]),
+    );
+  });
+
+  it('names a cube left blank after its puzzle', async () => {
+    click('.picker-sheet__link', 'Add a cube');
+    type('   ');
+    click('.picker-sheet__puzzle', '4x4x4');
+
+    click('.picker-sheet__primary');
+
+    await vi.waitFor(() => expect(cubes.cubes()).toHaveLength(2));
+    expect(cubes.cubes()[1]).toMatchObject({ name: null, puzzle: '444' });
+  });
+});

@@ -66,12 +66,15 @@
     "noTarget": "Questo cubo non ha ancora un'altra sessione per questa gara."
   },
   "sessions": {
-    "default": "Sessione predefinita"
+    "default": "Predefinita"
   },
   "undo": {
     "deletedOne": "Risoluzione {number} eliminata",
     "deletedMany": "{count} risoluzioni eliminate",
-    "undo": "Annulla"
+    "undo": "Annulla",
+    "sessionDeleted": "Sessione {name} eliminata",
+    "defaultSessionDeleted": "Sessione Predefinita eliminata",
+    "cubeDeleted": "Cubo {name} eliminato"
   },
   "history": {
     "open": "{count, plural, one {# risoluzione} other {Tutte le # risoluzioni}}",
@@ -90,5 +93,70 @@
     "delete": "Elimina",
     "selectAll": "Seleziona tutto",
     "deselectAll": "Deseleziona tutto"
+  },
+  "puzzles": {
+    "222": "2x2x2",
+    "333": "3x3x3",
+    "444": "4x4x4",
+    "555": "5x5x5",
+    "666": "6x6x6",
+    "777": "7x7x7",
+    "pyram": "Pyraminx",
+    "minx": "Megaminx",
+    "skewb": "Skewb",
+    "sq1": "Square-1",
+    "clock": "Clock"
+  },
+  "events": {
+    "standard": "Standard",
+    "oh": "A una mano",
+    "bf": "Alla cieca"
+  },
+  "colours": {
+    "blue": "Blu",
+    "yellow": "Giallo",
+    "green": "Verde",
+    "orange": "Arancione",
+    "red": "Rosso",
+    "white": "Bianco"
+  },
+  "picker": {
+    "open": "Cambia cubo o sessione",
+    "title": "Risolvi con",
+    "close": "Chiudi",
+    "cube": "Cubo",
+    "smartCube": "Cubo smart",
+    "addCube": "Aggiungi un cubo",
+    "event": "Gara",
+    "sessions": "Sessioni su questo cubo",
+    "noSession": "Ancora nessuna sessione per questa gara: verrà creata all'avvio.",
+    "newSession": "Nuova sessione",
+    "start": "Inizia",
+    "back": "Indietro",
+    "on": "Su {cube}, {event}",
+    "name": "Nome",
+    "sessionPlaceholder": "CFOP, Roux, Allenamento…",
+    "colour": "Colore, per distinguerla nei grafici",
+    "usedBy": "Usato da {name}",
+    "createSession": "Crea",
+    "puzzle": "Puzzle",
+    "smartHint": "Abbinalo via Bluetooth",
+    "addCubeAction": "Aggiungi il cubo",
+    "sessionOptions": "Opzioni di {name}",
+    "save": "Salva",
+    "deleteSession": "{count, plural, =0 {Elimina questa sessione} one {Elimina questa sessione e la sua risoluzione} other {Elimina questa sessione e le sue # risoluzioni}}",
+    "lastSession": "È l'unica sessione del cubo: un cubo ne mantiene una. Elimina il cubo per toglierla.",
+    "cubeOptions": "Opzioni di {name}",
+    "reorder": "Riordina",
+    "reorderDone": "Fatto",
+    "moveUp": "Sposta su",
+    "moveDown": "Sposta giù",
+    "lastCube": "È il tuo unico cubo: l'app ne mantiene uno per registrare. Aggiungine prima un altro.",
+    "unofficial": "Non è una gara WCA.",
+    "deleteWhat": "Cosa verrà eliminato",
+    "sessionCount": "{count, plural, one {# sessione} other {# sessioni}}",
+    "deleteCubeAction": "Elimina il cubo",
+    "confirmDelete": "Sì, elimina",
+    "keepCube": "Tieni"
   }
 }

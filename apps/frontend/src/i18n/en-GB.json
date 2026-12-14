@@ -66,12 +66,15 @@
     "noTarget": "This cube has no other session for this event yet."
   },
   "sessions": {
-    "default": "Default session"
+    "default": "Default"
   },
   "undo": {
     "deletedOne": "Solve {number} deleted",
     "deletedMany": "{count} solves deleted",
-    "undo": "Undo"
+    "undo": "Undo",
+    "sessionDeleted": "Session {name} deleted",
+    "defaultSessionDeleted": "Session Default deleted",
+    "cubeDeleted": "Cube {name} deleted"
   },
   "history": {
     "open": "{count, plural, one {# solve} other {All # solves}}",
@@ -90,5 +93,70 @@
     "delete": "Delete",
     "selectAll": "Select all",
     "deselectAll": "Deselect all"
+  },
+  "puzzles": {
+    "222": "2x2x2",
+    "333": "3x3x3",
+    "444": "4x4x4",
+    "555": "5x5x5",
+    "666": "6x6x6",
+    "777": "7x7x7",
+    "pyram": "Pyraminx",
+    "minx": "Megaminx",
+    "skewb": "Skewb",
+    "sq1": "Square-1",
+    "clock": "Clock"
+  },
+  "events": {
+    "standard": "Standard",
+    "oh": "One-handed",
+    "bf": "Blindfolded"
+  },
+  "colours": {
+    "blue": "Blue",
+    "yellow": "Yellow",
+    "green": "Green",
+    "orange": "Orange",
+    "red": "Red",
+    "white": "White"
+  },
+  "picker": {
+    "open": "Change cube or session",
+    "title": "Solve with",
+    "close": "Close",
+    "cube": "Cube",
+    "smartCube": "Smart cube",
+    "addCube": "Add a cube",
+    "event": "Event",
+    "sessions": "Sessions on this cube",
+    "noSession": "No session for this event yet: one is made when you start.",
+    "newSession": "New session",
+    "start": "Start solving",
+    "back": "Back",
+    "on": "On {cube}, {event}",
+    "name": "Name",
+    "sessionPlaceholder": "CFOP, Roux, Training…",
+    "colour": "Colour, to tell it apart in charts",
+    "usedBy": "Used by {name}",
+    "createSession": "Create",
+    "puzzle": "Puzzle",
+    "smartHint": "Pair it using Bluetooth",
+    "addCubeAction": "Add cube",
+    "sessionOptions": "Options for {name}",
+    "save": "Save",
+    "deleteSession": "{count, plural, =0 {Delete this session} one {Delete this session and its solve} other {Delete this session and its # solves}}",
+    "lastSession": "This is the cube's only session: a cube keeps one. Delete the cube to remove it.",
+    "cubeOptions": "Options for {name}",
+    "reorder": "Reorder",
+    "reorderDone": "Done",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "lastCube": "This is your only cube: the app keeps one to record into. Add another first.",
+    "unofficial": "Not a WCA event.",
+    "deleteWhat": "What gets deleted",
+    "sessionCount": "{count, plural, one {# session} other {# sessions}}",
+    "deleteCubeAction": "Delete the cube",
+    "confirmDelete": "Yes, delete",
+    "keepCube": "Keep"
   }
 }
