@@ -1,0 +1,35 @@
+---
+name: server-install
+description: "Install the stack and the pull deploy agent on the server, and route the tunnel."
+related:
+  - release-flow.md
+  - manual-steps.md
+  - operate.md
+  - ../architecture/proxy.md
+---
+
+# Install on the server
+
+1. Clone the repository into `~/Server/rubiks-companion`.
+2. Create `.env.prod.local` there, with real values for `APP_SECRET` and `POSTGRES_PASSWORD`, and `HTTP_PORT` if 8090 is taken.\
+   The deploy refuses to run while a secret is still `change-me`.
+3. In the Cloudflare tunnel, route the chosen domain to `http://127.0.0.1:<HTTP_PORT>`.\
+   This works when `cloudflared` runs on the host: from a container, `127.0.0.1` is the container itself.
+4. Write the Telegram bot token and chat id in `~/.config/rubiks-companion-deploy/env`, readable by you only (`chmod 600`):
+
+   ```
+   TELEGRAM_BOT_TOKEN=<token>
+   TELEGRAM_CHAT_ID=<chat id>
+   ```
+
+   card-vault's bot can be reused.
+5. Write the agent, then load it:
+
+   ```bash
+   sed "s|__HOME__|$HOME|g" docker/deploy/rubiks-companion.deploy.plist \
+     > ~/Library/LaunchAgents/rubiks-companion.deploy.plist
+   launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/rubiks-companion.deploy.plist
+   ```
+
+It runs as a LaunchAgent, in the session of the user who runs Docker: no `sudo`.\
+Never edit a committed file in this checkout: the deploy runs `git checkout` on each release, and a local change makes it fail.
