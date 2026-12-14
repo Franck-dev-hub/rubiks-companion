@@ -1,0 +1,26 @@
+# Front proxy (Caddy) - development entry point, HTTP only
+# Routes /api/* to the FrankenPHP API, everything else to the Angular frontend.
+:80 {
+	encode zstd gzip
+
+	handle /api {
+		reverse_proxy api:8000
+	}
+
+	handle /api/* {
+		reverse_proxy api:8000
+	}
+
+	handle /bundles/* {
+		reverse_proxy api:8000
+	}
+
+	handle {
+		reverse_proxy frontend:4200
+	}
+
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+	}
+}

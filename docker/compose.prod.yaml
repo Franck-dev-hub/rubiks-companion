@@ -1,0 +1,35 @@
+name: ${PROJECT_NAME:?error}
+
+# Production overrides: pull GHCR images by a required tag, run migrations on boot, then the stack.
+services:
+  caddy:
+    # Loopback only: the Cloudflare tunnel is the way in, and card-vault owns 80 and 443.
+    ports:
+      - "127.0.0.1:${HTTP_PORT:?error}:80"
+
+  api:
+    image: ${DOCKER_REGISTRY:?error}/api:${PROJECT_IMAGE_TAG:?error}
+    build: !reset
+    depends_on:
+      database:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+  frontend:
+    image: ${DOCKER_REGISTRY:?error}/frontend:${PROJECT_IMAGE_TAG:?error}
+    build: !reset
+
+  migrate:
+    image: ${DOCKER_REGISTRY:?error}/api:${PROJECT_IMAGE_TAG:?error}
+    command: ["php", "bin/console", "doctrine:migrations:migrate", "--no-interaction", "--all-or-nothing", "--allow-no-migration"]
+    environment:
+      APP_ENV: prod
+      APP_DEBUG: 0
+      APP_SECRET: ${APP_SECRET:?error}
+      DATABASE_URL: postgresql://${POSTGRES_USER:?error}:${POSTGRES_PASSWORD:?error}@database:5432/${POSTGRES_DB:?error}?serverVersion=${POSTGRES_VERSION:?error}&charset=utf8
+      CONTAINER_USER: ${PROJECT_NAME:?error}
+    depends_on:
+      database:
+        condition: service_healthy
+    restart: "no"
