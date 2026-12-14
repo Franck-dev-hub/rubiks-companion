@@ -31,8 +31,10 @@ Then, on the existing timer page:
 - The user's cubes: each one named by the user ("GAN 356 i 3", "MoYu RS3M"), with its puzzle, and marked as a smart cube when it is one.
 - A cube's look: an icon of 9 squares painted by the user, and the colour of each face, standard by default.
   A colour is picked from the palette or typed as hex or RGB.
+  Every puzzle has its faces: 6 for the NxN cubes, skewb and square-1, 4 for the pyraminx, 12 for the megaminx, and the 2 sides of the clock.
 - The cube in hand and the event picked before solving, the event setting the scramble, both recorded on each solve.
 - Sessions inside each cube, named after their goal ("Training", "CFOP", "Test"), picked with the cube, and a solve movable from one session to another.
+  A cube may have no session left: its next solve opens a default one.
 - An event on each solve, with the WCA event id (`333`, `222`, `pyram`, `sq1`, and so on), and an IndexedDB schema migration for the solves already stored.
 - A random-state scramble for each WCA event, from the same cubing.js call.
 - Three scramble modes in the settings: generated, typed by the user, or none for a plain timer.

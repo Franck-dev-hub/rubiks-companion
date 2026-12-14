@@ -16,9 +16,12 @@ Not planned in detail, in no fixed order.
 - Replay of a solve, move by move.
 - Learning paths for other methods than CFOP.
 - Timer settings: the hold before the start, on or off and its length in ms, and the number of decimals shown (1, 2 or 3). Times stay stored in ms, and the WCA rounds to hundredths.
+- Three timer modes: competition, set to the WCA Regulations for a real competition, custom competition, with the user's own changes, and personal, free of the rules.
+  Which settings each mode locks is still to decide.
 - More timing sources: a Stackmat by cable or Bluetooth, the two Ctrl keys as a Stackmat, and times typed by hand.
 - A custom puzzle: an NxN cube of any size from 8x8x8, such as a 15x15x15, scrambled with random moves.
-- A search and a puzzle filter in the cube list, once a user holds many cubes.
+- A search and a filter in the cube list and in the session list, once a user holds many of them.
+- Another way to arrange the cubes and sessions than the "Arrange" link, still to design.
 - Record notices: a small notice when a solve beats the best single or average, with the gain, such as "New best ao5, -1.63".
 - Gamification: goals, streaks and rewards for training, without pushing for screen time.
 - Friends: add a friend, compare scores, and race the same scramble in a battle.
