@@ -140,6 +140,70 @@
     font-size: 13px;
   }
 
+  &__moves {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__layers {
+    display: flex;
+    gap: 6px;
+  }
+
+  &__layer {
+    min-width: 56px;
+    min-height: 36px;
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+
+    &[aria-pressed='true'] {
+      border-color: var(--color-ink);
+      background: var(--color-ink);
+      color: var(--color-ground);
+    }
+  }
+
+  &__move-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  &__move {
+    min-height: 44px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--color-surface);
+    color: inherit;
+    font: inherit;
+    font-size: 17px;
+    font-stretch: 92%;
+    font-weight: 600;
+  }
+
+  &__move-tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  &__move-tool {
+    min-height: 40px;
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
   &__stage {
     font-size: 15px;
     font-weight: 620;

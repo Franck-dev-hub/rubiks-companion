@@ -317,6 +317,30 @@ describe('TimerPage', () => {
       expect(element.querySelector('.timer-page--focused')).toBeNull();
     });
 
+    it('builds the scramble from the move pad', async () => {
+      localStorage.setItem('rubiks-companion.scrambles', 'typed');
+      await createPage(undefined, false);
+      fixture.detectChanges();
+      const tap = (label: string): void => {
+        const buttons = [
+          ...element.querySelectorAll<HTMLButtonElement>(
+            '.timer-page__move, .timer-page__move-tool',
+          ),
+        ];
+        buttons.find((button) => button.textContent?.trim() === label)?.click();
+        fixture.detectChanges();
+      };
+
+      tap('R');
+      tap("U'");
+      tap('F2');
+      tap('Remove the last move');
+
+      const field = element.querySelector('textarea') as HTMLTextAreaElement;
+      expect(field.value).toBe("R U'");
+      expect(element.querySelectorAll('.timer-page__move')).toHaveLength(18);
+    });
+
     it('leaves the space bar to the field while a scramble is typed', async () => {
       localStorage.setItem('rubiks-companion.scrambles', 'typed');
       await createPage(undefined, false);

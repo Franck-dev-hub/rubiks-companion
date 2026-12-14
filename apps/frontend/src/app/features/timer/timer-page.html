@@ -38,9 +38,12 @@
       </p>
     }
     @case ('typed') {
-      <label class="timer-page__typed">
-        <span class="timer-page__typed-label">{{ 'timer.typedScramble' | transloco }}</span>
+      <div class="timer-page__typed">
+        <label class="timer-page__typed-label" for="typed-field">{{
+          'timer.typedScramble' | transloco
+        }}</label>
         <textarea
+          id="typed-field"
           class="timer-page__typed-field"
           [class.timer-page__typed-field--invalid]="typedState() === 'invalid'"
           [attr.aria-invalid]="typedState() === 'invalid'"
@@ -57,7 +60,50 @@
             {{ 'timer.typedInvalid' | transloco }}
           }
         </span>
-      </label>
+        @if (movePad(); as pad) {
+          <div
+            class="timer-page__moves"
+            role="group"
+            [attr.aria-label]="'timer.moves.title' | transloco"
+          >
+            @if (pad.layers.length > 0) {
+              <div
+                class="timer-page__layers"
+                role="group"
+                [attr.aria-label]="'timer.moves.layers' | transloco"
+              >
+                @for (option of pad.layers; track option) {
+                  <button
+                    type="button"
+                    class="timer-page__layer"
+                    [attr.aria-pressed]="layer() === option"
+                    (click)="layer.set(option)"
+                  >
+                    {{ onLayer('R', option) }}
+                  </button>
+                }
+              </div>
+            }
+            <div class="timer-page__move-grid" [style.--columns]="pad.columns">
+              @for (row of pad.rows; track $index) {
+                @for (move of row; track move) {
+                  <button type="button" class="timer-page__move" (click)="addMove(move)">
+                    {{ onLayer(move, layer()) }}
+                  </button>
+                }
+              }
+            </div>
+            <div class="timer-page__move-tools">
+              <button type="button" class="timer-page__move-tool" (click)="removeLastMove()">
+                {{ 'timer.moves.removeLast' | transloco }}
+              </button>
+              <button type="button" class="timer-page__move-tool" (click)="clearTyped()">
+                {{ 'timer.moves.clear' | transloco }}
+              </button>
+            </div>
+          </div>
+        }
+      </div>
     }
   }
 

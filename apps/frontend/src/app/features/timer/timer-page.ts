@@ -15,6 +15,7 @@ import { formatCentiseconds, formatResult, resultOf } from '../solves/solve-time
 import { CubesService } from '../cubes/cubes.service';
 import { SolvesService } from '../solves/solves.service';
 import { InspectionView, inspectionView } from './inspection-view';
+import { Layer, movePadOf, onLayer, withMove, withoutLastMove } from './move-pad';
 import { SCRAMBLE_CHECKER, ScrambleCheck } from './scramble-check';
 import { ScrambleService } from './scramble.service';
 import { TimerSettingsService } from './timer-settings.service';
@@ -43,6 +44,13 @@ export class TimerPage implements OnDestroy {
   protected readonly scramble = signal<string | null>(null);
   protected readonly scrambleFailed = signal(false);
   protected readonly typedScramble = signal('');
+  protected readonly movePad = computed(() => {
+    const puzzle = this.cubes.event()?.puzzle;
+
+    return puzzle === undefined ? null : movePadOf(puzzle);
+  });
+  protected readonly layer = signal<Layer>('outer');
+  protected readonly onLayer = onLayer;
   // The check of the text in the field, null while it runs.
   private readonly typedCheck = signal<{ text: string; result: ScrambleCheck | null } | null>(null);
   protected readonly typedState = computed<'empty' | 'checking' | 'valid' | 'invalid'>(() => {
@@ -90,10 +98,13 @@ export class TimerPage implements OnDestroy {
       }
     });
 
-    // A typed scramble is checked again against the puzzle of a newly picked session.
+    // A typed scramble is checked again against the puzzle of a newly picked session, whose pad may lack wide moves.
     effect(() => {
       if (this.cubes.event() !== null) {
-        untracked(() => void this.checkTyped());
+        untracked(() => {
+          this.layer.set('outer');
+          void this.checkTyped();
+        });
       }
     });
   }
@@ -169,7 +180,23 @@ export class TimerPage implements OnDestroy {
   }
 
   protected onTypedScramble(event: Event): void {
-    this.typedScramble.set((event.target as HTMLTextAreaElement).value);
+    this.setTyped((event.target as HTMLTextAreaElement).value);
+  }
+
+  protected addMove(move: string): void {
+    this.setTyped(withMove(this.typedScramble(), onLayer(move, this.layer())));
+  }
+
+  protected removeLastMove(): void {
+    this.setTyped(withoutLastMove(this.typedScramble()));
+  }
+
+  protected clearTyped(): void {
+    this.setTyped('');
+  }
+
+  private setTyped(text: string): void {
+    this.typedScramble.set(text);
     void this.checkTyped();
   }
 

@@ -25,7 +25,13 @@
     },
     "typedScramble": "Tu mezcla, guardada con el tiempo",
     "typedPlaceholder": "Escribe o pega una mezcla",
-    "typedInvalid": "Estos movimientos no corresponden a este puzle: corrígelos o vacía el campo para empezar."
+    "typedInvalid": "Estos movimientos no corresponden a este puzle: corrígelos o vacía el campo para empezar.",
+    "moves": {
+      "title": "Movimientos",
+      "layers": "Capas giradas",
+      "removeLast": "Quitar el último",
+      "clear": "Borrar"
+    }
   },
   "settings": {
     "title": "Ajustes",

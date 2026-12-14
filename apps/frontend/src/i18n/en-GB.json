@@ -25,7 +25,13 @@
     },
     "typedScramble": "Your scramble, saved with the time",
     "typedPlaceholder": "Type or paste a scramble",
-    "typedInvalid": "These moves do not fit this puzzle: fix them or clear the field to start."
+    "typedInvalid": "These moves do not fit this puzzle: fix them or clear the field to start.",
+    "moves": {
+      "title": "Moves",
+      "layers": "Layers turned",
+      "removeLast": "Remove the last move",
+      "clear": "Clear"
+    }
   },
   "settings": {
     "title": "Settings",
