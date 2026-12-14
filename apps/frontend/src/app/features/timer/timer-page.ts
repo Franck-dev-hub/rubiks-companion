@@ -1,0 +1,202 @@
+import { Component, OnDestroy, computed, inject, signal } from '@angular/core';
+import { Penalty, Solve } from '../solves/solve';
+import { formatCentiseconds, formatResult, resultOf } from '../solves/solve-time';
+import { SolvesService } from '../solves/solves.service';
+import { InspectionSettingService } from './inspection-setting.service';
+import { ScrambleService } from './scramble.service';
+import {
+  INITIAL_TIMER_STATE,
+  INSPECTION_LIMIT_MS,
+  INSPECTION_MS,
+  TimerEvent,
+  TimerState,
+  isArmed,
+  transition,
+} from './timer-machine';
+
+@Component({
+  selector: 'app-timer-page',
+  templateUrl: './timer-page.html',
+  styleUrl: './timer-page.scss',
+  host: {
+    '(document:keydown)': 'onKeyDown($event)',
+    '(document:keyup)': 'onKeyUp($event)',
+    // A hold interrupted by the system (app switch, notification shade) must not arm a later tap.
+    '(window:blur)': 'cancel()',
+  },
+})
+export class TimerPage implements OnDestroy {
+  protected readonly solves = inject(SolvesService);
+  protected readonly inspection = inject(InspectionSettingService);
+  private readonly scrambles = inject(ScrambleService);
+
+  protected readonly state = signal<TimerState>(INITIAL_TIMER_STATE);
+  protected readonly scramble = signal<string | null>(null);
+  protected readonly scrambleFailed = signal(false);
+  private readonly now = signal(0);
+  private frame: number | null = null;
+
+  protected readonly formatResult = formatResult;
+  protected readonly phase = computed(() => this.state().phase);
+  protected readonly armed = computed(() => isArmed(this.state(), this.now()));
+  protected readonly focused = computed(() =>
+    ['inspecting', 'holding', 'running'].includes(this.phase()),
+  );
+  protected readonly display = computed(() => this.displayOf(this.state(), this.now()));
+
+  constructor() {
+    void this.solves.load();
+    void this.nextScramble();
+  }
+
+  ngOnDestroy(): void {
+    if (this.frame !== null) {
+      cancelAnimationFrame(this.frame);
+    }
+  }
+
+  protected onKeyDown(event: KeyboardEvent): void {
+    if (event.key === 'Escape') {
+      this.cancel();
+
+      return;
+    }
+
+    // While running any key stops, otherwise only the space bar drives the timer.
+    if (this.phase() !== 'running' && event.code !== 'Space') {
+      return;
+    }
+
+    // Without it, the page scrolls and a focused button is clicked on release.
+    event.preventDefault();
+    if (!event.repeat) {
+      this.press(event.timeStamp);
+    }
+  }
+
+  protected onKeyUp(event: KeyboardEvent): void {
+    if (event.code === 'Space') {
+      event.preventDefault();
+      this.dispatch({ type: 'release', at: event.timeStamp });
+
+      return;
+    }
+
+    // Any key can stop the timer, so its release must end the stop too.
+    if (this.phase() === 'stopped') {
+      this.dispatch({ type: 'release', at: event.timeStamp });
+    }
+  }
+
+  // Pointer down, not up: the time must stop when the hand leaves the cube.
+  protected onPointerDown(event: PointerEvent): void {
+    (event.target as Element).setPointerCapture?.(event.pointerId);
+    this.press(event.timeStamp);
+  }
+
+  protected onPointerUp(event: PointerEvent): void {
+    this.dispatch({ type: 'release', at: event.timeStamp });
+  }
+
+  protected cancel(): void {
+    this.dispatch({ type: 'cancel' });
+  }
+
+  protected retryScramble(): void {
+    void this.nextScramble();
+  }
+
+  protected toggleInspection(): void {
+    this.inspection.enabled.update((enabled) => !enabled);
+  }
+
+  protected togglePenalty(solve: Solve, penalty: Exclude<Penalty, 'none'>): void {
+    void this.solves.setPenalty(solve.id, solve.penalty === penalty ? 'none' : penalty);
+  }
+
+  protected removeSolve(solve: Solve): void {
+    void this.solves.remove(solve.id);
+  }
+
+  protected solveLabel(solve: Solve): string {
+    const result = resultOf(solve.timeMs, solve.penalty);
+
+    if (result === 'DNF') {
+      return `DNF (${formatCentiseconds(Math.floor(solve.timeMs / 10))})`;
+    }
+
+    return formatCentiseconds(result) + (solve.penalty === '+2' ? '+' : '');
+  }
+
+  // No new solve without a scramble to record with it.
+  private press(at: number): void {
+    if (this.scramble() === null && this.phase() !== 'running') {
+      return;
+    }
+
+    this.dispatch({ type: 'press', at });
+  }
+
+  private dispatch(event: TimerEvent): void {
+    const { state, finished } = transition(this.state(), event, this.inspection.enabled());
+    this.state.set(state);
+    this.now.set(performance.now());
+
+    if (finished !== null) {
+      // Read before nextScramble clears it: a press is only accepted with a scramble shown.
+      const scramble = this.scramble() as string;
+      void this.nextScramble();
+      void this.solves.add({ scramble, ...finished, source: 'manual' });
+    }
+
+    this.tick();
+  }
+
+  private async nextScramble(): Promise<void> {
+    this.scramble.set(null);
+    this.scrambleFailed.set(false);
+
+    try {
+      this.scramble.set(await this.scrambles.next());
+    } catch {
+      this.scrambleFailed.set(true);
+    }
+  }
+
+  // Redraws on each frame only while the display moves.
+  private tick(): void {
+    if (this.frame !== null || !['inspecting', 'holding', 'running'].includes(this.phase())) {
+      return;
+    }
+
+    this.frame = requestAnimationFrame(() => {
+      this.frame = null;
+      this.now.set(performance.now());
+      this.tick();
+    });
+  }
+
+  private displayOf(state: TimerState, now: number): string {
+    switch (state.phase) {
+      case 'idle':
+      case 'holding':
+        return formatCentiseconds(0);
+      case 'inspecting': {
+        const elapsed = now - state.inspectionStart;
+        if (elapsed >= INSPECTION_LIMIT_MS) {
+          return 'DNF';
+        }
+
+        return elapsed >= INSPECTION_MS
+          ? '+2'
+          : String(Math.ceil((INSPECTION_MS - elapsed) / 1000));
+      }
+      case 'running':
+        return formatCentiseconds(Math.floor(Math.max(0, now - state.startedAt) / 10));
+      case 'stopped':
+        return (
+          formatResult(resultOf(state.timeMs, state.penalty)) + (state.penalty === '+2' ? '+' : '')
+        );
+    }
+  }
+}

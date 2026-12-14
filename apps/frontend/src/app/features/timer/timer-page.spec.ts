@@ -1,0 +1,178 @@
+import 'fake-indexeddb/auto';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { openSolveStore } from '../solves/solve-store';
+import { SOLVE_STORE, SolvesService } from '../solves/solves.service';
+import { SCRAMBLE_GENERATOR } from './scramble.service';
+import { TimerPage } from './timer-page';
+
+function key(type: 'keydown' | 'keyup', timeStamp: number, code = 'Space'): KeyboardEvent {
+  const event = new KeyboardEvent(type, {
+    code,
+    key: code === 'Space' ? ' ' : code,
+    cancelable: true,
+  });
+  Object.defineProperty(event, 'timeStamp', { value: timeStamp });
+  document.dispatchEvent(event);
+
+  return event;
+}
+
+function generatorReturning(scramble: Promise<string>) {
+  return async () => scramble;
+}
+
+describe('TimerPage', () => {
+  // IndexedDB answers outside Angular's view: poll until the page shows the expected text.
+  async function expectText(selector: string, text: string): Promise<void> {
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(element.querySelector(selector)?.textContent).toBe(text);
+    });
+  }
+
+  let fixture: ComponentFixture<TimerPage>;
+  let element: HTMLElement;
+
+  async function createPage(
+    generator: () => Promise<string> = async () => "R U R' U'",
+  ): Promise<void> {
+    TestBed.configureTestingModule({
+      imports: [TimerPage],
+      providers: [
+        {
+          provide: SOLVE_STORE,
+          useValue: openSolveStore(`timer-${crypto.getRandomValues(new Uint32Array(1))[0]}`),
+        },
+        { provide: SCRAMBLE_GENERATOR, useValue: generator },
+      ],
+    });
+    fixture = TestBed.createComponent(TimerPage);
+    element = fixture.nativeElement as HTMLElement;
+    await fixture.whenStable();
+  }
+
+  beforeEach(() => localStorage.clear());
+
+  describe('with a scramble', () => {
+    beforeEach(() => createPage());
+
+    it('shows the scramble', () => {
+      expect(element.querySelector('.timer-page__scramble')?.textContent).toContain("R U R' U'");
+    });
+
+    it('times a solve with the space bar and lists it', async () => {
+      key('keydown', 1_000);
+      key('keyup', 1_500);
+      key('keydown', 13_840, 'KeyA');
+      key('keyup', 13_900);
+
+      await expectText('.timer-page__solve-time', '12.34');
+      expect(element.querySelector('.timer-page__time')?.textContent).toBe('12.34');
+    });
+
+    it('prevents the page from scrolling on the space bar', () => {
+      expect(key('keydown', 1_000).defaultPrevented).toBe(true);
+    });
+
+    it('marks a solve +2 from the history', async () => {
+      key('keydown', 1_000);
+      key('keyup', 1_500);
+      key('keydown', 11_500);
+      key('keyup', 11_600);
+      await expectText('.timer-page__solve-time', '10.00');
+
+      (element.querySelector('.timer-page__action') as HTMLButtonElement).click();
+
+      await expectText('.timer-page__solve-time', '12.00+');
+      expect(element.querySelector('.timer-page__stat dd')?.textContent).toBe('12.00');
+    });
+    it('does not arm a hold cut by the window losing focus', async () => {
+      key('keydown', 1_000);
+      window.dispatchEvent(new Event('blur'));
+      key('keyup', 1_500);
+      key('keydown', 5_000, 'KeyA');
+      fixture.detectChanges();
+
+      expect(element.querySelector('.timer-page__time')?.textContent).toBe('0.00');
+      expect(element.querySelector('.timer-page__solve-time')).toBeNull();
+    });
+
+    it('does not arm a hold cut by a pointer cancel', () => {
+      const pad = element.querySelector('.timer-page__pad') as HTMLElement;
+      key('keydown', 1_000);
+      pad.dispatchEvent(new Event('pointercancel'));
+      key('keyup', 1_500);
+      fixture.detectChanges();
+
+      expect(element.querySelector('.timer-page__pad--armed')).toBeNull();
+      expect(element.querySelector('.timer-page__time')?.textContent).toBe('0.00');
+    });
+  });
+
+  it('records each solve with the scramble shown when it started', async () => {
+    let count = 0;
+    await createPage(async () => `scramble ${++count}`);
+
+    key('keydown', 1_000);
+    key('keyup', 1_500);
+    key('keydown', 3_000, 'KeyA');
+    key('keyup', 3_100);
+    await expectText('.timer-page__scramble', ' scramble 2 ');
+
+    key('keydown', 4_000);
+    key('keyup', 4_500);
+    key('keydown', 6_000, 'KeyA');
+    key('keyup', 6_100);
+
+    const solves = TestBed.inject(SolvesService);
+    await vi.waitFor(() =>
+      expect(solves.solves().map((solve) => solve.scramble)).toEqual(['scramble 2', 'scramble 1']),
+    );
+  });
+
+  it('starts a new hold after a stop with another key', async () => {
+    await createPage();
+
+    key('keydown', 1_000);
+    key('keyup', 1_500);
+    key('keydown', 3_000, 'KeyA');
+    key('keyup', 3_100, 'KeyA');
+    await expectText('.timer-page__solve-time', '1.50');
+
+    key('keydown', 4_000);
+    fixture.detectChanges();
+
+    expect(element.querySelector('.timer-page__pad--holding, .timer-page__pad--armed')).not.toBeNull();
+  });
+
+  it('ignores a hold while the scramble is not ready', async () => {
+    await createPage(generatorReturning(new Promise(() => undefined)));
+
+    key('keydown', 1_000);
+    key('keyup', 1_500);
+    key('keydown', 5_000, 'KeyA');
+    fixture.detectChanges();
+
+    expect(element.querySelector('.timer-page__time')?.textContent).toBe('0.00');
+  });
+
+  it('offers a retry when no scramble can be generated', async () => {
+    let calls = 0;
+    await createPage(async () => {
+      calls++;
+      if (calls <= 3) {
+        throw new Error('worker failed');
+      }
+
+      return 'F R U';
+    });
+
+    await expectText('.timer-page__scramble button', 'Retry');
+    (element.querySelector('.timer-page__scramble button') as HTMLButtonElement).click();
+
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(element.querySelector('.timer-page__scramble')?.textContent).toContain('F R U');
+    });
+  });
+});

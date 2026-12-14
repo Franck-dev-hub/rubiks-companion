@@ -1,0 +1,87 @@
+<main class="timer-page" [class.timer-page--focused]="focused()">
+  <header class="timer-page__header">
+    <h1 class="timer-page__title">Rubik's Companion</h1>
+    <label class="timer-page__setting">
+      <input type="checkbox" [checked]="inspection.enabled()" (change)="toggleInspection()" />
+      Inspection
+    </label>
+  </header>
+
+  <p class="timer-page__scramble" aria-live="polite">
+    @if (scrambleFailed()) {
+      No scramble could be generated.
+      <button type="button" class="timer-page__action" (click)="retryScramble()">Retry</button>
+    } @else {
+      {{ scramble() ?? 'Generating a scramble…' }}
+    }
+  </p>
+
+  <div
+    class="timer-page__pad"
+    [class.timer-page__pad--holding]="phase() === 'holding' && !armed()"
+    [class.timer-page__pad--armed]="armed()"
+    [class.timer-page__pad--inspecting]="phase() === 'inspecting'"
+    (pointerdown)="onPointerDown($event)"
+    (pointerup)="onPointerUp($event)"
+    (pointercancel)="cancel()"
+    (contextmenu)="$event.preventDefault()"
+  >
+    <span class="timer-page__time" role="timer">{{ display() }}</span>
+    <span class="timer-page__hint">Hold space or the screen, release to start</span>
+  </div>
+
+  <dl class="timer-page__stats">
+    <div class="timer-page__stat">
+      <dt>Best</dt>
+      <dd>{{ formatResult(solves.best()) }}</dd>
+    </div>
+    <div class="timer-page__stat">
+      <dt>ao5</dt>
+      <dd>{{ formatResult(solves.averageOf5()) }}</dd>
+    </div>
+    <div class="timer-page__stat">
+      <dt>ao12</dt>
+      <dd>{{ formatResult(solves.averageOf12()) }}</dd>
+    </div>
+    <div class="timer-page__stat">
+      <dt>Solves</dt>
+      <dd>{{ solves.solves().length }}</dd>
+    </div>
+  </dl>
+
+  <ol class="timer-page__history">
+    @for (solve of solves.solves(); track solve.id) {
+      <li class="timer-page__solve">
+        <span class="timer-page__solve-time">{{ solveLabel(solve) }}</span>
+        <button
+          type="button"
+          class="timer-page__action"
+          [class.timer-page__action--active]="solve.penalty === '+2'"
+          [attr.aria-pressed]="solve.penalty === '+2'"
+          (click)="togglePenalty(solve, '+2')"
+        >
+          +2
+        </button>
+        <button
+          type="button"
+          class="timer-page__action"
+          [class.timer-page__action--active]="solve.penalty === 'DNF'"
+          [attr.aria-pressed]="solve.penalty === 'DNF'"
+          (click)="togglePenalty(solve, 'DNF')"
+        >
+          DNF
+        </button>
+        <button
+          type="button"
+          class="timer-page__action"
+          (click)="removeSolve(solve)"
+          aria-label="Delete"
+        >
+          ✕
+        </button>
+      </li>
+    } @empty {
+      <li class="timer-page__empty">No solves yet.</li>
+    }
+  </ol>
+</main>
