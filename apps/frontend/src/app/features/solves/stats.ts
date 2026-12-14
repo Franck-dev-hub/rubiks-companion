@@ -30,3 +30,18 @@ export function averageOf(count: number, newestFirst: readonly Solve[]): Result 
   // WCA Regulation 9f1: an average is rounded to the nearest hundredth.
   return Math.round(kept.reduce((sum, time) => sum + time, 0) / kept.length);
 }
+
+// The last 3 solves, newest first, no trimming. WCA Regulation 9f11: one DNF makes it a DNF.
+export function meanOf3(newestFirst: readonly Solve[]): Result | null {
+  if (newestFirst.length < 3) {
+    return null;
+  }
+
+  const results = newestFirst.slice(0, 3).map((solve) => resultOf(solve.timeMs, solve.penalty));
+  if (results.includes('DNF')) {
+    return 'DNF';
+  }
+
+  // WCA Regulation 9f1: a mean is rounded to the nearest hundredth.
+  return Math.round((results as number[]).reduce((sum, time) => sum + time, 0) / 3);
+}

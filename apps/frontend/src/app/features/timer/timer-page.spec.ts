@@ -1,7 +1,7 @@
 import 'fake-indexeddb/auto';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { openSolveStore } from '../solves/solve-store';
-import { SOLVE_STORE, SolvesService } from '../solves/solves.service';
+import { LOCAL_STORE, openLocalStore } from '../../core/local-store';
+import { SolvesService } from '../solves/solves.service';
 import { SCRAMBLE_GENERATOR } from './scramble.service';
 import { TimerPage } from './timer-page';
 import {
@@ -40,14 +40,15 @@ describe('TimerPage', () => {
 
   async function createPage(
     generator: () => Promise<string> = async () => "R U R' U'",
+    waitForScramble = true,
   ): Promise<void> {
     TestBed.configureTestingModule({
       imports: [TimerPage, ...translocoTesting()],
       providers: [
         ...translocoTestingProviders,
         {
-          provide: SOLVE_STORE,
-          useValue: openSolveStore(`timer-${crypto.getRandomValues(new Uint32Array(1))[0]}`),
+          provide: LOCAL_STORE,
+          useValue: openLocalStore(`timer-${crypto.getRandomValues(new Uint32Array(1))[0]}`),
         },
         { provide: SCRAMBLE_GENERATOR, useValue: generator },
       ],
@@ -55,6 +56,16 @@ describe('TimerPage', () => {
     fixture = TestBed.createComponent(TimerPage);
     element = fixture.nativeElement as HTMLElement;
     await fixture.whenStable();
+    // The scramble comes once the session is read from IndexedDB, or fails.
+    await vi.waitFor(() => {
+      if (!waitForScramble) {
+        return;
+      }
+      fixture.detectChanges();
+      expect(element.querySelector('.timer-page__scramble')?.textContent).not.toContain(
+        'Generating',
+      );
+    });
   }
 
   beforeAll(stubDialog);
@@ -153,7 +164,10 @@ describe('TimerPage', () => {
 
     const solves = TestBed.inject(SolvesService);
     await vi.waitFor(() =>
-      expect(solves.solves().map((solve) => solve.scramble)).toEqual(['scramble 2', 'scramble 1']),
+      expect(solves.solves().map((solve) => solve.scramble?.moves)).toEqual([
+        'scramble 2',
+        'scramble 1',
+      ]),
     );
   });
 
@@ -175,7 +189,7 @@ describe('TimerPage', () => {
   });
 
   it('ignores a hold while the scramble is not ready', async () => {
-    await createPage(generatorReturning(new Promise(() => undefined)));
+    await createPage(generatorReturning(new Promise(() => undefined)), false);
 
     key('keydown', 1_000);
     key('keyup', 1_500);

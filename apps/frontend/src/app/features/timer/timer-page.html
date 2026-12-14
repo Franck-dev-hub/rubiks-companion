@@ -78,8 +78,8 @@
   <section class="timer-page__panel">
     <dl class="timer-page__stats">
       <div class="timer-page__stat">
-        <dt>ao5</dt>
-        <dd>{{ formatResult(solves.averageOf5()) }}</dd>
+        <dt>{{ solves.rankingAverage().kind }}</dt>
+        <dd>{{ formatResult(solves.rankingAverage().value) }}</dd>
       </div>
       <div class="timer-page__stat">
         <dt>ao12</dt>

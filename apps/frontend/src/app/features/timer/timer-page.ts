@@ -1,8 +1,18 @@
-import { Component, OnDestroy, computed, inject, signal, viewChild } from '@angular/core';
+import {
+  Component,
+  OnDestroy,
+  computed,
+  effect,
+  inject,
+  signal,
+  untracked,
+  viewChild,
+} from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { SettingsSheet } from '../settings/settings-sheet';
 import { Penalty, Solve } from '../solves/solve';
 import { formatCentiseconds, formatResult, resultOf } from '../solves/solve-time';
+import { CubesService } from '../cubes/cubes.service';
 import { SolvesService } from '../solves/solves.service';
 import { InspectionSettingService } from './inspection-setting.service';
 import { ScrambleService } from './scramble.service';
@@ -30,6 +40,7 @@ import {
 })
 export class TimerPage implements OnDestroy {
   protected readonly solves = inject(SolvesService);
+  private readonly cubes = inject(CubesService);
   private readonly inspection = inject(InspectionSettingService);
   private readonly scrambles = inject(ScrambleService);
 
@@ -55,7 +66,13 @@ export class TimerPage implements OnDestroy {
 
   constructor() {
     void this.solves.load();
-    void this.nextScramble();
+
+    // A first scramble once the session is known, a new one each time its event changes.
+    effect(() => {
+      if (this.cubes.event() !== null) {
+        untracked(() => void this.nextScramble());
+      }
+    });
   }
 
   ngOnDestroy(): void {
@@ -164,7 +181,11 @@ export class TimerPage implements OnDestroy {
       // Read before nextScramble clears it: a press is only accepted with a scramble shown.
       const scramble = this.scramble() as string;
       void this.nextScramble();
-      void this.solves.add({ scramble, ...finished, source: 'manual' });
+      void this.solves.add({
+        scramble: { moves: scramble, source: 'generated' },
+        ...finished,
+        source: 'manual',
+      });
     }
 
     this.tick();
@@ -175,7 +196,10 @@ export class TimerPage implements OnDestroy {
     this.scrambleFailed.set(false);
 
     try {
-      this.scramble.set(await this.scrambles.next());
+      const event = this.cubes.event();
+      if (event !== null) {
+        this.scramble.set(await this.scrambles.next(event.id));
+      }
     } catch {
       this.scrambleFailed.set(true);
     }

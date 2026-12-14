@@ -1,11 +1,13 @@
 import { Penalty, Solve } from './solve';
-import { averageOf, bestSingle } from './stats';
+import { averageOf, bestSingle, meanOf3 } from './stats';
 
 function solve(timeMs: number, penalty: Penalty = 'none'): Solve {
   return {
     id: crypto.getRandomValues(new Uint32Array(1))[0].toString(),
-    sessionId: 'default',
-    scramble: "R U R' U'",
+    cubeId: 'cube',
+    event: '333',
+    sessionId: 'session',
+    scramble: { moves: "R U R' U'", source: 'generated' },
     timeMs,
     penalty,
     source: 'manual',
@@ -92,5 +94,19 @@ describe('averageOf', () => {
         times.map((time) => solve(time)),
       ),
     ).toBe(1000);
+  });
+});
+
+describe('meanOf3', () => {
+  it('needs three solves', () => {
+    expect(meanOf3([solve(1_000), solve(2_000)])).toBeNull();
+  });
+
+  it('averages the last three, without trimming, rounded to the hundredth', () => {
+    expect(meanOf3([solve(10_000), solve(10_010), solve(10_000), solve(99_000)])).toBe(1000);
+  });
+
+  it('is a DNF as soon as one solve is', () => {
+    expect(meanOf3([solve(10_000), solve(11_000, 'DNF'), solve(12_000)])).toBe('DNF');
   });
 });

@@ -1,52 +1,64 @@
-import { Injectable, InjectionToken, computed, inject, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { v7 as uuidv7 } from 'uuid';
-import { DEFAULT_SESSION_ID, Penalty, Solve, TimingSource } from './solve';
-import { SolveStore, openSolveStore } from './solve-store';
-import { averageOf, bestSingle } from './stats';
-
-export const SOLVE_STORE = new InjectionToken<Promise<SolveStore>>('SolveStore', {
-  providedIn: 'root',
-  factory: () => openSolveStore(),
-});
-
-// Wall clock for createdAt and updatedAt, injectable so tests control it.
-export const NOW = new InjectionToken<() => number>('Now', {
-  providedIn: 'root',
-  factory: () => () => Date.now(),
-});
+import { NOW } from '../../core/clock';
+import { LOCAL_STORE } from '../../core/local-store';
+import { CubesService } from '../cubes/cubes.service';
+import { Penalty, Solve, SolveScramble, TimingSource } from './solve';
+import { averageOf, bestSingle, meanOf3 } from './stats';
 
 export interface NewSolve {
-  scramble: string;
+  scramble: SolveScramble | null;
   timeMs: number;
   penalty: Penalty;
   source: TimingSource;
 }
 
+// The solves of the selected session, and their stats.
 @Injectable({ providedIn: 'root' })
 export class SolvesService {
-  private readonly store = inject(SOLVE_STORE);
+  private readonly store = inject(LOCAL_STORE);
   private readonly now = inject(NOW);
+  private readonly cubes = inject(CubesService);
   private readonly allSolves = signal<Solve[]>([]);
 
-  readonly solves = computed(() =>
-    this.allSolves()
-      .filter((solve) => solve.deletedAt === null)
-      .sort((a, b) => b.createdAt - a.createdAt),
-  );
+  readonly solves = computed(() => {
+    const sessionId = this.cubes.session()?.id;
+
+    return this.allSolves()
+      .filter((solve) => solve.deletedAt === null && solve.sessionId === sessionId)
+      .sort((a, b) => b.createdAt - a.createdAt);
+  });
   readonly best = computed(() => bestSingle(this.solves()));
-  readonly averageOf5 = computed(() => averageOf(5, this.solves()));
+  // The average the selected event is ranked on: ao5, or mo3 for the long events.
+  readonly rankingAverage = computed(() => {
+    const average = this.cubes.event()?.average ?? 'ao5';
+
+    return {
+      kind: average,
+      value: average === 'mo3' ? meanOf3(this.solves()) : averageOf(5, this.solves()),
+    };
+  });
   readonly averageOf12 = computed(() => averageOf(12, this.solves()));
 
   async load(): Promise<void> {
-    this.allSolves.set(await (await this.store).all());
+    await this.cubes.load();
+    this.allSolves.set(await (await this.store).all('solves'));
   }
 
-  async add(newSolve: NewSolve): Promise<Solve> {
+  // Recorded in the session selected when the solve ends.
+  async add(newSolve: NewSolve): Promise<Solve | null> {
+    const session = this.cubes.session();
+    if (session === null) {
+      return null;
+    }
+
     const now = this.now();
     // uuid's v7 uses crypto.getRandomValues: crypto.randomUUID is missing outside a secure context.
     const solve: Solve = {
       id: uuidv7(),
-      sessionId: DEFAULT_SESSION_ID,
+      cubeId: session.cubeId,
+      event: session.event,
+      sessionId: session.id,
       moves: null,
       ...newSolve,
       createdAt: now,
@@ -67,6 +79,19 @@ export class SolvesService {
     await this.update(id, { deletedAt: this.now() });
   }
 
+  // Only to a session of the same cube and event: those two never change on a solve.
+  async moveTo(id: string, sessionId: string): Promise<boolean> {
+    const solve = this.allSolves().find((candidate) => candidate.id === id);
+    const target = this.cubes.sessions().find((session) => session.id === sessionId);
+    if (solve === undefined || target?.cubeId !== solve.cubeId || target.event !== solve.event) {
+      return false;
+    }
+
+    await this.update(id, { sessionId });
+
+    return true;
+  }
+
   private async update(id: string, changes: Partial<Solve>): Promise<void> {
     const current = this.allSolves().find((solve) => solve.id === id);
     if (current === undefined) {
@@ -77,7 +102,7 @@ export class SolvesService {
   }
 
   private async save(solve: Solve): Promise<void> {
-    await (await this.store).put(solve);
+    await (await this.store).put('solves', solve);
     this.allSolves.update((solves) => [
       ...solves.filter((existing) => existing.id !== solve.id),
       solve,
