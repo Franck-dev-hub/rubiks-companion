@@ -1,0 +1,61 @@
+// Colour tokens: components use these, never a hex value.
+:root {
+  color-scheme: light;
+  --color-ground: #eef0f2;
+  --color-surface: #fff;
+  --color-surface-raised: #f6f7f8;
+  --color-ink: #1b2230;
+  --color-ink-soft: #3b4454;
+  --color-muted: #566070;
+  --color-line: #c9cfd6;
+  --color-line-soft: #e3e6ea;
+  --color-accent: #2361d1;
+  --color-primary: #1b2230;
+  --color-on-primary: #fff;
+  --color-cube-body: #1b2230;
+  --color-cube-ring: transparent;
+  --color-scrim: #8e96a1;
+  --color-plus-two: #a3480b;
+  --color-dnf: #b0262d;
+  --color-best: #0f7a43;
+  --color-holding: #b0262d;
+  --color-armed: #0f7a43;
+  --color-inspecting: #a3480b;
+  --sticker-white: #fff;
+  --sticker-yellow: #f2c230;
+  --sticker-red: #d0343b;
+  --sticker-orange: #f07a1a;
+  --sticker-blue: #2361d1;
+  --sticker-green: #16a05a;
+}
+
+// Designed, not inverted: other shades, checked for contrast on the dark surface.
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-ground: #151a22;
+  --color-surface: #1f2631;
+  --color-surface-raised: #262e3b;
+  --color-ink: #e9edf2;
+  --color-ink-soft: #c3cad4;
+  --color-muted: #a2acba;
+  --color-line: #3a4452;
+  --color-line-soft: #2c3542;
+  --color-accent: #7fa6f5;
+  --color-primary: #e9edf2;
+  --color-on-primary: #151a22;
+  --color-cube-body: #0d1117;
+  --color-cube-ring: #3a4452;
+  --color-scrim: #05070a;
+  --color-plus-two: #f5a35c;
+  --color-dnf: #ff7a7f;
+  --color-best: #4ade8a;
+  --color-holding: #ff7a7f;
+  --color-armed: #4ade8a;
+  --color-inspecting: #f5a35c;
+  --sticker-white: #f2f4f7;
+  --sticker-yellow: #ebc33f;
+  --sticker-red: #e0484e;
+  --sticker-orange: #e0802c;
+  --sticker-blue: #5b8def;
+  --sticker-green: #24a862;
+}

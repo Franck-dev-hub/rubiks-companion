@@ -33,6 +33,7 @@
               }
             ],
             "styles": [
+              "node_modules/@fontsource-variable/archivo/wdth.css",
               "src/styles.scss"
             ]
           },
