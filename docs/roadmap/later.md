@@ -15,3 +15,4 @@ Not planned in detail, in no fixed order.
 - More smart cube brands, through the cube driver.
 - Replay of a solve, move by move.
 - Learning paths for other methods than CFOP.
+- Demo data for four kinds of cuber (occasional, casual, regular, pro), loaded locally or through a demo account, to check each screen with a realistic history.

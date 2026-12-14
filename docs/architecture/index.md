@@ -7,6 +7,7 @@ How the system is built, and the choices behind it.
 - [local-first-sync](local-first-sync.md): Solves are written on the device first, then synced to the API. Open before touching storage or sync.
 - [timing-source](timing-source.md): The timer starts and stops on signals from a timing source, manual or smart cube. Open before touching the timer.
 - [scramble-generator](scramble-generator.md): Random-state scrambles from cubing.js, loaded on first use and run in a worker. Open before touching scrambles or the build.
+- [scramble-preview](scramble-preview.md): The scrambled puzzle drawn by the app from the cubing.js state, in the cube's own colours. Open before changing the preview or the cube colours.
 - [theme](theme.md): Light and dark themes from one set of colour tokens, following the system unless the user picks. Open before adding a colour.
 - [i18n](i18n.md): Four languages switched at runtime with Transloco, times always in the cubing format. Open before writing any text in the app.
 - [cube-driver](cube-driver.md): Each smart cube is a driver behind one interface, Bluetooth runs in the browser. Open before supporting a cube.
