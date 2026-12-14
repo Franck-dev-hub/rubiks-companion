@@ -52,7 +52,7 @@ The optional 15 seconds to look at the scrambled cube before a solve, with a `+2
 
 **Session**:\
 A group of solves of one cube and one event, named by the user after its goal: "Training", "CFOP", "Test".\
-The session is picked with the cube before solving, the averages are computed on it, and a solve can move to another session.\
+The session is picked with the cube before solving, the averages are computed on it, and a solve can move to another session of the same cube and event.\
 Until several sessions exist, every solve belongs to the default one.\
 _Avoid_: section, folder
 

@@ -6,6 +6,8 @@ related:
   - 5-sync.md
   - ../product/positioning.md
   - ../product/ux-principles.md
+  - ../architecture/theme.md
+  - ../architecture/i18n.md
 ---
 
 # Stage 3: events
@@ -15,7 +17,12 @@ It comes before sync, so the API stores the event and the cube from the start.
 
 ## Before this stage
 
-The design system and the mockups of the timer, the cube and session picker and the dashboard, approved before any new screen is coded: see the UX principles.
+The design system and the mockups of each new screen, in light and dark, approved before the screen is coded: see the UX principles.\
+Then, on the existing timer page:
+
+- The colour tokens, a light and a dark theme, and the Archivo font served by the app.
+- The four languages: British English, French, Spanish and Italian.
+- The timer page redone with the design system.
 
 ## Scope
 
