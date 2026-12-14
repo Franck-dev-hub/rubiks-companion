@@ -289,12 +289,32 @@ describe('TimerPage', () => {
       field.value = "  R U R' U'  ";
       field.dispatchEvent(new Event('input'));
       fixture.detectChanges();
+      await vi.waitFor(() => expect(fixture.componentInstance['typedState']()).toBe('valid'));
 
       const solves = await solve();
       fixture.detectChanges();
 
       expect(solves.solves()[0].scramble).toEqual({ moves: "R U R' U'", source: 'typed' });
       expect(field.value).toBe('');
+    });
+
+    it('refuses to start while the typed scramble is not valid notation', async () => {
+      localStorage.setItem('rubiks-companion.scrambles', 'typed');
+      await createPage(undefined, false);
+      fixture.detectChanges();
+      const field = element.querySelector('textarea') as HTMLTextAreaElement;
+      field.value = "R U'; DROP TABLE solves";
+      field.dispatchEvent(new Event('input'));
+
+      await expectText(
+        '.timer-page__typed-error',
+        'These moves do not fit this puzzle: fix them or clear the field to start.',
+      );
+      key('keydown', 1_000);
+      fixture.detectChanges();
+
+      expect(field.getAttribute('aria-invalid')).toBe('true');
+      expect(element.querySelector('.timer-page--focused')).toBeNull();
     });
 
     it('leaves the space bar to the field while a scramble is typed', async () => {

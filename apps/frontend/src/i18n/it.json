@@ -24,7 +24,8 @@
       "call": "{seconds} secondi"
     },
     "typedScramble": "La tua mescolata, salvata con il tempo",
-    "typedPlaceholder": "Scrivi o incolla una mescolata"
+    "typedPlaceholder": "Scrivi o incolla una mescolata",
+    "typedInvalid": "Queste mosse non corrispondono a questo puzzle: correggile o svuota il campo per iniziare."
   },
   "settings": {
     "title": "Impostazioni",

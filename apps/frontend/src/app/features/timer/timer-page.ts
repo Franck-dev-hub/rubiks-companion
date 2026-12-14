@@ -15,6 +15,7 @@ import { formatCentiseconds, formatResult, resultOf } from '../solves/solve-time
 import { CubesService } from '../cubes/cubes.service';
 import { SolvesService } from '../solves/solves.service';
 import { InspectionView, inspectionView } from './inspection-view';
+import { SCRAMBLE_CHECKER, ScrambleCheck } from './scramble-check';
 import { ScrambleService } from './scramble.service';
 import { TimerSettingsService } from './timer-settings.service';
 import { INITIAL_TIMER_STATE, TimerEvent, TimerState, isArmed, transition } from './timer-machine';
@@ -36,11 +37,25 @@ export class TimerPage implements OnDestroy {
   private readonly cubes = inject(CubesService);
   protected readonly settings = inject(TimerSettingsService);
   private readonly scrambles = inject(ScrambleService);
+  private readonly checkScramble = inject(SCRAMBLE_CHECKER);
 
   protected readonly state = signal<TimerState>(INITIAL_TIMER_STATE);
   protected readonly scramble = signal<string | null>(null);
   protected readonly scrambleFailed = signal(false);
   protected readonly typedScramble = signal('');
+  // The check of the text in the field, null while it runs.
+  private readonly typedCheck = signal<{ text: string; result: ScrambleCheck | null } | null>(null);
+  protected readonly typedState = computed<'empty' | 'checking' | 'valid' | 'invalid'>(() => {
+    const check = this.typedCheck();
+    if (this.typedScramble().trim() === '' || check === null) {
+      return 'empty';
+    }
+    if (check.result === null) {
+      return 'checking';
+    }
+
+    return check.result.valid ? 'valid' : 'invalid';
+  });
   private readonly now = signal(0);
   private frame: number | null = null;
   private readonly settingsSheet = viewChild.required(SettingsSheet);
@@ -72,6 +87,13 @@ export class TimerPage implements OnDestroy {
     effect(() => {
       if (this.cubes.event() !== null && this.settings.scrambles() === 'generated') {
         untracked(() => void this.nextScramble());
+      }
+    });
+
+    // A typed scramble is checked again against the puzzle of a newly picked session.
+    effect(() => {
+      if (this.cubes.event() !== null) {
+        untracked(() => void this.checkTyped());
       }
     });
   }
@@ -148,6 +170,7 @@ export class TimerPage implements OnDestroy {
 
   protected onTypedScramble(event: Event): void {
     this.typedScramble.set((event.target as HTMLTextAreaElement).value);
+    void this.checkTyped();
   }
 
   protected togglePenalty(solve: Solve, penalty: Exclude<Penalty, 'none'>): void {
@@ -168,11 +191,13 @@ export class TimerPage implements OnDestroy {
     return formatCentiseconds(result) + (solve.penalty === '+2' ? '+' : '');
   }
 
-  // A solve needs its session to be recorded in, and a generated scramble shown to be recorded with.
+  // A solve needs its session, and a scramble that can be recorded: generated, or typed and valid.
   private press(at: number): void {
+    const mode = this.settings.scrambles();
     const waiting =
       this.cubes.session() === null ||
-      (this.settings.scrambles() === 'generated' && this.scramble() === null);
+      (mode === 'generated' && this.scramble() === null) ||
+      (mode === 'typed' && ['checking', 'invalid'].includes(this.typedState()));
     if (waiting && this.phase() !== 'running') {
       return;
     }
@@ -190,6 +215,7 @@ export class TimerPage implements OnDestroy {
       const scramble = this.scrambleOfSolve();
       void this.nextScramble();
       this.typedScramble.set('');
+      this.typedCheck.set(null);
       void this.solves.add({ scramble, ...finished, source: 'manual' });
     }
 
@@ -204,12 +230,29 @@ export class TimerPage implements OnDestroy {
         return moves === null ? null : { moves, source: 'generated' };
       }
       case 'typed': {
-        const moves = this.typedScramble().trim();
+        const result = this.typedCheck()?.result;
 
-        return moves === '' ? null : { moves, source: 'typed' };
+        return result?.valid === true ? { moves: result.moves, source: 'typed' } : null;
       }
       case 'none':
         return null;
+    }
+  }
+
+  // Only the latest text counts: a slower check of an older text is dropped.
+  private async checkTyped(): Promise<void> {
+    const text = this.typedScramble().trim();
+    const puzzle = this.cubes.event()?.puzzle;
+    if (text === '' || puzzle === undefined) {
+      this.typedCheck.set(null);
+
+      return;
+    }
+
+    this.typedCheck.set({ text, result: null });
+    const result = await this.checkScramble(puzzle, text);
+    if (this.typedCheck()?.text === text) {
+      this.typedCheck.set({ text, result });
     }
   }
 

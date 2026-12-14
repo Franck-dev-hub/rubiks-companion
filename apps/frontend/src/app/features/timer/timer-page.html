@@ -42,6 +42,9 @@
         <span class="timer-page__typed-label">{{ 'timer.typedScramble' | transloco }}</span>
         <textarea
           class="timer-page__typed-field"
+          [class.timer-page__typed-field--invalid]="typedState() === 'invalid'"
+          [attr.aria-invalid]="typedState() === 'invalid'"
+          aria-describedby="typed-error"
           rows="2"
           autocapitalize="characters"
           spellcheck="false"
@@ -49,6 +52,11 @@
           [value]="typedScramble()"
           (input)="onTypedScramble($event)"
         ></textarea>
+        <span id="typed-error" class="timer-page__typed-error" aria-live="polite">
+          @if (typedState() === 'invalid') {
+            {{ 'timer.typedInvalid' | transloco }}
+          }
+        </span>
       </label>
     }
   }

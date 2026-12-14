@@ -127,6 +127,17 @@
       border-color: var(--color-ink);
       outline: none;
     }
+
+    &--invalid,
+    &--invalid:focus {
+      border-color: var(--color-dnf);
+    }
+  }
+
+  &__typed-error {
+    min-height: 18px;
+    color: var(--color-dnf);
+    font-size: 13px;
   }
 
   &__stage {

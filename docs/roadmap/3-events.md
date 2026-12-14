@@ -9,6 +9,7 @@ related:
   - ../architecture/theme.md
   - ../architecture/i18n.md
   - ../architecture/scramble-preview.md
+  - ../architecture/cstimer-format.md
 ---
 
 # Stage 3: events
@@ -50,5 +51,4 @@ Two 3x3x3 cubes and a pyraminx each hold their own solves and stats, and a csTim
 
 ## To check first
 
-- The csTimer export format, and how its sessions map to events.
 - Drawing the scramble preview from the cubing.js puzzle state, for the puzzles other than the NxN cubes.

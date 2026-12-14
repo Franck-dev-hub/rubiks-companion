@@ -24,7 +24,8 @@
       "call": "{seconds} secondes"
     },
     "typedScramble": "Votre mélange, enregistré avec le temps",
-    "typedPlaceholder": "Tapez ou collez un mélange"
+    "typedPlaceholder": "Tapez ou collez un mélange",
+    "typedInvalid": "Ces mouvements ne correspondent pas à ce puzzle : corrigez-les ou videz le champ pour lancer."
   },
   "settings": {
     "title": "Réglages",

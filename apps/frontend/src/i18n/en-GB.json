@@ -24,7 +24,8 @@
       "call": "{seconds} seconds"
     },
     "typedScramble": "Your scramble, saved with the time",
-    "typedPlaceholder": "Type or paste a scramble"
+    "typedPlaceholder": "Type or paste a scramble",
+    "typedInvalid": "These moves do not fit this puzzle: fix them or clear the field to start."
   },
   "settings": {
     "title": "Settings",

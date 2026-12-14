@@ -11,3 +11,4 @@ How the system is built, and the choices behind it.
 - [theme](theme.md): Light and dark themes from one set of colour tokens, following the system unless the user picks. Open before adding a colour.
 - [i18n](i18n.md): Four languages switched at runtime with Transloco, times always in the cubing format. Open before writing any text in the app.
 - [cube-driver](cube-driver.md): Each smart cube is a driver behind one interface, Bluetooth runs in the browser. Open before supporting a cube.
+- [cstimer-format](cstimer-format.md): What a csTimer export holds, and how its sessions and solves map to this app's. Open before the csTimer import.
