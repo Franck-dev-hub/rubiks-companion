@@ -20,7 +20,7 @@ import {
   isCubeShaped,
   parseColour,
   standardColours,
-  standardTone,
+  faceFill,
 } from './colour';
 import { fitsShape, regionsOf } from './puzzle-shape';
 import { digitIndex, faceForKey, gridMove, iconColumns } from './keyboard';
@@ -87,11 +87,8 @@ export class PickerSheet {
   };
   protected readonly faceName = computed(() => faceLabel(this.editedPuzzle(), this.face()));
 
-  // A face shows its own colour, else the theme's sticker, so a default cube follows light and dark.
   protected faceColour(face: Face): string {
-    return (
-      this.faceColours()?.[face] ?? `var(--sticker-${standardTone(this.editedPuzzle(), face)})`
-    );
+    return faceFill(this.editedPuzzle(), this.faceColours(), face);
   }
 
   protected readonly faceHex = computed(

@@ -8,7 +8,6 @@
     "hint": "Maintenez l'écran ou la barre d'espace, relâchez pour lancer",
     "stopHint": "Touchez l'écran ou une touche pour arrêter",
     "best": "Meilleur",
-    "statNeeds": "{count, plural, one {Après # résolution} other {Après # résolutions}}",
     "noSolves": "Aucune résolution",
     "plusTwo": "+2",
     "dnf": "DNF",
@@ -34,7 +33,9 @@
     "latestSolves": "Les 3 dernières résolutions, la plus récente d'abord",
     "plusTwoFor": "+2 sur la résolution {number}",
     "dnfFor": "DNF sur la résolution {number}",
-    "solveOptions": "Options de la résolution {number}"
+    "solveOptions": "Options de la résolution {number}",
+    "previewOpen": "Voir le mélange en grand",
+    "preview": "Puzzle mélangé"
   },
   "settings": {
     "title": "Réglages",

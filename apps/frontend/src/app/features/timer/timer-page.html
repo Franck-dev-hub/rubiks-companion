@@ -82,16 +82,34 @@
 
   @switch (settings.scrambles()) {
     @case ('generated') {
-      <p class="timer-page__scramble" aria-live="polite">
-        @if (scrambleFailed()) {
-          {{ 'timer.scrambleFailed' | transloco }}
-          <button type="button" class="timer-page__link" (click)="newScramble()">
-            {{ 'timer.retry' | transloco }}
+      <div class="timer-page__scramble-row">
+        <p class="timer-page__scramble" aria-live="polite">
+          @if (scrambleFailed()) {
+            {{ 'timer.scrambleFailed' | transloco }}
+            <button type="button" class="timer-page__link" (click)="newScramble()">
+              {{ 'timer.retry' | transloco }}
+            </button>
+          } @else {
+            {{ scramble() ?? ('timer.scrambleLoading' | transloco) }}
+          }
+        </p>
+        @if (previewed(); as shown) {
+          <button
+            type="button"
+            class="timer-page__preview"
+            aria-haspopup="dialog"
+            [attr.aria-label]="'timer.previewOpen' | transloco"
+            (click)="openPreview()"
+          >
+            <app-scramble-preview
+              class="timer-page__preview-image"
+              [puzzle]="shown.puzzle"
+              [scramble]="shown.scramble"
+              [colours]="cubes.cube()?.colours ?? null"
+            />
           </button>
-        } @else {
-          {{ scramble() ?? ('timer.scrambleLoading' | transloco) }}
         }
-      </p>
+      </div>
     }
     @case ('typed') {
       <div class="timer-page__typed">
@@ -245,11 +263,6 @@
         >
           {{ formatResult(solves.rankingAverage().value) }}
         </dd>
-        @if (solves.solves().length < rankingNeeds()) {
-          <dd class="timer-page__stat-need">
-            {{ 'timer.statNeeds' | transloco: { count: rankingNeeds() } }}
-          </dd>
-        }
       </div>
       <div class="timer-page__stat">
         <dt class="timer-page__stat-label">ao12</dt>
@@ -259,11 +272,6 @@
         >
           {{ formatResult(solves.averageOf12()) }}
         </dd>
-        @if (solves.solves().length < 12) {
-          <dd class="timer-page__stat-need">
-            {{ 'timer.statNeeds' | transloco: { count: 12 } }}
-          </dd>
-        }
       </div>
       <div class="timer-page__stat timer-page__stat--best">
         <dt class="timer-page__stat-label">{{ 'timer.best' | transloco }}</dt>
@@ -273,11 +281,6 @@
         >
           {{ formatResult(solves.best()) }}
         </dd>
-        @if (solves.solves().length < 1) {
-          <dd class="timer-page__stat-need">
-            {{ 'timer.statNeeds' | transloco: { count: 1 } }}
-          </dd>
-        }
       </div>
     </dl>
 
@@ -342,6 +345,25 @@
     }
   </section>
 </main>
+
+<!-- Escape closes it natively: a tap anywhere is the pointer's way out. -->
+<!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+<dialog
+  #previewDialog
+  class="timer-page__preview-dialog"
+  [attr.aria-label]="'timer.preview' | transloco"
+  (click)="previewDialog.close()"
+  (close)="previewOpen.set(false)"
+>
+  @if (previewOpen() && previewed(); as shown) {
+    <app-scramble-preview
+      class="timer-page__preview-large"
+      [puzzle]="shown.puzzle"
+      [scramble]="shown.scramble"
+      [colours]="cubes.cube()?.colours ?? null"
+    />
+  }
+</dialog>
 
 <app-settings-sheet />
 <app-picker-sheet />

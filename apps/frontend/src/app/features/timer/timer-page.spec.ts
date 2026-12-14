@@ -40,7 +40,7 @@ describe('TimerPage', () => {
   let element: HTMLElement;
 
   async function createPage(
-    generator: () => Promise<string> = async () => "R U R' U'",
+    generator: (event: string) => Promise<string> = async () => "R U R' U'",
     waitForScramble = true,
   ): Promise<void> {
     TestBed.configureTestingModule({
@@ -92,22 +92,24 @@ describe('TimerPage', () => {
       expect(element.querySelector('.timer-page__number')?.textContent).toBe('1');
     });
 
-    it('says when each stat shows, until it has enough solves', async () => {
-      const needs = () =>
-        [...element.querySelectorAll('.timer-page__stat-need')].map((need) =>
-          need.textContent?.trim(),
-        );
-      await fixture.whenStable();
-      fixture.detectChanges();
-      expect(needs()).toEqual(['After 5 solves', 'After 12 solves', 'After 1 solve']);
+    it('draws the scramble, large on a tap, and leaves the keys alone meanwhile', async () => {
+      await vi.waitFor(() => {
+        fixture.detectChanges();
+        expect(element.querySelector('.timer-page__preview svg')).not.toBeNull();
+      }, 10_000);
+      expect(element.querySelector('.timer-page__preview [data-copy-id]')).toBeNull();
 
+      (element.querySelector('.timer-page__preview') as HTMLButtonElement).click();
+      fixture.detectChanges();
+      await vi.waitFor(
+        () => expect(element.querySelector('.timer-page__preview-dialog svg')).not.toBeNull(),
+        10_000,
+      );
       key('keydown', 1_000);
       key('keyup', 1_500);
-      key('keydown', 13_840, 'KeyA');
-      key('keyup', 13_900);
+      fixture.detectChanges();
 
-      await expectText('.timer-page__solve-time', '12.34');
-      expect(needs()).toEqual(['After 5 solves', 'After 12 solves']);
+      expect(element.querySelector('.timer-page__time')?.textContent).toBe('0.00');
     });
 
     it('colours the time while the space bar is held', () => {
@@ -241,6 +243,21 @@ describe('TimerPage', () => {
       fixture.detectChanges();
       expect(element.querySelector('.timer-page__scramble')?.textContent).toContain('B L D');
     });
+  });
+
+  it('keeps the scramble of the event picked last, whichever comes first', async () => {
+    let releaseFirst: (scramble: string) => void = () => undefined;
+    const first = new Promise<string>((resolve) => (releaseFirst = resolve));
+    await createPage((event) => (event === '333oh' ? Promise.resolve('R U') : first), false);
+    const cubes = TestBed.inject(CubesService);
+    const session = await cubes.addSession(cubes.cube()?.id as string, '333oh', null, 'green');
+
+    cubes.select(session.id);
+    await expectText('.timer-page__scramble', 'R U');
+    releaseFirst("F' B'");
+    await new Promise((resolve) => setTimeout(resolve));
+
+    await expectText('.timer-page__scramble', 'R U');
   });
 
   it('offers a retry when no scramble can be generated', async () => {

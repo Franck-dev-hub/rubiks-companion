@@ -51,7 +51,3 @@ Then, on the existing timer page:
 ## Done when
 
 Two 3x3x3 cubes and a pyraminx each hold their own solves and stats, and a csTimer export shows up in them.
-
-## To check first
-
-- Drawing the scramble preview from the cubing.js puzzle state, for the puzzles other than the NxN cubes.

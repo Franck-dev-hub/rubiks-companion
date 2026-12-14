@@ -8,7 +8,6 @@
     "hint": "Hold anywhere or the space bar, release to start",
     "stopHint": "Tap anywhere or press a key to stop",
     "best": "Best",
-    "statNeeds": "{count, plural, one {After # solve} other {After # solves}}",
     "noSolves": "No solves yet",
     "plusTwo": "+2",
     "dnf": "DNF",
@@ -34,7 +33,9 @@
     "latestSolves": "Last 3 solves, newest first",
     "plusTwoFor": "+2 on solve {number}",
     "dnfFor": "DNF on solve {number}",
-    "solveOptions": "Options for solve {number}"
+    "solveOptions": "Options for solve {number}",
+    "previewOpen": "Show the scramble large",
+    "preview": "Scrambled puzzle"
   },
   "settings": {
     "title": "Settings",

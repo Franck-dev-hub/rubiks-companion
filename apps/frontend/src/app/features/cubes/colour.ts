@@ -76,6 +76,11 @@ export function standardTone(puzzle: Puzzle, face: Face): StickerTone {
   return schemeOf(puzzle)[face];
 }
 
+// A face's own colour, else the theme's sticker, so a default cube follows light and dark.
+export function faceFill(puzzle: Puzzle, colours: FaceColours | null, face: Face): string {
+  return colours?.[face] ?? `var(--sticker-${standardTone(puzzle, face)})`;
+}
+
 export function standardColours(puzzle: Puzzle): FaceColours {
   return Object.fromEntries(
     Object.entries(schemeOf(puzzle)).map(([face, tone]) => [face, STICKER_HEX[tone]]),

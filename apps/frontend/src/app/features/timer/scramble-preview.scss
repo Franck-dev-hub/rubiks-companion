@@ -1,0 +1,15 @@
+.scramble-preview {
+  display: block;
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  // Black, as cubing.js outlines the cube stickers.
+  &__gap {
+    stroke: #000;
+    stroke-width: 2;
+  }
+}

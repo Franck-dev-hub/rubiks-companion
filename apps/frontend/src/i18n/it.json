@@ -8,7 +8,6 @@
     "hint": "Tieni premuto lo schermo o la barra spaziatrice, rilascia per iniziare",
     "stopHint": "Tocca lo schermo o premi un tasto per fermare",
     "best": "Migliore",
-    "statNeeds": "{count, plural, one {Dopo # risoluzione} other {Dopo # risoluzioni}}",
     "noSolves": "Nessuna risoluzione",
     "plusTwo": "+2",
     "dnf": "DNF",
@@ -34,7 +33,9 @@
     "latestSolves": "Le ultime 3 risoluzioni, la più recente prima",
     "plusTwoFor": "+2 sulla risoluzione {number}",
     "dnfFor": "DNF sulla risoluzione {number}",
-    "solveOptions": "Opzioni della risoluzione {number}"
+    "solveOptions": "Opzioni della risoluzione {number}",
+    "previewOpen": "Mostra la mescolata in grande",
+    "preview": "Puzzle mescolato"
   },
   "settings": {
     "title": "Impostazioni",

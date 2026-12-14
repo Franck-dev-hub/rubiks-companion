@@ -6,7 +6,7 @@ export type ScrambleCheck = { valid: true; moves: string } | { valid: false };
 export type ScrambleChecker = (puzzle: Puzzle, text: string) => Promise<ScrambleCheck>;
 
 // cubing.js names, for its puzzle definitions.
-const CUBING_PUZZLES: Record<Puzzle, string> = {
+export const CUBING_PUZZLES: Record<Puzzle, string> = {
   '222': '2x2x2',
   '333': '3x3x3',
   '444': '4x4x4',

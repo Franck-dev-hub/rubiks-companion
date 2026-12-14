@@ -1,5 +1,6 @@
 import {
   Component,
+  ElementRef,
   OnDestroy,
   computed,
   effect,
@@ -23,6 +24,7 @@ import { SolvesService } from '../solves/solves.service';
 import { InspectionView, inspectionView } from './inspection-view';
 import { Layer, movePadOf, onLayer, withMove, withoutLastMove } from './move-pad';
 import { SCRAMBLE_CHECKER, ScrambleCheck } from './scramble-check';
+import { ScramblePreview } from './scramble-preview';
 import { ScrambleService } from './scramble.service';
 import { TimerSettingsService } from './timer-settings.service';
 import { INITIAL_TIMER_STATE, TimerEvent, TimerState, isArmed, transition } from './timer-machine';
@@ -37,6 +39,7 @@ import { INITIAL_TIMER_STATE, TimerEvent, TimerState, isArmed, transition } from
     UndoToast,
     PickerSheet,
     CubeIcon,
+    ScramblePreview,
   ],
   templateUrl: './timer-page.html',
   styleUrl: './timer-page.scss',
@@ -57,6 +60,7 @@ export class TimerPage implements OnDestroy {
   protected readonly state = signal<TimerState>(INITIAL_TIMER_STATE);
   protected readonly scramble = signal<string | null>(null);
   protected readonly scrambleFailed = signal(false);
+  private scrambleRequest = 0;
   protected readonly typedScramble = signal('');
   protected readonly movePad = computed(() => {
     const puzzle = this.cubes.event()?.puzzle;
@@ -84,12 +88,21 @@ export class TimerPage implements OnDestroy {
   private readonly solveSheet = viewChild.required(SolveSheet);
   private readonly historySheet = viewChild.required(HistorySheet);
   private readonly pickerSheet = viewChild.required(PickerSheet);
+  private readonly previewDialog =
+    viewChild.required<ElementRef<HTMLDialogElement>>('previewDialog');
+  protected readonly previewOpen = signal(false);
+  // The scramble shown, drawn on its puzzle. The clock has no net.
+  protected readonly previewed = computed(() => {
+    const puzzle = this.cubes.event()?.puzzle;
+    const scramble = this.scramble();
+
+    return puzzle === undefined || puzzle === 'clock' || scramble === null
+      ? null
+      : { puzzle, scramble };
+  });
   private readonly undo = inject(UndoDeleteService);
 
   protected readonly formatResult = formatResult;
-  protected readonly rankingNeeds = computed(() =>
-    this.solves.rankingAverage().kind === 'mo3' ? 3 : 5,
-  );
   protected readonly phase = computed(() => this.state().phase);
   protected readonly armed = computed(() => isArmed(this.state(), this.now()));
   protected readonly holding = computed(() => this.phase() === 'holding' && !this.armed());
@@ -202,8 +215,15 @@ export class TimerPage implements OnDestroy {
       this.settingsSheet().isOpen() ||
       this.solveSheet().isOpen() ||
       this.historySheet().isOpen() ||
-      this.pickerSheet().isOpen()
+      this.pickerSheet().isOpen() ||
+      this.previewOpen()
     );
+  }
+
+  protected openPreview(): void {
+    this.cancel();
+    this.previewOpen.set(true);
+    this.previewDialog().nativeElement.showModal();
   }
 
   protected openSettings(): void {
@@ -330,6 +350,7 @@ export class TimerPage implements OnDestroy {
   }
 
   private async nextScramble(): Promise<void> {
+    const request = ++this.scrambleRequest;
     this.scramble.set(null);
     this.scrambleFailed.set(false);
     if (this.settings.scrambles() !== 'generated') {
@@ -339,10 +360,16 @@ export class TimerPage implements OnDestroy {
     try {
       const event = this.cubes.event();
       if (event !== null) {
-        this.scramble.set(await this.scrambles.next(event.id));
+        const scramble = await this.scrambles.next(event.id);
+        // A slow scramble of an event left meanwhile must not replace the new one.
+        if (request === this.scrambleRequest) {
+          this.scramble.set(scramble);
+        }
       }
     } catch {
-      this.scrambleFailed.set(true);
+      if (request === this.scrambleRequest) {
+        this.scrambleFailed.set(true);
+      }
     }
   }
 
