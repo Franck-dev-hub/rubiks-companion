@@ -23,7 +23,6 @@
     .timer-page__bar,
     .timer-page__scramble,
     .timer-page__typed,
-    .timer-page__actions,
     .timer-page__panel {
       visibility: hidden;
     }
@@ -101,11 +100,6 @@
     flex-direction: column;
     gap: 6px;
     padding: 16px 20px 0;
-  }
-
-  &__typed-label {
-    color: var(--color-muted);
-    font-size: 13px;
   }
 
   &__typed-field {
@@ -320,30 +314,8 @@
     text-align: center;
   }
 
-  &__actions {
-    display: flex;
-    gap: 8px;
-    justify-content: center;
-    padding: 0 20px 16px;
-  }
-
-  &__action {
-    min-width: 72px;
-    min-height: 44px;
-    padding: 0 14px;
-    border: 2px solid transparent;
-    border-radius: 12px;
-    background: var(--color-surface);
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-
-    &[aria-pressed='true'] {
-      border-color: var(--color-ink);
-    }
-  }
-
   &__panel {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -372,30 +344,42 @@
     }
   }
 
-  &__caption,
   &__empty {
     margin: 0;
     color: var(--color-muted);
     font-size: 13px;
   }
 
-  &__history {
+  &__latest {
     display: flex;
-    gap: 6px;
+    flex-direction: column;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 52px;
+    padding: 0 4px;
+    border-top: 1px solid var(--color-line-soft);
+  }
+
+  &__number {
+    width: 34px;
+    color: var(--color-muted);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+
   &__solve-time {
     flex: 1;
-    padding: 10px 0;
-    border-radius: 10px;
-    background: var(--color-ground);
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 19px;
+    font-weight: 680;
+    font-stretch: 80%;
     font-variant-numeric: tabular-nums;
-    text-align: center;
 
     &--plus-two {
       color: var(--color-plus-two);
@@ -404,5 +388,71 @@
     &--dnf {
       color: var(--color-dnf);
     }
+  }
+
+  &__penalty {
+    min-width: 50px;
+    height: 40px;
+    border: 2px solid var(--color-ground);
+    border-radius: 10px;
+    background: var(--color-ground);
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+
+    &[aria-pressed='true'] {
+      border-color: var(--color-ink);
+    }
+  }
+
+  &__more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 40px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--color-muted);
+    cursor: pointer;
+  }
+
+  // Floats just above the panel, so no solve row is hidden while undo is offered.
+  &__toast {
+    position: absolute;
+    right: 12px;
+    bottom: calc(100% + 8px);
+    left: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 32rem;
+    margin: 0 auto;
+    padding: 6px 6px 6px 16px;
+    border-radius: 16px;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  &__toast-text {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  &__toast-undo {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--color-on-primary);
+    color: var(--color-primary);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 650;
+    cursor: pointer;
   }
 }

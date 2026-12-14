@@ -7,12 +7,9 @@
     "hint": "Tieni premuto lo schermo o la barra spaziatrice, rilascia per iniziare",
     "stopHint": "Tocca lo schermo o premi un tasto per fermare",
     "best": "Migliore",
-    "lastSolves": "Ultime risoluzioni, la più recente prima",
     "noSolves": "Ancora nessuna risoluzione. Il tuo primo tempo apparirà qui.",
-    "lastSolve": "Ultima risoluzione",
     "plusTwo": "+2",
     "dnf": "DNF",
-    "delete": "Elimina",
     "solveCount": "{count, plural, one {# risoluzione} other {# risoluzioni}}",
     "inspection": {
       "inspecting": "Ispezione",
@@ -31,7 +28,13 @@
       "layers": "Strati girati",
       "removeLast": "Togli l'ultima",
       "clear": "Cancella"
-    }
+    },
+    "latestSolves": "Le ultime 3 risoluzioni, la più recente prima",
+    "plusTwoFor": "+2 sulla risoluzione {number}",
+    "dnfFor": "DNF sulla risoluzione {number}",
+    "solveOptions": "Opzioni della risoluzione {number}",
+    "deleted": "Risoluzione {number} eliminata",
+    "undo": "Annulla"
   },
   "settings": {
     "title": "Impostazioni",
@@ -51,5 +54,20 @@
       "typed": "Scritte da me",
       "none": "Nessuna"
     }
+  },
+  "solveSheet": {
+    "title": "Risoluzione {number}",
+    "noScramble": "Cronometrata senza mescolata",
+    "move": "Sposta in un'altra sessione",
+    "delete": "Elimina",
+    "moveTitle": "Sposta la risoluzione {number}",
+    "back": "Indietro",
+    "moveHint": "Solo le sessioni di questo cubo e di questa gara: una risoluzione mantiene il suo cubo e la sua gara.",
+    "sessions": "Sessione",
+    "moveTo": "Sposta in {name}",
+    "noTarget": "Questo cubo non ha ancora un'altra sessione per questa gara."
+  },
+  "sessions": {
+    "default": "Sessione predefinita"
   }
 }

@@ -1,4 +1,4 @@
-import { Penalty } from './solve';
+import { Penalty, Solve } from './solve';
 
 export type Result = number | 'DNF';
 
@@ -22,6 +22,15 @@ export function formatCentiseconds(centiseconds: number): string {
   }
 
   return `${minutes}:${String(seconds).padStart(2, '0')}.${fraction}`;
+}
+
+// A +2 keeps its mark, so the penalty shows next to the counted time.
+export function formatSolve(solve: Solve): string {
+  const result = resultOf(solve.timeMs, solve.penalty);
+
+  return result === 'DNF'
+    ? 'DNF'
+    : formatCentiseconds(result) + (solve.penalty === '+2' ? '+' : '');
 }
 
 export function formatResult(result: Result | null): string {

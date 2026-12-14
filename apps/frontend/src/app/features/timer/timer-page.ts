@@ -10,8 +10,9 @@ import {
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { SettingsSheet } from '../settings/settings-sheet';
+import { NumberedSolve, SolveSheet } from '../solves/solve-sheet';
 import { Penalty, Solve, SolveScramble } from '../solves/solve';
-import { formatCentiseconds, formatResult, resultOf } from '../solves/solve-time';
+import { formatCentiseconds, formatResult, formatSolve, resultOf } from '../solves/solve-time';
 import { CubesService } from '../cubes/cubes.service';
 import { SolvesService } from '../solves/solves.service';
 import { InspectionView, inspectionView } from './inspection-view';
@@ -23,7 +24,7 @@ import { INITIAL_TIMER_STATE, TimerEvent, TimerState, isArmed, transition } from
 
 @Component({
   selector: 'app-timer-page',
-  imports: [TranslocoPipe, SettingsSheet],
+  imports: [TranslocoPipe, SettingsSheet, SolveSheet],
   templateUrl: './timer-page.html',
   styleUrl: './timer-page.scss',
   host: {
@@ -67,6 +68,7 @@ export class TimerPage implements OnDestroy {
   private readonly now = signal(0);
   private frame: number | null = null;
   private readonly settingsSheet = viewChild.required(SettingsSheet);
+  private readonly solveSheet = viewChild.required(SolveSheet);
 
   protected readonly formatResult = formatResult;
   protected readonly phase = computed(() => this.state().phase);
@@ -82,11 +84,15 @@ export class TimerPage implements OnDestroy {
       ? inspectionView(this.now() - state.inspectionStart, this.settings.countdown())
       : null;
   });
-  protected readonly recentSolves = computed(() => this.solves.solves().slice(0, 5));
-  // Penalties apply to the solve just made, once the timer is at rest.
-  protected readonly lastSolve = computed(() =>
-    this.phase() === 'stopped' ? (this.solves.solves()[0] ?? null) : null,
-  );
+  protected readonly latestSolves = computed<NumberedSolve[]>(() => {
+    const solves = this.solves.solves();
+
+    return solves.slice(0, 3).map((solve, index) => ({ solve, number: solves.length - index }));
+  });
+  // The last deleted solve, offered back for a few seconds.
+  protected readonly deleted = signal<NumberedSolve | null>(null);
+  private undoTimer: ReturnType<typeof setTimeout> | null = null;
+  protected readonly formatSolve = formatSolve;
 
   constructor() {
     void this.solves.load();
@@ -113,10 +119,11 @@ export class TimerPage implements OnDestroy {
     if (this.frame !== null) {
       cancelAnimationFrame(this.frame);
     }
+    this.clearUndoTimer();
   }
 
   protected onKeyDown(event: KeyboardEvent): void {
-    if (this.settingsSheet().isOpen() || isTyping(event)) {
+    if (this.sheetOpen() || isTyping(event)) {
       return;
     }
 
@@ -139,7 +146,7 @@ export class TimerPage implements OnDestroy {
   }
 
   protected onKeyUp(event: KeyboardEvent): void {
-    if (this.settingsSheet().isOpen() || isTyping(event)) {
+    if (this.sheetOpen() || isTyping(event)) {
       return;
     }
 
@@ -174,6 +181,10 @@ export class TimerPage implements OnDestroy {
     void this.nextScramble();
   }
 
+  private sheetOpen(): boolean {
+    return this.settingsSheet().isOpen() || this.solveSheet().isOpen();
+  }
+
   protected openSettings(): void {
     this.cancel();
     this.settingsSheet().open();
@@ -204,18 +215,32 @@ export class TimerPage implements OnDestroy {
     void this.solves.setPenalty(solve.id, solve.penalty === penalty ? 'none' : penalty);
   }
 
-  protected removeSolve(solve: Solve): void {
-    void this.solves.remove(solve.id);
+  protected openSolve(numbered: NumberedSolve): void {
+    this.cancel();
+    this.solveSheet().open(numbered);
   }
 
-  protected solveLabel(solve: Solve): string {
-    const result = resultOf(solve.timeMs, solve.penalty);
+  protected removeSolve(numbered: NumberedSolve): void {
+    void this.solves.remove(numbered.solve.id);
+    this.clearUndoTimer();
+    this.deleted.set(numbered);
+    this.undoTimer = setTimeout(() => this.deleted.set(null), UNDO_MS);
+  }
 
-    if (result === 'DNF') {
-      return 'DNF';
+  protected undoRemove(): void {
+    const numbered = this.deleted();
+    if (numbered !== null) {
+      void this.solves.restore(numbered.solve.id);
     }
+    this.clearUndoTimer();
+    this.deleted.set(null);
+  }
 
-    return formatCentiseconds(result) + (solve.penalty === '+2' ? '+' : '');
+  private clearUndoTimer(): void {
+    if (this.undoTimer !== null) {
+      clearTimeout(this.undoTimer);
+      this.undoTimer = null;
+    }
   }
 
   // A solve needs its session, and a scramble that can be recorded: generated, or typed and valid.
@@ -335,7 +360,7 @@ export class TimerPage implements OnDestroy {
         // Once stored, the solve may have got a penalty since the stop.
         const latest = this.solves.solves()[0];
         if (latest?.timeMs === state.timeMs) {
-          return this.solveLabel(latest);
+          return formatSolve(latest);
         }
 
         return (
@@ -347,6 +372,8 @@ export class TimerPage implements OnDestroy {
 }
 
 // Keys typed in a text field are text, not timer commands.
+const UNDO_MS = 6_000;
+
 function isTyping(event: KeyboardEvent): boolean {
   return event.target instanceof Element && event.target.closest('textarea, input') !== null;
 }

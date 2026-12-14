@@ -1,0 +1,95 @@
+<!-- The keyboard closes it with Escape, natively: the backdrop tap is only a pointer shortcut. -->
+<!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+<dialog
+  #dialog
+  class="solve-sheet"
+  aria-labelledby="solve-sheet-title"
+  (click)="onDialogClick($event)"
+>
+  @if (current(); as numbered) {
+    <div class="solve-sheet__body">
+      @switch (step()) {
+        @case ('options') {
+          <div class="solve-sheet__head">
+            <h2 id="solve-sheet-title" class="solve-sheet__title">
+              {{ 'solveSheet.title' | transloco: { number: numbered.number } }}
+            </h2>
+            <span
+              class="solve-sheet__time"
+              [class.solve-sheet__time--plus-two]="numbered.solve.penalty === '+2'"
+              [class.solve-sheet__time--dnf]="numbered.solve.penalty === 'DNF'"
+              >{{ formatSolve(numbered.solve) }}</span
+            >
+          </div>
+          <div class="solve-sheet__scramble">
+            <span class="solve-sheet__date">{{ date() }}</span>
+            @if (numbered.solve.scramble; as scramble) {
+              <span class="solve-sheet__moves">{{ scramble.moves }}</span>
+            } @else {
+              <span class="solve-sheet__none">{{ 'solveSheet.noScramble' | transloco }}</span>
+            }
+          </div>
+          <div class="solve-sheet__actions">
+            <button type="button" class="solve-sheet__action" (click)="startMove()">
+              {{ 'solveSheet.move' | transloco }}
+            </button>
+            <button
+              type="button"
+              class="solve-sheet__action solve-sheet__action--danger"
+              (click)="remove()"
+            >
+              {{ 'solveSheet.delete' | transloco }}
+            </button>
+          </div>
+        }
+        @case ('move') {
+          <div class="solve-sheet__head">
+            <h2 id="solve-sheet-title" class="solve-sheet__title">
+              {{ 'solveSheet.moveTitle' | transloco: { number: numbered.number } }}
+            </h2>
+            <button type="button" class="solve-sheet__link" (click)="step.set('options')">
+              {{ 'solveSheet.back' | transloco }}
+            </button>
+          </div>
+          <p class="solve-sheet__hint">{{ 'solveSheet.moveHint' | transloco }}</p>
+          @if (targets().length > 0) {
+            <div
+              class="solve-sheet__targets"
+              role="radiogroup"
+              [attr.aria-label]="'solveSheet.sessions' | transloco"
+            >
+              @for (option of targets(); track option.session.id) {
+                <button
+                  type="button"
+                  role="radio"
+                  class="solve-sheet__target"
+                  [attr.aria-checked]="target() === option.session.id"
+                  (click)="target.set(option.session.id)"
+                >
+                  <span
+                    class="solve-sheet__swatch"
+                    [style.background]="'var(--sticker-' + option.session.colour + ')'"
+                  ></span>
+                  <span class="solve-sheet__name">{{
+                    option.session.name ?? ('sessions.default' | transloco)
+                  }}</span>
+                  <span class="solve-sheet__count">{{
+                    'timer.solveCount' | transloco: { count: option.count }
+                  }}</span>
+                </button>
+              }
+            </div>
+            <button type="button" class="solve-sheet__confirm" (click)="confirmMove()">
+              {{
+                'solveSheet.moveTo'
+                  | transloco: { name: targetName() ?? ('sessions.default' | transloco) }
+              }}
+            </button>
+          } @else {
+            <p class="solve-sheet__empty">{{ 'solveSheet.noTarget' | transloco }}</p>
+          }
+        }
+      }
+    </div>
+  }
+</dialog>

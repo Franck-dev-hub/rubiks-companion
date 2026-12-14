@@ -28,6 +28,17 @@ export class SolvesService {
       .filter((solve) => solve.deletedAt === null && solve.sessionId === sessionId)
       .sort((a, b) => b.createdAt - a.createdAt);
   });
+  // Live solves per session, for every cube: a move target shows its count.
+  readonly counts = computed(() => {
+    const counts = new Map<string, number>();
+    for (const solve of this.allSolves()) {
+      if (solve.deletedAt === null) {
+        counts.set(solve.sessionId, (counts.get(solve.sessionId) ?? 0) + 1);
+      }
+    }
+
+    return counts;
+  });
   readonly best = computed(() => bestSingle(this.solves()));
   // The average the selected event is ranked on: ao5, or mo3 for the long events.
   readonly rankingAverage = computed(() => {
@@ -77,6 +88,10 @@ export class SolvesService {
 
   async remove(id: string): Promise<void> {
     await this.update(id, { deletedAt: this.now() });
+  }
+
+  async restore(id: string): Promise<void> {
+    await this.update(id, { deletedAt: null });
   }
 
   // Only to a session of the same cube and event: those two never change on a solve.

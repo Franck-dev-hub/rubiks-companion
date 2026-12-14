@@ -39,11 +39,9 @@
     }
     @case ('typed') {
       <div class="timer-page__typed">
-        <label class="timer-page__typed-label" for="typed-field">{{
-          'timer.typedScramble' | transloco
-        }}</label>
         <textarea
           id="typed-field"
+          [attr.aria-label]="'timer.typedScramble' | transloco"
           class="timer-page__typed-field"
           [class.timer-page__typed-field--invalid]="typedState() === 'invalid'"
           [attr.aria-invalid]="typedState() === 'invalid'"
@@ -160,31 +158,17 @@
     }
   </div>
 
-  @if (lastSolve(); as solve) {
-    <div class="timer-page__actions" role="group" [attr.aria-label]="'timer.lastSolve' | transloco">
-      <button
-        type="button"
-        class="timer-page__action"
-        [attr.aria-pressed]="solve.penalty === '+2'"
-        (click)="togglePenalty(solve, '+2')"
-      >
-        {{ 'timer.plusTwo' | transloco }}
-      </button>
-      <button
-        type="button"
-        class="timer-page__action"
-        [attr.aria-pressed]="solve.penalty === 'DNF'"
-        (click)="togglePenalty(solve, 'DNF')"
-      >
-        {{ 'timer.dnf' | transloco }}
-      </button>
-      <button type="button" class="timer-page__action" (click)="removeSolve(solve)">
-        {{ 'timer.delete' | transloco }}
-      </button>
-    </div>
-  }
-
   <section class="timer-page__panel">
+    @if (deleted(); as numbered) {
+      <div class="timer-page__toast" role="status">
+        <span class="timer-page__toast-text">{{
+          'timer.deleted' | transloco: { number: numbered.number }
+        }}</span>
+        <button type="button" class="timer-page__toast-undo" (click)="undoRemove()">
+          {{ 'timer.undo' | transloco }}
+        </button>
+      </div>
+    }
     <dl class="timer-page__stats">
       <div class="timer-page__stat">
         <dt>{{ solves.rankingAverage().kind }}</dt>
@@ -200,19 +184,54 @@
       </div>
     </dl>
 
-    @if (recentSolves().length > 0) {
-      <span class="timer-page__caption">
-        {{ 'timer.lastSolves' | transloco }},
-        {{ 'timer.solveCount' | transloco: { count: solves.solves().length } }}
-      </span>
-      <ol class="timer-page__history">
-        @for (solve of recentSolves(); track solve.id) {
-          <li
-            class="timer-page__solve-time"
-            [class.timer-page__solve-time--plus-two]="solve.penalty === '+2'"
-            [class.timer-page__solve-time--dnf]="solve.penalty === 'DNF'"
-          >
-            {{ solveLabel(solve) }}
+    @if (latestSolves().length > 0) {
+      <ol class="timer-page__latest" [attr.aria-label]="'timer.latestSolves' | transloco">
+        @for (numbered of latestSolves(); track numbered.solve.id) {
+          <li class="timer-page__row">
+            <span class="timer-page__number">{{ numbered.number }}</span>
+            <span
+              class="timer-page__solve-time"
+              [class.timer-page__solve-time--plus-two]="numbered.solve.penalty === '+2'"
+              [class.timer-page__solve-time--dnf]="numbered.solve.penalty === 'DNF'"
+              >{{ formatSolve(numbered.solve) }}</span
+            >
+            <button
+              type="button"
+              class="timer-page__penalty"
+              [attr.aria-pressed]="numbered.solve.penalty === '+2'"
+              [attr.aria-label]="'timer.plusTwoFor' | transloco: { number: numbered.number }"
+              (click)="togglePenalty(numbered.solve, '+2')"
+            >
+              {{ 'timer.plusTwo' | transloco }}
+            </button>
+            <button
+              type="button"
+              class="timer-page__penalty"
+              [attr.aria-pressed]="numbered.solve.penalty === 'DNF'"
+              [attr.aria-label]="'timer.dnfFor' | transloco: { number: numbered.number }"
+              (click)="togglePenalty(numbered.solve, 'DNF')"
+            >
+              {{ 'timer.dnf' | transloco }}
+            </button>
+            <button
+              type="button"
+              class="timer-page__more"
+              aria-haspopup="dialog"
+              [attr.aria-label]="'timer.solveOptions' | transloco: { number: numbered.number }"
+              (click)="openSolve(numbered)"
+            >
+              <svg
+                aria-hidden="true"
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+              >
+                <circle cx="4" cy="10" r="1.8" />
+                <circle cx="10" cy="10" r="1.8" />
+                <circle cx="16" cy="10" r="1.8" />
+              </svg>
+            </button>
           </li>
         }
       </ol>
@@ -223,3 +242,4 @@
 </main>
 
 <app-settings-sheet />
+<app-solve-sheet (removed)="removeSolve($event)" />

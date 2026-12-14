@@ -7,12 +7,9 @@
     "hint": "Hold anywhere or the space bar, release to start",
     "stopHint": "Tap anywhere or press a key to stop",
     "best": "Best",
-    "lastSolves": "Last solves, newest first",
     "noSolves": "No solves yet. Your first time shows here.",
-    "lastSolve": "Last solve",
     "plusTwo": "+2",
     "dnf": "DNF",
-    "delete": "Delete",
     "solveCount": "{count, plural, one {# solve} other {# solves}}",
     "inspection": {
       "inspecting": "Inspection",
@@ -31,7 +28,13 @@
       "layers": "Layers turned",
       "removeLast": "Remove the last move",
       "clear": "Clear"
-    }
+    },
+    "latestSolves": "Last 3 solves, newest first",
+    "plusTwoFor": "+2 on solve {number}",
+    "dnfFor": "DNF on solve {number}",
+    "solveOptions": "Options for solve {number}",
+    "deleted": "Solve {number} deleted",
+    "undo": "Undo"
   },
   "settings": {
     "title": "Settings",
@@ -51,5 +54,20 @@
       "typed": "Typed by me",
       "none": "None"
     }
+  },
+  "solveSheet": {
+    "title": "Solve {number}",
+    "noScramble": "Timed without a scramble",
+    "move": "Move to another session",
+    "delete": "Delete",
+    "moveTitle": "Move solve {number}",
+    "back": "Back",
+    "moveHint": "Only sessions of this cube and event: a solve keeps its cube and its event.",
+    "sessions": "Session",
+    "moveTo": "Move to {name}",
+    "noTarget": "This cube has no other session for this event yet."
+  },
+  "sessions": {
+    "default": "Default session"
   }
 }

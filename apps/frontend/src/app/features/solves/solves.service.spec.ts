@@ -133,4 +133,25 @@ describe('SolvesService', () => {
     expect(service.solves()).toEqual([]);
     expect(await stored(solve.id)).toMatchObject({ deletedAt: 3_000, updatedAt: 3_000 });
   });
+
+  it('restores a deleted solve, with a new update time for the sync', async () => {
+    const service = await createService();
+    const solve = (await service.add(newSolve(12_340))) as Solve;
+    await service.remove(solve.id);
+
+    clock = 4_000;
+    await service.restore(solve.id);
+
+    expect(service.solves().map((restored) => restored.id)).toEqual([solve.id]);
+    expect(await stored(solve.id)).toMatchObject({ deletedAt: null, updatedAt: 4_000 });
+  });
+
+  it('counts the live solves of each session', async () => {
+    const service = await createService();
+    const first = (await service.add(newSolve(12_000))) as Solve;
+    const second = (await service.add(newSolve(13_000))) as Solve;
+    await service.remove(second.id);
+
+    expect(service.counts().get(first.sessionId)).toBe(1);
+  });
 });

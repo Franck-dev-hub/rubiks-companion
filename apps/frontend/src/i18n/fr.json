@@ -7,12 +7,9 @@
     "hint": "Maintenez l'écran ou la barre d'espace, relâchez pour lancer",
     "stopHint": "Touchez l'écran ou une touche pour arrêter",
     "best": "Meilleur",
-    "lastSolves": "Dernières résolutions, la plus récente d'abord",
     "noSolves": "Aucune résolution. Votre premier temps s'affichera ici.",
-    "lastSolve": "Dernière résolution",
     "plusTwo": "+2",
     "dnf": "DNF",
-    "delete": "Supprimer",
     "solveCount": "{count, plural, one {# résolution} other {# résolutions}}",
     "inspection": {
       "inspecting": "Inspection",
@@ -31,7 +28,13 @@
       "layers": "Couches tournées",
       "removeLast": "Retirer le dernier",
       "clear": "Effacer"
-    }
+    },
+    "latestSolves": "Les 3 dernières résolutions, la plus récente d'abord",
+    "plusTwoFor": "+2 sur la résolution {number}",
+    "dnfFor": "DNF sur la résolution {number}",
+    "solveOptions": "Options de la résolution {number}",
+    "deleted": "Résolution {number} supprimée",
+    "undo": "Annuler"
   },
   "settings": {
     "title": "Réglages",
@@ -51,5 +54,20 @@
       "typed": "Tapés par moi",
       "none": "Aucun"
     }
+  },
+  "solveSheet": {
+    "title": "Résolution {number}",
+    "noScramble": "Chronométrée sans mélange",
+    "move": "Déplacer vers une autre session",
+    "delete": "Supprimer",
+    "moveTitle": "Déplacer la résolution {number}",
+    "back": "Retour",
+    "moveHint": "Seulement les sessions de ce cube et de cette épreuve : une résolution garde son cube et son épreuve.",
+    "sessions": "Session",
+    "moveTo": "Déplacer vers {name}",
+    "noTarget": "Ce cube n'a pas encore d'autre session pour cette épreuve."
+  },
+  "sessions": {
+    "default": "Session par défaut"
   }
 }
