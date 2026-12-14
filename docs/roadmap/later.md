@@ -1,17 +1,17 @@
 ---
 name: later
-description: "Open registration, other cubes, algorithm training, phase analysis."
+description: "Trainers for every puzzle, open registration, more smart cubes."
 related:
-  - 4-v1-release.md
+  - 7-v1-release.md
+  - 8-learning-path.md
 ---
 
-# After V1
+# After stage 8
 
 Not planned in detail, in no fixed order.
 
+- Trainers for the other puzzles, one set at a time: 2x2x2 CLL and EG, pyraminx L4E, skewb, square-1, megaminx last layer.
 - Open registration: sign-up, password reset, GDPR pages.
-- Other smart cubes: a new cube driver each, GAN Gen3 and Gen4 first since the library covers them.
-- Phase analysis: split each CFOP solve into cross, F2L, OLL and PLL, with the time of each.
-- Algorithm training: show an OLL or PLL case, check the moves on the cube.
+- More smart cube brands, through the cube driver.
 - Replay of a solve, move by move.
-- Several sessions, and other puzzles than the 3x3x3.
+- Learning paths for other methods than CFOP.

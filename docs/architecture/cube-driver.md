@@ -14,7 +14,7 @@ Only the browser can reach the cube, through Web Bluetooth: the API never talks 
 A cube driver speaks one protocol and emits moves and cube states.\
 The timer and the rest of the app know only that interface.
 
-The first driver wraps the `gan-web-bluetooth` library, which covers the GAN Gen2 protocol of the GAN 356 i 3.
+The first driver covers the GAN Gen2 protocol of the GAN 356 i 3, with a library chosen in stage 1.
 
 ## Why
 

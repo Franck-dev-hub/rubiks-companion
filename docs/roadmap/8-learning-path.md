@@ -1,0 +1,29 @@
+---
+name: 8-learning-path
+description: "Tell the learner what to learn next, from their own solves and training."
+related:
+  - 1-cube-connection.md
+  - 4-trainer.md
+  - 7-v1-release.md
+  - ../product/positioning.md
+---
+
+# Stage 8: learning path
+
+The app suggests what to learn next, ranked by the time it would save.\
+Example: "these 6 OLL cases cost you 0.8 seconds per solve, learn them next".
+
+## Scope
+
+- With a smart cube: each solve split into cross, F2L, OLL and PLL, the case of each step found, and the time lost per case.
+- Without a smart cube: suggestions from the trainer data only, and from the method level the user picks (beginner, 2-look, full).
+- A path per method: beginner to 2-look CFOP, then full OLL and PLL, then the sets beyond.
+- Each suggestion opens the trainer on its cases.
+
+## Done when
+
+A smart cube user sees which cases to learn next and why, and a manual user sees what to train next.
+
+## To check first
+
+- Case detection from the moves: cubing.js can tell the cube state after each move, the rest is to write.

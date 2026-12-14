@@ -1,0 +1,26 @@
+---
+name: 6-progress-views
+description: "A dashboard per cube, and charts that show progress, plateaus and where the time goes."
+related:
+  - 5-sync.md
+  - 7-v1-release.md
+  - ../product/ux-principles.md
+---
+
+# Stage 6: progress views
+
+Where the app sets itself apart from the timers: views that explain progress, not only list times.
+
+## Scope
+
+- A dashboard: pick one of the user's cubes, see its stats and charts per session, and compare the sessions of a cube or the cubes of one event.
+- Time over time: every solve, with the ao5 and ao100 trend, and personal bests marked.
+- Distribution of times, to see consistency.
+- Plateau detection: the trend stopped dropping for a while, said in plain words.
+- Practice calendar: solves and training per day.
+- Trainer view: per case, how recognition and execution times drop.
+- The same views on a phone and a computer, readable in light and dark themes.
+
+## Done when
+
+The views answer "am I improving, and where do I lose time" for each cube and for a trainer set.

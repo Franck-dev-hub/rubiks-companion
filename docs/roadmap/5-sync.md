@@ -1,13 +1,13 @@
 ---
-name: 3-sync
+name: 5-sync
 description: "One account, the solves API and automatic sync between devices."
 related:
-  - 2-local-timer.md
-  - 4-v1-release.md
+  - 4-trainer.md
+  - 6-progress-views.md
   - ../architecture/local-first-sync.md
 ---
 
-# Stage 3: sync
+# Stage 5: sync
 
 ## Scope
 

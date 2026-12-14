@@ -4,7 +4,7 @@ description: "Random-state scrambles from cubing.js, loaded on first use and run
 related:
   - timing-source.md
   - ../roadmap/2-local-timer.md
-  - ../roadmap/4-v1-release.md
+  - ../roadmap/7-v1-release.md
 ---
 
 # Scramble generator
@@ -29,6 +29,6 @@ A random-state scramble gives every cube state the same chance, which a random s
 
 ## Revisit if
 
-- The stage 4 PWA must work offline from a cold start: its service worker must then precache the cubing.js chunks and the worker.
+- The stage 7 PWA must work offline from a cold start: its service worker must then precache the cubing.js chunks and the worker.
 - The lazy chunks (about 1 MB) prove too slow to load on a phone.
 - A cubing.js or Angular update breaks the worker: check for `document is not defined` or an HTML response for a `.js` file in the console.

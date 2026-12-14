@@ -3,7 +3,7 @@ name: 2-local-timer
 description: "Manual timer, scramble, solve history and stats, all in the browser."
 related:
   - 1-cube-connection.md
-  - 3-sync.md
+  - 3-events.md
   - ../architecture/local-first-sync.md
   - ../architecture/timing-source.md
 ---
@@ -25,4 +25,4 @@ This stage comes before stage 1, since it needs no cube.
 ## Done when
 
 Real solves can be timed on a computer and on an Android phone, with the network cut after the page loaded, and they stay after a reload.\
-Offline loading of the page itself comes with the PWA, in stage 4.
+Offline loading of the page itself comes with the PWA, in stage 7.

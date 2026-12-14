@@ -3,7 +3,7 @@ name: local-first-sync
 description: "Solves are written on the device first, then synced to the API."
 related:
   - ../roadmap/2-local-timer.md
-  - ../roadmap/3-sync.md
+  - ../roadmap/5-sync.md
 ---
 
 # Local-first sync

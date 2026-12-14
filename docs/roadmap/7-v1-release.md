@@ -1,13 +1,13 @@
 ---
-name: 4-v1-release
+name: 7-v1-release
 description: "Admin, installable app on Android, release 1.0.0."
 related:
-  - 3-sync.md
-  - later.md
+  - 6-progress-views.md
+  - 8-learning-path.md
   - ../deployment/release-a-version.md
 ---
 
-# Stage 4: V1 release
+# Stage 7: V1 release
 
 ## Scope
 
