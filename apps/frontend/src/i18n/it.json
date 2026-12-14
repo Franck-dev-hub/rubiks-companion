@@ -32,9 +32,7 @@
     "latestSolves": "Le ultime 3 risoluzioni, la più recente prima",
     "plusTwoFor": "+2 sulla risoluzione {number}",
     "dnfFor": "DNF sulla risoluzione {number}",
-    "solveOptions": "Opzioni della risoluzione {number}",
-    "deleted": "Risoluzione {number} eliminata",
-    "undo": "Annulla"
+    "solveOptions": "Opzioni della risoluzione {number}"
   },
   "settings": {
     "title": "Impostazioni",
@@ -60,7 +58,7 @@
     "noScramble": "Cronometrata senza mescolata",
     "move": "Sposta in un'altra sessione",
     "delete": "Elimina",
-    "moveTitle": "Sposta la risoluzione {number}",
+    "moveTitle": "Sposta {count, plural, one {# risoluzione} other {# risoluzioni}}",
     "back": "Indietro",
     "moveHint": "Solo le sessioni di questo cubo e di questa gara: una risoluzione mantiene il suo cubo e la sua gara.",
     "sessions": "Sessione",
@@ -69,5 +67,28 @@
   },
   "sessions": {
     "default": "Sessione predefinita"
+  },
+  "undo": {
+    "deletedOne": "Risoluzione {number} eliminata",
+    "deletedMany": "{count} risoluzioni eliminate",
+    "undo": "Annulla"
+  },
+  "history": {
+    "open": "{count, plural, one {# risoluzione} other {Tutte le # risoluzioni}}",
+    "close": "Chiudi",
+    "select": "Seleziona",
+    "done": "Fatto",
+    "selectTitle": "Seleziona risoluzioni",
+    "today": "Oggi",
+    "yesterday": "Ieri",
+    "todayShort": "Oggi",
+    "yesterdayShort": "Ieri",
+    "summary": "{count, plural, one {# risoluzione} other {# risoluzioni}}, media {mean}",
+    "jump": "Vai a un giorno",
+    "selected": "{count, plural, one {# selezionata} other {# selezionate}}",
+    "move": "Sposta",
+    "delete": "Elimina",
+    "selectAll": "Seleziona tutto",
+    "deselectAll": "Deseleziona tutto"
   }
 }

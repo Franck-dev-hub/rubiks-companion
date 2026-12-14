@@ -12,7 +12,7 @@ export interface NumberedSolve {
   number: number;
 }
 
-// The options of one solve: its scramble and date, a move to another session, a delete.
+// The options of one solve, its scramble, date, move and delete, or the move of several solves.
 @Component({
   selector: 'app-solve-sheet',
   imports: [TranslocoPipe],
@@ -25,9 +25,12 @@ export class SolveSheet {
   private readonly language = inject(LanguageService);
 
   readonly removed = output<NumberedSolve>();
+  readonly moved = output<void>();
 
   protected readonly current = signal<NumberedSolve | null>(null);
   protected readonly step = signal<'options' | 'move'>('options');
+  // The solves to move: the one of the options, or a selection from the history.
+  protected readonly moving = signal<Solve[]>([]);
   protected readonly target = signal<string | null>(null);
   protected readonly formatSolve = formatSolve;
 
@@ -45,7 +48,7 @@ export class SolveSheet {
 
   // A solve keeps its cube and event, so only their other sessions can take it.
   protected readonly targets = computed(() => {
-    const solve = this.current()?.solve;
+    const solve = this.moving()[0];
     if (solve === undefined) {
       return [];
     }
@@ -65,7 +68,13 @@ export class SolveSheet {
   open(numbered: NumberedSolve): void {
     this.current.set(numbered);
     this.step.set('options');
-    this.target.set(null);
+    this.dialog().nativeElement.showModal();
+  }
+
+  // The solves come from one session, so they share their cube and event.
+  openMove(solves: readonly Solve[]): void {
+    this.current.set(null);
+    this.showMove(solves);
     this.dialog().nativeElement.showModal();
   }
 
@@ -78,17 +87,25 @@ export class SolveSheet {
   }
 
   protected startMove(): void {
-    this.target.set(this.targets()[0]?.session.id ?? null);
-    this.step.set('move');
+    const solve = this.current()?.solve;
+    if (solve !== undefined) {
+      this.showMove([solve]);
+    }
   }
 
   protected async confirmMove(): Promise<void> {
-    const solve = this.current()?.solve;
     const target = this.target();
-    if (solve !== undefined && target !== null) {
-      await this.solves.moveTo(solve.id, target);
+    if (target !== null) {
+      await Promise.all(this.moving().map((solve) => this.solves.moveTo(solve.id, target)));
+      this.moved.emit();
     }
     this.close();
+  }
+
+  private showMove(solves: readonly Solve[]): void {
+    this.moving.set([...solves]);
+    this.target.set(this.targets()[0]?.session.id ?? null);
+    this.step.set('move');
   }
 
   protected remove(): void {

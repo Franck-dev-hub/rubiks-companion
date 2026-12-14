@@ -413,19 +413,19 @@ describe('TimerPage', () => {
       openOptions();
       (element.querySelector('.solve-sheet__action--danger') as HTMLButtonElement).click();
 
-      await expectText('.timer-page__toast-text', 'Solve 2 deleted');
+      await expectText('.undo-toast__text', 'Solve 2 deleted');
       await vi.waitFor(() => {
         fixture.detectChanges();
         expect(rows()).toEqual(['1 10.00']);
       });
 
-      (element.querySelector('.timer-page__toast-undo') as HTMLButtonElement).click();
+      (element.querySelector('.undo-toast__button') as HTMLButtonElement).click();
 
       await vi.waitFor(() => {
         fixture.detectChanges();
         expect(rows()).toEqual(['2 11.00', '1 10.00']);
       });
-      expect(element.querySelector('.timer-page__toast')).toBeNull();
+      expect(element.querySelector('.undo-toast')).toBeNull();
     });
 
     it('hides the undo message after a few seconds', async () => {
@@ -434,12 +434,12 @@ describe('TimerPage', () => {
       openOptions();
       (element.querySelector('.solve-sheet__action--danger') as HTMLButtonElement).click();
       fixture.detectChanges();
-      expect(element.querySelector('.timer-page__toast')).not.toBeNull();
+      expect(element.querySelector('.undo-toast')).not.toBeNull();
 
       vi.advanceTimersByTime(6_000);
       fixture.detectChanges();
 
-      expect(element.querySelector('.timer-page__toast')).toBeNull();
+      expect(element.querySelector('.undo-toast')).toBeNull();
     });
 
     it('moves a solve to another session of the same cube and event', async () => {
@@ -459,6 +459,34 @@ describe('TimerPage', () => {
         fixture.detectChanges();
         expect(element.querySelector('.timer-page__row')).toBeNull();
       });
+    });
+
+    it('opens every solve from the panel, and moves a selection from there', async () => {
+      await solveTimes(10_000, 11_000);
+      const cubes = TestBed.inject(CubesService);
+      await cubes.addSession(cubes.session()?.cubeId as string, '333', 'Training', 'green');
+
+      const all = element.querySelector('.timer-page__all') as HTMLButtonElement;
+      expect(all.textContent?.trim()).toBe('All 2 solves');
+      all.click();
+      fixture.detectChanges();
+      (element.querySelector('.history-sheet__link') as HTMLButtonElement).click();
+      fixture.detectChanges();
+      element.querySelectorAll<HTMLInputElement>('.history-sheet__check input')[0].click();
+      fixture.detectChanges();
+      (element.querySelector('.history-sheet__bar-move') as HTMLButtonElement).click();
+      fixture.detectChanges();
+
+      expect(element.querySelector('.solve-sheet__title')?.textContent?.trim()).toBe(
+        'Move 1 solve',
+      );
+      (element.querySelector('.solve-sheet__confirm') as HTMLButtonElement).click();
+
+      await vi.waitFor(() => {
+        fixture.detectChanges();
+        expect(rows()).toEqual(['1 10.00']);
+      });
+      expect(element.querySelector('.history-sheet__bar')).toBeNull();
     });
 
     it('says when no other session can take the solve', async () => {

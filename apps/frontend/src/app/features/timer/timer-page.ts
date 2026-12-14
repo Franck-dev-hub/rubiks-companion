@@ -10,7 +10,10 @@ import {
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { SettingsSheet } from '../settings/settings-sheet';
+import { HistorySheet } from '../solves/history-sheet';
 import { NumberedSolve, SolveSheet } from '../solves/solve-sheet';
+import { UndoDeleteService } from '../solves/undo-delete.service';
+import { UndoToast } from '../solves/undo-toast';
 import { Penalty, Solve, SolveScramble } from '../solves/solve';
 import { formatCentiseconds, formatResult, formatSolve, resultOf } from '../solves/solve-time';
 import { CubesService } from '../cubes/cubes.service';
@@ -24,7 +27,7 @@ import { INITIAL_TIMER_STATE, TimerEvent, TimerState, isArmed, transition } from
 
 @Component({
   selector: 'app-timer-page',
-  imports: [TranslocoPipe, SettingsSheet, SolveSheet],
+  imports: [TranslocoPipe, SettingsSheet, SolveSheet, HistorySheet, UndoToast],
   templateUrl: './timer-page.html',
   styleUrl: './timer-page.scss',
   host: {
@@ -69,6 +72,8 @@ export class TimerPage implements OnDestroy {
   private frame: number | null = null;
   private readonly settingsSheet = viewChild.required(SettingsSheet);
   private readonly solveSheet = viewChild.required(SolveSheet);
+  private readonly historySheet = viewChild.required(HistorySheet);
+  private readonly undo = inject(UndoDeleteService);
 
   protected readonly formatResult = formatResult;
   protected readonly phase = computed(() => this.state().phase);
@@ -89,9 +94,6 @@ export class TimerPage implements OnDestroy {
 
     return solves.slice(0, 3).map((solve, index) => ({ solve, number: solves.length - index }));
   });
-  // The last deleted solve, offered back for a few seconds.
-  protected readonly deleted = signal<NumberedSolve | null>(null);
-  private undoTimer: ReturnType<typeof setTimeout> | null = null;
   protected readonly formatSolve = formatSolve;
 
   constructor() {
@@ -119,7 +121,6 @@ export class TimerPage implements OnDestroy {
     if (this.frame !== null) {
       cancelAnimationFrame(this.frame);
     }
-    this.clearUndoTimer();
   }
 
   protected onKeyDown(event: KeyboardEvent): void {
@@ -182,7 +183,9 @@ export class TimerPage implements OnDestroy {
   }
 
   private sheetOpen(): boolean {
-    return this.settingsSheet().isOpen() || this.solveSheet().isOpen();
+    return (
+      this.settingsSheet().isOpen() || this.solveSheet().isOpen() || this.historySheet().isOpen()
+    );
   }
 
   protected openSettings(): void {
@@ -220,27 +223,22 @@ export class TimerPage implements OnDestroy {
     this.solveSheet().open(numbered);
   }
 
+  protected openHistory(): void {
+    this.cancel();
+    this.historySheet().open();
+  }
+
+  protected moveSolves(solves: Solve[]): void {
+    this.solveSheet().openMove(solves);
+  }
+
   protected removeSolve(numbered: NumberedSolve): void {
-    void this.solves.remove(numbered.solve.id);
-    this.clearUndoTimer();
-    this.deleted.set(numbered);
-    this.undoTimer = setTimeout(() => this.deleted.set(null), UNDO_MS);
+    void this.undo.remove([numbered]);
   }
 
-  protected undoRemove(): void {
-    const numbered = this.deleted();
-    if (numbered !== null) {
-      void this.solves.restore(numbered.solve.id);
-    }
-    this.clearUndoTimer();
-    this.deleted.set(null);
-  }
-
-  private clearUndoTimer(): void {
-    if (this.undoTimer !== null) {
-      clearTimeout(this.undoTimer);
-      this.undoTimer = null;
-    }
+  // A move from the history ends its selection, as a delete does.
+  protected onMoved(): void {
+    this.historySheet().endSelection();
   }
 
   // A solve needs its session, and a scramble that can be recorded: generated, or typed and valid.
@@ -372,8 +370,6 @@ export class TimerPage implements OnDestroy {
 }
 
 // Keys typed in a text field are text, not timer commands.
-const UNDO_MS = 6_000;
-
 function isTyping(event: KeyboardEvent): boolean {
   return event.target instanceof Element && event.target.closest('textarea, input') !== null;
 }

@@ -32,9 +32,7 @@
     "latestSolves": "Last 3 solves, newest first",
     "plusTwoFor": "+2 on solve {number}",
     "dnfFor": "DNF on solve {number}",
-    "solveOptions": "Options for solve {number}",
-    "deleted": "Solve {number} deleted",
-    "undo": "Undo"
+    "solveOptions": "Options for solve {number}"
   },
   "settings": {
     "title": "Settings",
@@ -60,7 +58,7 @@
     "noScramble": "Timed without a scramble",
     "move": "Move to another session",
     "delete": "Delete",
-    "moveTitle": "Move solve {number}",
+    "moveTitle": "Move {count, plural, one {# solve} other {# solves}}",
     "back": "Back",
     "moveHint": "Only sessions of this cube and event: a solve keeps its cube and its event.",
     "sessions": "Session",
@@ -69,5 +67,28 @@
   },
   "sessions": {
     "default": "Default session"
+  },
+  "undo": {
+    "deletedOne": "Solve {number} deleted",
+    "deletedMany": "{count} solves deleted",
+    "undo": "Undo"
+  },
+  "history": {
+    "open": "{count, plural, one {# solve} other {All # solves}}",
+    "close": "Close",
+    "select": "Select",
+    "done": "Done",
+    "selectTitle": "Select solves",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "todayShort": "Today",
+    "yesterdayShort": "Yest.",
+    "summary": "{count, plural, one {# solve} other {# solves}}, mean {mean}",
+    "jump": "Jump to a day",
+    "selected": "{count} selected",
+    "move": "Move",
+    "delete": "Delete",
+    "selectAll": "Select all",
+    "deselectAll": "Deselect all"
   }
 }

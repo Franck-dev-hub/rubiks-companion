@@ -32,9 +32,7 @@
     "latestSolves": "Les 3 dernières résolutions, la plus récente d'abord",
     "plusTwoFor": "+2 sur la résolution {number}",
     "dnfFor": "DNF sur la résolution {number}",
-    "solveOptions": "Options de la résolution {number}",
-    "deleted": "Résolution {number} supprimée",
-    "undo": "Annuler"
+    "solveOptions": "Options de la résolution {number}"
   },
   "settings": {
     "title": "Réglages",
@@ -60,7 +58,7 @@
     "noScramble": "Chronométrée sans mélange",
     "move": "Déplacer vers une autre session",
     "delete": "Supprimer",
-    "moveTitle": "Déplacer la résolution {number}",
+    "moveTitle": "Déplacer {count, plural, one {# résolution} other {# résolutions}}",
     "back": "Retour",
     "moveHint": "Seulement les sessions de ce cube et de cette épreuve : une résolution garde son cube et son épreuve.",
     "sessions": "Session",
@@ -69,5 +67,28 @@
   },
   "sessions": {
     "default": "Session par défaut"
+  },
+  "undo": {
+    "deletedOne": "Résolution {number} supprimée",
+    "deletedMany": "{count} résolutions supprimées",
+    "undo": "Annuler"
+  },
+  "history": {
+    "open": "{count, plural, one {# résolution} other {Toutes les # résolutions}}",
+    "close": "Fermer",
+    "select": "Sélectionner",
+    "done": "Terminé",
+    "selectTitle": "Sélectionner des résolutions",
+    "today": "Aujourd'hui",
+    "yesterday": "Hier",
+    "todayShort": "Auj.",
+    "yesterdayShort": "Hier",
+    "summary": "{count, plural, one {# résolution} other {# résolutions}}, moyenne {mean}",
+    "jump": "Aller à un jour",
+    "selected": "{count, plural, one {# sélectionnée} other {# sélectionnées}}",
+    "move": "Déplacer",
+    "delete": "Supprimer",
+    "selectAll": "Tout sélectionner",
+    "deselectAll": "Tout désélectionner"
   }
 }

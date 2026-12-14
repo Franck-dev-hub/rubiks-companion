@@ -159,16 +159,7 @@
   </div>
 
   <section class="timer-page__panel">
-    @if (deleted(); as numbered) {
-      <div class="timer-page__toast" role="status">
-        <span class="timer-page__toast-text">{{
-          'timer.deleted' | transloco: { number: numbered.number }
-        }}</span>
-        <button type="button" class="timer-page__toast-undo" (click)="undoRemove()">
-          {{ 'timer.undo' | transloco }}
-        </button>
-      </div>
-    }
+    <app-undo-toast class="timer-page__toast" />
     <dl class="timer-page__stats">
       <div class="timer-page__stat">
         <dt>{{ solves.rankingAverage().kind }}</dt>
@@ -235,6 +226,9 @@
           </li>
         }
       </ol>
+      <button type="button" class="timer-page__all" (click)="openHistory()">
+        {{ 'history.open' | transloco: { count: solves.solves().length } }}
+      </button>
     } @else {
       <p class="timer-page__empty">{{ 'timer.noSolves' | transloco }}</p>
     }
@@ -242,4 +236,5 @@
 </main>
 
 <app-settings-sheet />
-<app-solve-sheet (removed)="removeSolve($event)" />
+<app-solve-sheet (removed)="removeSolve($event)" (moved)="onMoved()" />
+<app-history-sheet (openSolve)="openSolve($event)" (moveSolves)="moveSolves($event)" />
