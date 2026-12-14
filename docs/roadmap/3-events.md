@@ -37,6 +37,7 @@ Then, on the existing timer page:
 - A random-state scramble for each WCA event, from the same cubing.js call.
 - Three scramble modes in the settings: generated, typed by the user, or none for a plain timer.
 - The scramble drawn as an image of the puzzle, in the cube's own colours: see the scramble preview note.
+  A tap on it shows it large, over the timer, to check the scramble before a solve. A tap or Escape closes it.
 - Inspection with or without its countdown: without it, as in competition, only the calls at 8 and 12 seconds show.
 - The average each event is ranked on (WCA Regulations 9b): mean of 3 for 6x6x6, 7x7x7, 4x4x4 and 5x5x5 blindfolded, ao5 for the others, 3x3x3 blindfolded included.
 - Fewest moves and multi-blind left out: their result is a move count or a score, not a time.
