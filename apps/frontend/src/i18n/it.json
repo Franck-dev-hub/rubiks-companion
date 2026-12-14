@@ -1,0 +1,29 @@
+{
+  "timer": {
+    "settings": "Impostazioni del timer",
+    "scrambleLoading": "Generazione della mescolata…",
+    "scrambleFailed": "Impossibile generare una mescolata.",
+    "retry": "Riprova",
+    "hint": "Tieni premuto lo schermo o la barra spaziatrice, rilascia per iniziare",
+    "stopHint": "Tocca lo schermo o premi un tasto per fermare",
+    "best": "Migliore",
+    "lastSolves": "Ultime risoluzioni, la più recente prima",
+    "noSolves": "Ancora nessuna risoluzione. Il tuo primo tempo apparirà qui.",
+    "lastSolve": "Ultima risoluzione",
+    "plusTwo": "+2",
+    "dnf": "DNF",
+    "delete": "Elimina",
+    "solveCount": "{count, plural, one {# risoluzione} other {# risoluzioni}}"
+  },
+  "settings": {
+    "title": "Impostazioni",
+    "close": "Chiudi",
+    "inspection": "Ispezione",
+    "inspectionHint": "15 secondi per osservare il cubo prima, con le penalità delle gare.",
+    "theme": "Tema",
+    "themeSystem": "Come il dispositivo",
+    "themeLight": "Chiaro",
+    "themeDark": "Scuro",
+    "language": "Lingua"
+  }
+}

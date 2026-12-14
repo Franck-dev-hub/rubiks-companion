@@ -1,0 +1,29 @@
+{
+  "timer": {
+    "settings": "Ajustes del cronómetro",
+    "scrambleLoading": "Generando una mezcla…",
+    "scrambleFailed": "No se ha podido generar ninguna mezcla.",
+    "retry": "Reintentar",
+    "hint": "Mantén pulsada la pantalla o la barra espaciadora, suelta para empezar",
+    "stopHint": "Toca la pantalla o pulsa una tecla para parar",
+    "best": "Mejor",
+    "lastSolves": "Últimas resoluciones, la más reciente primero",
+    "noSolves": "Aún no hay resoluciones. Tu primer tiempo aparecerá aquí.",
+    "lastSolve": "Última resolución",
+    "plusTwo": "+2",
+    "dnf": "DNF",
+    "delete": "Eliminar",
+    "solveCount": "{count, plural, one {# resolución} other {# resoluciones}}"
+  },
+  "settings": {
+    "title": "Ajustes",
+    "close": "Cerrar",
+    "inspection": "Inspección",
+    "inspectionHint": "15 segundos para observar el cubo antes, con las penalizaciones de competición.",
+    "theme": "Tema",
+    "themeSystem": "Igual que el dispositivo",
+    "themeLight": "Claro",
+    "themeDark": "Oscuro",
+    "language": "Idioma"
+  }
+}

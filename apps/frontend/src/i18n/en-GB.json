@@ -1,0 +1,29 @@
+{
+  "timer": {
+    "settings": "Timer settings",
+    "scrambleLoading": "Generating a scramble…",
+    "scrambleFailed": "No scramble could be generated.",
+    "retry": "Retry",
+    "hint": "Hold anywhere or the space bar, release to start",
+    "stopHint": "Tap anywhere or press a key to stop",
+    "best": "Best",
+    "lastSolves": "Last solves, newest first",
+    "noSolves": "No solves yet. Your first time shows here.",
+    "lastSolve": "Last solve",
+    "plusTwo": "+2",
+    "dnf": "DNF",
+    "delete": "Delete",
+    "solveCount": "{count, plural, one {# solve} other {# solves}}"
+  },
+  "settings": {
+    "title": "Settings",
+    "close": "Close",
+    "inspection": "Inspection",
+    "inspectionHint": "15 seconds to look at the cube first, with the competition penalties.",
+    "theme": "Theme",
+    "themeSystem": "Same as the device",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "language": "Language"
+  }
+}
