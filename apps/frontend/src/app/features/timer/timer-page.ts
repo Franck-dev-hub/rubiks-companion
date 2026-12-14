@@ -87,6 +87,9 @@ export class TimerPage implements OnDestroy {
   private readonly undo = inject(UndoDeleteService);
 
   protected readonly formatResult = formatResult;
+  protected readonly rankingNeeds = computed(() =>
+    this.solves.rankingAverage().kind === 'mo3' ? 3 : 5,
+  );
   protected readonly phase = computed(() => this.state().phase);
   protected readonly armed = computed(() => isArmed(this.state(), this.now()));
   protected readonly holding = computed(() => this.phase() === 'holding' && !this.armed());
@@ -261,11 +264,11 @@ export class TimerPage implements OnDestroy {
     this.historySheet().endSelection();
   }
 
-  // A solve needs its session, and a scramble that can be recorded: generated, or typed and valid.
+  // A solve needs a cube, and a scramble that can be recorded: generated, or typed and valid.
   private press(at: number): void {
     const mode = this.settings.scrambles();
     const waiting =
-      this.cubes.session() === null ||
+      this.cubes.cube() === null ||
       (mode === 'generated' && this.scramble() === null) ||
       (mode === 'typed' && ['checking', 'invalid'].includes(this.typedState()));
     if (waiting && this.phase() !== 'running') {

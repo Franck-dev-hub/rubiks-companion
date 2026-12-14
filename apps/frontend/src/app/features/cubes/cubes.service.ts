@@ -27,26 +27,37 @@ export class CubesService {
   readonly cubes = computed(() => alive(this.allCubes()));
   readonly sessions = computed(() => alive(this.allSessions()));
 
-  // The selected session, else the first one left: there is always one once loaded.
+  // The selection is a session, or a cube left without one; else the first session left.
   readonly session = computed(() => {
+    const id = this.selectedId();
     const sessions = this.sessions();
+    const selected = sessions.find((session) => session.id === id);
+    if (selected !== undefined || this.cubes().some((cube) => cube.id === id)) {
+      return selected ?? null;
+    }
 
-    return sessions.find((session) => session.id === this.selectedId()) ?? sessions[0] ?? null;
+    return sessions[0] ?? null;
   });
   readonly cube = computed(() => {
-    const session = this.session();
+    const cubes = this.cubes();
+    const id = this.session()?.cubeId ?? this.selectedId();
 
-    return this.cubes().find((cube) => cube.id === session?.cubeId) ?? null;
+    return cubes.find((cube) => cube.id === id) ?? cubes[0] ?? null;
   });
+  // A cube without a session times its main event.
   readonly event = computed(() => {
     const session = this.session();
+    const cube = this.cube();
+    if (session !== null) {
+      return eventById(session.event);
+    }
 
-    return session === null ? null : eventById(session.event);
+    return cube === null ? null : eventById(mainEventOf(cube.puzzle));
   });
 
   constructor() {
     effect(() => {
-      const id = this.session()?.id;
+      const id = this.session()?.id ?? this.cube()?.id;
       if (id !== undefined) {
         localStorage.setItem(SELECTION_KEY, id);
       }
@@ -73,6 +84,19 @@ export class CubesService {
       this.lastUsed.set(`${session.cubeId}/${session.event}`, session.id);
       localStorage.setItem(LAST_USED_KEY, JSON.stringify(Object.fromEntries(this.lastUsed)));
     }
+  }
+
+  // A cube left without a session gets a default one on its first solve.
+  async sessionToRecord(): Promise<Session | null> {
+    const cube = this.cube();
+    if (this.session() !== null || cube === null) {
+      return this.session();
+    }
+
+    const session = await this.addSession(cube.id, mainEventOf(cube.puzzle), null, 'blue');
+    this.select(session.id);
+
+    return session;
   }
 
   // The session last used on the cube, or on one of its events, else the first one listed.
@@ -193,12 +217,21 @@ export class CubesService {
   }
 
   // Tombstoned at a given time, so its solves deleted with it share that time and come back together.
+  // The selection stays on the cube, even once its last session is gone.
   async removeSession(id: string, at: number): Promise<void> {
+    const cubeId = this.session()?.id === id ? this.session()?.cubeId : undefined;
     await this.updateSession(id, { deletedAt: at });
+    if (cubeId !== undefined) {
+      this.selectedId.set(this.lastSessionOf(cubeId)?.id ?? cubeId);
+    }
   }
 
   async restoreSession(id: string): Promise<void> {
     await this.updateSession(id, { deletedAt: null });
+    const restored = this.sessions().find((session) => session.id === id);
+    if (this.session() === null && this.cube()?.id === restored?.cubeId) {
+      this.select(id);
+    }
   }
 
   private async updateSession(id: string, changes: Partial<Session>): Promise<void> {

@@ -35,6 +35,11 @@
     gap: 12px;
   }
 
+  &__head--tools {
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
   &__title {
     margin: 0;
     font-size: 24px;
@@ -77,14 +82,152 @@
     touch-action: none;
   }
 
+  &__danger-zone {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
   &__loss {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    margin-top: 8px;
-    padding: 14px 12px 6px;
-    border: 2px solid var(--color-ground);
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--color-dnf);
     border-radius: 14px;
+  }
+
+  &__loss-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__danger-button {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    background: var(--color-surface-raised);
+    color: var(--color-dnf);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 650;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--color-dnf);
+      background: var(--color-dnf);
+      color: #fff;
+    }
+  }
+
+  // Still names the dialog for screen readers.
+  &__tool {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--color-ink);
+    cursor: pointer;
+
+    &--pressed {
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+    }
+  }
+
+  &__close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--color-ground);
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  &__add {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 52px;
+    // Ends where the rows do, before their menu button and its gap.
+    margin-right: 48px;
+    padding: 0 14px;
+    border: 2px dashed var(--color-line);
+    border-radius: 14px;
+    background: transparent;
+    color: var(--color-muted);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--color-ink);
+      color: var(--color-ink);
+    }
+  }
+
+  &__add-icon {
+    flex-shrink: 0;
+  }
+
+  &__title--hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  &__title--editable {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  &__title-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__rename {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--color-muted);
+    cursor: pointer;
+  }
+
+  &__puzzle-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: -8px 0 0;
+    color: var(--color-muted);
+    font-size: 15px;
   }
 
   &__loss-list {
@@ -126,17 +269,11 @@
     border-radius: 2px;
   }
 
-  &__danger--block {
-    margin-top: 6px;
-    border-top: 1px solid var(--color-ground);
-    border-radius: 0;
-  }
-
   &__confirm {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
-    margin: 6px 0 8px;
+    margin: 0;
   }
 
   &__keep,
@@ -362,11 +499,6 @@
     font-size: 13px;
   }
 
-  &__links {
-    display: flex;
-    justify-content: space-between;
-  }
-
   &__more:disabled {
     opacity: 0.3;
     cursor: default;
@@ -380,6 +512,13 @@
     margin: 0;
     padding: 0;
     border: 0;
+  }
+
+  &__divider {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-top: 1px solid var(--color-line-soft);
   }
 
   &__legend {
@@ -448,17 +587,6 @@
     border-radius: 12px;
     background: transparent;
     color: var(--color-muted);
-    cursor: pointer;
-  }
-
-  &__danger {
-    min-height: 52px;
-    border: 0;
-    background: transparent;
-    color: var(--color-dnf);
-    font: inherit;
-    font-size: 16px;
-    font-weight: 600;
     cursor: pointer;
   }
 
@@ -566,6 +694,14 @@
     min-width: 0;
     min-height: 44px;
     font-size: 15px;
+  }
+
+  &__input--title {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    font-size: 22px;
+    font-weight: 700;
   }
 
   // After the base input, so its border loses only to focus.

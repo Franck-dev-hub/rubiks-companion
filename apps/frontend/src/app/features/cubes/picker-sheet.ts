@@ -5,7 +5,7 @@ import {
   CdkDragStart,
   CdkDropList,
 } from '@angular/cdk/drag-drop';
-import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { NOW } from '../../core/clock';
 import { UndoService } from '../../core/undo.service';
@@ -47,7 +47,7 @@ export class PickerSheet {
     'pick',
   );
   // The list whose order is being changed, with arrows in place of the options.
-  protected readonly reordering = signal<'cubes' | 'sessions' | null>(null);
+  protected readonly arranging = signal(false);
   // A row is being dragged, so the others slide out of its way.
   protected readonly dragging = signal(false);
   protected readonly cubeId = signal<string | null>(null);
@@ -153,18 +153,12 @@ export class PickerSheet {
   });
 
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
+  private readonly nameInput = viewChild<ElementRef<HTMLInputElement>>('nameInput');
+  protected readonly renaming = signal(false);
 
-  // A cube keeps at least one session: deleting the last one is deleting the cube.
-  protected readonly canDelete = computed(() => {
-    const editing = this.editing();
-
-    return (
-      editing !== null &&
-      this.cubes
-        .sessions()
-        .some((session) => session.cubeId === editing.cubeId && session.id !== editing.id)
-    );
-  });
+  constructor() {
+    effect(() => this.nameInput()?.nativeElement.focus());
+  }
 
   // What deleting the cube takes with it, for the button to say.
   protected readonly cubeContents = computed(() => {
@@ -179,6 +173,9 @@ export class PickerSheet {
     };
   });
   // The app always keeps a cube to record into.
+  protected readonly canArrange = computed(
+    () => this.cubes.cubes().length > 1 || this.sessions().length > 1,
+  );
   protected readonly canDeleteCube = computed(() => this.cubes.cubes().length > 1);
 
   open(): void {
@@ -186,7 +183,7 @@ export class PickerSheet {
     this.cubeId.set(session?.cubeId ?? null);
     this.eventId.set(session?.event ?? null);
     this.step.set('pick');
-    this.reordering.set(null);
+    this.arranging.set(false);
     this.dialog().nativeElement.showModal();
   }
 
@@ -231,10 +228,6 @@ export class PickerSheet {
     this.close();
   }
 
-  protected toggleReorder(list: 'cubes' | 'sessions'): void {
-    this.reordering.set(this.reordering() === list ? null : list);
-  }
-
   protected async moveCube(from: number, to: number): Promise<void> {
     await this.cubes.reorderCubes(from, to);
   }
@@ -275,6 +268,7 @@ export class PickerSheet {
     this.brushText.set('');
     this.brushInvalid.set(false);
     this.name.set(cube.name ?? '');
+    this.renaming.set(false);
     this.smart.set(cube.smart);
     this.step.set('cube');
   }
@@ -422,6 +416,7 @@ export class PickerSheet {
   protected showSession(session: Session): void {
     this.editing.set(session);
     this.name.set(session.name ?? '');
+    this.renaming.set(false);
     this.step.set('session');
   }
 
@@ -436,7 +431,7 @@ export class PickerSheet {
   // Its solves go with it, at the same time, so undo brings back exactly those.
   protected async removeSession(): Promise<void> {
     const editing = this.editing();
-    if (editing === null || !this.canDelete()) {
+    if (editing === null) {
       return;
     }
 

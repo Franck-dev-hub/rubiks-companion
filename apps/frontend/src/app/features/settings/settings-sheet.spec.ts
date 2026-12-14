@@ -78,7 +78,7 @@ describe('SettingsSheet', () => {
   it('switches to typed scrambles', () => {
     const { button } = open();
 
-    button('Typed by me').click();
+    button('Manual').click();
     TestBed.tick();
 
     expect(TestBed.inject(TimerSettingsService).scrambles()).toBe('typed');

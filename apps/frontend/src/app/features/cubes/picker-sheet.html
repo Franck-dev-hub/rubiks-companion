@@ -4,10 +4,52 @@
   <div class="picker-sheet__body">
     @switch (step()) {
       @case ('pick') {
-        <div class="picker-sheet__head">
-          <h2 id="picker-title" class="picker-sheet__title">{{ 'picker.title' | transloco }}</h2>
-          <button type="button" class="picker-sheet__link" (click)="close()">
-            {{ 'picker.close' | transloco }}
+        <div class="picker-sheet__head picker-sheet__head--tools">
+          <h2 id="picker-title" class="picker-sheet__title picker-sheet__title--hidden">
+            {{ 'picker.title' | transloco }}
+          </h2>
+          @if (canArrange()) {
+            <button
+              type="button"
+              class="picker-sheet__tool"
+              [class.picker-sheet__tool--pressed]="arranging()"
+              [attr.aria-pressed]="arranging()"
+              [attr.aria-label]="'picker.reorder' | transloco"
+              (click)="arranging.set(!arranging())"
+            >
+              <svg
+                aria-hidden="true"
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 16V4M3 7l3-3 3 3M14 4v12M11 13l3 3 3-3" />
+              </svg>
+            </button>
+          }
+          <button
+            type="button"
+            class="picker-sheet__close"
+            [attr.aria-label]="'picker.close' | transloco"
+            (click)="close()"
+          >
+            <svg
+              aria-hidden="true"
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+            >
+              <path d="M5 5l10 10M15 5L5 15" />
+            </svg>
           </button>
         </div>
 
@@ -17,7 +59,7 @@
             class="picker-sheet__list"
             cdkDropList
             cdkDropListLockAxis="y"
-            [cdkDropListDisabled]="reordering() !== 'cubes'"
+            [cdkDropListDisabled]="!arranging()"
             (cdkDropListDropped)="dropCube($event)"
           >
             @for (
@@ -34,9 +76,9 @@
                 [class.picker-sheet__session--sorting]="dragging()"
                 (cdkDragStarted)="onDragStarted($event)"
                 (cdkDragEnded)="dragging.set(false)"
-                [cdkDragDisabled]="reordering() !== 'cubes'"
+                [cdkDragDisabled]="!arranging()"
               >
-                @if (reordering() === 'cubes') {
+                @if (arranging()) {
                   <span class="picker-sheet__handle" cdkDragHandle
                     ><svg
                       aria-hidden="true"
@@ -87,7 +129,7 @@
                     </svg>
                   }
                 </button>
-                @if (reordering() === 'cubes') {
+                @if (arranging()) {
                   <button
                     type="button"
                     class="picker-sheet__more"
@@ -156,26 +198,28 @@
               </div>
             }
           </div>
-          <div class="picker-sheet__links">
-            <button type="button" class="picker-sheet__link" (click)="showAddCube()">
+          @if (!arranging()) {
+            <button type="button" class="picker-sheet__add" (click)="showAddCube()">
+              <svg
+                class="picker-sheet__add-icon"
+                aria-hidden="true"
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+              >
+                <path d="M10 4v12M4 10h12" />
+              </svg>
               {{ 'picker.addCube' | transloco }}
             </button>
-            @if (cubes.cubes().length > 1) {
-              <button
-                type="button"
-                class="picker-sheet__link"
-                [attr.aria-pressed]="reordering() === 'cubes'"
-                (click)="toggleReorder('cubes')"
-              >
-                {{
-                  (reordering() === 'cubes' ? 'picker.reorderDone' : 'picker.reorder') | transloco
-                }}
-              </button>
-            }
-          </div>
+          }
         </fieldset>
 
         @if (events().length > 1) {
+          <hr class="picker-sheet__divider" />
           <fieldset class="picker-sheet__group">
             <legend class="picker-sheet__legend">{{ 'picker.event' | transloco }}</legend>
             <div class="picker-sheet__segments" [style.--count]="events().length">
@@ -197,13 +241,14 @@
           </fieldset>
         }
 
+        <hr class="picker-sheet__divider" />
         <fieldset class="picker-sheet__group">
           <legend class="picker-sheet__legend">{{ 'picker.sessions' | transloco }}</legend>
           <div
             class="picker-sheet__list"
             cdkDropList
             cdkDropListLockAxis="y"
-            [cdkDropListDisabled]="reordering() !== 'sessions'"
+            [cdkDropListDisabled]="!arranging()"
             (cdkDropListDropped)="dropSession($event)"
           >
             @for (
@@ -220,9 +265,9 @@
                 [class.picker-sheet__session--sorting]="dragging()"
                 (cdkDragStarted)="onDragStarted($event)"
                 (cdkDragEnded)="dragging.set(false)"
-                [cdkDragDisabled]="reordering() !== 'sessions'"
+                [cdkDragDisabled]="!arranging()"
               >
-                @if (reordering() === 'sessions') {
+                @if (arranging()) {
                   <span class="picker-sheet__handle" cdkDragHandle
                     ><svg
                       aria-hidden="true"
@@ -257,7 +302,7 @@
                     'timer.solveCount' | transloco: { count: option.count }
                   }}</span>
                 </button>
-                @if (reordering() === 'sessions') {
+                @if (arranging()) {
                   <button
                     type="button"
                     class="picker-sheet__more"
@@ -329,24 +374,24 @@
               <p class="picker-sheet__hint">{{ 'picker.noSession' | transloco }}</p>
             }
           </div>
-          <div class="picker-sheet__links">
-            <button type="button" class="picker-sheet__link" (click)="showNewSession()">
+          @if (!arranging()) {
+            <button type="button" class="picker-sheet__add" (click)="showNewSession()">
+              <svg
+                class="picker-sheet__add-icon"
+                aria-hidden="true"
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                stroke-linecap="round"
+              >
+                <path d="M10 4v12M4 10h12" />
+              </svg>
               {{ 'picker.newSession' | transloco }}
             </button>
-            @if (sessions().length > 1) {
-              <button
-                type="button"
-                class="picker-sheet__link"
-                [attr.aria-pressed]="reordering() === 'sessions'"
-                (click)="toggleReorder('sessions')"
-              >
-                {{
-                  (reordering() === 'sessions' ? 'picker.reorderDone' : 'picker.reorder')
-                    | transloco
-                }}
-              </button>
-            }
-          </div>
+          }
         </fieldset>
 
         @if (sessions().length === 0) {
@@ -360,25 +405,60 @@
       @case ('cube') {
         @if (editingCube(); as cube) {
           <div class="picker-sheet__head">
-            <h2 id="picker-title" class="picker-sheet__title">
-              {{ cube.name ?? ('puzzles.' + cube.puzzle | transloco) }}
+            <h2 id="picker-title" class="picker-sheet__title picker-sheet__title--editable">
+              @if (renaming()) {
+                <input
+                  #nameInput
+                  class="picker-sheet__input picker-sheet__input--title"
+                  type="text"
+                  [attr.maxlength]="nameMaxLength"
+                  [attr.aria-label]="'picker.name' | transloco"
+                  [placeholder]="'puzzles.' + cube.puzzle | transloco"
+                  [value]="name()"
+                  (input)="onName($event)"
+                  (keydown.enter)="renaming.set(false)"
+                  (blur)="renaming.set(false)"
+                />
+              } @else {
+                <span class="picker-sheet__title-text">{{
+                  name() || ('puzzles.' + cube.puzzle | transloco)
+                }}</span>
+                <button
+                  type="button"
+                  class="picker-sheet__rename"
+                  [attr.aria-label]="'picker.rename' | transloco"
+                  (click)="renaming.set(true)"
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 18 18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M11.5 3.5l3 3L6 15H3v-3z" />
+                    <path d="M10 5l3 3" />
+                  </svg>
+                </button>
+              }
             </h2>
             <button type="button" class="picker-sheet__link" (click)="step.set('pick')">
               {{ 'picker.back' | transloco }}
             </button>
           </div>
-          <p class="picker-sheet__hint">{{ 'puzzles.' + cube.puzzle | transloco }}</p>
-          <label class="picker-sheet__field">
-            <span class="picker-sheet__legend">{{ 'picker.name' | transloco }}</span>
-            <input
-              class="picker-sheet__input"
-              type="text"
-              [attr.maxlength]="nameMaxLength"
-              [placeholder]="'puzzles.' + cube.puzzle | transloco"
-              [value]="name()"
-              (input)="onName($event)"
-            />
-          </label>
+          <p class="picker-sheet__puzzle-line">
+            <svg class="picker-sheet__puzzle-icon" viewBox="-3 -3 38 38" aria-hidden="true">
+              <rect x="-3" y="-3" width="38" height="38" rx="7" class="picker-sheet__canvas-body" />
+              @for (area of shapes[cube.puzzle]; track $index) {
+                <path class="picker-sheet__puzzle-area" [attr.d]="area" />
+              }
+            </svg>
+            {{ 'puzzles.' + cube.puzzle | transloco }}
+          </p>
           <div class="picker-sheet__row">
             <span class="picker-sheet__text">
               <span class="picker-sheet__name" id="cube-smart-label">{{
@@ -633,70 +713,85 @@
             {{ 'picker.save' | transloco }}
           </button>
           @if (canDeleteCube()) {
-            <section class="picker-sheet__loss" aria-labelledby="loss-title">
-              <h3 id="loss-title" class="picker-sheet__legend picker-sheet__legend--loss">
-                {{ 'picker.deleteWhat' | transloco }}
-              </h3>
-              <ul class="picker-sheet__loss-list">
-                <li class="picker-sheet__loss-item">
-                  <app-cube-icon [cube]="cube" />
-                  {{ cube.name ?? ('puzzles.' + cube.puzzle | transloco) }}
-                </li>
-                <li class="picker-sheet__loss-item">
-                  <span class="picker-sheet__stripes" aria-hidden="true">
-                    @for (colour of cubeContents().colours; track $index) {
-                      <span
-                        class="picker-sheet__stripe"
-                        [style.background]="'var(--sticker-' + colour + ')'"
-                      ></span>
-                    }
+            <section
+              class="picker-sheet__danger-zone"
+              [attr.aria-label]="'picker.dangerZone' | transloco"
+            >
+              <div class="picker-sheet__loss">
+                <div class="picker-sheet__loss-head">
+                  <span class="picker-sheet__text">
+                    <span class="picker-sheet__name">{{
+                      'picker.deleteCubeAction' | transloco
+                    }}</span>
+                    <span class="picker-sheet__detail">{{ 'picker.deleteWhat' | transloco }}</span>
                   </span>
-                  {{ 'picker.sessionCount' | transloco: { count: cubeContents().sessions } }}
-                </li>
-                <li class="picker-sheet__loss-item">
-                  <span class="picker-sheet__loss-icon"
-                    ><svg
-                      aria-hidden="true"
-                      width="22"
-                      height="22"
-                      viewBox="0 0 22 22"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.8"
-                      stroke-linecap="round"
+                  @if (!confirmingDelete()) {
+                    <button
+                      type="button"
+                      class="picker-sheet__danger-button"
+                      (click)="confirmingDelete.set(true)"
                     >
-                      <circle cx="11" cy="12.5" r="7" />
-                      <path d="M11 12.5V9M9 2.5h4M16.5 6l1.5-1.5" /></svg
-                  ></span>
-                  {{ 'timer.solveCount' | transloco: { count: cubeContents().solves } }}
-                </li>
-              </ul>
-              @if (confirmingDelete()) {
-                <div
-                  class="picker-sheet__confirm"
-                  role="group"
-                  [attr.aria-label]="'picker.confirmDelete' | transloco"
-                >
-                  <button
-                    type="button"
-                    class="picker-sheet__keep"
-                    (click)="confirmingDelete.set(false)"
-                  >
-                    {{ 'picker.keepCube' | transloco }}
-                  </button>
-                  <button type="button" class="picker-sheet__confirm-delete" (click)="removeCube()">
-                    {{ 'picker.confirmDelete' | transloco }}
-                  </button>
+                      {{ 'picker.delete' | transloco }}
+                    </button>
+                  }
                 </div>
-              } @else {
-                <button
-                  type="button"
-                  class="picker-sheet__danger picker-sheet__danger--block"
-                  (click)="confirmingDelete.set(true)"
-                >
-                  {{ 'picker.deleteCubeAction' | transloco }}
-                </button>
-              }
+                <ul class="picker-sheet__loss-list">
+                  <li class="picker-sheet__loss-item">
+                    <app-cube-icon [cube]="cube" />
+                    {{ cube.name ?? ('puzzles.' + cube.puzzle | transloco) }}
+                  </li>
+                  <li class="picker-sheet__loss-item">
+                    <span class="picker-sheet__stripes" aria-hidden="true">
+                      @for (colour of cubeContents().colours; track $index) {
+                        <span
+                          class="picker-sheet__stripe"
+                          [style.background]="'var(--sticker-' + colour + ')'"
+                        ></span>
+                      }
+                    </span>
+                    {{ 'picker.sessionCount' | transloco: { count: cubeContents().sessions } }}
+                  </li>
+                  <li class="picker-sheet__loss-item">
+                    <span class="picker-sheet__loss-icon"
+                      ><svg
+                        aria-hidden="true"
+                        width="22"
+                        height="22"
+                        viewBox="0 0 22 22"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                      >
+                        <circle cx="11" cy="12.5" r="7" />
+                        <path d="M11 12.5V9M9 2.5h4M16.5 6l1.5-1.5" /></svg
+                    ></span>
+                    {{ 'timer.solveCount' | transloco: { count: cubeContents().solves } }}
+                  </li>
+                </ul>
+                @if (confirmingDelete()) {
+                  <div
+                    class="picker-sheet__confirm"
+                    role="group"
+                    [attr.aria-label]="'picker.confirmDelete' | transloco"
+                  >
+                    <button
+                      type="button"
+                      class="picker-sheet__keep"
+                      (click)="confirmingDelete.set(false)"
+                    >
+                      {{ 'picker.keepCube' | transloco }}
+                    </button>
+                    <button
+                      type="button"
+                      class="picker-sheet__confirm-delete"
+                      (click)="removeCube()"
+                    >
+                      {{ 'picker.confirmDelete' | transloco }}
+                    </button>
+                  </div>
+                }
+              </div>
             </section>
           } @else {
             <p class="picker-sheet__hint">{{ 'picker.lastCube' | transloco }}</p>
@@ -707,36 +802,73 @@
       @case ('session') {
         @if (editing(); as session) {
           <div class="picker-sheet__head">
-            <h2 id="picker-title" class="picker-sheet__title">
-              {{ session.name ?? ('sessions.default' | transloco) }}
+            <h2 id="picker-title" class="picker-sheet__title picker-sheet__title--editable">
+              @if (renaming()) {
+                <input
+                  #nameInput
+                  class="picker-sheet__input picker-sheet__input--title"
+                  type="text"
+                  [attr.maxlength]="nameMaxLength"
+                  [attr.aria-label]="'picker.name' | transloco"
+                  [placeholder]="'sessions.default' | transloco"
+                  [value]="name()"
+                  (input)="onName($event)"
+                  (keydown.enter)="renaming.set(false)"
+                  (blur)="renaming.set(false)"
+                />
+              } @else {
+                <span class="picker-sheet__title-text">{{
+                  name() || ('sessions.default' | transloco)
+                }}</span>
+                <button
+                  type="button"
+                  class="picker-sheet__rename"
+                  [attr.aria-label]="'picker.rename' | transloco"
+                  (click)="renaming.set(true)"
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 18 18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M11.5 3.5l3 3L6 15H3v-3z" />
+                    <path d="M10 5l3 3" />
+                  </svg>
+                </button>
+              }
             </h2>
             <button type="button" class="picker-sheet__link" (click)="step.set('pick')">
               {{ 'picker.back' | transloco }}
             </button>
           </div>
-          <label class="picker-sheet__field">
-            <span class="picker-sheet__legend">{{ 'picker.name' | transloco }}</span>
-            <input
-              class="picker-sheet__input"
-              type="text"
-              [attr.maxlength]="nameMaxLength"
-              [placeholder]="'sessions.default' | transloco"
-              [value]="name()"
-              (input)="onName($event)"
-            />
-          </label>
           <button type="button" class="picker-sheet__primary" (click)="renameSession()">
             {{ 'picker.save' | transloco }}
           </button>
-          @if (canDelete()) {
-            <button type="button" class="picker-sheet__danger" (click)="removeSession()">
-              {{
-                'picker.deleteSession' | transloco: { count: solves.counts().get(session.id) ?? 0 }
-              }}
-            </button>
-          } @else {
-            <p class="picker-sheet__hint">{{ 'picker.lastSession' | transloco }}</p>
-          }
+          <section
+            class="picker-sheet__danger-zone"
+            [attr.aria-label]="'picker.dangerZone' | transloco"
+          >
+            <div class="picker-sheet__loss">
+              <div class="picker-sheet__loss-head">
+                <span class="picker-sheet__text">
+                  <span class="picker-sheet__name">{{ 'picker.deleteSession' | transloco }}</span>
+                  <span class="picker-sheet__detail">{{
+                    'picker.deleteSessionWhat'
+                      | transloco: { count: solves.counts().get(session.id) ?? 0 }
+                  }}</span>
+                </span>
+                <button type="button" class="picker-sheet__danger-button" (click)="removeSession()">
+                  {{ 'picker.delete' | transloco }}
+                </button>
+              </div>
+            </div>
+          </section>
         }
       }
 

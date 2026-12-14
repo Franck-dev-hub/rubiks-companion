@@ -239,15 +239,45 @@
     <dl class="timer-page__stats">
       <div class="timer-page__stat">
         <dt class="timer-page__stat-label">{{ solves.rankingAverage().kind }}</dt>
-        <dd class="timer-page__stat-value">{{ formatResult(solves.rankingAverage().value) }}</dd>
+        <dd
+          class="timer-page__stat-value"
+          [class.timer-page__stat-value--empty]="solves.rankingAverage().value === null"
+        >
+          {{ formatResult(solves.rankingAverage().value) }}
+        </dd>
+        @if (solves.solves().length < rankingNeeds()) {
+          <dd class="timer-page__stat-need">
+            {{ 'timer.statNeeds' | transloco: { count: rankingNeeds() } }}
+          </dd>
+        }
       </div>
       <div class="timer-page__stat">
         <dt class="timer-page__stat-label">ao12</dt>
-        <dd class="timer-page__stat-value">{{ formatResult(solves.averageOf12()) }}</dd>
+        <dd
+          class="timer-page__stat-value"
+          [class.timer-page__stat-value--empty]="solves.averageOf12() === null"
+        >
+          {{ formatResult(solves.averageOf12()) }}
+        </dd>
+        @if (solves.solves().length < 12) {
+          <dd class="timer-page__stat-need">
+            {{ 'timer.statNeeds' | transloco: { count: 12 } }}
+          </dd>
+        }
       </div>
       <div class="timer-page__stat timer-page__stat--best">
         <dt class="timer-page__stat-label">{{ 'timer.best' | transloco }}</dt>
-        <dd class="timer-page__stat-value">{{ formatResult(solves.best()) }}</dd>
+        <dd
+          class="timer-page__stat-value"
+          [class.timer-page__stat-value--empty]="solves.best() === null"
+        >
+          {{ formatResult(solves.best()) }}
+        </dd>
+        @if (solves.solves().length < 1) {
+          <dd class="timer-page__stat-need">
+            {{ 'timer.statNeeds' | transloco: { count: 1 } }}
+          </dd>
+        }
       </div>
     </dl>
 

@@ -58,7 +58,7 @@ export class SolvesService {
 
   // Recorded in the session selected when the solve ends.
   async add(newSolve: NewSolve): Promise<Solve | null> {
-    const session = this.cubes.session();
+    const session = await this.cubes.sessionToRecord();
     if (session === null) {
       return null;
     }

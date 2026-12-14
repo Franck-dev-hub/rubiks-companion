@@ -92,6 +92,24 @@ describe('TimerPage', () => {
       expect(element.querySelector('.timer-page__number')?.textContent).toBe('1');
     });
 
+    it('says when each stat shows, until it has enough solves', async () => {
+      const needs = () =>
+        [...element.querySelectorAll('.timer-page__stat-need')].map((need) =>
+          need.textContent?.trim(),
+        );
+      await fixture.whenStable();
+      fixture.detectChanges();
+      expect(needs()).toEqual(['After 5 solves', 'After 12 solves', 'After 1 solve']);
+
+      key('keydown', 1_000);
+      key('keyup', 1_500);
+      key('keydown', 13_840, 'KeyA');
+      key('keyup', 13_900);
+
+      await expectText('.timer-page__solve-time', '12.34');
+      expect(needs()).toEqual(['After 5 solves', 'After 12 solves']);
+    });
+
     it('colours the time while the space bar is held', () => {
       key('keydown', 1_000);
       fixture.detectChanges();
@@ -115,7 +133,9 @@ describe('TimerPage', () => {
       (element.querySelector('.timer-page__penalty') as HTMLButtonElement).click();
 
       await expectText('.timer-page__solve-time', '12.00+');
-      expect(element.querySelector('.timer-page__stat--best dd')?.textContent).toBe('12.00');
+      expect(element.querySelector('.timer-page__stat--best dd')?.textContent?.trim()).toBe(
+        '12.00',
+      );
       expect(element.querySelector('.timer-page__time')?.textContent).toBe('12.00+');
     });
     it('leaves the keys to the settings while they are open', () => {

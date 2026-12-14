@@ -78,7 +78,7 @@ describe('PickerSheet', () => {
   });
 
   it('creates a named session in the first colour no other session wears', async () => {
-    click('.picker-sheet__link', 'New session');
+    click('.picker-sheet__add', 'New session');
     expect(texts('.picker-sheet__colour[aria-checked="true"] .picker-sheet__colour-name')).toEqual([
       'Yellow',
     ]);
@@ -97,7 +97,7 @@ describe('PickerSheet', () => {
   });
 
   it('adds a cube, then comes back with it picked', async () => {
-    click('.picker-sheet__link', 'Add a cube');
+    click('.picker-sheet__add', 'Add a cube');
     type('QiYi');
     click('.picker-sheet__puzzle', 'Pyraminx');
     click('.picker-sheet__switch');
@@ -164,6 +164,8 @@ describe('PickerSheet', () => {
 
   it('renames a session', async () => {
     click('[aria-label="Options for Default"]');
+    expect(element.querySelector('.picker-sheet__input')).toBeNull();
+    click('[aria-label="Rename"]');
     type('Roux');
 
     click('.picker-sheet__primary');
@@ -171,11 +173,28 @@ describe('PickerSheet', () => {
     await vi.waitFor(() => expect(cubes.session()?.name).toBe('Roux'));
   });
 
-  it('keeps the last session of a cube', () => {
-    click('[aria-label="Options for Default"]');
+  it('deletes the last session of a cube, which records into a new one later', async () => {
+    const solves = TestBed.inject(SolvesService);
+    const cube = cubes.cube()!;
+    const first = cubes.session()!;
 
-    expect(element.querySelector('.picker-sheet__danger')).toBeNull();
-    expect(texts('.picker-sheet__hint')[0]).toContain('only session');
+    click('[aria-label="Options for Default"]');
+    click('.picker-sheet__danger-button');
+
+    await vi.waitFor(() => expect(cubes.sessions()).toEqual([]));
+    expect(cubes.session()).toBeNull();
+    expect(cubes.cube()?.id).toBe(cube.id);
+    expect(cubes.event()?.id).toBe('333');
+
+    const solve = await solves.add({
+      scramble: null,
+      timeMs: 1000,
+      penalty: 'none',
+      source: 'manual',
+    });
+    expect(solve?.sessionId).not.toBe(first.id);
+    expect(cubes.session()?.id).toBe(solve?.sessionId);
+    expect(cubes.session()?.cubeId).toBe(cube.id);
   });
 
   it('deletes a session with its solves, and undo brings back only those', async () => {
@@ -190,7 +209,7 @@ describe('PickerSheet', () => {
     fixture.detectChanges();
 
     click('[aria-label="Options for Roux"]');
-    click('.picker-sheet__danger');
+    click('.picker-sheet__danger-button');
 
     await vi.waitFor(() => expect(cubes.sessions().map((s) => s.id)).toEqual([first.id]));
     expect(cubes.session()?.id).toBe(first.id);
@@ -205,7 +224,10 @@ describe('PickerSheet', () => {
 
   it('edits a cube, and keeps the last one', async () => {
     click('[aria-label="Options for 3x3x3"]');
-    expect(element.querySelector('.picker-sheet__danger')).toBeNull();
+    expect(element.querySelector('.picker-sheet__danger-button')).toBeNull();
+    click('[aria-label="Rename"]');
+    fixture.detectChanges();
+    expect(document.activeElement?.classList).toContain('picker-sheet__input--title');
     type('GAN 356');
     click('.picker-sheet__switch');
 
@@ -227,10 +249,10 @@ describe('PickerSheet', () => {
 
     click('[aria-label="Options for QiYi"]');
     expect(texts('.picker-sheet__loss-item')).toEqual(['QiYi', '2 sessions', '1 solve']);
-    click('.picker-sheet__danger');
+    click('.picker-sheet__danger-button');
     click('.picker-sheet__keep');
     expect(cubes.cubes()).toHaveLength(2);
-    click('.picker-sheet__danger');
+    click('.picker-sheet__danger-button');
     click('.picker-sheet__confirm-delete');
 
     await vi.waitFor(() => expect(cubes.cubes().map((c) => c.name)).toEqual([null]));
@@ -254,17 +276,11 @@ describe('PickerSheet', () => {
     fixture.componentInstance.open();
     fixture.detectChanges();
 
-    click('.picker-sheet__link', 'Reorder');
+    click('[aria-label="Arrange"]');
     click('[aria-label="Move down"]');
     await vi.waitFor(() => expect(cubes.cubes().map((c) => c.name)).toEqual(['QiYi', null]));
-
-    click('.picker-sheet__link', 'Done');
-    const sessionLinks = [...element.querySelectorAll<HTMLButtonElement>('.picker-sheet__link')];
-    sessionLinks
-      .filter((b) => b.textContent?.includes('Reorder'))
-      .at(-1)!
-      .click();
     fixture.detectChanges();
+
     [...element.querySelectorAll<HTMLButtonElement>('[aria-label="Move up"]')].at(-1)!.click();
 
     await vi.waitFor(() =>
@@ -364,13 +380,11 @@ describe('PickerSheet', () => {
   it('says pairing needs Chrome or Edge where the browser has no Web Bluetooth', () => {
     click('[aria-label="Options for 3x3x3"]');
 
-    expect(texts('.picker-sheet__detail')).toContain(
-      'Pairing needs Chrome or Edge: this browser has no Bluetooth for web pages',
-    );
+    expect(texts('.picker-sheet__detail')).toContain('Needs Chrome or Edge');
   });
 
   it('names a cube left blank after its puzzle', async () => {
-    click('.picker-sheet__link', 'Add a cube');
+    click('.picker-sheet__add', 'Add a cube');
     type('   ');
     click('.picker-sheet__puzzle', '4x4x4');
 

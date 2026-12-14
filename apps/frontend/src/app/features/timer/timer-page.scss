@@ -394,10 +394,23 @@
     font-variant-numeric: tabular-nums;
   }
 
-  &__empty {
+  &__stat-value--empty {
+    color: var(--color-line);
+  }
+
+  &__stat-need {
     margin: 0;
     color: var(--color-muted);
-    font-size: 13px;
+    font-size: 12px;
+  }
+
+  &__empty {
+    margin: 0;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--color-ground);
+    font-size: 15px;
+    line-height: 1.45;
   }
 
   &__latest {
