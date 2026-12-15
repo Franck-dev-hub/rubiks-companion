@@ -74,7 +74,7 @@ describe('SettingsPage', () => {
   it('offers the countdown only once inspection is on, and turns it off', () => {
     const { fixture, element } = open();
     const switches = () => element.querySelectorAll<HTMLButtonElement>('[role="switch"]');
-    expect(switches()).toHaveLength(1);
+    expect(switches()).toHaveLength(2);
 
     switches()[0].click();
     fixture.detectChanges();
@@ -83,6 +83,19 @@ describe('SettingsPage', () => {
 
     expect(TestBed.inject(TimerSettingsService).countdown()).toBe(false);
     expect(localStorage.getItem('rubiks-companion.inspection-countdown')).toBe('off');
+  });
+
+  it('sets how a connected cube is shown, and whether it stops the timer', () => {
+    const { button, element } = open();
+    const settings = TestBed.inject(TimerSettingsService);
+
+    button('3D').click();
+    element.querySelector<HTMLButtonElement>('[aria-labelledby="stop-on-solved-label"]')?.click();
+    TestBed.tick();
+
+    expect(settings.cubeView()).toBe('3d');
+    expect(settings.stopOnSolved()).toBe(false);
+    expect(localStorage.getItem('rubiks-companion.cube-view')).toBe('3d');
   });
 
   it('switches to typed scrambles', () => {

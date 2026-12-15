@@ -56,7 +56,15 @@
       "typed": "Manuale",
       "none": "Nessuna"
     },
-    "data": "Dati"
+    "data": "Dati",
+    "smartCube": {
+      "title": "Cubo smart",
+      "stopOnSolved": "Arresto automatico",
+      "stopOnSolvedHint": "Il cronometro si ferma appena il cubo è risolto.",
+      "view": "Vista del cubo",
+      "flat": "Piatta",
+      "threeD": "3D"
+    }
   },
   "solveSheet": {
     "title": "Risoluzione {number}",
@@ -324,5 +332,41 @@
       "zz": "ZZ",
       "roux": "Roux"
     }
+  },
+  "smartCube": {
+    "open": "Cubo smart",
+    "openConnected": "Cubo smart, connesso",
+    "title": "Cubo smart",
+    "close": "Chiudi",
+    "connect": "Collega un cubo",
+    "connecting": "Scegli il tuo cubo nell'elenco del browser…",
+    "markSolved": "Reimposta",
+    "disconnect": "Scollega",
+    "lost": "Il cubo non è più collegato. Controlla che sia acceso e vicino.",
+    "reconnect": "Ricollega",
+    "failed": "Il collegamento non è riuscito. Accendi il cubo, tienilo vicino e riprova.",
+    "unsupported": "Richiede Chrome o Edge.",
+    "linux": "Non supportato. App desktop in costruzione.",
+    "battery": "Batteria {{ percent }}%",
+    "model": "Modello",
+    "software": "Software",
+    "hardware": "Hardware",
+    "protocol": "Protocollo",
+    "address": "Indirizzo",
+    "gyroscope": "Giroscopio",
+    "addressLabel": "Indirizzo di {{ cube }}",
+    "addressHint": "Nell'app GAN o nelle impostazioni Bluetooth del telefono.",
+    "addressInvalid": "Sei coppie di cifre o lettere dalla A alla F, come AB:CD:EF:01:23:45.",
+    "addressSubmit": "Collega",
+    "cancel": "Annulla",
+    "live": "Il tuo cubo",
+    "liveOpen": "Ingrandisci il tuo cubo",
+    "scrambled": "Mescolato!",
+    "recentre": "Ricentra",
+    "solve": "Risolvi",
+    "alreadySolved": "Già risolto.",
+    "solveFailed": "Nessuna soluzione trovata.",
+    "oneMove": "1 mossa",
+    "moveCount": "{{ count }} mosse"
   }
 }

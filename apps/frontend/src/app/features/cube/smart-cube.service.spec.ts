@@ -9,6 +9,7 @@ class FakeCube implements CubeDriver {
   readonly events = new Subject<CubeEvent>();
   readonly disconnected = vi.fn(async () => undefined);
   readonly stateRequested = vi.fn(async () => undefined);
+  readonly markedSolved = vi.fn(async () => undefined);
   askAddress: AddressPrompt | null = null;
   failure: Error | null = null;
 
@@ -20,8 +21,10 @@ class FakeCube implements CubeDriver {
 
     return {
       name: 'GAN-1A2B',
+      details: { protocol: 'GAN Gen2', address: 'AB:CD:EF:01:23:45' },
       events: this.events,
       requestState: this.stateRequested,
+      markSolved: this.markedSolved,
       disconnect: this.disconnected,
     };
   }
@@ -105,6 +108,43 @@ describe('SmartCubeService', () => {
     cube.failure = new Error('GATT error');
     await smartCube.connect();
     expect([smartCube.status(), smartCube.failed()]).toEqual(['idle', true]);
+  });
+
+  it('gathers what the cube says about itself', async () => {
+    const smartCube = service();
+    await smartCube.connect();
+    cube.events.next({ type: 'hardware', details: { model: 'GAN356 i3', software: '1.2' } });
+
+    expect(smartCube.details()).toEqual({
+      protocol: 'GAN Gen2',
+      address: 'AB:CD:EF:01:23:45',
+      model: 'GAN356 i3',
+      software: '1.2',
+    });
+  });
+
+  it('turns the cube as held, from where it was recentred', async () => {
+    const smartCube = service();
+    await smartCube.connect();
+    expect(smartCube.orientation()).toBeNull();
+
+    const held = { x: 0, y: Math.SQRT1_2, z: 0, w: Math.SQRT1_2 };
+    cube.events.next({ type: 'gyro', rotation: held });
+    expect(smartCube.orientation()).toEqual(held);
+
+    smartCube.recentre();
+    expect(smartCube.orientation()?.w).toBeCloseTo(1);
+  });
+
+  it('resets the drawing and the cube once the user says it is solved', async () => {
+    const smartCube = service();
+    await smartCube.connect();
+    cube.events.next({ type: 'move', move: 'R', hostMs: 10, cubeMs: 4 });
+
+    await smartCube.markSolved();
+
+    expect(smartCube.facelets()).toBe(SOLVED_FACELETS);
+    expect(cube.markedSolved).toHaveBeenCalled();
   });
 
   it('disconnects on request', async () => {

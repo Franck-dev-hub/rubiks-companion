@@ -35,10 +35,37 @@
       } @else {
         <span class="timer-page__brand">Rubik's Companion</span>
       }
+      @if (cubes.cube()?.smart) {
+        <button
+          type="button"
+          class="timer-page__icon-button"
+          [class.timer-page__icon-button--linked]="smartCube.status() === 'connected'"
+          aria-haspopup="dialog"
+          [attr.aria-label]="
+            (smartCube.status() === 'connected' ? 'smartCube.openConnected' : 'smartCube.open')
+              | transloco
+          "
+          (click)="openCube()"
+        >
+          <svg
+            aria-hidden="true"
+            width="22"
+            height="22"
+            viewBox="0 0 22 22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M6.5 7l9 8-4.5 4V3l4.5 4-9 8" />
+          </svg>
+        </button>
+      }
       @if (settings.scrambles() === 'generated' && cubes.event() !== null) {
         <button
           type="button"
-          class="timer-page__icon-button timer-page__icon-button--push"
+          class="timer-page__icon-button"
           [attr.aria-label]="'timer.newScramble' | transloco"
           (click)="newScramble()"
         >
@@ -89,6 +116,12 @@
               <button type="button" class="timer-page__link" (click)="newScramble()">
                 {{ 'timer.retry' | transloco }}
               </button>
+            } @else if (guide.path(); as path) {
+              @if (path.length === 0) {
+                <span class="timer-page__scrambled">{{ 'smartCube.scrambled' | transloco }}</span>
+              } @else {
+                {{ path.join(' ') }}
+              }
             } @else {
               {{ scramble() ?? ('timer.scrambleLoading' | transloco) }}
             }
@@ -178,6 +211,18 @@
           }
         </div>
       }
+    }
+
+    @if (smartCube.status() === 'connected') {
+      <button
+        type="button"
+        class="timer-page__live"
+        aria-haspopup="dialog"
+        [attr.aria-label]="'smartCube.liveOpen' | transloco"
+        (click)="openCubeView()"
+      >
+        <app-cube-net [facelets]="smartCube.facelets()" [colours]="cubes.cube()?.colours ?? null" />
+      </button>
     }
 
     <div
@@ -287,7 +332,12 @@
     </div>
     <dl class="timer-page__stats">
       <div class="timer-page__stat">
-        <dt class="timer-page__stat-label">{{ solves.rankingAverage().kind }}</dt>
+        <dt
+          class="timer-page__stat-label"
+          [class.timer-page__stat-label--ao5]="solves.rankingAverage().kind === 'ao5'"
+        >
+          {{ solves.rankingAverage().kind }}
+        </dt>
         <dd
           class="timer-page__stat-value"
           [class.timer-page__stat-value--empty]="solves.rankingAverage().value === null"
@@ -296,7 +346,7 @@
         </dd>
       </div>
       <div class="timer-page__stat">
-        <dt class="timer-page__stat-label">ao12</dt>
+        <dt class="timer-page__stat-label timer-page__stat-label--ao12">ao12</dt>
         <dd
           class="timer-page__stat-value"
           [class.timer-page__stat-value--empty]="solves.averageOf12() === null"
@@ -305,7 +355,9 @@
         </dd>
       </div>
       <div class="timer-page__stat timer-page__stat--best">
-        <dt class="timer-page__stat-label">{{ 'timer.best' | transloco }}</dt>
+        <dt class="timer-page__stat-label timer-page__stat-label--best">
+          {{ 'timer.best' | transloco }}
+        </dt>
         <dd
           class="timer-page__stat-value"
           [class.timer-page__stat-value--empty]="solves.best() === null"
@@ -328,8 +380,8 @@
                 [class.timer-page__solve-time--best]="solves.personalBests().has(numbered.solve.id)"
                 >{{ formatSolve(numbered.solve) }}</span
               >
-              @if (solves.personalBests().has(numbered.solve.id)) {
-                <span class="timer-page__pb">PB</span>
+              @if (solves.records().has(numbered.solve.id)) {
+                <app-record-badges class="timer-page__badges" [solveId]="numbered.solve.id" />
               }
               <button
                 type="button"
@@ -430,5 +482,7 @@
 </dialog>
 
 <app-picker-sheet />
+<app-cube-sheet />
+<app-cube-view [colours]="cubes.cube()?.colours ?? null" />
 <app-solve-sheet (removed)="removeSolve($event)" (moved)="onMoved()" />
 <app-history-sheet (openSolve)="openSolve($event)" (moveSolves)="moveSolves($event)" />

@@ -111,7 +111,10 @@ describe('PickerSheet', () => {
         'Default',
       ]);
     });
-    expect(texts('.picker-sheet__detail')[1]).toBe('Pyraminx, Smart cube');
+    expect(texts('.picker-sheet__detail')[1]).toBe('Pyraminx');
+    expect(element.querySelector('.picker-sheet__smart')?.getAttribute('aria-label')).toBe(
+      'Smart cube',
+    );
     expect(texts('.picker-sheet__segment')).toEqual(['Standard', 'One-handed', 'Blindfolded']);
     expect(texts('.picker-sheet__detail')).not.toContain('Not a WCA event.');
     click('.picker-sheet__segment', 'One-handed');

@@ -1,7 +1,8 @@
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { Subject, Subscription } from 'rxjs';
-import { CUBE_DRIVER, CubeLink, CubeMove } from './cube-driver';
+import { CUBE_DRIVER, CubeDetails, CubeLink, CubeMove } from './cube-driver';
 import { SOLVED_FACELETS, turn } from './facelets';
+import { IDENTITY, Quaternion, conjugate, multiply } from './quaternion';
 
 export type CubeStatus = 'unsupported' | 'idle' | 'connecting' | 'connected' | 'lost';
 
@@ -17,6 +18,17 @@ export class SmartCubeService {
   readonly name = signal<string | null>(null);
   readonly facelets = signal(SOLVED_FACELETS);
   readonly battery = signal<number | null>(null);
+  readonly details = signal<CubeDetails>({});
+  private readonly rotation = signal<Quaternion | null>(null);
+  private readonly reference = signal(IDENTITY);
+  // How the cube is turned since it was last recentred, null for a cube with no gyroscope.
+  readonly orientation = computed(() => {
+    const rotation = this.rotation();
+
+    return rotation === null ? null : multiply(conjugate(this.reference()), rotation);
+  });
+  // Counts each time the state is taken whole rather than worked out from a move.
+  readonly synced = signal(0);
   readonly addressFor = signal<string | null>(null);
   readonly moves = new Subject<CubeMove>();
 
@@ -37,6 +49,7 @@ export class SmartCubeService {
       );
       this.link = link;
       this.name.set(link.name);
+      this.details.set(link.details);
       this.subscription = link.events.subscribe((event) => {
         switch (event.type) {
           case 'move':
@@ -45,6 +58,13 @@ export class SmartCubeService {
             break;
           case 'state':
             this.facelets.set(event.facelets);
+            this.synced.update((count) => count + 1);
+            break;
+          case 'hardware':
+            this.details.update((details) => ({ ...details, ...event.details }));
+            break;
+          case 'gyro':
+            this.rotation.set(event.rotation);
             break;
           case 'battery':
             this.battery.set(event.percent);
@@ -73,6 +93,16 @@ export class SmartCubeService {
     this.answerAddress?.(address);
   }
 
+  async markSolved(): Promise<void> {
+    this.facelets.set(SOLVED_FACELETS);
+    this.synced.update((count) => count + 1);
+    await this.link?.markSolved();
+  }
+
+  recentre(): void {
+    this.reference.set(this.rotation() ?? IDENTITY);
+  }
+
   async disconnect(): Promise<void> {
     const link = this.link;
     this.close();
@@ -81,6 +111,8 @@ export class SmartCubeService {
   }
 
   private close(): void {
+    this.rotation.set(null);
+    this.reference.set(IDENTITY);
     this.subscription?.unsubscribe();
     this.subscription = null;
     this.link = null;
