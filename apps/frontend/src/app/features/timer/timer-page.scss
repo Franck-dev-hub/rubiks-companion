@@ -1,8 +1,10 @@
+@use '../../../styles/interaction';
+
 .timer-page {
   display: flex;
   flex-direction: column;
   max-width: 40rem;
-  min-height: 100dvh;
+  min-height: calc(100dvh - var(--nav-height) - env(safe-area-inset-bottom));
   margin: 0 auto;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top);
@@ -28,6 +30,32 @@
     }
   }
 
+  &__panel-toggle {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--color-muted);
+    cursor: pointer;
+
+    @include interaction.hover;
+  }
+
+  // The desktop column only: a phone has the history sheet.
+  &__panel-head {
+    display: none;
+  }
+
+  // A phone stacks everything: the body only groups what the desktop puts left of the solves.
+  &__body {
+    display: contents;
+  }
+
   &__bar {
     display: flex;
     align-items: center;
@@ -50,6 +78,8 @@
     font: inherit;
     text-align: left;
     cursor: pointer;
+
+    @include interaction.hover-ring;
   }
 
   &__cube-icon {
@@ -95,12 +125,22 @@
     border: 0;
     border-radius: 14px;
     background: var(--color-surface);
+    color: inherit;
     cursor: pointer;
 
     // Pushes the buttons that follow to the end of the bar, beside the picker.
     &--push {
       margin-left: auto;
     }
+
+    // The desktop sidebar holds the settings.
+    &--settings {
+      @media (min-width: 56rem) {
+        display: none;
+      }
+    }
+
+    @include interaction.hover-ring;
   }
 
   &__scramble-row {
@@ -162,6 +202,8 @@
     color: var(--color-accent);
     font-weight: 600;
     cursor: pointer;
+
+    @include interaction.hover-link;
   }
 
   &__pad {
@@ -244,6 +286,8 @@
       background: var(--color-ink);
       color: var(--color-ground);
     }
+
+    @include interaction.hover;
   }
 
   &__move-grid {
@@ -262,6 +306,8 @@
     font-size: 17px;
     font-stretch: 92%;
     font-weight: 600;
+
+    @include interaction.hover;
   }
 
   &__move-tools {
@@ -279,6 +325,8 @@
     font: inherit;
     font-size: 15px;
     font-weight: 500;
+
+    @include interaction.hover;
   }
 
   &__stage {
@@ -487,6 +535,27 @@
     &--dnf {
       color: var(--color-dnf);
     }
+
+    // A record keeps its +2 mark, but the record is the news.
+    &--best {
+      color: var(--color-best);
+    }
+  }
+
+  // Beside its time: the gap before the buttons moves after the badge.
+  &__solve-time:has(+ &__pb) {
+    flex: 0 1 auto;
+  }
+
+  &__pb {
+    margin-right: auto;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--color-best);
+    color: var(--color-surface);
+    font-size: 11px;
+    font-weight: 760;
+    font-stretch: 100%;
   }
 
   &__penalty {
@@ -504,6 +573,8 @@
     &--pressed {
       border-color: var(--color-ink);
     }
+
+    @include interaction.hover;
   }
 
   &__more {
@@ -517,6 +588,8 @@
     background: transparent;
     color: var(--color-muted);
     cursor: pointer;
+
+    @include interaction.hover;
   }
 
   // Floats just above the panel, so no solve row is hidden while undo is offered.
@@ -539,6 +612,8 @@
     font-size: 15px;
     font-weight: 620;
     cursor: pointer;
+
+    @include interaction.hover;
   }
 
   &__shortcuts {
@@ -598,5 +673,129 @@
     margin: 0;
     color: var(--color-ink-soft);
     font-size: 15px;
+  }
+
+  // The desktop design: the timer fills the middle, the session's solves a column on the right.
+  @media (min-width: 56rem) {
+    flex-direction: row;
+    max-width: none;
+    min-height: 100dvh;
+    margin: 0;
+
+    &__body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-width: 0;
+      padding: 8px 24px 32px;
+    }
+
+    &__scramble {
+      font-size: 26px;
+    }
+
+    &__time {
+      font-size: clamp(9rem, 14vw, 14rem);
+    }
+
+    &__panel {
+      position: sticky;
+      top: 0;
+      flex-shrink: 0;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      width: 400px;
+      height: 100dvh;
+      overflow: hidden;
+      transition:
+        width 200ms ease,
+        padding 200ms ease;
+      padding: 24px 20px;
+      border-left: 1px solid var(--color-line-soft);
+      border-radius: 0;
+    }
+
+    // The averages stay put, the solves scroll under them.
+    &__solves {
+      flex: 1;
+      min-height: 0;
+      margin-inline: -4px;
+      padding-inline: 4px;
+      overflow-y: auto;
+    }
+
+    &__panel-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+    }
+
+    &__panel-chevron {
+      transition: transform 200ms ease;
+    }
+
+    &__panel-title {
+      margin: 0;
+      overflow: hidden;
+      font-size: 18px;
+      font-weight: 700;
+      font-stretch: 88%;
+      white-space: nowrap;
+    }
+
+    &__panel--collapsed {
+      width: 96px;
+      padding-inline: 12px;
+    }
+
+    // Folded, only the latest times stay: the rest leaves the tab order too.
+    &__panel--collapsed &__panel-title,
+    &__panel--collapsed &__stats,
+    &__panel--collapsed &__empty,
+    &__panel--collapsed &__number,
+    &__panel--collapsed &__penalty,
+    &__panel--collapsed &__more,
+    &__panel--collapsed &__pb {
+      display: none;
+    }
+
+    &__panel--collapsed &__panel-head {
+      justify-content: center;
+    }
+
+    &__panel--collapsed &__row {
+      min-height: 34px;
+      padding: 0;
+    }
+
+    &__panel--collapsed &__solve-time {
+      font-size: 15px;
+      text-align: center;
+    }
+
+    &__panel--collapsed &__panel-chevron {
+      transform: rotate(180deg);
+    }
+
+    &__stat {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--color-ground);
+    }
+
+    &__stat-value {
+      font-size: 26px;
+    }
+
+    // The panel starts at the top of the screen: the toast floats at its foot instead.
+    &__toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      left: auto;
+      width: 360px;
+    }
   }
 }

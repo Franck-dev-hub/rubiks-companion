@@ -1,45 +1,67 @@
 <main class="timer-page" [class.timer-page--focused]="focused()">
-  <header class="timer-page__bar">
-    @if (cubes.cube(); as cube) {
-      <button
-        type="button"
-        class="timer-page__picker"
-        aria-haspopup="dialog"
-        [attr.aria-label]="'picker.open' | transloco"
-        (click)="openPicker()"
-      >
-        <app-cube-icon class="timer-page__cube-icon" [cube]="cube" />
-        <span class="timer-page__picked">
-          <span class="timer-page__cube-name">{{
-            cube.name ?? ('puzzles.' + cube.puzzle | transloco)
-          }}</span>
-          <span class="timer-page__session-name">{{
-            cubes.session()?.name ?? ('sessions.default' | transloco)
-          }}</span>
-        </span>
-        <svg
-          aria-hidden="true"
-          width="16"
-          height="16"
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
+  <div class="timer-page__body">
+    <header class="timer-page__bar">
+      @if (cubes.cube(); as cube) {
+        <button
+          type="button"
+          class="timer-page__picker"
+          aria-haspopup="dialog"
+          [attr.aria-label]="'picker.open' | transloco"
+          (click)="openPicker()"
         >
-          <path d="M4 6l4 4 4-4" />
-        </svg>
-      </button>
-    } @else {
-      <span class="timer-page__brand">Rubik's Companion</span>
-    }
-    @if (settings.scrambles() === 'generated' && cubes.event() !== null) {
-      <button
-        type="button"
-        class="timer-page__icon-button timer-page__icon-button--push"
-        [attr.aria-label]="'timer.newScramble' | transloco"
-        (click)="newScramble()"
+          <app-cube-icon class="timer-page__cube-icon" [cube]="cube" />
+          <span class="timer-page__picked">
+            <span class="timer-page__cube-name">{{
+              cube.name ?? ('puzzles.' + cube.puzzle | transloco)
+            }}</span>
+            <span class="timer-page__session-name">{{
+              cubes.session()?.name ?? ('sessions.default' | transloco)
+            }}</span>
+          </span>
+          <svg
+            aria-hidden="true"
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 6l4 4 4-4" />
+          </svg>
+        </button>
+      } @else {
+        <span class="timer-page__brand">Rubik's Companion</span>
+      }
+      @if (settings.scrambles() === 'generated' && cubes.event() !== null) {
+        <button
+          type="button"
+          class="timer-page__icon-button timer-page__icon-button--push"
+          [attr.aria-label]="'timer.newScramble' | transloco"
+          (click)="newScramble()"
+        >
+          <svg
+            aria-hidden="true"
+            width="22"
+            height="22"
+            viewBox="0 0 22 22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M18 11a7 7 0 1 1-2.05-4.95" />
+            <path d="M18 3.5v4h-4" />
+          </svg>
+        </button>
+      }
+      <a
+        class="timer-page__icon-button timer-page__icon-button--settings"
+        routerLink="/settings"
+        [attr.aria-label]="'timer.settings' | transloco"
       >
         <svg
           aria-hidden="true"
@@ -50,210 +72,219 @@
           stroke="currentColor"
           stroke-width="1.8"
           stroke-linecap="round"
-          stroke-linejoin="round"
         >
-          <path d="M18 11a7 7 0 1 1-2.05-4.95" />
-          <path d="M18 3.5v4h-4" />
+          <path d="M4 6h8M16 6h2M4 16h2M10 16h8" />
+          <circle cx="14" cy="6" r="2" />
+          <circle cx="8" cy="16" r="2" />
         </svg>
-      </button>
-    }
-    <button
-      type="button"
-      class="timer-page__icon-button"
-      [attr.aria-label]="'timer.settings' | transloco"
-      (click)="openSettings()"
-    >
-      <svg
-        aria-hidden="true"
-        width="22"
-        height="22"
-        viewBox="0 0 22 22"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-      >
-        <path d="M4 6h8M16 6h2M4 16h2M10 16h8" />
-        <circle cx="14" cy="6" r="2" />
-        <circle cx="8" cy="16" r="2" />
-      </svg>
-    </button>
-  </header>
+      </a>
+    </header>
 
-  @switch (settings.scrambles()) {
-    @case ('generated') {
-      <div class="timer-page__scramble-row">
-        <p class="timer-page__scramble" aria-live="polite">
-          @if (scrambleFailed()) {
-            {{ 'timer.scrambleFailed' | transloco }}
-            <button type="button" class="timer-page__link" (click)="newScramble()">
-              {{ 'timer.retry' | transloco }}
+    @switch (settings.scrambles()) {
+      @case ('generated') {
+        <div class="timer-page__scramble-row">
+          <p class="timer-page__scramble" aria-live="polite">
+            @if (scrambleFailed()) {
+              {{ 'timer.scrambleFailed' | transloco }}
+              <button type="button" class="timer-page__link" (click)="newScramble()">
+                {{ 'timer.retry' | transloco }}
+              </button>
+            } @else {
+              {{ scramble() ?? ('timer.scrambleLoading' | transloco) }}
+            }
+          </p>
+          @if (previewed(); as shown) {
+            <button
+              type="button"
+              class="timer-page__preview"
+              aria-haspopup="dialog"
+              [attr.aria-label]="'timer.previewOpen' | transloco"
+              (click)="openPreview()"
+            >
+              <app-scramble-preview
+                class="timer-page__preview-image"
+                [puzzle]="shown.puzzle"
+                [scramble]="shown.scramble"
+                [colours]="cubes.cube()?.colours ?? null"
+              />
             </button>
-          } @else {
-            {{ scramble() ?? ('timer.scrambleLoading' | transloco) }}
           }
-        </p>
-        @if (previewed(); as shown) {
-          <button
-            type="button"
-            class="timer-page__preview"
-            aria-haspopup="dialog"
-            [attr.aria-label]="'timer.previewOpen' | transloco"
-            (click)="openPreview()"
-          >
-            <app-scramble-preview
-              class="timer-page__preview-image"
-              [puzzle]="shown.puzzle"
-              [scramble]="shown.scramble"
-              [colours]="cubes.cube()?.colours ?? null"
-            />
-          </button>
-        }
-      </div>
-    }
-    @case ('typed') {
-      <div class="timer-page__typed">
-        <textarea
-          id="typed-field"
-          [attr.aria-label]="'timer.typedScramble' | transloco"
-          class="timer-page__typed-field"
-          [class.timer-page__typed-field--invalid]="typedState() === 'invalid'"
-          [attr.aria-invalid]="typedState() === 'invalid'"
-          aria-describedby="typed-error"
-          rows="2"
-          autocapitalize="characters"
-          spellcheck="false"
-          [placeholder]="'timer.typedPlaceholder' | transloco"
-          [value]="typedScramble()"
-          (input)="onTypedScramble($event)"
-        ></textarea>
-        <span id="typed-error" class="timer-page__typed-error" aria-live="polite">
-          @if (typedState() === 'invalid') {
-            {{ 'timer.typedInvalid' | transloco }}
-          }
-        </span>
-        @if (movePad(); as pad) {
-          <div
-            class="timer-page__moves"
-            role="group"
-            [attr.aria-label]="'timer.moves.title' | transloco"
-          >
-            @if (pad.layers.length > 0) {
-              <div
-                class="timer-page__layers"
-                role="group"
-                [attr.aria-label]="'timer.moves.layers' | transloco"
-              >
-                @for (option of pad.layers; track option) {
-                  <button
-                    type="button"
-                    class="timer-page__layer"
-                    [class.timer-page__layer--pressed]="layer() === option"
-                    [attr.aria-pressed]="layer() === option"
-                    (click)="layer.set(option)"
-                  >
-                    {{ onLayer('R', option) }}
-                  </button>
+        </div>
+      }
+      @case ('typed') {
+        <div class="timer-page__typed">
+          <textarea
+            id="typed-field"
+            [attr.aria-label]="'timer.typedScramble' | transloco"
+            class="timer-page__typed-field"
+            [class.timer-page__typed-field--invalid]="typedState() === 'invalid'"
+            [attr.aria-invalid]="typedState() === 'invalid'"
+            aria-describedby="typed-error"
+            rows="2"
+            autocapitalize="characters"
+            spellcheck="false"
+            [placeholder]="'timer.typedPlaceholder' | transloco"
+            [value]="typedScramble()"
+            (input)="onTypedScramble($event)"
+          ></textarea>
+          <span id="typed-error" class="timer-page__typed-error" aria-live="polite">
+            @if (typedState() === 'invalid') {
+              {{ 'timer.typedInvalid' | transloco }}
+            }
+          </span>
+          @if (movePad(); as pad) {
+            <div
+              class="timer-page__moves"
+              role="group"
+              [attr.aria-label]="'timer.moves.title' | transloco"
+            >
+              @if (pad.layers.length > 0) {
+                <div
+                  class="timer-page__layers"
+                  role="group"
+                  [attr.aria-label]="'timer.moves.layers' | transloco"
+                >
+                  @for (option of pad.layers; track option) {
+                    <button
+                      type="button"
+                      class="timer-page__layer"
+                      [class.timer-page__layer--pressed]="layer() === option"
+                      [attr.aria-pressed]="layer() === option"
+                      (click)="layer.set(option)"
+                    >
+                      {{ onLayer('R', option) }}
+                    </button>
+                  }
+                </div>
+              }
+              <div class="timer-page__move-grid" [style.--columns]="pad.columns">
+                @for (row of pad.rows; track $index) {
+                  @for (move of row; track move) {
+                    <button type="button" class="timer-page__move" (click)="addMove(move)">
+                      {{ onLayer(move, layer()) }}
+                    </button>
+                  }
                 }
               </div>
+              <div class="timer-page__move-tools">
+                <button type="button" class="timer-page__move-tool" (click)="removeLastMove()">
+                  {{ 'timer.moves.removeLast' | transloco }}
+                </button>
+                <button type="button" class="timer-page__move-tool" (click)="clearTyped()">
+                  {{ 'timer.moves.clear' | transloco }}
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    }
+
+    <div
+      class="timer-page__pad"
+      [class.timer-page__pad--holding]="holding()"
+      [class.timer-page__pad--armed]="armed()"
+      [class.timer-page__pad--inspecting]="phase() === 'inspecting'"
+      (pointerdown)="onPointerDown($event)"
+      (pointerup)="onPointerUp($event)"
+      (pointercancel)="cancel()"
+      (contextmenu)="$event.preventDefault()"
+    >
+      @if (inspection(); as view) {
+        <span class="timer-page__stage timer-page__stage--{{ view.stage }}">
+          {{ 'timer.inspection.' + view.stage | transloco }}
+        </span>
+        @if (view.stage === 'inspecting' && view.secondsLeft === null) {
+          <span class="timer-page__call" aria-live="assertive">
+            @if (view.call !== null) {
+              {{ 'timer.inspection.call' | transloco: { seconds: view.call } }}
             }
-            <div class="timer-page__move-grid" [style.--columns]="pad.columns">
-              @for (row of pad.rows; track $index) {
-                @for (move of row; track move) {
-                  <button type="button" class="timer-page__move" (click)="addMove(move)">
-                    {{ onLayer(move, layer()) }}
-                  </button>
-                }
-              }
-            </div>
-            <div class="timer-page__move-tools">
-              <button type="button" class="timer-page__move-tool" (click)="removeLastMove()">
-                {{ 'timer.moves.removeLast' | transloco }}
-              </button>
-              <button type="button" class="timer-page__move-tool" (click)="clearTyped()">
-                {{ 'timer.moves.clear' | transloco }}
-              </button>
-            </div>
+          </span>
+        } @else {
+          <span
+            class="timer-page__time timer-page__time--{{ view.stage }}"
+            [class.timer-page__time--holding]="holding()"
+            [class.timer-page__time--armed]="armed()"
+            role="timer"
+          >
+            {{ display() }}
+          </span>
+        }
+        <span class="timer-page__hint">
+          {{ 'timer.inspection.' + view.stage + 'Hint' | transloco }}
+        </span>
+        @if (settings.countdown()) {
+          <div class="timer-page__countdown" aria-hidden="true">
+            <span class="timer-page__countdown-track">
+              <span
+                class="timer-page__countdown-fill timer-page__countdown-fill--{{ view.stage }}"
+                [style.width.%]="view.progress * 100"
+              ></span>
+            </span>
+            <span class="timer-page__countdown-marks">
+              <span class="timer-page__countdown-mark" style="left: 0">0 s</span>
+              <span class="timer-page__countdown-mark" style="left: 47%">8 s</span>
+              <span class="timer-page__countdown-mark" style="left: 70.6%">12 s</span>
+              <span
+                class="timer-page__countdown-mark timer-page__countdown-mark--plus-two"
+                style="left: 85%"
+                >+2</span
+              >
+              <span
+                class="timer-page__countdown-mark timer-page__countdown-mark--dnf"
+                style="right: 0"
+                >DNF</span
+              >
+            </span>
           </div>
         }
-      </div>
-    }
-  }
-
-  <div
-    class="timer-page__pad"
-    [class.timer-page__pad--holding]="holding()"
-    [class.timer-page__pad--armed]="armed()"
-    [class.timer-page__pad--inspecting]="phase() === 'inspecting'"
-    (pointerdown)="onPointerDown($event)"
-    (pointerup)="onPointerUp($event)"
-    (pointercancel)="cancel()"
-    (contextmenu)="$event.preventDefault()"
-  >
-    @if (inspection(); as view) {
-      <span class="timer-page__stage timer-page__stage--{{ view.stage }}">
-        {{ 'timer.inspection.' + view.stage | transloco }}
-      </span>
-      @if (view.stage === 'inspecting' && view.secondsLeft === null) {
-        <span class="timer-page__call" aria-live="assertive">
-          @if (view.call !== null) {
-            {{ 'timer.inspection.call' | transloco: { seconds: view.call } }}
-          }
-        </span>
       } @else {
         <span
-          class="timer-page__time timer-page__time--{{ view.stage }}"
+          class="timer-page__time"
           [class.timer-page__time--holding]="holding()"
           [class.timer-page__time--armed]="armed()"
           role="timer"
+          >{{ display() }}</span
         >
-          {{ display() }}
+        <span class="timer-page__hint">
+          {{ (phase() === 'running' ? 'timer.stopHint' : 'timer.hint') | transloco }}
         </span>
       }
-      <span class="timer-page__hint">
-        {{ 'timer.inspection.' + view.stage + 'Hint' | transloco }}
-      </span>
-      @if (settings.countdown()) {
-        <div class="timer-page__countdown" aria-hidden="true">
-          <span class="timer-page__countdown-track">
-            <span
-              class="timer-page__countdown-fill timer-page__countdown-fill--{{ view.stage }}"
-              [style.width.%]="view.progress * 100"
-            ></span>
-          </span>
-          <span class="timer-page__countdown-marks">
-            <span class="timer-page__countdown-mark" style="left: 0">0 s</span>
-            <span class="timer-page__countdown-mark" style="left: 47%">8 s</span>
-            <span class="timer-page__countdown-mark" style="left: 70.6%">12 s</span>
-            <span
-              class="timer-page__countdown-mark timer-page__countdown-mark--plus-two"
-              style="left: 85%"
-              >+2</span
-            >
-            <span
-              class="timer-page__countdown-mark timer-page__countdown-mark--dnf"
-              style="right: 0"
-              >DNF</span
-            >
-          </span>
-        </div>
-      }
-    } @else {
-      <span
-        class="timer-page__time"
-        [class.timer-page__time--holding]="holding()"
-        [class.timer-page__time--armed]="armed()"
-        role="timer"
-        >{{ display() }}</span
-      >
-      <span class="timer-page__hint">
-        {{ (phase() === 'running' ? 'timer.stopHint' : 'timer.hint') | transloco }}
-      </span>
-    }
+    </div>
   </div>
 
-  <section class="timer-page__panel">
+  <section class="timer-page__panel" [class.timer-page__panel--collapsed]="panelCollapsed()">
     <app-undo-toast class="timer-page__toast" />
+    <div class="timer-page__panel-head">
+      <button
+        type="button"
+        class="timer-page__panel-toggle"
+        [attr.aria-expanded]="!panelCollapsed()"
+        [attr.aria-label]="
+          (panelCollapsed() ? 'timer.expandPanel' : 'timer.collapsePanel') | transloco
+        "
+        [attr.title]="(panelCollapsed() ? 'timer.expandPanel' : 'timer.collapsePanel') | transloco"
+        (click)="togglePanel()"
+      >
+        <svg
+          class="timer-page__panel-chevron"
+          aria-hidden="true"
+          width="22"
+          height="22"
+          viewBox="0 0 22 22"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M9 6l5 5-5 5" />
+        </svg>
+      </button>
+      <h2 class="timer-page__panel-title">
+        {{ 'timer.solveCount' | transloco: { count: solves.solves().length } }}
+      </h2>
+    </div>
     <dl class="timer-page__stats">
       <div class="timer-page__stat">
         <dt class="timer-page__stat-label">{{ solves.rankingAverage().kind }}</dt>
@@ -285,61 +316,72 @@
     </dl>
 
     @if (latestSolves().length > 0) {
-      <ol class="timer-page__latest" [attr.aria-label]="'timer.latestSolves' | transloco">
-        @for (numbered of latestSolves(); track numbered.solve.id) {
-          <li class="timer-page__row">
-            <span class="timer-page__number">{{ numbered.number }}</span>
-            <span
-              class="timer-page__solve-time"
-              [class.timer-page__solve-time--plus-two]="numbered.solve.penalty === '+2'"
-              [class.timer-page__solve-time--dnf]="numbered.solve.penalty === 'DNF'"
-              >{{ formatSolve(numbered.solve) }}</span
-            >
-            <button
-              type="button"
-              class="timer-page__penalty"
-              [class.timer-page__penalty--pressed]="numbered.solve.penalty === '+2'"
-              [attr.aria-pressed]="numbered.solve.penalty === '+2'"
-              [attr.aria-label]="'timer.plusTwoFor' | transloco: { number: numbered.number }"
-              (click)="togglePenalty(numbered.solve, '+2')"
-            >
-              {{ 'timer.plusTwo' | transloco }}
-            </button>
-            <button
-              type="button"
-              class="timer-page__penalty"
-              [class.timer-page__penalty--pressed]="numbered.solve.penalty === 'DNF'"
-              [attr.aria-pressed]="numbered.solve.penalty === 'DNF'"
-              [attr.aria-label]="'timer.dnfFor' | transloco: { number: numbered.number }"
-              (click)="togglePenalty(numbered.solve, 'DNF')"
-            >
-              {{ 'timer.dnf' | transloco }}
-            </button>
-            <button
-              type="button"
-              class="timer-page__more"
-              aria-haspopup="dialog"
-              [attr.aria-label]="'timer.solveOptions' | transloco: { number: numbered.number }"
-              (click)="openSolve(numbered)"
-            >
-              <svg
-                aria-hidden="true"
-                width="20"
-                height="20"
-                viewBox="0 0 20 20"
-                fill="currentColor"
+      <div class="timer-page__solves">
+        <ol class="timer-page__latest" [attr.aria-label]="'timer.latestSolves' | transloco">
+          @for (numbered of latestSolves(); track numbered.solve.id) {
+            <li class="timer-page__row">
+              <span class="timer-page__number">{{ numbered.number }}</span>
+              <span
+                class="timer-page__solve-time"
+                [class.timer-page__solve-time--plus-two]="numbered.solve.penalty === '+2'"
+                [class.timer-page__solve-time--dnf]="numbered.solve.penalty === 'DNF'"
+                [class.timer-page__solve-time--best]="solves.personalBests().has(numbered.solve.id)"
+                >{{ formatSolve(numbered.solve) }}</span
               >
-                <circle cx="4" cy="10" r="1.8" />
-                <circle cx="10" cy="10" r="1.8" />
-                <circle cx="16" cy="10" r="1.8" />
-              </svg>
-            </button>
-          </li>
+              @if (solves.personalBests().has(numbered.solve.id)) {
+                <span class="timer-page__pb">PB</span>
+              }
+              <button
+                type="button"
+                class="timer-page__penalty"
+                [class.timer-page__penalty--pressed]="numbered.solve.penalty === '+2'"
+                [attr.aria-pressed]="numbered.solve.penalty === '+2'"
+                [attr.aria-label]="'timer.plusTwoFor' | transloco: { number: numbered.number }"
+                (click)="togglePenalty(numbered.solve, '+2')"
+              >
+                {{ 'timer.plusTwo' | transloco }}
+              </button>
+              <button
+                type="button"
+                class="timer-page__penalty"
+                [class.timer-page__penalty--pressed]="numbered.solve.penalty === 'DNF'"
+                [attr.aria-pressed]="numbered.solve.penalty === 'DNF'"
+                [attr.aria-label]="'timer.dnfFor' | transloco: { number: numbered.number }"
+                (click)="togglePenalty(numbered.solve, 'DNF')"
+              >
+                {{ 'timer.dnf' | transloco }}
+              </button>
+              <button
+                type="button"
+                class="timer-page__more"
+                aria-haspopup="dialog"
+                [attr.aria-label]="'timer.solveOptions' | transloco: { number: numbered.number }"
+                (click)="openSolve(numbered)"
+              >
+                <svg
+                  aria-hidden="true"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 20 20"
+                  fill="currentColor"
+                >
+                  <circle cx="4" cy="10" r="1.8" />
+                  <circle cx="10" cy="10" r="1.8" />
+                  <circle cx="16" cy="10" r="1.8" />
+                </svg>
+              </button>
+            </li>
+          }
+        </ol>
+        @if (latestSolves().length < solves.solves().length) {
+          <span #moreSentinel class="timer-page__more-sentinel" aria-hidden="true"></span>
         }
-      </ol>
-      <button type="button" class="timer-page__all" (click)="openHistory()">
-        {{ 'history.open' | transloco: { count: solves.solves().length } }}
-      </button>
+      </div>
+      @if (!wide()) {
+        <button type="button" class="timer-page__all" (click)="openHistory()">
+          {{ 'history.open' | transloco: { count: solves.solves().length } }}
+        </button>
+      }
     } @else {
       <p class="timer-page__empty">{{ 'timer.noSolves' | transloco }}</p>
     }
@@ -387,7 +429,6 @@
   </dl>
 </dialog>
 
-<app-settings-sheet />
 <app-picker-sheet />
 <app-solve-sheet (removed)="removeSolve($event)" (moved)="onMoved()" />
 <app-history-sheet (openSolve)="openSolve($event)" (moveSolves)="moveSolves($event)" />

@@ -1,3 +1,5 @@
+@use '../../../styles/interaction';
+
 .picker-sheet {
   width: 100%;
   max-width: 32rem;
@@ -62,6 +64,8 @@
       align-self: flex-start;
       padding: 0 14px;
     }
+
+    @include interaction.hover-link;
   }
 
   &__list {
@@ -122,6 +126,8 @@
       background: var(--color-dnf);
       color: #fff;
     }
+
+    @include interaction.hover;
   }
 
   // Still names the dialog for screen readers.
@@ -141,6 +147,8 @@
       background: var(--color-primary);
       color: var(--color-on-primary);
     }
+
+    @include interaction.hover;
   }
 
   &__close {
@@ -154,6 +162,8 @@
     background: var(--color-ground);
     color: var(--color-ink);
     cursor: pointer;
+
+    @include interaction.hover;
   }
 
   &__add {
@@ -178,6 +188,8 @@
       border-color: var(--color-ink);
       color: var(--color-ink);
     }
+
+    @include interaction.hover;
   }
 
   &__add-icon {
@@ -219,6 +231,8 @@
     background: transparent;
     color: var(--color-muted);
     cursor: pointer;
+
+    @include interaction.hover;
   }
 
   &__puzzle-line {
@@ -285,6 +299,8 @@
     font-size: 15px;
     font-weight: 650;
     cursor: pointer;
+
+    @include interaction.hover;
   }
 
   &__keep {
@@ -329,6 +345,8 @@
     &::-webkit-details-marker {
       display: none;
     }
+
+    @include interaction.hover;
   }
 
   &__fold-title {
@@ -548,6 +566,8 @@
       border-color: var(--picker-sheet-drag-border, var(--color-ink));
       background: var(--color-surface-raised);
     }
+
+    @include interaction.hover;
   }
 
   &__session {
@@ -585,6 +605,8 @@
     background: transparent;
     color: var(--color-muted);
     cursor: pointer;
+
+    @include interaction.hover;
   }
 
   &__text {
@@ -661,6 +683,8 @@
       background: var(--color-surface);
       font-weight: 650;
     }
+
+    @include interaction.hover;
   }
 
   &__field {
@@ -721,6 +745,8 @@
     color: inherit;
     font: inherit;
     cursor: pointer;
+
+    @include interaction.hover;
   }
 
   &__colour--checked,
@@ -811,5 +837,7 @@
     font-size: 17px;
     font-weight: 650;
     cursor: pointer;
+
+    @include interaction.hover;
   }
 }

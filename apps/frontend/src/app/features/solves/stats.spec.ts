@@ -1,5 +1,5 @@
 import { Penalty, Solve } from './solve';
-import { averageOf, bestSingle, meanOf3 } from './stats';
+import { averageOf, bestSingle, meanOf3, personalBests } from './stats';
 
 function solve(timeMs: number, penalty: Penalty = 'none'): Solve {
   return {
@@ -108,5 +108,31 @@ describe('meanOf3', () => {
 
   it('is a DNF as soon as one solve is', () => {
     expect(meanOf3([solve(10_000), solve(11_000, 'DNF'), solve(12_000)])).toBe('DNF');
+  });
+});
+
+describe('personalBests', () => {
+  it('marks each solve that beat every earlier one, +2 counted, a tie or a DNF never', () => {
+    const oldestFirst = [
+      solve(12_000),
+      solve(13_000),
+      solve(11_000, 'DNF'),
+      solve(11_500),
+      solve(11_500),
+      solve(9_000, '+2'),
+      solve(10_990),
+    ];
+
+    const bests = personalBests([...oldestFirst].reverse());
+
+    expect(oldestFirst.map((each) => bests.has(each.id))).toEqual([
+      true,
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+    ]);
   });
 });

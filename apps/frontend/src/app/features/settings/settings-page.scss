@@ -1,54 +1,46 @@
-.settings-sheet {
-  width: 100%;
-  max-width: 32rem;
-  max-height: 90dvh;
-  margin: auto auto 0;
-  padding: 0;
-  border: 0;
-  border-radius: 26px 26px 0 0;
-  background: var(--color-surface);
-  color: var(--color-ink);
+@use '../../../styles/interaction';
 
-  &::backdrop {
-    background: var(--color-scrim);
-    opacity: 0.7;
-  }
-
-  @media (min-width: 40rem) {
-    margin: auto;
-    border-radius: 26px;
-  }
+.settings-page {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 16px) 16px 32px;
+  box-sizing: border-box;
 
   &__body {
     display: flex;
     flex-direction: column;
     gap: 22px;
-    padding: 20px 20px calc(24px + env(safe-area-inset-bottom));
   }
 
-  &__head {
+  &__back {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    gap: 4px;
+    align-self: flex-start;
+    min-height: 44px;
+    margin-bottom: -14px;
+    color: var(--color-accent);
+    font-weight: 620;
+    text-decoration: none;
+
+    @include interaction.hover-link;
+  }
+
+  &__back-icon {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   &__title {
     margin: 0;
-    font-size: 24px;
-    font-weight: 700;
-    font-stretch: 88%;
-  }
-
-  &__close {
-    min-height: 44px;
-    padding: 0 4px;
-    border: 0;
-    background: none;
-    color: var(--color-accent);
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
+    font-size: 30px;
+    font-weight: 740;
+    font-stretch: 85%;
   }
 
   &__row {
@@ -57,7 +49,7 @@
     gap: 14px;
     padding: 12px 14px;
     border-radius: 14px;
-    background: var(--color-ground);
+    background: var(--color-surface);
   }
 
   &__link-row {
@@ -68,11 +60,13 @@
     padding: 12px 14px;
     border: 0;
     border-radius: 14px;
-    background: var(--color-ground);
+    background: var(--color-surface);
     color: inherit;
     font: inherit;
     text-align: start;
     cursor: pointer;
+
+    @include interaction.hover-ring;
   }
 
   // Belongs to the row above it: inspection.
@@ -140,7 +134,7 @@
     gap: 4px;
     padding: 4px;
     border-radius: 12px;
-    background: var(--color-ground);
+    background: var(--color-surface);
   }
 
   &__segment {
@@ -154,9 +148,11 @@
     cursor: pointer;
 
     &--pressed {
-      background: var(--color-surface);
+      background: var(--color-ground);
       font-weight: 650;
     }
+
+    @include interaction.hover;
   }
 
   &__options {
@@ -167,7 +163,7 @@
 
   &__option {
     min-height: 48px;
-    border: 2px solid var(--color-ground);
+    border: 2px solid var(--color-surface);
     border-radius: 12px;
     background: var(--color-surface);
     font-size: 15px;
@@ -177,6 +173,19 @@
       border-color: var(--color-ink);
       background: var(--color-surface-raised);
       font-weight: 650;
+    }
+
+    @include interaction.hover-ring;
+  }
+}
+
+// The sidebar leads to every section on a desktop: no way back needed.
+@media (min-width: 56rem) {
+  .settings-page {
+    padding-top: 40px;
+
+    &__back {
+      display: none;
     }
   }
 }

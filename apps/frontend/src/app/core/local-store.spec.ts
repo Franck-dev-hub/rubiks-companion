@@ -49,4 +49,30 @@ describe('openLocalStore', () => {
 
     expect(cubes).toEqual([]);
   });
+
+  it('keeps the solves, cubes and sessions of a version 2 database, and adds the drills', async () => {
+    const databaseName = name();
+    const v2 = await openDB(databaseName, 2, {
+      upgrade: (database) => {
+        for (const store of ['solves', 'cubes', 'sessions']) {
+          database.createObjectStore(store, { keyPath: 'id' });
+        }
+      },
+    });
+    await v2.put('solves', { id: 's', cubeId: 'c', sessionId: 'n', timeMs: 9_870 });
+    await v2.put('cubes', { id: 'c', puzzle: '333' });
+    await v2.put('sessions', { id: 'n', cubeId: 'c' });
+    v2.close();
+
+    const store = await openLocalStore(databaseName);
+    const [solves, cubes, sessions, drills] = await Promise.all([
+      store.all('solves'),
+      store.all('cubes'),
+      store.all('sessions'),
+      store.all('drills'),
+    ]);
+    store.close();
+
+    expect([solves.length, cubes.length, sessions.length, drills.length]).toEqual([1, 1, 1, 0]);
+  });
 });

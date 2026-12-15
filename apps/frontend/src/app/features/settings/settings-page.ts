@@ -1,4 +1,5 @@
-import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { LANGUAGES, Language, LanguageService } from '../../core/language.service';
 import { ThemeChoice, ThemeService } from '../../core/theme.service';
@@ -18,12 +19,12 @@ const LANGUAGE_NAMES: Record<Language, string> = {
 };
 
 @Component({
-  selector: 'app-settings-sheet',
-  imports: [TranslocoPipe, CsTimerImport],
-  templateUrl: './settings-sheet.html',
-  styleUrl: './settings-sheet.scss',
+  selector: 'app-settings-page',
+  imports: [TranslocoPipe, RouterLink, CsTimerImport],
+  templateUrl: './settings-page.html',
+  styleUrl: './settings-page.scss',
 })
-export class SettingsSheet {
+export class SettingsPage {
   protected readonly timer = inject(TimerSettingsService);
   protected readonly theme = inject(ThemeService);
   protected readonly language = inject(LanguageService);
@@ -39,26 +40,4 @@ export class SettingsSheet {
   protected readonly languages = LANGUAGES.map((value) => ({ value, name: LANGUAGE_NAMES[value] }));
 
   protected readonly step = signal<'settings' | 'import'>('settings');
-  private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
-
-  open(): void {
-    this.step.set('settings');
-    this.dialog().nativeElement.showModal();
-  }
-
-  // Read from the dialog itself: its close event comes a task later than the close.
-  isOpen(): boolean {
-    return this.dialog().nativeElement.hasAttribute('open');
-  }
-
-  protected close(): void {
-    this.dialog().nativeElement.close();
-  }
-
-  // A tap on the backdrop lands on the dialog itself, not on its content.
-  protected onDialogClick(event: MouseEvent): void {
-    if (event.target === this.dialog().nativeElement) {
-      this.close();
-    }
-  }
 }

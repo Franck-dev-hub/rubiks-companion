@@ -73,8 +73,12 @@
                       class="history-sheet__time"
                       [class.history-sheet__time--plus-two]="numbered.solve.penalty === '+2'"
                       [class.history-sheet__time--dnf]="numbered.solve.penalty === 'DNF'"
+                      [class.history-sheet__time--best]="solves.personalBests().has(numbered.solve.id)"
                       >{{ formatSolve(numbered.solve) }}</span
                     >
+                    @if (solves.personalBests().has(numbered.solve.id)) {
+                      <span class="history-sheet__pb">PB</span>
+                    }
                   </label>
                 } @else {
                   <span class="history-sheet__number">{{ numbered.number }}</span>
@@ -82,8 +86,12 @@
                     class="history-sheet__time"
                     [class.history-sheet__time--plus-two]="numbered.solve.penalty === '+2'"
                     [class.history-sheet__time--dnf]="numbered.solve.penalty === 'DNF'"
+                    [class.history-sheet__time--best]="solves.personalBests().has(numbered.solve.id)"
                     >{{ formatSolve(numbered.solve) }}</span
                   >
+                  @if (solves.personalBests().has(numbered.solve.id)) {
+                    <span class="history-sheet__pb">PB</span>
+                  }
                   <button
                     type="button"
                     class="history-sheet__penalty"

@@ -1,0 +1,201 @@
+@use '../../../styles/interaction';
+
+.drill {
+  display: flex;
+  flex-direction: column;
+  max-width: 40rem;
+  min-height: calc(100dvh - var(--nav-height) - env(safe-area-inset-bottom));
+  margin: 0 auto;
+  padding: env(safe-area-inset-top) 16px 16px;
+  box-sizing: border-box;
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 56px;
+  }
+
+  &__back {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--color-accent);
+    font-weight: 620;
+    text-decoration: none;
+
+    @include interaction.hover;
+  }
+
+  &__title {
+    font-weight: 700;
+  }
+
+  &__progress {
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__pad {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+    touch-action: manipulation;
+    user-select: none;
+    cursor: pointer;
+
+    // Full screen while timing, so a tap anywhere counts and none reaches the bottom bar.
+    &--running {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background: var(--color-ground);
+
+      .drill__label,
+      .drill__setup {
+        visibility: hidden;
+      }
+    }
+  }
+
+  &__label,
+  &__hint {
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  &__setup {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 650;
+    word-spacing: 0.2em;
+  }
+
+  &__time {
+    margin: 0;
+    font-size: clamp(4rem, 22vw, 8rem);
+    font-weight: 760;
+    font-stretch: 75%;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__steps {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__step {
+    padding: 6px 12px;
+    border-radius: 10px;
+    background: var(--color-surface);
+    color: var(--color-muted);
+
+    &--on {
+      outline: 2px solid var(--color-accent);
+      color: var(--color-ink);
+      font-weight: 650;
+    }
+  }
+
+  &__result,
+  &__done {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding-top: 12px;
+  }
+
+  &__picture {
+    width: 140px;
+  }
+
+  &__heading {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 740;
+    text-align: center;
+  }
+
+  &__algorithm {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+    word-spacing: 0.2em;
+  }
+
+  &__times {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+  }
+
+  &__figure {
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: var(--color-surface);
+  }
+
+  &__figure-name {
+    color: var(--color-muted);
+    font-size: 13px;
+  }
+
+  &__figure-value {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__outcome {
+    margin: 0;
+    font-weight: 620;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+  }
+
+  &__primary,
+  &__secondary {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 680;
+    text-decoration: none;
+    cursor: pointer;
+
+    @include interaction.hover;
+  }
+
+  &__primary {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+
+    @include interaction.hover-accent;
+  }
+
+  &__secondary {
+    background: var(--color-surface);
+  }
+}

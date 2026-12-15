@@ -9,6 +9,21 @@ export function bestSingle(solves: readonly Solve[]): number | null {
   return times.length === 0 ? null : Math.min(...times);
 }
 
+// The solves that beat every earlier one when they were done: a session's record history.
+export function personalBests(newestFirst: readonly Solve[]): Set<string> {
+  const bests = new Set<string>();
+  let best = Number.POSITIVE_INFINITY;
+  for (const solve of [...newestFirst].reverse()) {
+    const result = resultOf(solve.timeMs, solve.penalty);
+    if (result !== 'DNF' && result < best) {
+      best = result;
+      bests.add(solve.id);
+    }
+  }
+
+  return bests;
+}
+
 // The last `count` solves, newest first, without the best and worst 5% (one each for ao5 and ao12).
 export function averageOf(count: number, newestFirst: readonly Solve[]): Result | null {
   if (newestFirst.length < count) {

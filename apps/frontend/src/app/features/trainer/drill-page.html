@@ -1,0 +1,94 @@
+<div class="drill">
+  <header class="drill__bar">
+    <a class="drill__back" routerLink="/trainer">{{ 'trainer.title' | transloco }}</a>
+    <span class="drill__title">{{ title() | transloco }}</span>
+    @if (caseId() !== undefined) {
+      <span class="drill__progress">{{
+        'trainer.drillCount' | transloco: { count: position() }
+      }}</span>
+    } @else if (phase() !== 'done' && total() > 0) {
+      <span class="drill__progress">{{ position() + 1 }} / {{ queue().length }}</span>
+    }
+  </header>
+
+  @switch (phase()) {
+    @case ('done') {
+      <section class="drill__done">
+        <h1 class="drill__heading">{{ 'trainer.done' | transloco: { count: position() } }}</h1>
+        <a class="drill__primary" routerLink="/trainer">{{ 'trainer.backToSets' | transloco }}</a>
+      </section>
+    }
+    @case ('result') {
+      @if (item(); as item) {
+        <section class="drill__result">
+          <span class="drill__picture">
+            <app-case-picture
+              [algorithm]="item.trainerCase.algorithms[0]"
+              [picture]="item.set.picture"
+              [edgesOnly]="!!item.trainerCase.edgesOnly"
+              [label]="caseLabel(item.trainerCase)"
+            />
+          </span>
+          <h1 class="drill__heading">{{ caseLabel(item.trainerCase) }}</h1>
+          <p class="drill__algorithm">{{ item.trainerCase.algorithms[0] }}</p>
+          <dl class="drill__times">
+            <div class="drill__figure">
+              <dt class="drill__figure-name">{{ 'trainer.recognition' | transloco }}</dt>
+              <dd class="drill__figure-value">{{ time(recognitionMs()) }}</dd>
+            </div>
+            <div class="drill__figure">
+              <dt class="drill__figure-name">{{ 'trainer.execution' | transloco }}</dt>
+              <dd class="drill__figure-value">{{ time(executionMs()) }}</dd>
+            </div>
+            <div class="drill__figure">
+              <dt class="drill__figure-name">{{ 'trainer.total' | transloco }}</dt>
+              <dd class="drill__figure-value">{{ time(elapsed()) }}</dd>
+            </div>
+            <div class="drill__figure">
+              <dt class="drill__figure-name">{{ 'trainer.target' | transloco }}</dt>
+              <dd class="drill__figure-value">{{ time(target()) }}</dd>
+            </div>
+          </dl>
+          @if (outcome(); as outcome) {
+            <p class="drill__outcome">
+              {{ 'trainer.box' | transloco: { box: outcome.box } }}
+              {{ 'trainer.backIn' | transloco: { days: backIn(outcome) } }}
+            </p>
+          }
+          <div class="drill__actions">
+            <button class="drill__secondary" type="button" (click)="finish(true)">
+              {{ 'trainer.wrongCase' | transloco }}
+            </button>
+            <button class="drill__primary" type="button" (click)="finish(false)">
+              {{ 'trainer.nextCase' | transloco }}
+            </button>
+          </div>
+        </section>
+      }
+    }
+    @default {
+      <div
+        class="drill__pad"
+        [class.drill__pad--running]="phase() === 'recognising' || phase() === 'executing'"
+        (pointerdown)="tap($event.timeStamp)"
+      >
+        @if (phase() === 'loading') {
+          <p class="drill__hint">{{ 'trainer.setupLoading' | transloco }}</p>
+        } @else {
+          <p class="drill__label">{{ 'trainer.setup' | transloco }}</p>
+          <p class="drill__setup">{{ setup() }}</p>
+          <p class="drill__time">{{ time(elapsed()) }}</p>
+          <ol class="drill__steps">
+            <li class="drill__step" [class.drill__step--on]="phase() === 'recognising'">
+              1. {{ 'trainer.recognise' | transloco }}
+            </li>
+            <li class="drill__step" [class.drill__step--on]="phase() === 'executing'">
+              2. {{ 'trainer.execute' | transloco }}
+            </li>
+          </ol>
+          <p class="drill__hint">{{ 'trainer.tapHint.' + phase() | transloco }}</p>
+        }
+      </div>
+    }
+  }
+</div>

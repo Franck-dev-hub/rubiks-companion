@@ -35,11 +35,12 @@
     "dnfFor": "DNF on solve {number}",
     "solveOptions": "Options for solve {number}",
     "previewOpen": "Show the scramble large",
-    "preview": "Scrambled puzzle"
+    "preview": "Scrambled puzzle",
+    "collapsePanel": "Fold the solves",
+    "expandPanel": "Unfold the solves"
   },
   "settings": {
     "title": "Settings",
-    "close": "Close",
     "inspection": "Inspection (competition mode)",
     "inspectionHint": "15 seconds to look at the cube.",
     "theme": "Theme",
@@ -230,5 +231,98 @@
     "undo": "Undo the last deletion",
     "help": "Show these shortcuts",
     "close": "Close"
+  },
+  "nav": {
+    "label": "Sections",
+    "trainer": "Trainer",
+    "timer": "Timer",
+    "stats": "Stats",
+    "collapse": "Collapse the menu",
+    "expand": "Expand the menu"
+  },
+  "stats": {
+    "title": "Stats",
+    "soonTitle": "Coming soon"
+  },
+  "trainer": {
+    "title": "Trainer",
+    "search": "Search sets or cases",
+    "filters": "Filters",
+    "filter": {
+      "all": "All",
+      "due": "Due",
+      "learning": "Learning",
+      "new": "Not started"
+    },
+    "dueTitle": "Due today",
+    "dueToday": "{count, plural, one {case due today} other {cases due today}}",
+    "startReview": "Start review",
+    "cases": "{count, plural, one {# case} other {# cases}}",
+    "setCount": "{count, plural, one {# set} other {# sets}}",
+    "noMatch": "No set or case matches.",
+    "dueBadge": "{count} due",
+    "caseCount": "{count, plural, one {# case} other {# cases}}",
+    "state": {
+      "known": "{count, plural, one {# known} other {# known}}",
+      "learning": "{count, plural, one {# learning} other {# learning}}",
+      "new": "{count, plural, one {# new} other {# new}}"
+    },
+    "stateName": {
+      "known": "Known",
+      "learning": "Learning",
+      "new": "New"
+    },
+    "sets": {
+      "oll-2look": {
+        "name": "2-look OLL",
+        "description": "Orient the last layer in two steps"
+      },
+      "pll-2look": {
+        "name": "2-look PLL",
+        "description": "Permute the last layer in two steps"
+      },
+      "pll": {
+        "name": "PLL",
+        "description": "Permute the last layer in one step"
+      }
+    },
+    "drill": "Drill {name}",
+    "dueFirst": "{count} due first",
+    "review": "Review",
+    "done": "{count, plural, one {# case drilled} other {# cases drilled}}",
+    "backToSets": "Back to the sets",
+    "recognition": "Recognition",
+    "execution": "Execution",
+    "total": "Total",
+    "target": "Target",
+    "box": "Box {box} of 4.",
+    "backIn": "{days, plural, =0 {Back today.} one {Back tomorrow.} other {Back in # days.}}",
+    "wrongCase": "Wrong case",
+    "nextCase": "Next case",
+    "setupLoading": "Finding a setup…",
+    "setup": "Set up the case",
+    "recognise": "Recognise",
+    "execute": "Execute",
+    "tapHint": {
+      "ready": "Once the case is set up, tap or press Space to start",
+      "recognising": "Tap when you know the case",
+      "executing": "Tap when it is solved"
+    },
+    "practice": "Practise {name}",
+    "drillCount": "{count, plural, one {# drill} other {# drills}}",
+    "puzzles": "Puzzles",
+    "methods": "Methods",
+    "allMethods": "All methods",
+    "level": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced",
+      "expert": "Expert"
+    },
+    "method": {
+      "cfop": "CFOP",
+      "zz": "ZZ",
+      "roux": "Roux"
+    }
   }
 }

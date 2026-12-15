@@ -1,0 +1,146 @@
+@use '../../../styles/interaction';
+
+.set-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 16px) 16px 16px;
+  box-sizing: border-box;
+
+  &__back {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    align-self: flex-start;
+    min-height: 44px;
+    color: var(--color-accent);
+    font-weight: 620;
+    text-decoration: none;
+
+    @include interaction.hover;
+  }
+
+  &__back-icon {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &__title {
+    margin: 0 4px;
+    font-size: 30px;
+    font-weight: 740;
+    font-stretch: 85%;
+  }
+
+  &__filters {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 14px;
+    background: var(--color-surface);
+  }
+
+  &__filter {
+    flex: 1;
+    min-height: 40px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 620;
+    cursor: pointer;
+
+    &--on {
+      background: var(--color-ground);
+    }
+
+    @include interaction.hover;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__tile {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px;
+    border-radius: 16px;
+    background: var(--color-surface);
+    color: inherit;
+    text-decoration: none;
+
+    @include interaction.hover-ring;
+  }
+
+  &__name {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    font-size: 17px;
+    font-weight: 720;
+  }
+
+  &__due {
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--color-ground);
+    font-size: 11px;
+    font-weight: 650;
+  }
+
+  &__meta {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--color-muted);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // The mark's shape says the state, the name is for screen readers.
+  &__state {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  &__drill {
+    position: sticky;
+    bottom: calc(var(--nav-height) + 12px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    border-radius: 16px;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+
+    @include interaction.hover-accent;
+  }
+
+  &__drill-due {
+    font-size: 13px;
+    font-weight: 560;
+  }
+}
