@@ -4,7 +4,7 @@ import { NOW } from '../../core/clock';
 import { LOCAL_STORE } from '../../core/local-store';
 import { CubesService } from '../cubes/cubes.service';
 import { Penalty, Solve, SolveScramble, TimingSource } from './solve';
-import { averageOf, bestSingle, meanOf3 } from './stats';
+import { averageOf, bestSingle, meanOf3, personalBests } from './stats';
 
 export interface NewSolve {
   scramble: SolveScramble | null;
@@ -40,6 +40,7 @@ export class SolvesService {
     return counts;
   });
   readonly best = computed(() => bestSingle(this.solves()));
+  readonly personalBests = computed(() => personalBests(this.solves()));
   // The average the selected event is ranked on: ao5, or mo3 for the long events.
   readonly rankingAverage = computed(() => {
     const average = this.cubes.event()?.average ?? 'ao5';

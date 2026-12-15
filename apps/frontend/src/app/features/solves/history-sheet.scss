@@ -1,3 +1,5 @@
+@use '../../../styles/interaction';
+
 .history-sheet {
   width: 100%;
   max-width: 32rem;
@@ -61,6 +63,8 @@
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
+
+    @include interaction.hover-link;
   }
 
   // Positioned, so each day's offsetTop is measured from the list itself.
@@ -163,6 +167,27 @@
     &--dnf {
       color: var(--color-dnf);
     }
+
+    // A record keeps its +2 mark, but the record is the news.
+    &--best {
+      color: var(--color-best);
+    }
+  }
+
+  // Beside its time: the gap before the buttons moves after the badge.
+  &__time:has(+ &__pb) {
+    flex: 0 1 auto;
+  }
+
+  &__pb {
+    margin-right: auto;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--color-best);
+    color: var(--color-surface);
+    font-size: 11px;
+    font-weight: 760;
+    font-stretch: 100%;
   }
 
   &__penalty {
@@ -180,6 +205,8 @@
     &--pressed {
       border-color: var(--color-ink);
     }
+
+    @include interaction.hover;
   }
 
   &__more {
@@ -193,6 +220,8 @@
     background: transparent;
     color: var(--color-muted);
     cursor: pointer;
+
+    @include interaction.hover;
   }
 
   &__scrubber {
@@ -226,6 +255,8 @@
       color: var(--color-ink);
       font-weight: 700;
     }
+
+    @include interaction.hover;
   }
 
   &__bottom {
@@ -267,6 +298,8 @@
       opacity: 0.5;
       cursor: default;
     }
+
+    @include interaction.hover;
   }
 
   &__bar-move {
