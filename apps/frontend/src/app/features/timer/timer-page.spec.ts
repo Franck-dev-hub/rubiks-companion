@@ -457,6 +457,24 @@ describe('TimerPage', () => {
       expect(rows()).toEqual(['4 13.00', '3 12.00', '2 11.00']);
     });
 
+    it('gives the last solve a penalty from the number keys', async () => {
+      await solveTimes(10_000);
+
+      key('keydown', 20_000, 'Digit2');
+      await expectText('.timer-page__solve-time', '12.00+');
+      key('keydown', 21_000, 'Digit3');
+      await expectText('.timer-page__solve-time', 'DNF');
+    });
+
+    it('lists the shortcuts on ?', async () => {
+      const event = new KeyboardEvent('keydown', { key: '?', code: 'Slash', cancelable: true });
+      document.dispatchEvent(event);
+      fixture.detectChanges();
+
+      expect(element.querySelector('.timer-page__shortcuts')?.hasAttribute('open')).toBe(true);
+      expect(element.querySelectorAll('.timer-page__shortcut').length).toBe(8);
+    });
+
     it('shows the time, date and scramble of a solve in its options', async () => {
       await solveTimes(10_000);
       openOptions();

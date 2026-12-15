@@ -219,5 +219,16 @@
     "unreadable": "{count, plural, one {# scramble could not be read: its solve is kept without it.} other {# scrambles could not be read: their solves are kept without them.}}",
     "failed": "The import failed. Try again.",
     "finish": "Done"
+  },
+  "shortcuts": {
+    "title": "Keyboard shortcuts",
+    "timer": "Hold, release to start, press to stop",
+    "newScramble": "New scramble",
+    "picker": "Change cube or session",
+    "session": "Previous or next session of the cube",
+    "penalty": "Last solve: OK, +2, DNF",
+    "undo": "Undo the last deletion",
+    "help": "Show these shortcuts",
+    "close": "Close"
   }
 }

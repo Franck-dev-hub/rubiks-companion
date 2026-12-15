@@ -22,6 +22,7 @@ Not planned in detail, in no fixed order.
 - A custom puzzle: an NxN cube of any size from 8x8x8, such as a 15x15x15, scrambled with random moves.
 - A search and a filter in the cube list and in the session list, once a user holds many of them.
 - Another way to arrange the cubes and sessions than the "Arrange" link, still to design.
+- A "Shortcuts" fold in the settings: each keyboard shortcut listed, turned off or bound to another key.
 - Record notices: a small notice when a solve beats the best single or average, with the gain, such as "New best ao5, -1.63".
 - Gamification: goals, streaks and rewards for training, without pushing for screen time.
 - Friends: add a friend, compare scores, and race the same scramble in a battle.

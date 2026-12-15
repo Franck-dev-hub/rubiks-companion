@@ -17,6 +17,7 @@ import { HistorySheet } from '../solves/history-sheet';
 import { NumberedSolve, SolveSheet } from '../solves/solve-sheet';
 import { UndoDeleteService } from '../solves/undo-delete.service';
 import { UndoToast } from '../../core/undo-toast';
+import { UndoService } from '../../core/undo.service';
 import { Penalty, Solve, SolveScramble } from '../solves/solve';
 import { formatCentiseconds, formatResult, formatSolve, resultOf } from '../solves/solve-time';
 import { CubesService } from '../cubes/cubes.service';
@@ -91,6 +92,18 @@ export class TimerPage implements OnDestroy {
   private readonly previewDialog =
     viewChild.required<ElementRef<HTMLDialogElement>>('previewDialog');
   protected readonly previewOpen = signal(false);
+  protected readonly shortcuts = [
+    { keys: ['Space'], label: 'shortcuts.timer' },
+    { keys: ['N'], label: 'shortcuts.newScramble' },
+    { keys: ['C'], label: 'shortcuts.picker' },
+    { keys: ['↑', '↓'], label: 'shortcuts.session' },
+    { keys: ['1', '2', '3'], label: 'shortcuts.penalty' },
+    { keys: ['Ctrl', 'Z'], label: 'shortcuts.undo' },
+    { keys: ['?'], label: 'shortcuts.help' },
+    { keys: ['Esc'], label: 'shortcuts.close' },
+  ];
+  private readonly shortcutsDialog =
+    viewChild.required<ElementRef<HTMLDialogElement>>('shortcutsDialog');
   // The scramble shown, drawn on its puzzle. The clock has no net.
   protected readonly previewed = computed(() => {
     const puzzle = this.cubes.event()?.puzzle;
@@ -101,6 +114,7 @@ export class TimerPage implements OnDestroy {
       : { puzzle, scramble };
   });
   private readonly undo = inject(UndoDeleteService);
+  private readonly undoService = inject(UndoService);
 
   protected readonly formatResult = formatResult;
   protected readonly phase = computed(() => this.state().phase);
@@ -162,6 +176,12 @@ export class TimerPage implements OnDestroy {
       return;
     }
 
+    if (['idle', 'stopped'].includes(this.phase()) && !event.repeat && this.shortcut(event)) {
+      event.preventDefault();
+
+      return;
+    }
+
     // While running any key stops, otherwise only the space bar drives the timer.
     if (this.phase() !== 'running' && event.code !== 'Space') {
       return;
@@ -216,7 +236,8 @@ export class TimerPage implements OnDestroy {
       this.solveSheet().isOpen() ||
       this.historySheet().isOpen() ||
       this.pickerSheet().isOpen() ||
-      this.previewOpen()
+      this.previewOpen() ||
+      this.shortcutsDialog().nativeElement.hasAttribute('open')
     );
   }
 
@@ -224,6 +245,68 @@ export class TimerPage implements OnDestroy {
     this.cancel();
     this.previewOpen.set(true);
     this.previewDialog().nativeElement.showModal();
+  }
+
+  protected openShortcuts(): void {
+    this.cancel();
+    this.shortcutsDialog().nativeElement.showModal();
+  }
+
+  // The keys listed under '?': true when the key was one of them.
+  private shortcut(event: KeyboardEvent): boolean {
+    const command = event.ctrlKey || event.metaKey;
+    if (command && event.code === 'KeyZ') {
+      void this.undoService.undo();
+
+      return true;
+    }
+    if (command || event.altKey) {
+      return false;
+    }
+
+    const latest = this.solves.solves()[0];
+    const penalties: Record<string, Penalty> = { Digit1: 'none', Digit2: '+2', Digit3: 'DNF' };
+    if (event.code in penalties) {
+      if (latest !== undefined) {
+        void this.solves.setPenalty(latest.id, penalties[event.code]);
+      }
+
+      return true;
+    }
+
+    switch (event.key === '?' ? '?' : event.code) {
+      case '?':
+        this.openShortcuts();
+        return true;
+      case 'KeyN':
+        if (this.settings.scrambles() === 'generated') {
+          this.newScramble();
+        }
+        return true;
+      case 'KeyC':
+        this.openPicker();
+        return true;
+      case 'ArrowUp':
+      case 'ArrowDown':
+        this.stepSession(event.code === 'ArrowUp' ? -1 : 1);
+        return true;
+      default:
+        return false;
+    }
+  }
+
+  // The sessions of the cube and event, in the picker's order.
+  private stepSession(step: number): void {
+    const session = this.cubes.session();
+    const event = this.cubes.event();
+    if (session === null || event === null) {
+      return;
+    }
+    const sessions = this.cubes.sessionsOf(session.cubeId, event.id);
+    const next = sessions[sessions.findIndex((each) => each.id === session.id) + step];
+    if (next !== undefined) {
+      this.cubes.select(next.id);
+    }
   }
 
   protected openSettings(): void {

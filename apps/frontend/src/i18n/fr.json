@@ -219,5 +219,16 @@
     "unreadable": "{count, plural, one {# mélange illisible : sa résolution est gardée sans lui.} other {# mélanges illisibles : leurs résolutions sont gardées sans eux.}}",
     "failed": "L'import a échoué. Réessayez.",
     "finish": "Terminé"
+  },
+  "shortcuts": {
+    "title": "Raccourcis clavier",
+    "timer": "Maintenir, relâcher pour lancer, appuyer pour arrêter",
+    "newScramble": "Nouveau mélange",
+    "picker": "Changer de cube ou de session",
+    "session": "Session précédente ou suivante du cube",
+    "penalty": "Dernière résolution : OK, +2, DNF",
+    "undo": "Annuler la dernière suppression",
+    "help": "Afficher ces raccourcis",
+    "close": "Fermer"
   }
 }

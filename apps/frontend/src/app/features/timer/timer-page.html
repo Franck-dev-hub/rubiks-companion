@@ -365,6 +365,28 @@
   }
 </dialog>
 
+<!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+<dialog
+  #shortcutsDialog
+  class="timer-page__shortcuts"
+  [attr.aria-label]="'shortcuts.title' | transloco"
+  (click)="$event.target === shortcutsDialog && shortcutsDialog.close()"
+>
+  <h2 class="timer-page__shortcuts-title">{{ 'shortcuts.title' | transloco }}</h2>
+  <dl class="timer-page__shortcut-list">
+    @for (shortcut of shortcuts; track shortcut.label) {
+      <div class="timer-page__shortcut">
+        <dt class="timer-page__keys">
+          @for (key of shortcut.keys; track key) {
+            <kbd class="timer-page__key">{{ key }}</kbd>
+          }
+        </dt>
+        <dd class="timer-page__shortcut-label">{{ shortcut.label | transloco }}</dd>
+      </div>
+    }
+  </dl>
+</dialog>
+
 <app-settings-sheet />
 <app-picker-sheet />
 <app-solve-sheet (removed)="removeSolve($event)" (moved)="onMoved()" />

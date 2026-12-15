@@ -219,5 +219,16 @@
     "unreadable": "{count, plural, one {# mezcla ilegible: su resolución se guarda sin ella.} other {# mezclas ilegibles: sus resoluciones se guardan sin ellas.}}",
     "failed": "La importación ha fallado. Inténtalo de nuevo.",
     "finish": "Hecho"
+  },
+  "shortcuts": {
+    "title": "Atajos de teclado",
+    "timer": "Mantener, soltar para empezar, pulsar para parar",
+    "newScramble": "Nueva mezcla",
+    "picker": "Cambiar de cubo o de sesión",
+    "session": "Sesión anterior o siguiente del cubo",
+    "penalty": "Última resolución: OK, +2, DNF",
+    "undo": "Deshacer el último borrado",
+    "help": "Mostrar estos atajos",
+    "close": "Cerrar"
   }
 }

@@ -540,4 +540,63 @@
     font-weight: 620;
     cursor: pointer;
   }
+
+  &__shortcuts {
+    width: min(92vw, 26rem);
+    padding: 20px;
+    border: 0;
+    border-radius: 20px;
+    background: var(--color-surface);
+    color: var(--color-ink);
+
+    &::backdrop {
+      background: var(--color-scrim);
+      opacity: 0.7;
+    }
+  }
+
+  &__shortcuts-title {
+    margin: 0 0 14px;
+    font-size: 22px;
+    font-weight: 700;
+    font-stretch: 88%;
+  }
+
+  &__shortcut-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+  }
+
+  &__shortcut {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  &__keys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  &__key {
+    min-width: 1.6em;
+    padding: 2px 6px;
+    border: 1px solid var(--color-line);
+    border-radius: 6px;
+    background: var(--color-ground);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  &__shortcut-label {
+    margin: 0;
+    color: var(--color-ink-soft);
+    font-size: 15px;
+  }
 }

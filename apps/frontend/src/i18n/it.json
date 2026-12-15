@@ -219,5 +219,16 @@
     "unreadable": "{count, plural, one {# mescolata illeggibile: la sua risoluzione è tenuta senza.} other {# mescolate illeggibili: le loro risoluzioni sono tenute senza.}}",
     "failed": "L'importazione non è riuscita. Riprova.",
     "finish": "Fatto"
+  },
+  "shortcuts": {
+    "title": "Scorciatoie da tastiera",
+    "timer": "Tieni premuto, rilascia per partire, premi per fermare",
+    "newScramble": "Nuova mescolata",
+    "picker": "Cambia cubo o sessione",
+    "session": "Sessione precedente o successiva del cubo",
+    "penalty": "Ultima risoluzione: OK, +2, DNF",
+    "undo": "Annulla l'ultima eliminazione",
+    "help": "Mostra queste scorciatoie",
+    "close": "Chiudi"
   }
 }
