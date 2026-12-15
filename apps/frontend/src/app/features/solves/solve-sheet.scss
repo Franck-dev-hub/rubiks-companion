@@ -1,3 +1,5 @@
+@use '../../../styles/interaction';
+
 .solve-sheet {
   width: 100%;
   max-width: 32rem;
@@ -112,6 +114,8 @@
     &--danger {
       color: var(--color-dnf);
     }
+
+    @include interaction.hover;
   }
 
   &__link {
@@ -124,6 +128,8 @@
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
+
+    @include interaction.hover-link;
   }
 
   &__targets {
@@ -150,6 +156,8 @@
       border-color: var(--color-ink);
       background: var(--color-surface-raised);
     }
+
+    @include interaction.hover;
   }
 
   &__swatch {
@@ -180,5 +188,7 @@
     font-size: 17px;
     font-weight: 650;
     cursor: pointer;
+
+    @include interaction.hover;
   }
 }
