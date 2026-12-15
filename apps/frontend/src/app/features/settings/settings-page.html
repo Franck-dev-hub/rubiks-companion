@@ -71,6 +71,48 @@
       </fieldset>
 
       <fieldset class="settings-page__group">
+        <legend class="settings-page__legend">{{ 'settings.smartCube.title' | transloco }}</legend>
+        <div class="settings-page__row">
+          <span class="settings-page__text">
+            <span class="settings-page__label" id="stop-on-solved-label">{{
+              'settings.smartCube.stopOnSolved' | transloco
+            }}</span>
+            <span class="settings-page__hint">{{
+              'settings.smartCube.stopOnSolvedHint' | transloco
+            }}</span>
+          </span>
+          <button
+            type="button"
+            role="switch"
+            class="settings-page__switch"
+            aria-labelledby="stop-on-solved-label"
+            [class.settings-page__switch--checked]="timer.stopOnSolved()"
+            [attr.aria-checked]="timer.stopOnSolved()"
+            (click)="timer.stopOnSolved.set(!timer.stopOnSolved())"
+          >
+            <span class="settings-page__knob"></span>
+          </button>
+        </div>
+        <div
+          class="settings-page__segments"
+          role="group"
+          [attr.aria-label]="'settings.smartCube.view' | transloco"
+        >
+          @for (option of cubeViews; track option.value) {
+            <button
+              type="button"
+              class="settings-page__segment"
+              [class.settings-page__segment--pressed]="timer.cubeView() === option.value"
+              [attr.aria-pressed]="timer.cubeView() === option.value"
+              (click)="timer.cubeView.set(option.value)"
+            >
+              {{ option.label | transloco }}
+            </button>
+          }
+        </div>
+      </fieldset>
+
+      <fieldset class="settings-page__group">
         <legend class="settings-page__legend">{{ 'settings.theme' | transloco }}</legend>
         <div class="settings-page__segments">
           @for (option of themes; track option.value) {

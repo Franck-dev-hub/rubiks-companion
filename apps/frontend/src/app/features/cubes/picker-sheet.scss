@@ -624,6 +624,19 @@
     &--grow {
       flex: 1;
     }
+
+    &--with-mark {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+  }
+
+  &__smart {
+    flex-shrink: 0;
+    width: 15px;
+    height: 15px;
+    color: var(--color-accent);
   }
 
   &__detail,

@@ -1,3 +1,5 @@
+import { SOLVED_FACELETS, turn } from '../cube/facelets';
+import { SmartCubeService } from '../cube/smart-cube.service';
 import 'fake-indexeddb/auto';
 import { BreakpointObserver, BreakpointState } from '@angular/cdk/layout';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
@@ -485,10 +487,53 @@ describe('TimerPage', () => {
       await expectText('.timer-page__solve-time', 'DNF');
     });
 
+    it('offers the smart cube only for a cube marked smart', async () => {
+      const cubes = TestBed.inject(CubesService);
+      expect(element.querySelector('[aria-label="Smart cube"]')).toBeNull();
+
+      await cubes.addCube('GAN', '333', true);
+      fixture.detectChanges();
+
+      expect(element.querySelector('[aria-label="Smart cube"]')).not.toBeNull();
+    });
+
+    it('stops on the move that solves the connected cube', async () => {
+      const solves = TestBed.inject(SolvesService);
+      const cube = TestBed.inject(SmartCubeService);
+      await expectText('.timer-page__scramble', "R U R' U'");
+      key('keydown', 1_000);
+      key('keyup', 1_500);
+
+      cube.facelets.set(turn(SOLVED_FACELETS, 'R'));
+      cube.moves.next({ move: 'U', hostMs: 4_000, cubeMs: null });
+      expect(solves.solves()).toHaveLength(0);
+
+      cube.facelets.set(SOLVED_FACELETS);
+      cube.moves.next({ move: "R'", hostMs: 9_250, cubeMs: null });
+      await vi.waitFor(() => expect(solves.solves()[0]?.timeMs).toBe(7_750));
+
+      // The next press starts a new solve, with no stopping key left to release.
+      key('keydown', 20_000);
+      fixture.detectChanges();
+      expect(element.querySelector('.timer-page__pad--holding')).not.toBeNull();
+    });
+
+    it('shows the connected cube, and opens it larger', () => {
+      expect(element.querySelector('.timer-page__live')).toBeNull();
+
+      TestBed.inject(SmartCubeService).status.set('connected');
+      fixture.detectChanges();
+      (element.querySelector('.timer-page__live') as HTMLButtonElement).click();
+      fixture.detectChanges();
+
+      expect(element.querySelector('.cube-view')?.hasAttribute('open')).toBe(true);
+      expect(element.querySelectorAll('.cube-view .cube-net__sticker')).toHaveLength(54);
+    });
+
     it('opens the settings page', () => {
-      expect(
-        element.querySelector('[aria-label="Timer settings"]')?.getAttribute('href'),
-      ).toBe('/settings');
+      expect(element.querySelector('[aria-label="Timer settings"]')?.getAttribute('href')).toBe(
+        '/settings',
+      );
     });
 
     it('lists the shortcuts on ?', async () => {

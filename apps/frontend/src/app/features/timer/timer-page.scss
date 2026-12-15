@@ -64,6 +64,12 @@
     padding: 16px 16px 8px;
   }
 
+  // Pushes the buttons that follow to the end of the bar, whichever of them show.
+  &__picker,
+  &__brand {
+    margin-right: auto;
+  }
+
   &__picker {
     display: flex;
     align-items: center;
@@ -128,9 +134,8 @@
     color: inherit;
     cursor: pointer;
 
-    // Pushes the buttons that follow to the end of the bar, beside the picker.
-    &--push {
-      margin-left: auto;
+    &--linked {
+      color: var(--color-accent);
     }
 
     // The desktop sidebar holds the settings.
@@ -161,6 +166,20 @@
     cursor: zoom-in;
   }
 
+  // Sits under the scramble drawing, to compare the cube in hand with the one asked.
+  &__live {
+    align-self: flex-end;
+    width: 104px;
+    margin: 8px 20px 0 0;
+    padding: 6px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--color-preview);
+    cursor: pointer;
+
+    @include interaction.hover-ring;
+  }
+
   &__preview-image {
     width: 100%;
     height: 100%;
@@ -183,6 +202,10 @@
   &__preview-large {
     width: 100%;
     aspect-ratio: 6 / 5;
+  }
+
+  &__scrambled {
+    color: var(--color-best);
   }
 
   &__scramble {
@@ -471,9 +494,22 @@
     margin: 0 0 8px;
   }
 
+  // Each stat wears the colour of its record badge, to tell them apart.
   &__stat-label {
     color: var(--color-muted);
     font-size: 13px;
+
+    &--ao5 {
+      color: var(--color-ao5);
+    }
+
+    &--ao12 {
+      color: var(--color-ao12);
+    }
+
+    &--best {
+      color: var(--color-best);
+    }
   }
 
   &__stat-value {
@@ -543,19 +579,13 @@
   }
 
   // Beside its time: the gap before the buttons moves after the badge.
-  &__solve-time:has(+ &__pb) {
+  &__solve-time:has(+ &__badges) {
     flex: 0 1 auto;
   }
 
-  &__pb {
+  &__badges {
+    flex: 0 1 auto;
     margin-right: auto;
-    padding: 1px 6px;
-    border-radius: 6px;
-    background: var(--color-best);
-    color: var(--color-surface);
-    font-size: 11px;
-    font-weight: 760;
-    font-stretch: 100%;
   }
 
   &__penalty {
@@ -757,7 +787,7 @@
     &__panel--collapsed &__number,
     &__panel--collapsed &__penalty,
     &__panel--collapsed &__more,
-    &__panel--collapsed &__pb {
+    &__panel--collapsed &__badges {
       display: none;
     }
 

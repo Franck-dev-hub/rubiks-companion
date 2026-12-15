@@ -56,7 +56,15 @@
       "typed": "Manual",
       "none": "None"
     },
-    "data": "Data"
+    "data": "Data",
+    "smartCube": {
+      "title": "Smart cube",
+      "stopOnSolved": "Stop on solved",
+      "stopOnSolvedHint": "The timer stops as soon as the cube is solved.",
+      "view": "Cube view",
+      "flat": "Flat",
+      "threeD": "3D"
+    }
   },
   "solveSheet": {
     "title": "Solve {number}",
@@ -324,5 +332,41 @@
       "zz": "ZZ",
       "roux": "Roux"
     }
+  },
+  "smartCube": {
+    "open": "Smart cube",
+    "openConnected": "Smart cube, connected",
+    "title": "Smart cube",
+    "close": "Close",
+    "connect": "Connect a cube",
+    "connecting": "Pick your cube in the browser's list…",
+    "markSolved": "Reset state",
+    "disconnect": "Disconnect",
+    "lost": "The cube is no longer connected. Check it is on and close by.",
+    "reconnect": "Connect again",
+    "failed": "The connection failed. Turn the cube on, keep it close, and try again.",
+    "unsupported": "Needs Chrome or Edge.",
+    "linux": "Not supported. Desktop app under construction.",
+    "battery": "Battery {{ percent }}%",
+    "model": "Model",
+    "software": "Software",
+    "hardware": "Hardware",
+    "protocol": "Protocol",
+    "address": "Address",
+    "gyroscope": "Gyroscope",
+    "addressLabel": "Address of {{ cube }}",
+    "addressHint": "In the GAN app, or your phone's Bluetooth settings.",
+    "addressInvalid": "Six pairs of digits or letters A to F, such as AB:CD:EF:01:23:45.",
+    "addressSubmit": "Connect",
+    "cancel": "Cancel",
+    "live": "Your cube",
+    "liveOpen": "Show your cube larger",
+    "scrambled": "Scrambled!",
+    "recentre": "Recentre",
+    "solve": "Solve",
+    "alreadySolved": "Already solved.",
+    "solveFailed": "No solution found.",
+    "oneMove": "1 move",
+    "moveCount": "{{ count }} moves"
   }
 }

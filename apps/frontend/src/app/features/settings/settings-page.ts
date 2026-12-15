@@ -6,6 +6,7 @@ import { ThemeChoice, ThemeService } from '../../core/theme.service';
 import { CsTimerImport } from '../import/cstimer-import';
 import {
   SCRAMBLE_MODES,
+  CubeViewMode,
   ScrambleMode,
   TimerSettingsService,
 } from '../timer/timer-settings.service';
@@ -37,6 +38,10 @@ export class SettingsPage {
   protected readonly scrambleModes: { value: ScrambleMode; label: string }[] = SCRAMBLE_MODES.map(
     (value) => ({ value, label: `settings.scrambles.${value}` }),
   );
+  protected readonly cubeViews: { value: CubeViewMode; label: string }[] = [
+    { value: 'flat', label: 'settings.smartCube.flat' },
+    { value: '3d', label: 'settings.smartCube.threeD' },
+  ];
   protected readonly languages = LANGUAGES.map((value) => ({ value, name: LANGUAGE_NAMES[value] }));
 
   protected readonly step = signal<'settings' | 'import'>('settings');

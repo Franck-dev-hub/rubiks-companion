@@ -104,13 +104,27 @@
                 >
                   <app-cube-icon [cube]="cube" />
                   <span class="picker-sheet__text">
-                    <span class="picker-sheet__name">{{
-                      cube.name ?? ('puzzles.' + cube.puzzle | transloco)
-                    }}</span>
-                    <span class="picker-sheet__detail">
-                      {{ 'puzzles.' + cube.puzzle | transloco
-                      }}{{ cube.smart ? ', ' + ('picker.smartCube' | transloco) : '' }}
+                    <span class="picker-sheet__name picker-sheet__name--with-mark">
+                      {{ cube.name ?? ('puzzles.' + cube.puzzle | transloco) }}
+                      @if (cube.smart) {
+                        <svg
+                          class="picker-sheet__smart"
+                          role="img"
+                          [attr.aria-label]="'picker.smartCube' | transloco"
+                          viewBox="0 0 22 22"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path d="M6.5 7l9 8-4.5 4V3l4.5 4-9 8" />
+                        </svg>
+                      }
                     </span>
+                    <span class="picker-sheet__detail">{{
+                      'puzzles.' + cube.puzzle | transloco
+                    }}</span>
                   </span>
                   @if (cube.id === cubeId()) {
                     <svg

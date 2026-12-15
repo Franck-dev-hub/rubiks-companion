@@ -1,5 +1,6 @@
 import {
   Component,
+  DestroyRef,
   ElementRef,
   OnDestroy,
   computed,
@@ -14,6 +15,12 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { map } from 'rxjs';
+import { CubeNet } from '../cube/cube-net';
+import { isSolved } from '../cube/facelets';
+import { ScrambleGuide } from '../cube/scramble-guide';
+import { CubeView } from '../cube/cube-view';
+import { CubeSheet } from '../cube/cube-sheet';
+import { SmartCubeService } from '../cube/smart-cube.service';
 import { CubeIcon } from '../cubes/cube-icon';
 import { PickerSheet } from '../cubes/picker-sheet';
 import { HistorySheet } from '../solves/history-sheet';
@@ -32,6 +39,7 @@ import { ScramblePreview } from './scramble-preview';
 import { ScrambleService } from './scramble.service';
 import { TimerSettingsService } from './timer-settings.service';
 import { INITIAL_TIMER_STATE, TimerEvent, TimerState, isArmed, transition } from './timer-machine';
+import { RecordBadges } from '../solves/record-badges';
 
 const SOLVES_PAGE = 50;
 const PANEL_COLLAPSED_KEY = 'rubiks-companion.solves-panel-collapsed';
@@ -39,15 +47,20 @@ const PANEL_COLLAPSED_KEY = 'rubiks-companion.solves-panel-collapsed';
 @Component({
   selector: 'app-timer-page',
   imports: [
+    RecordBadges,
+    CubeNet,
     TranslocoPipe,
     RouterLink,
     SolveSheet,
     HistorySheet,
     UndoToast,
     PickerSheet,
+    CubeSheet,
+    CubeView,
     CubeIcon,
     ScramblePreview,
   ],
+  providers: [ScrambleGuide],
   templateUrl: './timer-page.html',
   styleUrl: './timer-page.scss',
   host: {
@@ -94,6 +107,10 @@ export class TimerPage implements OnDestroy {
   private readonly solveSheet = viewChild.required(SolveSheet);
   private readonly historySheet = viewChild.required(HistorySheet);
   private readonly pickerSheet = viewChild.required(PickerSheet);
+  private readonly cubeSheet = viewChild.required(CubeSheet);
+  private readonly cubeView = viewChild.required(CubeView);
+  protected readonly smartCube = inject(SmartCubeService);
+  protected readonly guide = inject(ScrambleGuide);
   private readonly previewDialog =
     viewChild.required<ElementRef<HTMLDialogElement>>('previewDialog');
   protected readonly previewOpen = signal(false);
@@ -176,6 +193,31 @@ export class TimerPage implements OnDestroy {
       if (this.cubes.event() !== null && this.settings.scrambles() === 'generated') {
         untracked(() => void this.nextScramble());
       }
+    });
+
+    // A solved cube stops the timer at the moment of its last move.
+    const solvedStops = this.smartCube.moves.subscribe(({ hostMs }) => {
+      if (
+        this.phase() === 'running' &&
+        this.settings.stopOnSolved() &&
+        isSolved(this.smartCube.facelets())
+      ) {
+        this.dispatch({ type: 'press', at: hostMs });
+        // No key is held: the next press must start a new cycle.
+        this.dispatch({ type: 'release', at: hostMs });
+      }
+    });
+    inject(DestroyRef).onDestroy(() => solvedStops.unsubscribe());
+
+    // The connected cube is led to the scramble again whenever its state is taken whole.
+    effect(() => {
+      const followed =
+        this.cubes.event()?.puzzle === '333' && this.settings.scrambles() === 'generated'
+          ? this.scramble()
+          : null;
+      this.smartCube.status();
+      this.smartCube.synced();
+      untracked(() => this.guide.follow(followed));
     });
 
     // A typed scramble is checked again against the puzzle of a newly picked session, whose pad may lack wide moves.
@@ -265,9 +307,16 @@ export class TimerPage implements OnDestroy {
       this.solveSheet().isOpen() ||
       this.historySheet().isOpen() ||
       this.pickerSheet().isOpen() ||
+      this.cubeSheet().isOpen() ||
       this.previewOpen() ||
+      this.cubeView().isOpen() ||
       this.shortcutsDialog().nativeElement.hasAttribute('open')
     );
+  }
+
+  protected openCubeView(): void {
+    this.cancel();
+    this.cubeView().open();
   }
 
   protected openPreview(): void {
@@ -336,6 +385,11 @@ export class TimerPage implements OnDestroy {
     if (next !== undefined) {
       this.cubes.select(next.id);
     }
+  }
+
+  protected openCube(): void {
+    this.cancel();
+    this.cubeSheet().open();
   }
 
   protected togglePanel(): void {
