@@ -4,6 +4,8 @@
   --color-ground: #eef0f2;
   --color-surface: #fff;
   --color-surface-raised: #f6f7f8;
+  // Behind a puzzle drawing: white stickers must not melt into it.
+  --color-preview: #d9dee4;
   --color-ink: #1b2230;
   --color-ink-soft: #3b4454;
   --color-muted: #566070;
@@ -42,6 +44,7 @@
   --color-ground: #151a22;
   --color-surface: #1f2631;
   --color-surface-raised: #262e3b;
+  --color-preview: #1f2631;
   --color-ink: #e9edf2;
   --color-ink-soft: #c3cad4;
   --color-muted: #a2acba;

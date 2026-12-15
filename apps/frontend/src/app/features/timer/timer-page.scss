@@ -117,7 +117,7 @@
     padding: 4px;
     border: 0;
     border-radius: 10px;
-    background: var(--color-surface);
+    background: var(--color-preview);
     cursor: zoom-in;
   }
 
@@ -132,7 +132,7 @@
     padding: 16px;
     border: 0;
     border-radius: 20px;
-    background: var(--color-surface);
+    background: var(--color-preview);
     cursor: zoom-out;
 
     &::backdrop {
