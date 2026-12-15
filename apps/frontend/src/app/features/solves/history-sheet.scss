@@ -175,19 +175,13 @@
   }
 
   // Beside its time: the gap before the buttons moves after the badge.
-  &__time:has(+ &__pb) {
+  &__time:has(+ &__badges) {
     flex: 0 1 auto;
   }
 
-  &__pb {
+  &__badges {
+    flex: 0 1 auto;
     margin-right: auto;
-    padding: 1px 6px;
-    border-radius: 6px;
-    background: var(--color-best);
-    color: var(--color-surface);
-    font-size: 11px;
-    font-weight: 760;
-    font-stretch: 100%;
   }
 
   &__penalty {

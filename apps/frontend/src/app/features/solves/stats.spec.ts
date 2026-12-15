@@ -1,5 +1,5 @@
 import { Penalty, Solve } from './solve';
-import { averageOf, bestSingle, meanOf3, personalBests } from './stats';
+import { averageBests, averageOf, bestSingle, meanOf3, personalBests } from './stats';
 
 function solve(timeMs: number, penalty: Penalty = 'none'): Solve {
   return {
@@ -134,5 +134,19 @@ describe('personalBests', () => {
       true,
       true,
     ]);
+  });
+});
+
+describe('averageBests', () => {
+  it('marks the solve that closed each better average, from the first full one', () => {
+    const oldestFirst = [10_000, 10_000, 10_000, 10_000, 10_000, 20_000, 8_000, 8_000, 8_000].map(
+      (time) => solve(time),
+    );
+    const newestFirst = [...oldestFirst].reverse();
+
+    const bests = averageBests(5, newestFirst);
+
+    // 10.00 at the fifth, 10.00 again (no gain), 10.00 again, then 9.33 at the eighth, 8.67 at the ninth.
+    expect([...bests]).toEqual([oldestFirst[4].id, oldestFirst[7].id, oldestFirst[8].id]);
   });
 });

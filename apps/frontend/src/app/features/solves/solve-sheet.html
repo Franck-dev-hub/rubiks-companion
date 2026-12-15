@@ -14,12 +14,16 @@
             <h2 id="solve-sheet-title" class="solve-sheet__title">
               {{ 'solveSheet.title' | transloco: { number: numbered.number } }}
             </h2>
-            <span
-              class="solve-sheet__time"
-              [class.solve-sheet__time--plus-two]="numbered.solve.penalty === '+2'"
-              [class.solve-sheet__time--dnf]="numbered.solve.penalty === 'DNF'"
-              >{{ formatSolve(numbered.solve) }}</span
-            >
+            <span class="solve-sheet__result">
+              <app-record-badges [solveId]="numbered.solve.id" />
+              <span
+                class="solve-sheet__time"
+                [class.solve-sheet__time--best]="isBest()"
+                [class.solve-sheet__time--plus-two]="numbered.solve.penalty === '+2'"
+                [class.solve-sheet__time--dnf]="numbered.solve.penalty === 'DNF'"
+                >{{ formatSolve(numbered.solve) }}</span
+              >
+            </span>
           </div>
           <div class="solve-sheet__scramble">
             <span class="solve-sheet__date">{{ date() }}</span>

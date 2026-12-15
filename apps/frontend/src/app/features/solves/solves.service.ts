@@ -4,7 +4,7 @@ import { NOW } from '../../core/clock';
 import { LOCAL_STORE } from '../../core/local-store';
 import { CubesService } from '../cubes/cubes.service';
 import { Penalty, Solve, SolveScramble, TimingSource } from './solve';
-import { averageOf, bestSingle, meanOf3, personalBests } from './stats';
+import { Record, averageBests, averageOf, bestSingle, meanOf3, personalBests } from './stats';
 
 export interface NewSolve {
   scramble: SolveScramble | null;
@@ -41,6 +41,23 @@ export class SolvesService {
   });
   readonly best = computed(() => bestSingle(this.solves()));
   readonly personalBests = computed(() => personalBests(this.solves()));
+  // Each record a solve set when it was done, the most telling first.
+  readonly records = computed(() => {
+    const solves = this.solves();
+    const kinds: [Record, Set<string>][] = [
+      ['pb', this.personalBests()],
+      ['ao5', averageBests(5, solves)],
+      ['ao12', averageBests(12, solves)],
+    ];
+    const records = new Map<string, Record[]>();
+    for (const [kind, ids] of kinds) {
+      for (const id of ids) {
+        records.set(id, [...(records.get(id) ?? []), kind]);
+      }
+    }
+
+    return records;
+  });
   // The average the selected event is ranked on: ao5, or mo3 for the long events.
   readonly rankingAverage = computed(() => {
     const average = this.cubes.event()?.average ?? 'ao5';
