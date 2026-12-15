@@ -14,6 +14,8 @@ related:
 - EasyAdmin to manage users and read the stats.
 - The web app installable on Android as a PWA (`@angular/pwa`).
 - The domain and the Cloudflare tunnel in place.
+- A landing page at `/` for visitors, with an "Open the app" button: the app moves to `/app`, where the installed PWA opens straight away.
+- The PWA icons drawn from the logo (`apps/frontend/public/logo.svg`).
 
 ## Done when
 

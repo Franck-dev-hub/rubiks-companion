@@ -82,8 +82,39 @@ _Avoid_: alg, formula
 The cases of one step of a method, learnt together: OLL, PLL, 2x2x2 CLL, pyraminx L4E.\
 _Avoid_: alg set, set
 
+**Method**:\
+A way of solving a puzzle, step by step, such as CFOP, ZZ or Roux: an algorithm set serves one method or more.\
+_Avoid_: technique, style
+
+**Level**:\
+How far along a learner meets an algorithm set: beginner, intermediate, advanced or expert.\
+_Avoid_: difficulty, tier
+
 **Trainer**:\
 The mode that drills the cases of an algorithm set one at a time, with spaced repetition.
+
+**Drill**:\
+One timed go at one case in the trainer: the cube set up to the case, then recognised, then solved.\
+A drill is not a solve: it stays out of the session averages.\
+_Avoid_: attempt, rep, trial
+
+**Review**:\
+A series of drills, the due cases first, then the new ones.\
+_Avoid_: run, session
+
+**Setup**:\
+The moves that take a solved cube to the case a drill asks for.\
+_Avoid_: scramble, for a drill
+
+**Box**:\
+Where a case sits in the spaced repetition, from 0 (new) to 4 (known for long): the higher the box, the later it comes back.\
+_Avoid_: level, stage
+
+**Due**:\
+A case is due once its box's delay has passed since its last drill: due cases come first in the trainer.
+
+**Target time**:\
+The time a drill must beat to move its case up a box: the user's own average on the algorithm set.
 
 **Recognition time**:\
 The time from seeing a case to knowing its algorithm.

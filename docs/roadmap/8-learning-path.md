@@ -18,6 +18,8 @@ Example: "these 6 OLL cases cost you 0.8 seconds per solve, learn them next".
 - With a smart cube: each solve split into cross, F2L, OLL and PLL, the case of each step found, and the time lost per case.
 - Without a smart cube: suggestions from the trainer data only, and from the method level the user picks (beginner, 2-look, full).
 - A path per method: beginner to 2-look CFOP, then full OLL and PLL, then the sets beyond.
+- From zero: step by step lessons, explained and animated, for a learner who has never solved a cube (the beginner method), before any algorithm set.
+  The cross and the first two layers are understood, not learnt by heart: they need lessons, not drills.
 - Each suggestion opens the trainer on its cases.
 
 ## Done when
