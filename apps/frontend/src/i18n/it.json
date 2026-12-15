@@ -54,7 +54,8 @@
       "generated": "Generate",
       "typed": "Manuale",
       "none": "Nessuna"
-    }
+    },
+    "data": "Dati"
   },
   "solveSheet": {
     "title": "Risoluzione {number}",
@@ -192,5 +193,31 @@
     "numbered": "Faccia {number}",
     "clockFront": "Lato anteriore",
     "clockBack": "Lato posteriore"
+  },
+  "import": {
+    "title": "Importa da csTimer",
+    "hint": "Recupera la cronologia di csTimer.",
+    "step1": "Apri csTimer.",
+    "step2": "Apri Export e salva il file.",
+    "step3": "Sceglilo qui.",
+    "step4": "Scegli dove va ogni sessione di csTimer.",
+    "choose": "Scegli il file",
+    "change": "Cambia",
+    "summary": "{sessions, plural, one {# sessione} other {# sessioni}}, {solves, plural, one {# risoluzione} other {# risoluzioni}}",
+    "invalid": "Questo file non è un export di csTimer.",
+    "solves": "{count, plural, one {# risoluzione} other {# risoluzioni}}",
+    "notWca": "Un allenatore, non una gara WCA: importato come 3x3x3.",
+    "cube": "Cubo",
+    "session": "Sessione",
+    "newCube": "Nuovo cubo: {name}",
+    "newSession": "Nuova sessione: {name}",
+    "skip": "Non importare",
+    "submit": "{count, plural, =0 {Niente da importare} one {Importa # risoluzione} other {Importa # risoluzioni}}",
+    "importing": "Importazione…",
+    "imported": "{count, plural, =0 {Nessuna risoluzione importata.} one {# risoluzione importata.} other {# risoluzioni importate.}}",
+    "duplicates": "{count, plural, one {# era già presente ed è saltata.} other {# erano già presenti e sono saltate.}}",
+    "unreadable": "{count, plural, one {# mescolata illeggibile: la sua risoluzione è tenuta senza.} other {# mescolate illeggibili: le loro risoluzioni sono tenute senza.}}",
+    "failed": "L'importazione non è riuscita. Riprova.",
+    "finish": "Fatto"
   }
 }

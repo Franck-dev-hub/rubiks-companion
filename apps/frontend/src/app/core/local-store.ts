@@ -28,6 +28,15 @@ export class LocalStore {
     await this.database.put(store, value as never);
   }
 
+  // In one transaction: an import of thousands of records stays quick, and lands whole or not at all.
+  async putAll<S extends keyof Records>(store: S, values: Records[S][]): Promise<void> {
+    const transaction = this.database.transaction(store, 'readwrite');
+    await Promise.all([
+      ...values.map((value) => transaction.store.put(value as never)),
+      transaction.done,
+    ]);
+  }
+
   async all<S extends keyof Records>(store: S): Promise<Records[S][]> {
     return (await this.database.getAll(store)) as Records[S][];
   }

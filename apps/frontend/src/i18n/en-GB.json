@@ -54,7 +54,8 @@
       "generated": "Generated",
       "typed": "Manual",
       "none": "None"
-    }
+    },
+    "data": "Data"
   },
   "solveSheet": {
     "title": "Solve {number}",
@@ -192,5 +193,31 @@
     "numbered": "Face {number}",
     "clockFront": "Front side",
     "clockBack": "Back side"
+  },
+  "import": {
+    "title": "Import from csTimer",
+    "hint": "Bring in your csTimer history.",
+    "step1": "Open csTimer.",
+    "step2": "Open Export, then save the file.",
+    "step3": "Choose it here.",
+    "step4": "Pick where each csTimer session goes.",
+    "choose": "Choose the file",
+    "change": "Change",
+    "summary": "{sessions, plural, one {# session} other {# sessions}}, {solves, plural, one {# solve} other {# solves}}",
+    "invalid": "This file is not a csTimer export.",
+    "solves": "{count, plural, one {# solve} other {# solves}}",
+    "notWca": "A trainer, not a WCA event: imported as 3x3x3.",
+    "cube": "Cube",
+    "session": "Session",
+    "newCube": "New cube: {name}",
+    "newSession": "New session: {name}",
+    "skip": "Don't import",
+    "submit": "{count, plural, =0 {Nothing to import} one {Import # solve} other {Import # solves}}",
+    "importing": "Importing…",
+    "imported": "{count, plural, =0 {No solve imported.} one {# solve imported.} other {# solves imported.}}",
+    "duplicates": "{count, plural, one {# was already here and is skipped.} other {# were already here and are skipped.}}",
+    "unreadable": "{count, plural, one {# scramble could not be read: its solve is kept without it.} other {# scrambles could not be read: their solves are kept without them.}}",
+    "failed": "The import failed. Try again.",
+    "finish": "Done"
   }
 }

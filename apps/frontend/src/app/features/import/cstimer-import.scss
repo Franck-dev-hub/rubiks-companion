@@ -1,0 +1,178 @@
+.cstimer-import {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__back {
+    display: flex;
+    align-self: flex-start;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    font-stretch: 88%;
+  }
+
+  &__steps {
+    margin: 0;
+    padding-left: 20px;
+    color: var(--color-muted);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  &__file {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 14px;
+    border-radius: 16px;
+    background: var(--color-ground);
+    cursor: pointer;
+
+    &:focus-within {
+      outline: 3px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+  }
+
+  // Hidden but focusable: the label around it is the control.
+  &__input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  &__file-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__file-name {
+    overflow-wrap: anywhere;
+    font-size: 15px;
+    font-weight: 620;
+  }
+
+  &__file-detail,
+  &__row-count,
+  &__row-note {
+    color: var(--color-muted);
+    font-size: 13px;
+  }
+
+  &__change {
+    color: var(--color-accent);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  &__error {
+    margin: 0;
+    color: var(--color-dnf);
+    font-size: 14px;
+  }
+
+  &__rows {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__row {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 16px;
+    background: var(--color-ground);
+  }
+
+  &__row-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  &__row-name {
+    overflow-wrap: anywhere;
+    font-size: 16px;
+    font-weight: 620;
+  }
+
+  &__row-count {
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // One above the other: a new cube's option carries the csTimer session's name, often long.
+  &__choices {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__choice {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--color-muted);
+    font-size: 13px;
+  }
+
+  &__select {
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font: inherit;
+    font-size: 15px;
+  }
+
+  &__report {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  &__primary {
+    min-height: 54px;
+    border: 0;
+    border-radius: 16px;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font: inherit;
+    font-size: 17px;
+    font-weight: 650;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+}

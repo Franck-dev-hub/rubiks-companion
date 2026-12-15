@@ -34,4 +34,9 @@ Each `sessionN` is a list of solves, each one an array:
 ## Import rules
 
 - Each scramble goes through the same notation check as a typed one, so the file's text is never stored as is.
-- A session whose scramble type has no WCA event is offered as a 3x3x3 session, or left out.
+  A scramble the check refuses is dropped, and its solve kept without one: the time history matters more.
+- A session whose scramble type has no WCA event is offered as a 3x3x3 session, left out by default.
+- Each csTimer session goes to a cube of the same puzzle, by default the cube of the same name, else a new one named after it.
+- A solve already held, same event, date and time, is skipped: importing a file twice adds nothing.
+- A solve's id and date come from csTimer's date, so imported solves sort with those timed in the app.
+- The comment and the smart cube's moves are not imported: a solve has no field for them yet.

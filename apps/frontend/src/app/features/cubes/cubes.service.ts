@@ -115,8 +115,9 @@ export class CubesService {
     );
   }
 
-  // A new cube comes with a default session on its main event, and becomes the selected one.
-  async addCube(name: string | null, puzzle: Puzzle, smart: boolean): Promise<Cube> {
+  // A new cube comes with a default session on its main event, and becomes the selected one
+  // unless added by an import, which leaves the cube in hand selected.
+  async addCube(name: string | null, puzzle: Puzzle, smart: boolean, pick = true): Promise<Cube> {
     const now = this.now();
     const cube: Cube = {
       id: uuidv7(),
@@ -130,7 +131,9 @@ export class CubesService {
     };
     await this.saveCube(cube);
     const session = await this.addSession(cube.id, mainEventOf(puzzle), null, 'blue');
-    this.select(session.id);
+    if (pick) {
+      this.select(session.id);
+    }
 
     return cube;
   }

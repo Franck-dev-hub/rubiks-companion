@@ -82,6 +82,29 @@ export class SolvesService {
     return solve;
   }
 
+  // A solve already held, same event, date and time, is skipped: importing a file twice adds nothing.
+  async addImported(solves: Solve[]): Promise<number> {
+    const held = new Set(
+      this.allSolves()
+        .filter((solve) => solve.deletedAt === null)
+        .map(importKey),
+    );
+    const fresh = solves.filter((solve) => {
+      const key = importKey(solve);
+      if (held.has(key)) {
+        return false;
+      }
+      held.add(key);
+
+      return true;
+    });
+
+    await (await this.store).putAll('solves', fresh);
+    this.allSolves.update((current) => [...current, ...fresh]);
+
+    return fresh.length;
+  }
+
   async setPenalty(id: string, penalty: Penalty): Promise<void> {
     await this.update(id, { penalty });
   }
@@ -150,4 +173,8 @@ export class SolvesService {
       solve,
     ]);
   }
+}
+
+function importKey(solve: Solve): string {
+  return `${solve.event}/${solve.createdAt}/${solve.timeMs}`;
 }

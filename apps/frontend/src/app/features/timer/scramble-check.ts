@@ -43,3 +43,24 @@ export async function checkScramble(puzzle: Puzzle, text: string): Promise<Scram
     return { valid: false };
   }
 }
+
+// The same check for many scrambles of one puzzle, its definition loaded once: null for an invalid one.
+export async function checkScrambles(puzzle: Puzzle, texts: string[]): Promise<(string | null)[]> {
+  const [{ Alg }, { puzzles }] = await Promise.all([
+    import('cubing/alg'),
+    import('cubing/puzzles'),
+  ]);
+  const kpuzzle = await puzzles[CUBING_PUZZLES[puzzle]].kpuzzle();
+
+  return texts.map((text) => {
+    try {
+      const alg = Alg.fromString(text);
+      kpuzzle.algToTransformation(alg);
+      const moves = alg.toString();
+
+      return moves === '' ? null : moves;
+    } catch {
+      return null;
+    }
+  });
+}

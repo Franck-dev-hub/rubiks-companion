@@ -1,3 +1,4 @@
+import 'fake-indexeddb/auto';
 import { TestBed } from '@angular/core/testing';
 import { TranslocoService } from '@jsverse/transloco';
 import { LanguageService } from '../../core/language.service';
@@ -29,6 +30,20 @@ describe('SettingsSheet', () => {
 
   beforeAll(stubDialog);
   beforeEach(() => localStorage.clear());
+
+  it('opens the csTimer import, and goes back to the settings', () => {
+    const { fixture, element } = open();
+
+    (element.querySelector('.settings-sheet__link-row') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(element.querySelector('.cstimer-import__title')?.textContent?.trim()).toBe(
+      'Import from csTimer',
+    );
+
+    (element.querySelector('.cstimer-import__back') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(element.querySelector('.settings-sheet__title')?.textContent?.trim()).toBe('Settings');
+  });
 
   it('switches the language and the text follows', async () => {
     const { fixture, element, button } = open();
