@@ -33,7 +33,12 @@ _Avoid_: position, facelets
 ## Solves
 
 **Scramble**:\
-The sequence of moves that mixes a cube before a solve, generated for its event.
+The sequence of moves that mixes a cube before a solve, generated for its event or typed by the user.\
+A solve may have none, when the user only wants a timer.
+
+**Scramble source**:\
+`generated` (random-state, by the app) or `typed` (by the user), kept with each scramble.\
+_Avoid_: scramble mode, origin
 
 **Solve**:\
 One timed attempt on a scrambled cube of the user, from the start signal to the stop signal of its timing source.\
@@ -52,12 +57,13 @@ The optional 15 seconds to look at the scrambled cube before a solve, with a `+2
 
 **Session**:\
 A group of solves of one cube and one event, named by the user after its goal: "Training", "CFOP", "Test".\
-The session is picked with the cube before solving, the averages are computed on it, and a solve can move to another session.\
+The session is picked with the cube before solving, the averages are computed on it, and a solve can move to another session of the same cube and event.\
 Until several sessions exist, every solve belongs to the default one.\
 _Avoid_: section, folder
 
 **Mean of 3 (mo3)**:\
-The plain mean of the last 3 solves, used instead of ao5 by the events whose WCA format asks for it.
+The plain mean of the last 3 solves, used instead of ao5 by the events whose WCA format asks for it.\
+One `DNF` makes it a `DNF`.
 
 **Average of N (aoN)**:\
 The mean of the last N solves of a session, without the best and the worst one.\

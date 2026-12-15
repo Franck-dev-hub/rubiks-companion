@@ -1,0 +1,182 @@
+<!-- The keyboard closes it with Escape, natively: the backdrop tap is only a pointer shortcut. -->
+<!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+<dialog
+  #dialog
+  class="history-sheet"
+  aria-labelledby="history-title"
+  (click)="onDialogClick($event)"
+>
+  <div class="history-sheet__body">
+    <div class="history-sheet__head">
+      <h2 id="history-title" class="history-sheet__title">
+        @if (selecting()) {
+          {{ 'history.selectTitle' | transloco }}
+        } @else {
+          {{ 'timer.solveCount' | transloco: { count: solves.solves().length } }}
+        }
+      </h2>
+      <div class="history-sheet__links">
+        @if (solves.solves().length > 0) {
+          <button type="button" class="history-sheet__link" (click)="toggleSelecting()">
+            {{ (selecting() ? 'history.done' : 'history.select') | transloco }}
+          </button>
+        }
+        <button type="button" class="history-sheet__link" (click)="close()">
+          {{ 'history.close' | transloco }}
+        </button>
+      </div>
+    </div>
+
+    @if (selecting()) {
+      <div class="history-sheet__select-all">
+        <button type="button" class="history-sheet__link" (click)="toggleAll()">
+          {{ (allSelected() ? 'history.deselectAll' : 'history.selectAll') | transloco }}
+        </button>
+      </div>
+    }
+
+    <div
+      #list
+      class="history-sheet__list"
+      [class.history-sheet__list--scrubbed]="marks().length > 0"
+      (scroll)="onScroll()"
+    >
+      @for (day of days(); track day.key) {
+        <section class="history-sheet__day" [id]="'history-' + day.key" [attr.data-day]="day.key">
+          <h3 class="history-sheet__day-head">
+            @let title = dayTitle(day);
+            <span>{{ 'key' in title ? (title.key | transloco) : title.text }}</span>
+            <span class="history-sheet__summary">
+              @if (meanOf(day); as mean) {
+                {{ 'history.summary' | transloco: { count: day.solves.length, mean } }}
+              } @else {
+                {{ 'timer.solveCount' | transloco: { count: day.solves.length } }}
+              }
+            </span>
+          </h3>
+          <ol class="history-sheet__solves">
+            @for (numbered of day.solves; track numbered.solve.id) {
+              <li
+                class="history-sheet__row"
+                [class.history-sheet__row--checked]="selected().has(numbered.solve.id)"
+              >
+                @if (selecting()) {
+                  <label class="history-sheet__check">
+                    <input
+                      type="checkbox"
+                      class="history-sheet__checkbox"
+                      [checked]="selected().has(numbered.solve.id)"
+                      (change)="toggle(numbered.solve.id)"
+                    />
+                    <span class="history-sheet__number">{{ numbered.number }}</span>
+                    <span
+                      class="history-sheet__time"
+                      [class.history-sheet__time--plus-two]="numbered.solve.penalty === '+2'"
+                      [class.history-sheet__time--dnf]="numbered.solve.penalty === 'DNF'"
+                      >{{ formatSolve(numbered.solve) }}</span
+                    >
+                  </label>
+                } @else {
+                  <span class="history-sheet__number">{{ numbered.number }}</span>
+                  <span
+                    class="history-sheet__time"
+                    [class.history-sheet__time--plus-two]="numbered.solve.penalty === '+2'"
+                    [class.history-sheet__time--dnf]="numbered.solve.penalty === 'DNF'"
+                    >{{ formatSolve(numbered.solve) }}</span
+                  >
+                  <button
+                    type="button"
+                    class="history-sheet__penalty"
+                    [class.history-sheet__penalty--pressed]="numbered.solve.penalty === '+2'"
+                    [attr.aria-pressed]="numbered.solve.penalty === '+2'"
+                    [attr.aria-label]="'timer.plusTwoFor' | transloco: { number: numbered.number }"
+                    (click)="togglePenalty(numbered.solve, '+2')"
+                  >
+                    {{ 'timer.plusTwo' | transloco }}
+                  </button>
+                  <button
+                    type="button"
+                    class="history-sheet__penalty"
+                    [class.history-sheet__penalty--pressed]="numbered.solve.penalty === 'DNF'"
+                    [attr.aria-pressed]="numbered.solve.penalty === 'DNF'"
+                    [attr.aria-label]="'timer.dnfFor' | transloco: { number: numbered.number }"
+                    (click)="togglePenalty(numbered.solve, 'DNF')"
+                  >
+                    {{ 'timer.dnf' | transloco }}
+                  </button>
+                  <button
+                    type="button"
+                    class="history-sheet__more"
+                    aria-haspopup="dialog"
+                    [attr.aria-label]="
+                      'timer.solveOptions' | transloco: { number: numbered.number }
+                    "
+                    (click)="openSolve.emit(numbered)"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <circle cx="4" cy="10" r="1.8" />
+                      <circle cx="10" cy="10" r="1.8" />
+                      <circle cx="16" cy="10" r="1.8" />
+                    </svg>
+                  </button>
+                }
+              </li>
+            }
+          </ol>
+        </section>
+      } @empty {
+        <p class="history-sheet__empty">{{ 'timer.noSolves' | transloco }}</p>
+      }
+    </div>
+
+    @if (marks().length > 0) {
+      <nav class="history-sheet__scrubber" [attr.aria-label]="'history.jump' | transloco">
+        @for (mark of marks(); track mark.day) {
+          @let label = markLabel(mark);
+          <button
+            type="button"
+            class="history-sheet__mark"
+            [class.history-sheet__mark--current]="currentMark() === mark.day"
+            [attr.aria-current]="currentMark() === mark.day ? 'true' : null"
+            (click)="jumpTo(mark)"
+          >
+            {{ 'key' in label ? (label.key | transloco) : label.text }}
+          </button>
+        }
+      </nav>
+    }
+
+    <div class="history-sheet__bottom">
+      <app-undo-toast />
+      @if (selecting()) {
+        <div class="history-sheet__bar">
+          <span class="history-sheet__bar-text">{{
+            'history.selected' | transloco: { count: selected().size }
+          }}</span>
+          <button
+            type="button"
+            class="history-sheet__bar-move"
+            [disabled]="selected().size === 0"
+            (click)="moveSelected()"
+          >
+            {{ 'history.move' | transloco }}
+          </button>
+          <button
+            type="button"
+            class="history-sheet__bar-delete"
+            [disabled]="selected().size === 0"
+            (click)="removeSelected()"
+          >
+            {{ 'history.delete' | transloco }}
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+</dialog>

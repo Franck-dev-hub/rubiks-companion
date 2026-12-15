@@ -1,0 +1,285 @@
+.history-sheet {
+  width: 100%;
+  max-width: 32rem;
+  height: 92dvh;
+  max-height: 92dvh;
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 26px 26px 0 0;
+  background: var(--color-surface);
+  color: var(--color-ink);
+
+  &::backdrop {
+    background: var(--color-scrim);
+    opacity: 0.7;
+  }
+
+  @media (min-width: 40rem) {
+    margin: auto;
+    border-radius: 26px;
+  }
+
+  &__body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 20px 8px;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    font-stretch: 88%;
+  }
+
+  &__select-all {
+    padding: 0 16px 4px;
+  }
+
+  &__links {
+    display: flex;
+    gap: 12px;
+  }
+
+  &__link {
+    min-height: 44px;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: var(--color-accent);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  // Positioned, so each day's offsetTop is measured from the list itself.
+  &__list {
+    position: relative;
+    flex: 1;
+    padding: 0 16px calc(96px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    // The scrubber stands in for the scrollbar, which would sit under it.
+    &--scrubbed {
+      padding-right: 60px;
+      scrollbar-width: none;
+    }
+  }
+
+  &__day {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 400px;
+  }
+
+  &__day-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0;
+    padding: 14px 4px 6px;
+    background: var(--color-surface);
+    font-size: 15px;
+    font-weight: 650;
+  }
+
+  &__summary,
+  &__empty {
+    color: var(--color-muted);
+    font-size: 13px;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  &__solves {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 52px;
+    padding: 0 4px;
+    border-top: 1px solid var(--color-line-soft);
+
+    &--checked {
+      background: var(--color-surface-raised);
+    }
+  }
+
+  &__check {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    cursor: pointer;
+  }
+
+  &__checkbox {
+    width: 22px;
+    height: 22px;
+    margin: 0 8px 0 4px;
+    accent-color: var(--color-primary);
+  }
+
+  &__number {
+    width: 34px;
+    color: var(--color-muted);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__time {
+    flex: 1;
+    font-size: 18px;
+    font-weight: 680;
+    font-stretch: 80%;
+    font-variant-numeric: tabular-nums;
+
+    &--plus-two {
+      color: var(--color-plus-two);
+    }
+
+    &--dnf {
+      color: var(--color-dnf);
+    }
+  }
+
+  &__penalty {
+    min-width: 46px;
+    height: 40px;
+    border: 2px solid var(--color-ground);
+    border-radius: 10px;
+    background: var(--color-ground);
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+
+    &--pressed {
+      border-color: var(--color-ink);
+    }
+  }
+
+  &__more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--color-muted);
+    cursor: pointer;
+  }
+
+  &__scrubber {
+    position: absolute;
+    top: 88px;
+    right: 6px;
+    bottom: calc(96px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    width: 48px;
+  }
+
+  &__mark {
+    width: 48px;
+    min-height: 32px;
+    padding: 2px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-muted);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.1;
+    cursor: pointer;
+
+    &--current {
+      background: var(--color-ground);
+      color: var(--color-ink);
+      font-weight: 700;
+    }
+  }
+
+  &__bottom {
+    position: absolute;
+    right: 12px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    left: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 8px 8px 16px;
+    border-radius: 18px;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  &__bar-text {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  &__bar-move,
+  &__bar-delete {
+    min-height: 44px;
+    border: 0;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+
+  &__bar-move {
+    padding: 0 16px;
+    background: var(--color-on-primary);
+    color: var(--color-primary);
+    font-weight: 650;
+  }
+
+  &__bar-delete {
+    padding: 0 12px;
+    background: transparent;
+    color: var(--color-on-primary);
+    font-weight: 600;
+  }
+}

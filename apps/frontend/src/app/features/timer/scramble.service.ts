@@ -1,11 +1,12 @@
 import { Injectable, InjectionToken, inject } from '@angular/core';
+import { EventId, eventById } from '../cubes/events';
 
-export type ScrambleGenerator = () => Promise<string>;
+export type ScrambleGenerator = (event: EventId) => Promise<string>;
 
 // Loaded on first use: cubing.js is large and runs its solver in a worker.
 export const SCRAMBLE_GENERATOR = new InjectionToken<ScrambleGenerator>('ScrambleGenerator', {
   providedIn: 'root',
-  factory: () => async () => {
+  factory: () => async (event: EventId) => {
     const [{ randomScrambleForEvent }, { setSearchDebug }] = await Promise.all([
       import('cubing/scramble'),
       import('cubing/search'),
@@ -13,20 +14,21 @@ export const SCRAMBLE_GENERATOR = new InjectionToken<ScrambleGenerator>('Scrambl
     // The esbuild path is the one that works in Angular's build, and logPerf warns on each scramble.
     setSearchDebug({ logPerf: false, prioritizeEsbuildWorkaroundForWorkerInstantiation: true });
 
-    return (await randomScrambleForEvent('333')).toString();
+    return (await randomScrambleForEvent(eventById(event).scrambleEvent)).toString();
   },
 });
 
 @Injectable({ providedIn: 'root' })
 export class ScrambleService {
   private readonly generate = inject(SCRAMBLE_GENERATOR);
-  private upcoming: Promise<string> | null = null;
+  private upcoming: { event: EventId; scramble: Promise<string> } | null = null;
 
   // Prepares the following scramble in the background, so the next solve never waits.
-  async next(): Promise<string> {
-    const prepared = this.upcoming;
-    const current = prepared ?? this.generate();
-    this.upcoming = this.prepare();
+  // A scramble prepared for another event is dropped.
+  async next(event: EventId): Promise<string> {
+    const prepared = this.upcoming?.event === event ? this.upcoming.scramble : null;
+    const current = prepared ?? this.generate(event);
+    this.upcoming = { event, scramble: this.prepare(event) };
 
     try {
       return await current;
@@ -36,12 +38,12 @@ export class ScrambleService {
         throw error;
       }
 
-      return this.generate();
+      return this.generate(event);
     }
   }
 
-  private prepare(): Promise<string> {
-    const upcoming = this.generate();
+  private prepare(event: EventId): Promise<string> {
+    const upcoming = this.generate(event);
     // Marked as handled: its error is dealt with when next() takes it.
     upcoming.catch(() => undefined);
 

@@ -1,21 +1,47 @@
-import { Component, OnDestroy, computed, inject, signal } from '@angular/core';
-import { Penalty, Solve } from '../solves/solve';
-import { formatCentiseconds, formatResult, resultOf } from '../solves/solve-time';
-import { SolvesService } from '../solves/solves.service';
-import { InspectionSettingService } from './inspection-setting.service';
-import { ScrambleService } from './scramble.service';
 import {
-  INITIAL_TIMER_STATE,
-  INSPECTION_LIMIT_MS,
-  INSPECTION_MS,
-  TimerEvent,
-  TimerState,
-  isArmed,
-  transition,
-} from './timer-machine';
+  Component,
+  ElementRef,
+  OnDestroy,
+  computed,
+  effect,
+  inject,
+  signal,
+  untracked,
+  viewChild,
+} from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { SettingsSheet } from '../settings/settings-sheet';
+import { CubeIcon } from '../cubes/cube-icon';
+import { PickerSheet } from '../cubes/picker-sheet';
+import { HistorySheet } from '../solves/history-sheet';
+import { NumberedSolve, SolveSheet } from '../solves/solve-sheet';
+import { UndoDeleteService } from '../solves/undo-delete.service';
+import { UndoToast } from '../../core/undo-toast';
+import { UndoService } from '../../core/undo.service';
+import { Penalty, Solve, SolveScramble } from '../solves/solve';
+import { formatCentiseconds, formatResult, formatSolve, resultOf } from '../solves/solve-time';
+import { CubesService } from '../cubes/cubes.service';
+import { SolvesService } from '../solves/solves.service';
+import { InspectionView, inspectionView } from './inspection-view';
+import { Layer, movePadOf, onLayer, withMove, withoutLastMove } from './move-pad';
+import { SCRAMBLE_CHECKER, ScrambleCheck } from './scramble-check';
+import { ScramblePreview } from './scramble-preview';
+import { ScrambleService } from './scramble.service';
+import { TimerSettingsService } from './timer-settings.service';
+import { INITIAL_TIMER_STATE, TimerEvent, TimerState, isArmed, transition } from './timer-machine';
 
 @Component({
   selector: 'app-timer-page',
+  imports: [
+    TranslocoPipe,
+    SettingsSheet,
+    SolveSheet,
+    HistorySheet,
+    UndoToast,
+    PickerSheet,
+    CubeIcon,
+    ScramblePreview,
+  ],
   templateUrl: './timer-page.html',
   styleUrl: './timer-page.scss',
   host: {
@@ -27,26 +53,110 @@ import {
 })
 export class TimerPage implements OnDestroy {
   protected readonly solves = inject(SolvesService);
-  protected readonly inspection = inject(InspectionSettingService);
+  protected readonly cubes = inject(CubesService);
+  protected readonly settings = inject(TimerSettingsService);
   private readonly scrambles = inject(ScrambleService);
+  private readonly checkScramble = inject(SCRAMBLE_CHECKER);
 
   protected readonly state = signal<TimerState>(INITIAL_TIMER_STATE);
   protected readonly scramble = signal<string | null>(null);
   protected readonly scrambleFailed = signal(false);
+  private scrambleRequest = 0;
+  protected readonly typedScramble = signal('');
+  protected readonly movePad = computed(() => {
+    const puzzle = this.cubes.event()?.puzzle;
+
+    return puzzle === undefined ? null : movePadOf(puzzle);
+  });
+  protected readonly layer = signal<Layer>('outer');
+  protected readonly onLayer = onLayer;
+  // The check of the text in the field, null while it runs.
+  private readonly typedCheck = signal<{ text: string; result: ScrambleCheck | null } | null>(null);
+  protected readonly typedState = computed<'empty' | 'checking' | 'valid' | 'invalid'>(() => {
+    const check = this.typedCheck();
+    if (this.typedScramble().trim() === '' || check === null) {
+      return 'empty';
+    }
+    if (check.result === null) {
+      return 'checking';
+    }
+
+    return check.result.valid ? 'valid' : 'invalid';
+  });
   private readonly now = signal(0);
   private frame: number | null = null;
+  private readonly settingsSheet = viewChild.required(SettingsSheet);
+  private readonly solveSheet = viewChild.required(SolveSheet);
+  private readonly historySheet = viewChild.required(HistorySheet);
+  private readonly pickerSheet = viewChild.required(PickerSheet);
+  private readonly previewDialog =
+    viewChild.required<ElementRef<HTMLDialogElement>>('previewDialog');
+  protected readonly previewOpen = signal(false);
+  protected readonly shortcuts = [
+    { keys: ['Space'], label: 'shortcuts.timer' },
+    { keys: ['N'], label: 'shortcuts.newScramble' },
+    { keys: ['C'], label: 'shortcuts.picker' },
+    { keys: ['↑', '↓'], label: 'shortcuts.session' },
+    { keys: ['1', '2', '3'], label: 'shortcuts.penalty' },
+    { keys: ['Ctrl', 'Z'], label: 'shortcuts.undo' },
+    { keys: ['?'], label: 'shortcuts.help' },
+    { keys: ['Esc'], label: 'shortcuts.close' },
+  ];
+  private readonly shortcutsDialog =
+    viewChild.required<ElementRef<HTMLDialogElement>>('shortcutsDialog');
+  // The scramble shown, drawn on its puzzle. The clock has no net.
+  protected readonly previewed = computed(() => {
+    const puzzle = this.cubes.event()?.puzzle;
+    const scramble = this.scramble();
+
+    return puzzle === undefined || puzzle === 'clock' || scramble === null
+      ? null
+      : { puzzle, scramble };
+  });
+  private readonly undo = inject(UndoDeleteService);
+  private readonly undoService = inject(UndoService);
 
   protected readonly formatResult = formatResult;
   protected readonly phase = computed(() => this.state().phase);
   protected readonly armed = computed(() => isArmed(this.state(), this.now()));
+  protected readonly holding = computed(() => this.phase() === 'holding' && !this.armed());
   protected readonly focused = computed(() =>
     ['inspecting', 'holding', 'running'].includes(this.phase()),
   );
   protected readonly display = computed(() => this.displayOf(this.state(), this.now()));
+  protected readonly inspection = computed<InspectionView | null>(() => {
+    const state = this.state();
+
+    return state.phase === 'inspecting'
+      ? inspectionView(this.now() - state.inspectionStart, this.settings.countdown())
+      : null;
+  });
+  protected readonly latestSolves = computed<NumberedSolve[]>(() => {
+    const solves = this.solves.solves();
+
+    return solves.slice(0, 3).map((solve, index) => ({ solve, number: solves.length - index }));
+  });
+  protected readonly formatSolve = formatSolve;
 
   constructor() {
     void this.solves.load();
-    void this.nextScramble();
+
+    // A first scramble once the session is known, a new one each time its event or the mode changes.
+    effect(() => {
+      if (this.cubes.event() !== null && this.settings.scrambles() === 'generated') {
+        untracked(() => void this.nextScramble());
+      }
+    });
+
+    // A typed scramble is checked again against the puzzle of a newly picked session, whose pad may lack wide moves.
+    effect(() => {
+      if (this.cubes.event() !== null) {
+        untracked(() => {
+          this.layer.set('outer');
+          void this.checkTyped();
+        });
+      }
+    });
   }
 
   ngOnDestroy(): void {
@@ -56,8 +166,18 @@ export class TimerPage implements OnDestroy {
   }
 
   protected onKeyDown(event: KeyboardEvent): void {
+    if (this.sheetOpen() || isTyping(event)) {
+      return;
+    }
+
     if (event.key === 'Escape') {
       this.cancel();
+
+      return;
+    }
+
+    if (['idle', 'stopped'].includes(this.phase()) && !event.repeat && this.shortcut(event)) {
+      event.preventDefault();
 
       return;
     }
@@ -75,6 +195,10 @@ export class TimerPage implements OnDestroy {
   }
 
   protected onKeyUp(event: KeyboardEvent): void {
+    if (this.sheetOpen() || isTyping(event)) {
+      return;
+    }
+
     if (event.code === 'Space') {
       event.preventDefault();
       this.dispatch({ type: 'release', at: event.timeStamp });
@@ -102,35 +226,155 @@ export class TimerPage implements OnDestroy {
     this.dispatch({ type: 'cancel' });
   }
 
-  protected retryScramble(): void {
+  protected newScramble(): void {
     void this.nextScramble();
   }
 
-  protected toggleInspection(): void {
-    this.inspection.enabled.update((enabled) => !enabled);
+  private sheetOpen(): boolean {
+    return (
+      this.settingsSheet().isOpen() ||
+      this.solveSheet().isOpen() ||
+      this.historySheet().isOpen() ||
+      this.pickerSheet().isOpen() ||
+      this.previewOpen() ||
+      this.shortcutsDialog().nativeElement.hasAttribute('open')
+    );
+  }
+
+  protected openPreview(): void {
+    this.cancel();
+    this.previewOpen.set(true);
+    this.previewDialog().nativeElement.showModal();
+  }
+
+  protected openShortcuts(): void {
+    this.cancel();
+    this.shortcutsDialog().nativeElement.showModal();
+  }
+
+  // The keys listed under '?': true when the key was one of them.
+  private shortcut(event: KeyboardEvent): boolean {
+    const command = event.ctrlKey || event.metaKey;
+    if (command && event.code === 'KeyZ') {
+      void this.undoService.undo();
+
+      return true;
+    }
+    if (command || event.altKey) {
+      return false;
+    }
+
+    const latest = this.solves.solves()[0];
+    const penalties: Record<string, Penalty> = { Digit1: 'none', Digit2: '+2', Digit3: 'DNF' };
+    if (event.code in penalties) {
+      if (latest !== undefined) {
+        void this.solves.setPenalty(latest.id, penalties[event.code]);
+      }
+
+      return true;
+    }
+
+    switch (event.key === '?' ? '?' : event.code) {
+      case '?':
+        this.openShortcuts();
+        return true;
+      case 'KeyN':
+        if (this.settings.scrambles() === 'generated') {
+          this.newScramble();
+        }
+        return true;
+      case 'KeyC':
+        this.openPicker();
+        return true;
+      case 'ArrowUp':
+      case 'ArrowDown':
+        this.stepSession(event.code === 'ArrowUp' ? -1 : 1);
+        return true;
+      default:
+        return false;
+    }
+  }
+
+  // The sessions of the cube and event, in the picker's order.
+  private stepSession(step: number): void {
+    const session = this.cubes.session();
+    const event = this.cubes.event();
+    if (session === null || event === null) {
+      return;
+    }
+    const sessions = this.cubes.sessionsOf(session.cubeId, event.id);
+    const next = sessions[sessions.findIndex((each) => each.id === session.id) + step];
+    if (next !== undefined) {
+      this.cubes.select(next.id);
+    }
+  }
+
+  protected openSettings(): void {
+    this.cancel();
+    this.settingsSheet().open();
+  }
+
+  protected onTypedScramble(event: Event): void {
+    this.setTyped((event.target as HTMLTextAreaElement).value);
+  }
+
+  protected addMove(move: string): void {
+    this.setTyped(withMove(this.typedScramble(), onLayer(move, this.layer())));
+  }
+
+  protected removeLastMove(): void {
+    this.setTyped(withoutLastMove(this.typedScramble()));
+  }
+
+  protected clearTyped(): void {
+    this.setTyped('');
+  }
+
+  private setTyped(text: string): void {
+    this.typedScramble.set(text);
+    void this.checkTyped();
   }
 
   protected togglePenalty(solve: Solve, penalty: Exclude<Penalty, 'none'>): void {
     void this.solves.setPenalty(solve.id, solve.penalty === penalty ? 'none' : penalty);
   }
 
-  protected removeSolve(solve: Solve): void {
-    void this.solves.remove(solve.id);
+  protected openSolve(numbered: NumberedSolve): void {
+    this.cancel();
+    this.solveSheet().open(numbered);
   }
 
-  protected solveLabel(solve: Solve): string {
-    const result = resultOf(solve.timeMs, solve.penalty);
-
-    if (result === 'DNF') {
-      return `DNF (${formatCentiseconds(Math.floor(solve.timeMs / 10))})`;
-    }
-
-    return formatCentiseconds(result) + (solve.penalty === '+2' ? '+' : '');
+  protected openPicker(): void {
+    this.cancel();
+    this.pickerSheet().open();
   }
 
-  // No new solve without a scramble to record with it.
+  protected openHistory(): void {
+    this.cancel();
+    this.historySheet().open();
+  }
+
+  protected moveSolves(solves: Solve[]): void {
+    this.solveSheet().openMove(solves);
+  }
+
+  protected removeSolve(numbered: NumberedSolve): void {
+    void this.undo.remove([numbered]);
+  }
+
+  // A move from the history ends its selection, as a delete does.
+  protected onMoved(): void {
+    this.historySheet().endSelection();
+  }
+
+  // A solve needs a cube, and a scramble that can be recorded: generated, or typed and valid.
   private press(at: number): void {
-    if (this.scramble() === null && this.phase() !== 'running') {
+    const mode = this.settings.scrambles();
+    const waiting =
+      this.cubes.cube() === null ||
+      (mode === 'generated' && this.scramble() === null) ||
+      (mode === 'typed' && ['checking', 'invalid'].includes(this.typedState()));
+    if (waiting && this.phase() !== 'running') {
       return;
     }
 
@@ -138,28 +382,77 @@ export class TimerPage implements OnDestroy {
   }
 
   private dispatch(event: TimerEvent): void {
-    const { state, finished } = transition(this.state(), event, this.inspection.enabled());
+    const { state, finished } = transition(this.state(), event, this.settings.inspection());
     this.state.set(state);
     this.now.set(performance.now());
 
     if (finished !== null) {
-      // Read before nextScramble clears it: a press is only accepted with a scramble shown.
-      const scramble = this.scramble() as string;
+      // Read before nextScramble and the reset below clear it.
+      const scramble = this.scrambleOfSolve();
       void this.nextScramble();
+      this.typedScramble.set('');
+      this.typedCheck.set(null);
       void this.solves.add({ scramble, ...finished, source: 'manual' });
     }
 
     this.tick();
   }
 
+  private scrambleOfSolve(): SolveScramble | null {
+    switch (this.settings.scrambles()) {
+      case 'generated': {
+        const moves = this.scramble();
+
+        return moves === null ? null : { moves, source: 'generated' };
+      }
+      case 'typed': {
+        const result = this.typedCheck()?.result;
+
+        return result?.valid === true ? { moves: result.moves, source: 'typed' } : null;
+      }
+      case 'none':
+        return null;
+    }
+  }
+
+  // Only the latest text counts: a slower check of an older text is dropped.
+  private async checkTyped(): Promise<void> {
+    const text = this.typedScramble().trim();
+    const puzzle = this.cubes.event()?.puzzle;
+    if (text === '' || puzzle === undefined) {
+      this.typedCheck.set(null);
+
+      return;
+    }
+
+    this.typedCheck.set({ text, result: null });
+    const result = await this.checkScramble(puzzle, text);
+    if (this.typedCheck()?.text === text) {
+      this.typedCheck.set({ text, result });
+    }
+  }
+
   private async nextScramble(): Promise<void> {
+    const request = ++this.scrambleRequest;
     this.scramble.set(null);
     this.scrambleFailed.set(false);
+    if (this.settings.scrambles() !== 'generated') {
+      return;
+    }
 
     try {
-      this.scramble.set(await this.scrambles.next());
+      const event = this.cubes.event();
+      if (event !== null) {
+        const scramble = await this.scrambles.next(event.id);
+        // A slow scramble of an event left meanwhile must not replace the new one.
+        if (request === this.scrambleRequest) {
+          this.scramble.set(scramble);
+        }
+      }
     } catch {
-      this.scrambleFailed.set(true);
+      if (request === this.scrambleRequest) {
+        this.scrambleFailed.set(true);
+      }
     }
   }
 
@@ -182,21 +475,34 @@ export class TimerPage implements OnDestroy {
       case 'holding':
         return formatCentiseconds(0);
       case 'inspecting': {
-        const elapsed = now - state.inspectionStart;
-        if (elapsed >= INSPECTION_LIMIT_MS) {
+        const view = inspectionView(now - state.inspectionStart, this.settings.countdown());
+        if (view.stage === 'dnf') {
           return 'DNF';
         }
+        if (view.stage === 'plus-two') {
+          return '+2';
+        }
 
-        return elapsed >= INSPECTION_MS
-          ? '+2'
-          : String(Math.ceil((INSPECTION_MS - elapsed) / 1000));
+        return view.secondsLeft === null ? '' : String(view.secondsLeft);
       }
       case 'running':
         return formatCentiseconds(Math.floor(Math.max(0, now - state.startedAt) / 10));
-      case 'stopped':
+      case 'stopped': {
+        // Once stored, the solve may have got a penalty since the stop.
+        const latest = this.solves.solves()[0];
+        if (latest?.timeMs === state.timeMs) {
+          return formatSolve(latest);
+        }
+
         return (
           formatResult(resultOf(state.timeMs, state.penalty)) + (state.penalty === '+2' ? '+' : '')
         );
+      }
     }
   }
+}
+
+// Keys typed in a text field are text, not timer commands.
+function isTyping(event: KeyboardEvent): boolean {
+  return event.target instanceof Element && event.target.closest('textarea, input') !== null;
 }

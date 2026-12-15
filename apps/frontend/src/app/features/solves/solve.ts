@@ -1,12 +1,25 @@
+import { EventId } from '../cubes/events';
+
 export type Penalty = 'none' | '+2' | 'DNF';
 
 export type TimingSource = 'manual' | 'smart-cube';
 
+export type ScrambleSource = 'generated' | 'typed';
+
+export interface SolveScramble {
+  moves: string;
+  source: ScrambleSource;
+}
+
 export interface Solve {
   // UUIDv7: generated on the device, sorts by creation time, readable by the API later.
   id: string;
+  // Cube and event never change: a solve moves only between sessions of the same pair.
+  cubeId: string;
+  event: EventId;
   sessionId: string;
-  scramble: string;
+  // Null when the user times without a scramble.
+  scramble: SolveScramble | null;
   // Raw duration from the timer, before any penalty.
   timeMs: number;
   penalty: Penalty;
@@ -18,5 +31,3 @@ export interface Solve {
   // A tombstone, never a real delete, so a later sync can spread the deletion.
   deletedAt: number | null;
 }
-
-export const DEFAULT_SESSION_ID = 'default';

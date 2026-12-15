@@ -22,6 +22,7 @@ It stays free, open source and offline-first: the data belongs to the user.
 ## Why
 
 Timing is a solved problem: csTimer and open-source timers cover every event, smart cubes and imports, for free.\
+Stats per cube are not ours alone either: NexusTimer, free and open source, keeps them per cube and per event, with smart cube phases and a trainer of random cases.\
 Learning tools exist, but the free ones are separate drills with no schedule, spread over one site per puzzle, and the coaching ones need a smart cube or a subscription.\
 Their interfaces are dense, made for a computer, or dated.
 

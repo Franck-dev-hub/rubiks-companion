@@ -1,12 +1,11 @@
 .timer-page {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  max-width: 48rem;
+  max-width: 40rem;
   min-height: 100dvh;
   margin: 0 auto;
-  padding: 1rem;
   box-sizing: border-box;
+  padding-top: env(safe-area-inset-top);
 
   &--focused {
     // Full screen while timing, so a tap anywhere stops the timer.
@@ -14,126 +13,590 @@
       position: fixed;
       inset: 0;
       z-index: 1;
-      border-radius: 0;
+      background: var(--color-ground);
     }
 
-    .timer-page__header,
+    .timer-page__time {
+      font-size: clamp(5rem, 40vw, 13rem);
+    }
+
+    .timer-page__bar,
     .timer-page__scramble,
-    .timer-page__stats,
-    .timer-page__history,
-    .timer-page__hint {
+    .timer-page__typed,
+    .timer-page__panel {
       visibility: hidden;
     }
   }
 
-  &__header {
+  &__bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
+    padding: 16px 16px 8px;
   }
 
-  &__title {
-    margin: 0;
-    font-size: 1.25rem;
+  &__picker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    min-height: 48px;
+    padding: 4px 14px 4px 6px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--color-surface);
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  &__cube-icon {
+    --cube-icon-size: 34px;
+  }
+
+  &__picked {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.2;
+  }
+
+  &__cube-name,
+  &__session-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__cube-name {
+    font-size: 15px;
+    font-weight: 650;
+  }
+
+  &__session-name {
+    color: var(--color-muted);
+    font-size: 13px;
+  }
+
+  &__brand {
+    font-size: 17px;
+    font-weight: 700;
+    font-stretch: 80%;
+  }
+
+  &__icon-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--color-surface);
+    cursor: pointer;
+
+    // Pushes the buttons that follow to the end of the bar, beside the picker.
+    &--push {
+      margin-left: auto;
+    }
+  }
+
+  &__scramble-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 20px 0;
+  }
+
+  &__preview {
+    flex-shrink: 0;
+    width: 104px;
+    height: 88px;
+    padding: 4px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--color-preview);
+    cursor: zoom-in;
+  }
+
+  &__preview-image {
+    width: 100%;
+    height: 100%;
+  }
+
+  &__preview-dialog {
+    width: min(92vw, 720px);
+    max-width: none;
+    padding: 16px;
+    border: 0;
+    border-radius: 20px;
+    background: var(--color-preview);
+    cursor: zoom-out;
+
+    &::backdrop {
+      background: rgb(0 0 0 / 55%);
+    }
+  }
+
+  &__preview-large {
+    width: 100%;
+    aspect-ratio: 6 / 5;
   }
 
   &__scramble {
+    flex: 1;
     margin: 0;
-    font-family: ui-monospace, monospace;
-    font-size: 1.25rem;
-    text-align: center;
-    word-spacing: 0.3em;
+    font-size: 19px;
+    font-weight: 500;
+    font-stretch: 92%;
+    line-height: 1.55;
+    word-spacing: 3px;
+  }
+
+  &__link {
+    min-height: 44px;
+    border: 0;
+    background: none;
+    color: var(--color-accent);
+    font-weight: 600;
+    cursor: pointer;
   }
 
   &__pad {
     display: flex;
     flex: 1;
     flex-direction: column;
+    gap: 14px;
     align-items: center;
     justify-content: center;
-    min-height: 40vh;
-    border-radius: 1rem;
-    background: #f3f4f6;
+    min-height: 14rem;
     // The browser must not scroll or zoom on a hold.
     touch-action: none;
     user-select: none;
     cursor: pointer;
+  }
 
-    &--holding {
-      color: #dc2626;
+  &__typed {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 20px 0;
+  }
+
+  &__typed-field {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid var(--color-line);
+    border-radius: 14px;
+    background: var(--color-surface);
+    color: inherit;
+    font: inherit;
+    font-size: 18px;
+    font-stretch: 92%;
+    line-height: 1.45;
+    word-spacing: 3px;
+    resize: none;
+
+    &:focus {
+      border-color: var(--color-ink);
+      outline: none;
     }
 
-    &--armed {
-      color: #16a34a;
+    &--invalid,
+    &--invalid:focus {
+      border-color: var(--color-dnf);
+    }
+  }
+
+  &__typed-error {
+    min-height: 18px;
+    color: var(--color-dnf);
+    font-size: 13px;
+  }
+
+  &__moves {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__layers {
+    display: flex;
+    gap: 6px;
+  }
+
+  &__layer {
+    min-width: 56px;
+    min-height: 36px;
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+
+    &--pressed {
+      border-color: var(--color-ink);
+      background: var(--color-ink);
+      color: var(--color-ground);
+    }
+  }
+
+  &__move-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  &__move {
+    min-height: 44px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--color-surface);
+    color: inherit;
+    font: inherit;
+    font-size: 17px;
+    font-stretch: 92%;
+    font-weight: 600;
+  }
+
+  &__move-tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  &__move-tool {
+    min-height: 40px;
+    border: 1px solid var(--color-line);
+    border-radius: 10px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  &__stage {
+    font-size: 15px;
+    font-weight: 620;
+
+    &--plus-two {
+      color: var(--color-plus-two);
     }
 
-    &--inspecting {
-      color: #d97706;
+    &--dnf {
+      color: var(--color-dnf);
+    }
+  }
+
+  &__time--plus-two {
+    color: var(--color-plus-two);
+  }
+
+  &__time--dnf {
+    color: var(--color-dnf);
+  }
+
+  // As tall as the countdown digits, so nothing jumps when a call shows up.
+  &__call {
+    display: flex;
+    align-items: center;
+    min-height: clamp(5rem, 40vw, 13rem);
+    font-size: clamp(2.5rem, 14vw, 4rem);
+    font-weight: 760;
+    font-stretch: 66%;
+    line-height: 1;
+  }
+
+  // Pinned to the bottom of the full-screen pad, under the countdown.
+  &__countdown {
+    position: absolute;
+    right: 24px;
+    bottom: calc(56px + env(safe-area-inset-bottom));
+    left: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__countdown-track {
+    position: relative;
+    height: 10px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: var(--color-surface);
+
+    // The +2 zone starts at 15 of the 17 seconds.
+    &::after {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 88.2%;
+      width: 2px;
+      background: var(--color-ground);
+      content: '';
+    }
+  }
+
+  &__countdown-fill {
+    display: block;
+    height: 100%;
+    border-radius: 5px;
+    background: var(--color-ink);
+
+    &--plus-two {
+      background: var(--color-plus-two);
+    }
+
+    &--dnf {
+      background: var(--color-dnf);
+    }
+  }
+
+  &__countdown-marks {
+    position: relative;
+    height: 16px;
+    color: var(--color-muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__countdown-mark {
+    position: absolute;
+
+    &--plus-two {
+      color: var(--color-plus-two);
+      font-weight: 620;
+    }
+
+    &--dnf {
+      color: var(--color-dnf);
+      font-weight: 620;
     }
   }
 
   &__time {
-    font-family: ui-monospace, monospace;
-    font-size: clamp(3rem, 18vw, 8rem);
+    font-size: clamp(5rem, 33vw, 9rem);
+    font-weight: 760;
+    font-stretch: 66%;
     font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    line-height: 1;
+
+    // Declared after the stage modifiers, so holding and armed win over them.
+    &--holding {
+      color: var(--color-holding);
+    }
+
+    &--armed {
+      color: var(--color-armed);
+    }
   }
 
   &__hint {
-    color: #6b7280;
-    font-size: 0.875rem;
+    max-width: 20rem;
+    padding: 0 20px;
+    color: var(--color-muted);
+    font-size: 15px;
+    text-align: center;
+  }
+
+  &__panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px 20px calc(28px + env(safe-area-inset-bottom));
+    border-radius: 26px 26px 0 0;
+    background: var(--color-surface);
   }
 
   &__stats {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    margin: 0;
-    text-align: center;
-
-    dt {
-      color: #6b7280;
-      font-size: 0.875rem;
-    }
-
-    dd {
-      margin: 0;
-      font-family: ui-monospace, monospace;
-      font-size: 1.25rem;
-    }
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0 0 8px;
   }
 
-  &__history {
+  &__stat-label {
+    color: var(--color-muted);
+    font-size: 13px;
+  }
+
+  &__stat-value {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 700;
+    font-stretch: 75%;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__stat-value--empty {
+    color: var(--color-line);
+  }
+
+  &__empty {
+    margin: 0;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--color-ground);
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  &__latest {
+    display: flex;
+    flex-direction: column;
     margin: 0;
     padding: 0;
+    list-style: none;
   }
 
-  &__solve {
+  &__row {
     display: flex;
-    gap: 0.5rem;
     align-items: center;
-    padding: 0.25rem 0;
+    gap: 8px;
+    min-height: 52px;
+    padding: 0 4px;
+    border-top: 1px solid var(--color-line-soft);
+  }
+
+  &__number {
+    width: 34px;
+    color: var(--color-muted);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
   }
 
   &__solve-time {
     flex: 1;
-    font-family: ui-monospace, monospace;
-  }
+    font-size: 19px;
+    font-weight: 680;
+    font-stretch: 80%;
+    font-variant-numeric: tabular-nums;
 
-  &__action {
-    min-width: 2.75rem;
-    padding: 0.25rem 0.5rem;
-    border: 1px solid #d1d5db;
-    border-radius: 0.375rem;
-    background: #fff;
-    cursor: pointer;
+    &--plus-two {
+      color: var(--color-plus-two);
+    }
 
-    &--active {
-      border-color: #dc2626;
-      color: #dc2626;
+    &--dnf {
+      color: var(--color-dnf);
     }
   }
 
-  &__empty {
-    color: #6b7280;
-    list-style: none;
+  &__penalty {
+    min-width: 50px;
+    height: 40px;
+    border: 2px solid var(--color-ground);
+    border-radius: 10px;
+    background: var(--color-ground);
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+
+    &--pressed {
+      border-color: var(--color-ink);
+    }
+  }
+
+  &__more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 40px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--color-muted);
+    cursor: pointer;
+  }
+
+  // Floats just above the panel, so no solve row is hidden while undo is offered.
+  &__toast {
+    position: absolute;
+    right: 12px;
+    bottom: calc(100% + 8px);
+    left: 12px;
+    max-width: 32rem;
+    margin: 0 auto;
+  }
+
+  &__all {
+    min-height: 48px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--color-ground);
+    color: inherit;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 620;
+    cursor: pointer;
+  }
+
+  &__shortcuts {
+    width: min(92vw, 26rem);
+    padding: 20px;
+    border: 0;
+    border-radius: 20px;
+    background: var(--color-surface);
+    color: var(--color-ink);
+
+    &::backdrop {
+      background: var(--color-scrim);
+      opacity: 0.7;
+    }
+  }
+
+  &__shortcuts-title {
+    margin: 0 0 14px;
+    font-size: 22px;
+    font-weight: 700;
+    font-stretch: 88%;
+  }
+
+  &__shortcut-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+  }
+
+  &__shortcut {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  &__keys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  &__key {
+    min-width: 1.6em;
+    padding: 2px 6px;
+    border: 1px solid var(--color-line);
+    border-radius: 6px;
+    background: var(--color-ground);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  &__shortcut-label {
+    margin: 0;
+    color: var(--color-ink-soft);
+    font-size: 15px;
   }
 }

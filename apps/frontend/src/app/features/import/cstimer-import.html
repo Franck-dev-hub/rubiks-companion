@@ -1,0 +1,165 @@
+<div class="cstimer-import">
+  <button type="button" class="cstimer-import__back" (click)="finish()">
+    <svg
+      aria-hidden="true"
+      width="18"
+      height="18"
+      viewBox="0 0 18 18"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M11 4l-5 5 5 5" />
+    </svg>
+    {{ 'settings.title' | transloco }}
+  </button>
+  <h2 class="cstimer-import__title">{{ 'import.title' | transloco }}</h2>
+
+  @switch (phase()) {
+    @case ('done') {
+      @if (report(); as done) {
+        <p class="cstimer-import__report" role="status">
+          {{ 'import.imported' | transloco: { count: done.imported } }}
+          @if (done.duplicates > 0) {
+            {{ 'import.duplicates' | transloco: { count: done.duplicates } }}
+          }
+          @if (done.unreadable > 0) {
+            {{ 'import.unreadable' | transloco: { count: done.unreadable } }}
+          }
+        </p>
+      }
+      <button type="button" class="cstimer-import__primary" (click)="finish()">
+        {{ 'import.finish' | transloco }}
+      </button>
+    }
+    @default {
+      <ol class="cstimer-import__steps">
+        <li>{{ 'import.step1' | transloco }}</li>
+        <li>{{ 'import.step2' | transloco }}</li>
+        <li>{{ 'import.step3' | transloco }}</li>
+        <li>{{ 'import.step4' | transloco }}</li>
+      </ol>
+
+      <label class="cstimer-import__file">
+        <input
+          class="cstimer-import__input"
+          type="file"
+          accept=".txt,.json,text/plain,application/json"
+          (change)="onFile($event)"
+        />
+        <svg
+          aria-hidden="true"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M6 3h8l4 4v14H6z" />
+          <path d="M14 3v4h4" />
+        </svg>
+        <span class="cstimer-import__file-text">
+          @if (fileName(); as name) {
+            <span class="cstimer-import__file-name">{{ name }}</span>
+            @if (!invalid()) {
+              <span class="cstimer-import__file-detail">{{
+                'import.summary' | transloco: { sessions: rows().length, solves: total() }
+              }}</span>
+            }
+          } @else {
+            <span class="cstimer-import__file-name">{{ 'import.choose' | transloco }}</span>
+          }
+        </span>
+        @if (fileName() !== null) {
+          <span class="cstimer-import__change">{{ 'import.change' | transloco }}</span>
+        }
+      </label>
+      @if (invalid()) {
+        <p class="cstimer-import__error" role="alert">{{ 'import.invalid' | transloco }}</p>
+      }
+
+      @if (rows().length > 0) {
+        <ol class="cstimer-import__rows">
+          @for (row of rows(); track $index; let index = $index) {
+            <li class="cstimer-import__row">
+              <span class="cstimer-import__row-head">
+                <span class="cstimer-import__row-name">{{ row.session.name }}</span>
+                <span class="cstimer-import__row-count">{{
+                  'import.solves' | transloco: { count: row.session.solves.length }
+                }}</span>
+              </span>
+              @if (row.session.event === null) {
+                <span class="cstimer-import__row-note">{{ 'import.notWca' | transloco }}</span>
+              }
+              <span class="cstimer-import__choices">
+                <label class="cstimer-import__choice">
+                  {{ 'import.cube' | transloco }}
+                  <select
+                    class="cstimer-import__select"
+                    [value]="row.cube"
+                    (change)="setCube(index, $any($event.target).value)"
+                  >
+                    @for (cube of cubesFor(row); track cube.id) {
+                      <option [value]="cube.id" [selected]="row.cube === cube.id">
+                        {{ cube.name ?? ('puzzles.' + cube.puzzle | transloco) }}
+                      </option>
+                    }
+                    <option [value]="NEW" [selected]="row.cube === NEW">
+                      {{ 'import.newCube' | transloco: { name: row.session.name } }}
+                    </option>
+                    <option [value]="SKIP" [selected]="row.cube === SKIP">
+                      {{ 'import.skip' | transloco }}
+                    </option>
+                  </select>
+                </label>
+                @if (row.cube !== SKIP) {
+                  <label class="cstimer-import__choice">
+                    {{ 'import.session' | transloco }}
+                    <select
+                      class="cstimer-import__select"
+                      [value]="row.target"
+                      (change)="setTarget(index, $any($event.target).value)"
+                    >
+                      @for (session of sessionsFor(row); track session.id) {
+                        <option [value]="session.id" [selected]="row.target === session.id">
+                          {{ session.name ?? ('sessions.default' | transloco) }}
+                        </option>
+                      }
+                      <option [value]="NEW" [selected]="row.target === NEW">
+                        @if (row.cube === NEW) {
+                          {{ 'sessions.default' | transloco }}
+                        } @else {
+                          {{ 'import.newSession' | transloco: { name: row.session.name } }}
+                        }
+                      </option>
+                    </select>
+                  </label>
+                }
+              </span>
+            </li>
+          }
+        </ol>
+
+        @if (phase() === 'failed') {
+          <p class="cstimer-import__error" role="alert">{{ 'import.failed' | transloco }}</p>
+        }
+        <button
+          type="button"
+          class="cstimer-import__primary"
+          [disabled]="count() === 0 || phase() === 'importing'"
+          (click)="run()"
+        >
+          {{
+            (phase() === 'importing' ? 'import.importing' : 'import.submit')
+              | transloco: { count: count() }
+          }}
+        </button>
+      }
+    }
+  }
+</div>

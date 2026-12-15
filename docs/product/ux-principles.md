@@ -48,7 +48,8 @@ The interface must look designed for cubers, not assembled from a template.
 
 ## Accessible
 
-- WCAG 2.2 AA contrast, in light and dark themes.
+- WCAG 2.2 AA contrast, in light and dark themes, the dark one designed rather than inverted.
+- Every screen checked at 390 pixels in its longest language, often French or Italian.
 - Every action reachable from the keyboard, with a visible focus.
 - Motion reduced when the system asks for it.
 

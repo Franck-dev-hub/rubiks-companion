@@ -1,9 +1,15 @@
 import 'fake-indexeddb/auto';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { openSolveStore } from '../solves/solve-store';
-import { SOLVE_STORE, SolvesService } from '../solves/solves.service';
+import { LOCAL_STORE, openLocalStore } from '../../core/local-store';
+import { CubesService } from '../cubes/cubes.service';
+import { SolvesService } from '../solves/solves.service';
 import { SCRAMBLE_GENERATOR } from './scramble.service';
 import { TimerPage } from './timer-page';
+import {
+  stubDialog,
+  translocoTesting,
+  translocoTestingProviders,
+} from '../../../testing/transloco-testing';
 
 function key(type: 'keydown' | 'keyup', timeStamp: number, code = 'Space'): KeyboardEvent {
   const event = new KeyboardEvent(type, {
@@ -26,7 +32,7 @@ describe('TimerPage', () => {
   async function expectText(selector: string, text: string): Promise<void> {
     await vi.waitFor(() => {
       fixture.detectChanges();
-      expect(element.querySelector(selector)?.textContent).toBe(text);
+      expect(element.querySelector(selector)?.textContent?.trim()).toBe(text);
     });
   }
 
@@ -34,14 +40,16 @@ describe('TimerPage', () => {
   let element: HTMLElement;
 
   async function createPage(
-    generator: () => Promise<string> = async () => "R U R' U'",
+    generator: (event: string) => Promise<string> = async () => "R U R' U'",
+    waitForScramble = true,
   ): Promise<void> {
     TestBed.configureTestingModule({
-      imports: [TimerPage],
+      imports: [TimerPage, ...translocoTesting()],
       providers: [
+        ...translocoTestingProviders,
         {
-          provide: SOLVE_STORE,
-          useValue: openSolveStore(`timer-${crypto.getRandomValues(new Uint32Array(1))[0]}`),
+          provide: LOCAL_STORE,
+          useValue: openLocalStore(`timer-${crypto.getRandomValues(new Uint32Array(1))[0]}`),
         },
         { provide: SCRAMBLE_GENERATOR, useValue: generator },
       ],
@@ -49,8 +57,21 @@ describe('TimerPage', () => {
     fixture = TestBed.createComponent(TimerPage);
     element = fixture.nativeElement as HTMLElement;
     await fixture.whenStable();
+    const cubes = TestBed.inject(CubesService);
+    await vi.waitFor(() => expect(cubes.session()).not.toBeNull());
+    // The scramble comes once the session is read from IndexedDB, or fails.
+    await vi.waitFor(() => {
+      if (!waitForScramble) {
+        return;
+      }
+      fixture.detectChanges();
+      expect(element.querySelector('.timer-page__scramble')?.textContent).not.toContain(
+        'Generating',
+      );
+    });
   }
 
+  beforeAll(stubDialog);
   beforeEach(() => localStorage.clear());
 
   describe('with a scramble', () => {
@@ -68,24 +89,75 @@ describe('TimerPage', () => {
 
       await expectText('.timer-page__solve-time', '12.34');
       expect(element.querySelector('.timer-page__time')?.textContent).toBe('12.34');
+      expect(element.querySelector('.timer-page__number')?.textContent).toBe('1');
+    });
+
+    it('draws the scramble, large on a tap, and leaves the keys alone meanwhile', async () => {
+      await vi.waitFor(() => {
+        fixture.detectChanges();
+        expect(element.querySelector('.timer-page__preview svg')).not.toBeNull();
+      }, 10_000);
+      expect(element.querySelector('.timer-page__preview [data-copy-id]')).toBeNull();
+
+      (element.querySelector('.timer-page__preview') as HTMLButtonElement).click();
+      fixture.detectChanges();
+      await vi.waitFor(
+        () => expect(element.querySelector('.timer-page__preview-dialog svg')).not.toBeNull(),
+        10_000,
+      );
+      key('keydown', 1_000);
+      key('keyup', 1_500);
+      fixture.detectChanges();
+
+      expect(element.querySelector('.timer-page__time')?.textContent).toBe('0.00');
+    });
+
+    it('colours the time while the space bar is held', () => {
+      key('keydown', 1_000);
+      fixture.detectChanges();
+
+      expect(
+        element.querySelector('.timer-page__time--holding, .timer-page__time--armed'),
+      ).not.toBeNull();
     });
 
     it('prevents the page from scrolling on the space bar', () => {
       expect(key('keydown', 1_000).defaultPrevented).toBe(true);
     });
 
-    it('marks a solve +2 from the history', async () => {
+    it('marks the last solve +2', async () => {
       key('keydown', 1_000);
       key('keyup', 1_500);
       key('keydown', 11_500);
       key('keyup', 11_600);
       await expectText('.timer-page__solve-time', '10.00');
 
-      (element.querySelector('.timer-page__action') as HTMLButtonElement).click();
+      (element.querySelector('.timer-page__penalty') as HTMLButtonElement).click();
 
       await expectText('.timer-page__solve-time', '12.00+');
-      expect(element.querySelector('.timer-page__stat dd')?.textContent).toBe('12.00');
+      expect(element.querySelector('.timer-page__stat--best dd')?.textContent?.trim()).toBe(
+        '12.00',
+      );
+      expect(element.querySelector('.timer-page__time')?.textContent).toBe('12.00+');
     });
+    it('leaves the keys to the settings while they are open', () => {
+      (element.querySelector('[aria-label="Timer settings"]') as HTMLButtonElement).click();
+      key('keydown', 1_000);
+      key('keyup', 1_500);
+      fixture.detectChanges();
+
+      expect(element.querySelector('.timer-page--focused')).toBeNull();
+    });
+
+    it('starts at once after the settings close', () => {
+      (element.querySelector('[aria-label="Timer settings"]') as HTMLButtonElement).click();
+      (element.querySelector('.settings-sheet__close') as HTMLButtonElement).click();
+      key('keydown', 1_000);
+      fixture.detectChanges();
+
+      expect(element.querySelector('.timer-page--focused')).not.toBeNull();
+    });
+
     it('does not arm a hold cut by the window losing focus', async () => {
       key('keydown', 1_000);
       window.dispatchEvent(new Event('blur'));
@@ -117,7 +189,7 @@ describe('TimerPage', () => {
     key('keyup', 1_500);
     key('keydown', 3_000, 'KeyA');
     key('keyup', 3_100);
-    await expectText('.timer-page__scramble', ' scramble 2 ');
+    await expectText('.timer-page__scramble', 'scramble 2');
 
     key('keydown', 4_000);
     key('keyup', 4_500);
@@ -126,7 +198,10 @@ describe('TimerPage', () => {
 
     const solves = TestBed.inject(SolvesService);
     await vi.waitFor(() =>
-      expect(solves.solves().map((solve) => solve.scramble)).toEqual(['scramble 2', 'scramble 1']),
+      expect(solves.solves().map((solve) => solve.scramble?.moves)).toEqual([
+        'scramble 2',
+        'scramble 1',
+      ]),
     );
   });
 
@@ -142,11 +217,13 @@ describe('TimerPage', () => {
     key('keydown', 4_000);
     fixture.detectChanges();
 
-    expect(element.querySelector('.timer-page__pad--holding, .timer-page__pad--armed')).not.toBeNull();
+    expect(
+      element.querySelector('.timer-page__pad--holding, .timer-page__pad--armed'),
+    ).not.toBeNull();
   });
 
   it('ignores a hold while the scramble is not ready', async () => {
-    await createPage(generatorReturning(new Promise(() => undefined)));
+    await createPage(generatorReturning(new Promise(() => undefined)), false);
 
     key('keydown', 1_000);
     key('keyup', 1_500);
@@ -154,6 +231,33 @@ describe('TimerPage', () => {
     fixture.detectChanges();
 
     expect(element.querySelector('.timer-page__time')?.textContent).toBe('0.00');
+  });
+
+  it('draws a new scramble on request', async () => {
+    let calls = 0;
+    await createPage(async () => (++calls === 1 ? 'F R U' : 'B L D'));
+
+    (element.querySelector('[aria-label="New scramble"]') as HTMLButtonElement).click();
+
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(element.querySelector('.timer-page__scramble')?.textContent).toContain('B L D');
+    });
+  });
+
+  it('keeps the scramble of the event picked last, whichever comes first', async () => {
+    let releaseFirst: (scramble: string) => void = () => undefined;
+    const first = new Promise<string>((resolve) => (releaseFirst = resolve));
+    await createPage((event) => (event === '333oh' ? Promise.resolve('R U') : first), false);
+    const cubes = TestBed.inject(CubesService);
+    const session = await cubes.addSession(cubes.cube()?.id as string, '333oh', null, 'green');
+
+    cubes.select(session.id);
+    await expectText('.timer-page__scramble', 'R U');
+    releaseFirst("F' B'");
+    await new Promise((resolve) => setTimeout(resolve));
+
+    await expectText('.timer-page__scramble', 'R U');
   });
 
   it('offers a retry when no scramble can be generated', async () => {
@@ -173,6 +277,303 @@ describe('TimerPage', () => {
     await vi.waitFor(() => {
       fixture.detectChanges();
       expect(element.querySelector('.timer-page__scramble')?.textContent).toContain('F R U');
+    });
+  });
+
+  describe('inspection', () => {
+    beforeEach(() => localStorage.setItem('rubiks-companion.inspection', 'on'));
+    afterEach(() => vi.restoreAllMocks());
+
+    async function inspectFor(elapsedMs: number): Promise<void> {
+      await createPage();
+      const clock = vi.spyOn(performance, 'now').mockReturnValue(1_000);
+      key('keydown', 1_000);
+      key('keyup', 1_100);
+      clock.mockReturnValue(1_000 + elapsedMs);
+    }
+
+    it('counts down the seconds left over a bar', async () => {
+      await inspectFor(6_000);
+
+      await expectText('.timer-page__time', '9');
+      expect(element.querySelector('.timer-page__countdown')).not.toBeNull();
+    });
+
+    it('shows only the judge calls without the countdown, as in competition', async () => {
+      localStorage.setItem('rubiks-companion.inspection-countdown', 'off');
+      await inspectFor(9_000);
+
+      await expectText('.timer-page__call', '8 seconds');
+      expect(element.querySelector('.timer-page__countdown')).toBeNull();
+    });
+
+    it('warns of the +2 after 15 seconds', async () => {
+      await inspectFor(15_500);
+
+      await expectText('.timer-page__stage', 'Over 15 seconds');
+      expect(element.querySelector('.timer-page__time')?.textContent?.trim()).toBe('+2');
+    });
+  });
+
+  describe('scramble modes', () => {
+    async function solve(): Promise<SolvesService> {
+      key('keydown', 1_000);
+      key('keyup', 1_500);
+      key('keydown', 3_000, 'KeyA');
+      key('keyup', 3_100, 'KeyA');
+      const solves = TestBed.inject(SolvesService);
+      await vi.waitFor(() => expect(solves.solves()).toHaveLength(1));
+
+      return solves;
+    }
+
+    it('times without any scramble in the "none" mode', async () => {
+      localStorage.setItem('rubiks-companion.scrambles', 'none');
+      await createPage(async () => {
+        throw new Error('no scramble should be asked for');
+      }, false);
+
+      const solves = await solve();
+
+      expect(element.querySelector('.timer-page__scramble')).toBeNull();
+      expect(solves.solves()[0].scramble).toBeNull();
+    });
+
+    it('records the typed scramble, then empties the field', async () => {
+      localStorage.setItem('rubiks-companion.scrambles', 'typed');
+      await createPage(undefined, false);
+      fixture.detectChanges();
+      const field = element.querySelector('textarea') as HTMLTextAreaElement;
+      field.value = "  R U R' U'  ";
+      field.dispatchEvent(new Event('input'));
+      fixture.detectChanges();
+      await vi.waitFor(() => expect(fixture.componentInstance['typedState']()).toBe('valid'));
+
+      const solves = await solve();
+      fixture.detectChanges();
+
+      expect(solves.solves()[0].scramble).toEqual({ moves: "R U R' U'", source: 'typed' });
+      expect(field.value).toBe('');
+    });
+
+    it('refuses to start while the typed scramble is not valid notation', async () => {
+      localStorage.setItem('rubiks-companion.scrambles', 'typed');
+      await createPage(undefined, false);
+      fixture.detectChanges();
+      const field = element.querySelector('textarea') as HTMLTextAreaElement;
+      field.value = "R U'; DROP TABLE solves";
+      field.dispatchEvent(new Event('input'));
+
+      await expectText(
+        '.timer-page__typed-error',
+        'These moves do not fit this puzzle: fix them or clear the field to start.',
+      );
+      key('keydown', 1_000);
+      fixture.detectChanges();
+
+      expect(field.getAttribute('aria-invalid')).toBe('true');
+      expect(element.querySelector('.timer-page--focused')).toBeNull();
+    });
+
+    it('builds the scramble from the move pad', async () => {
+      localStorage.setItem('rubiks-companion.scrambles', 'typed');
+      await createPage(undefined, false);
+      fixture.detectChanges();
+      const tap = (label: string): void => {
+        const buttons = [
+          ...element.querySelectorAll<HTMLButtonElement>(
+            '.timer-page__move, .timer-page__move-tool',
+          ),
+        ];
+        buttons.find((button) => button.textContent?.trim() === label)?.click();
+        fixture.detectChanges();
+      };
+
+      tap('R');
+      tap("U'");
+      tap('F2');
+      tap('Remove the last move');
+
+      const field = element.querySelector('textarea') as HTMLTextAreaElement;
+      expect(field.value).toBe("R U'");
+      expect(element.querySelectorAll('.timer-page__move')).toHaveLength(18);
+    });
+
+    it('leaves the space bar to the field while a scramble is typed', async () => {
+      localStorage.setItem('rubiks-companion.scrambles', 'typed');
+      await createPage(undefined, false);
+      fixture.detectChanges();
+      const field = element.querySelector('textarea') as HTMLTextAreaElement;
+
+      const event = new KeyboardEvent('keydown', {
+        code: 'Space',
+        key: ' ',
+        bubbles: true,
+        cancelable: true,
+      });
+      field.dispatchEvent(event);
+      fixture.detectChanges();
+
+      expect(event.defaultPrevented).toBe(false);
+      expect(element.querySelector('.timer-page--focused')).toBeNull();
+    });
+  });
+
+  describe('latest solves', () => {
+    // Each solve waits for the next scramble, as the timer does.
+    async function solveTimes(...times: number[]): Promise<void> {
+      const solves = TestBed.inject(SolvesService);
+      let at = 1_000;
+      for (const [index, time] of times.entries()) {
+        await expectText('.timer-page__scramble', "R U R' U'");
+        key('keydown', at);
+        key('keyup', at + 500);
+        key('keydown', at + 500 + time, 'KeyA');
+        key('keyup', at + 600 + time, 'KeyA');
+        await vi.waitFor(() => expect(solves.solves()).toHaveLength(index + 1));
+        at += time + 10_000;
+      }
+      fixture.detectChanges();
+    }
+
+    const rows = () =>
+      [...element.querySelectorAll('.timer-page__row')].map((row) =>
+        [...row.querySelectorAll('.timer-page__number, .timer-page__solve-time')]
+          .map((cell) => cell.textContent?.trim())
+          .join(' '),
+      );
+
+    const openOptions = (index = 0): void => {
+      (element.querySelectorAll('.timer-page__more')[index] as HTMLButtonElement).click();
+      fixture.detectChanges();
+    };
+
+    beforeEach(() => createPage());
+    afterEach(() => vi.useRealTimers());
+
+    it('lists only the last 3 solves, numbered in the session', async () => {
+      await solveTimes(10_000, 11_000, 12_000, 13_000);
+
+      expect(rows()).toEqual(['4 13.00', '3 12.00', '2 11.00']);
+    });
+
+    it('gives the last solve a penalty from the number keys', async () => {
+      await solveTimes(10_000);
+
+      key('keydown', 20_000, 'Digit2');
+      await expectText('.timer-page__solve-time', '12.00+');
+      key('keydown', 21_000, 'Digit3');
+      await expectText('.timer-page__solve-time', 'DNF');
+    });
+
+    it('lists the shortcuts on ?', async () => {
+      const event = new KeyboardEvent('keydown', { key: '?', code: 'Slash', cancelable: true });
+      document.dispatchEvent(event);
+      fixture.detectChanges();
+
+      expect(element.querySelector('.timer-page__shortcuts')?.hasAttribute('open')).toBe(true);
+      expect(element.querySelectorAll('.timer-page__shortcut').length).toBe(8);
+    });
+
+    it('shows the time, date and scramble of a solve in its options', async () => {
+      await solveTimes(10_000);
+      openOptions();
+
+      expect(element.querySelector('.solve-sheet__title')?.textContent?.trim()).toBe('Solve 1');
+      expect(element.querySelector('.solve-sheet__time')?.textContent).toBe('10.00');
+      expect(element.querySelector('.solve-sheet__moves')?.textContent).toBe("R U R' U'");
+    });
+
+    it('deletes a solve from its options, then brings it back with undo', async () => {
+      await solveTimes(10_000, 11_000);
+      openOptions();
+      (element.querySelector('.solve-sheet__action--danger') as HTMLButtonElement).click();
+
+      await expectText('.undo-toast__text', 'Solve 2 deleted');
+      await vi.waitFor(() => {
+        fixture.detectChanges();
+        expect(rows()).toEqual(['1 10.00']);
+      });
+
+      (element.querySelector('.undo-toast__button') as HTMLButtonElement).click();
+
+      await vi.waitFor(() => {
+        fixture.detectChanges();
+        expect(rows()).toEqual(['2 11.00', '1 10.00']);
+      });
+      expect(element.querySelector('.undo-toast')).toBeNull();
+    });
+
+    it('hides the undo message after a few seconds', async () => {
+      await solveTimes(10_000);
+      vi.useFakeTimers();
+      openOptions();
+      (element.querySelector('.solve-sheet__action--danger') as HTMLButtonElement).click();
+      fixture.detectChanges();
+      expect(element.querySelector('.undo-toast')).not.toBeNull();
+
+      vi.advanceTimersByTime(6_000);
+      fixture.detectChanges();
+
+      expect(element.querySelector('.undo-toast')).toBeNull();
+    });
+
+    it('moves a solve to another session of the same cube and event', async () => {
+      await solveTimes(10_000);
+      const cubes = TestBed.inject(CubesService);
+      const session = cubes.session();
+      await cubes.addSession(session?.cubeId as string, '333', 'Training', 'green');
+      openOptions();
+
+      (element.querySelector('.solve-sheet__action') as HTMLButtonElement).click();
+      fixture.detectChanges();
+      const confirm = element.querySelector('.solve-sheet__confirm') as HTMLButtonElement;
+      expect(confirm.textContent?.trim()).toBe('Move to Training');
+      confirm.click();
+
+      await vi.waitFor(() => {
+        fixture.detectChanges();
+        expect(element.querySelector('.timer-page__row')).toBeNull();
+      });
+    });
+
+    it('opens every solve from the panel, and moves a selection from there', async () => {
+      await solveTimes(10_000, 11_000);
+      const cubes = TestBed.inject(CubesService);
+      await cubes.addSession(cubes.session()?.cubeId as string, '333', 'Training', 'green');
+
+      const all = element.querySelector('.timer-page__all') as HTMLButtonElement;
+      expect(all.textContent?.trim()).toBe('All 2 solves');
+      all.click();
+      fixture.detectChanges();
+      (element.querySelector('.history-sheet__link') as HTMLButtonElement).click();
+      fixture.detectChanges();
+      element.querySelectorAll<HTMLInputElement>('.history-sheet__check input')[0].click();
+      fixture.detectChanges();
+      (element.querySelector('.history-sheet__bar-move') as HTMLButtonElement).click();
+      fixture.detectChanges();
+
+      expect(element.querySelector('.solve-sheet__title')?.textContent?.trim()).toBe(
+        'Move 1 solve',
+      );
+      (element.querySelector('.solve-sheet__confirm') as HTMLButtonElement).click();
+
+      await vi.waitFor(() => {
+        fixture.detectChanges();
+        expect(rows()).toEqual(['1 10.00']);
+      });
+      expect(element.querySelector('.history-sheet__bar')).toBeNull();
+    });
+
+    it('says when no other session can take the solve', async () => {
+      await solveTimes(10_000);
+      openOptions();
+      (element.querySelector('.solve-sheet__action') as HTMLButtonElement).click();
+      fixture.detectChanges();
+
+      expect(element.querySelector('.solve-sheet__empty')?.textContent?.trim()).toBe(
+        'This cube has no other session for this event yet.',
+      );
     });
   });
 });
