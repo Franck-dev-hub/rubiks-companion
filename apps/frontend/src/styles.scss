@@ -20,6 +20,31 @@ select {
   outline-offset: 2px;
 }
 
+// The stats panel changes height between its steps: its pictures are cropped below the top, never
+// stretched, so its text stays still while rows slide into view.
+::view-transition-old(stats-panel),
+::view-transition-new(stats-panel) {
+  height: 100%;
+  object-fit: none;
+  object-position: top;
+}
+
+// The timer above it slides with its centre, rather than fading from one place to the other.
+::view-transition-old(timer-pad),
+::view-transition-new(timer-pad) {
+  height: 100%;
+  object-fit: none;
+}
+
+::view-transition-old(timer-pad) {
+  animation: none;
+  opacity: 0;
+}
+
+::view-transition-new(timer-pad) {
+  animation: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

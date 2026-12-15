@@ -1,0 +1,20 @@
+@use '../../styles/sheet';
+
+// Phones only: from 40rem the sheets sit in the middle of the screen, with their own close.
+:host {
+  display: block;
+  // Flush with the sheet's top and sides, out of its 20px padding.
+  margin: -20px -20px -12px;
+
+  @media (min-width: 40rem) {
+    display: none;
+  }
+}
+
+.sheet-handle {
+  @include sheet.handle;
+}
+
+.sheet-handle__bar {
+  @include sheet.handle-bar;
+}

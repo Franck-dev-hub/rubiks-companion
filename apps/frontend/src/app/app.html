@@ -1,4 +1,4 @@
-<div class="app" [class.app--collapsed]="collapsed()">
+<div class="app" [class.app--collapsed]="collapsed()" [class.app--focus]="focusMode.on()">
   <div class="app__page"><router-outlet /></div>
   <nav class="app__nav" [attr.aria-label]="'nav.label' | transloco">
     <button

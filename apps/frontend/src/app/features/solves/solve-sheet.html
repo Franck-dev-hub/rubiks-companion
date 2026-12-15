@@ -7,6 +7,7 @@
   (click)="onDialogClick($event)"
 >
   <div class="solve-sheet__body">
+    <app-sheet-handle />
     @switch (step()) {
       @case ('options') {
         @if (current(); as numbered) {
@@ -18,7 +19,9 @@
               <app-record-badges [solveId]="numbered.solve.id" />
               <span
                 class="solve-sheet__time"
-                [class.solve-sheet__time--best]="isBest()"
+                [class.solve-sheet__time--best]="topRecord() === 'pb'"
+                [class.solve-sheet__time--ao5]="topRecord() === 'ao5'"
+                [class.solve-sheet__time--ao12]="topRecord() === 'ao12'"
                 [class.solve-sheet__time--plus-two]="numbered.solve.penalty === '+2'"
                 [class.solve-sheet__time--dnf]="numbered.solve.penalty === 'DNF'"
                 >{{ formatSolve(numbered.solve) }}</span

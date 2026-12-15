@@ -1,0 +1,84 @@
+@use '../../../styles/interaction';
+
+.solve-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-sizing: border-box;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 16px) 16px 32px;
+
+  &__back {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    align-self: flex-start;
+    min-height: 44px;
+    margin-bottom: -10px;
+    color: var(--color-accent);
+    font-weight: 620;
+    text-decoration: none;
+
+    @include interaction.hover-link;
+  }
+
+  &__back-icon {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 740;
+    font-stretch: 85%;
+  }
+
+  &__moves {
+    min-height: 56px;
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__move {
+    min-width: 32px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: var(--color-surface);
+    font-size: 20px;
+    font-weight: 650;
+    text-align: center;
+
+    // The move to make now stands out from those after it.
+    &--next {
+      background: var(--color-accent);
+      color: var(--color-on-accent);
+      font-size: 26px;
+    }
+  }
+
+  &__solved {
+    margin: 0;
+    color: var(--color-best);
+    font-size: 26px;
+    font-weight: 700;
+  }
+
+  &__working {
+    margin: 0;
+    color: var(--color-muted);
+  }
+}

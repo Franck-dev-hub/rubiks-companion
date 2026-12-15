@@ -2,6 +2,7 @@
 <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
 <dialog #dialog class="cube-view" aria-labelledby="cube-view-title" (click)="onDialogClick($event)">
   <div class="cube-view__body">
+    <app-sheet-handle />
     <div class="cube-view__head">
       <h2 id="cube-view-title" class="cube-view__title">{{ 'smartCube.live' | transloco }}</h2>
       <button type="button" class="cube-view__close" (click)="close()">
@@ -9,64 +10,10 @@
       </button>
     </div>
 
-    <div class="cube-view__stage">
-      @if (settings.cubeView() === '3d') {
-        <app-cube-model
-          class="cube-view__model"
-          [class.cube-view__model--by-hand]="!following()"
-          [facelets]="cube.facelets()"
-          [colours]="colours()"
-          [rotation]="rotation()"
-          (pointerdown)="onDragStart($event)"
-          (pointermove)="onDrag($event)"
-          (pointerup)="onDragEnd()"
-          (pointercancel)="onDragEnd()"
-        />
-        @if (cube.orientation() !== null) {
-          <div class="cube-view__tools">
-            @if (gyroOn()) {
-              <button type="button" class="cube-view__tool" (click)="cube.recentre()">
-                {{ 'smartCube.recentre' | transloco }}
-              </button>
-            }
-            <button
-              type="button"
-              class="cube-view__tool"
-              [class.cube-view__tool--on]="gyroOn()"
-              [attr.aria-pressed]="gyroOn()"
-              (click)="gyroOn.set(!gyroOn())"
-            >
-              {{ 'smartCube.gyroscope' | transloco }}
-            </button>
-          </div>
-        }
-      } @else {
-        <app-cube-net [facelets]="cube.facelets()" [colours]="colours()" />
-      }
-    </div>
+    <app-cube-stage [colours]="colours()" />
 
-    <button
-      type="button"
-      class="cube-view__primary"
-      [disabled]="solving()"
-      (click)="findSolution()"
-    >
+    <button type="button" class="cube-view__primary" (click)="openSolve()">
       {{ 'smartCube.solve' | transloco }}
     </button>
-    @if (shown(); as solution) {
-      <p class="cube-view__solution" aria-live="polite">
-        @if (solution.moves === null) {
-          {{ 'smartCube.solveFailed' | transloco }}
-        } @else if (solution.moves.length === 0) {
-          {{ 'smartCube.alreadySolved' | transloco }}
-        } @else {
-          <span class="cube-view__moves">{{ solution.moves.join(' ') }}</span>
-          <span class="cube-view__count">{{
-            (solution.moves.length === 1 ? 'smartCube.oneMove' : 'smartCube.moveCount')
-              | transloco: { count: solution.moves.length }
-          }}</span>
-        }
-      </p>
-    }
   </div>
 </dialog>

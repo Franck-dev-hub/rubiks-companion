@@ -8,6 +8,7 @@ import {
 import { AddressPrompt, CUBE_DRIVER, CubeDriver, CubeEvent } from './cube-driver';
 import { CubeSheet } from './cube-sheet';
 import { SOLVED_FACELETS } from './facelets';
+import { TimerSettingsService } from '../timer/timer-settings.service';
 import { SmartCubeService } from './smart-cube.service';
 
 describe('CubeSheet', () => {
@@ -96,6 +97,23 @@ describe('CubeSheet', () => {
     expect(element.querySelector('.cube-sheet__detail')?.textContent).toContain('GAN Gen2');
     expect(element.querySelector('.cube-sheet__battery')?.textContent?.trim()).toBe('Battery 64%');
     expect(TestBed.inject(SmartCubeService).facelets()).toBe(SOLVED_FACELETS);
+  });
+
+  it('sets how a connected cube is shown, and whether it stops the timer', async () => {
+    open();
+    const cube = TestBed.inject(SmartCubeService);
+    const settings = TestBed.inject(TimerSettingsService);
+
+    click('Connect a cube');
+    await vi.waitFor(() => expect(cube.addressFor()).not.toBeNull());
+    cube.giveAddress('AB:CD:EF:01:23:45');
+    await vi.waitFor(() => expect(cube.status()).toBe('connected'));
+    fixture.detectChanges();
+    (element.querySelector('[role="switch"]') as HTMLButtonElement).click();
+    click('3D');
+
+    expect(settings.stopOnSolved()).toBe(false);
+    expect(settings.cubeView()).toBe('3d');
   });
 
   it('gives up when the address is cancelled', async () => {

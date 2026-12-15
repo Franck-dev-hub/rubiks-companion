@@ -1,0 +1,72 @@
+import 'fake-indexeddb/auto';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { Subject } from 'rxjs';
+import { translocoTesting, translocoTestingProviders } from '../../../testing/transloco-testing';
+import { CUBE_DRIVER, CubeDriver, CubeEvent } from './cube-driver';
+import { CUBE_SOLVER } from './cube-pattern';
+import { SOLVED_FACELETS, turn } from './facelets';
+import { SmartCubeService } from './smart-cube.service';
+import { SolvePage } from './solve-page';
+
+describe('SolvePage', () => {
+  let fixture: ComponentFixture<SolvePage>;
+  let element: HTMLElement;
+  let events: Subject<CubeEvent>;
+
+  const moves = () =>
+    [...element.querySelectorAll('.solve-page__move')].map((move) => move.textContent?.trim());
+
+  beforeEach(() => {
+    localStorage.clear();
+    events = new Subject<CubeEvent>();
+    const driver: CubeDriver = {
+      supported: true,
+      connect: async () => ({
+        name: 'GAN-1A2B',
+        details: {},
+        events,
+        requestState: async () => undefined,
+        markSolved: async () => undefined,
+        disconnect: async () => undefined,
+      }),
+    };
+    TestBed.configureTestingModule({
+      imports: [SolvePage, ...translocoTesting()],
+      providers: [
+        ...translocoTestingProviders,
+        provideRouter([]),
+        { provide: CUBE_SOLVER, useValue: async () => ["R'", 'U'] },
+        { provide: CUBE_DRIVER, useValue: driver },
+      ],
+    });
+    fixture = TestBed.createComponent(SolvePage);
+    element = fixture.nativeElement as HTMLElement;
+    fixture.detectChanges();
+  });
+
+  it('says when no cube is connected', () => {
+    expect(element.querySelector('.solve-page__working')?.textContent?.trim()).toBe(
+      'No cube connected.',
+    );
+  });
+
+  it('follows the solution move by move, and stays on a turn', async () => {
+    const cube = TestBed.inject(SmartCubeService);
+    await cube.connect();
+    events.next({ type: 'state', facelets: turn(turn(SOLVED_FACELETS, "U'"), 'R') });
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(moves()).toEqual(["R'", 'U']);
+    });
+
+    events.next({ type: 'move', move: "R'", hostMs: 0, cubeMs: null });
+    fixture.detectChanges();
+    expect(moves()).toEqual(['U']);
+    expect(element.querySelector('.solve-page__move--next')?.textContent?.trim()).toBe('U');
+
+    events.next({ type: 'move', move: 'U', hostMs: 0, cubeMs: null });
+    fixture.detectChanges();
+    expect(element.querySelector('.solve-page__solved')?.textContent?.trim()).toBe('Solved!');
+  });
+});

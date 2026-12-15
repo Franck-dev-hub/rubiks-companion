@@ -1,9 +1,11 @@
 import {
+  ChangeDetectorRef,
   Component,
   DestroyRef,
   ElementRef,
   OnDestroy,
   computed,
+  afterNextRender,
   effect,
   inject,
   signal,
@@ -12,24 +14,25 @@ import {
 } from '@angular/core';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { map } from 'rxjs';
 import { CubeNet } from '../cube/cube-net';
 import { isSolved } from '../cube/facelets';
 import { ScrambleGuide } from '../cube/scramble-guide';
 import { CubeView } from '../cube/cube-view';
+import { TimerOptions } from './timer-options';
 import { CubeSheet } from '../cube/cube-sheet';
 import { SmartCubeService } from '../cube/smart-cube.service';
 import { CubeIcon } from '../cubes/cube-icon';
 import { PickerSheet } from '../cubes/picker-sheet';
-import { HistorySheet } from '../solves/history-sheet';
+import { HistoryList } from '../solves/history-list';
 import { NumberedSolve, SolveSheet } from '../solves/solve-sheet';
 import { UndoDeleteService } from '../solves/undo-delete.service';
 import { UndoToast } from '../../core/undo-toast';
 import { UndoService } from '../../core/undo.service';
 import { Penalty, Solve, SolveScramble } from '../solves/solve';
 import { formatCentiseconds, formatResult, formatSolve, resultOf } from '../solves/solve-time';
+import { FocusModeService } from '../../core/focus-mode.service';
 import { CubesService } from '../cubes/cubes.service';
 import { SolvesService } from '../solves/solves.service';
 import { InspectionView, inspectionView } from './inspection-view';
@@ -43,6 +46,21 @@ import { RecordBadges } from '../solves/record-badges';
 
 const SOLVES_PAGE = 50;
 const PANEL_COLLAPSED_KEY = 'rubiks-companion.solves-panel-collapsed';
+const STATS_LEVEL_KEY = 'rubiks-companion.stats-level';
+const STATS_LEVELS = ['focus', 'folded', 'latest', 'full'] as const;
+type StatsLevel = (typeof STATS_LEVELS)[number];
+// Below this, a finger on the grip only taps.
+const TAP = 6;
+// The dragged panel never gets closer to the top of the screen than this.
+const TOP_GAP = 24;
+// A step's height until it has been seen: a phone with a few solves.
+const STEP_HEIGHTS: Record<StatsLevel, number> = { focus: 44, folded: 200, latest: 310, full: 700 };
+// A phone opens on the step it was left on, but never full: that would hide the timer.
+function storedLevel(): StatsLevel {
+  const stored = localStorage.getItem(STATS_LEVEL_KEY);
+
+  return stored === 'focus' || stored === 'latest' ? stored : 'folded';
+}
 
 @Component({
   selector: 'app-timer-page',
@@ -50,13 +68,13 @@ const PANEL_COLLAPSED_KEY = 'rubiks-companion.solves-panel-collapsed';
     RecordBadges,
     CubeNet,
     TranslocoPipe,
-    RouterLink,
     SolveSheet,
-    HistorySheet,
+    HistoryList,
     UndoToast,
     PickerSheet,
     CubeSheet,
     CubeView,
+    TimerOptions,
     CubeIcon,
     ScramblePreview,
   ],
@@ -104,11 +122,12 @@ export class TimerPage implements OnDestroy {
   });
   private readonly now = signal(0);
   private frame: number | null = null;
+  private readonly historyList = viewChild(HistoryList);
   private readonly solveSheet = viewChild.required(SolveSheet);
-  private readonly historySheet = viewChild.required(HistorySheet);
   private readonly pickerSheet = viewChild.required(PickerSheet);
   private readonly cubeSheet = viewChild.required(CubeSheet);
   private readonly cubeView = viewChild.required(CubeView);
+  private readonly timerOptions = viewChild.required(TimerOptions);
   protected readonly smartCube = inject(SmartCubeService);
   protected readonly guide = inject(ScrambleGuide);
   private readonly previewDialog =
@@ -163,11 +182,28 @@ export class TimerPage implements OnDestroy {
   private readonly pagesShown = signal(1);
   private readonly moreSentinel = viewChild<ElementRef<HTMLElement>>('moreSentinel');
   protected readonly panelCollapsed = signal(localStorage.getItem(PANEL_COLLAPSED_KEY) === 'true');
+  // A phone's panel unfolds in steps: the latest solve, the latest three, then the whole history.
+  protected readonly statsLevel = signal<StatsLevel>(storedLevel());
+  protected readonly focusMode = inject(FocusModeService);
+  private readonly changes = inject(ChangeDetectorRef);
+  // Each step's height as last seen, so a released drag knows where the steps are.
+  private readonly stepHeights: Partial<Record<StatsLevel, number>> = {};
+  private grip: { from: number; height: number; bottom: number } | null = null;
+  // While a finger drags the panel: its height and its gap to the bottom of the window.
+  protected readonly drag = signal<{ height: number; bottom: number } | null>(null);
+  // The room the panel left in the page when it rose above it, so nothing below jumps.
+  protected readonly dragSpace = signal<number | null>(null);
+  private readonly panel = viewChild.required<ElementRef<HTMLElement>>('panel');
+  // A swipe ends on the handle too: its click must not count as a tap.
+  private swiped = false;
   protected readonly latestSolves = computed<NumberedSolve[]>(() => {
     const solves = this.solves.solves();
 
     return solves
-      .slice(0, this.wide() ? this.pagesShown() * SOLVES_PAGE : 3)
+      .slice(
+        0,
+        this.wide() ? this.pagesShown() * SOLVES_PAGE : this.statsLevel() === 'folded' ? 1 : 3,
+      )
       .map((solve, index) => ({ solve, number: solves.length - index }));
   });
   protected readonly formatSolve = formatSolve;
@@ -208,6 +244,24 @@ export class TimerPage implements OnDestroy {
       }
     });
     inject(DestroyRef).onDestroy(() => solvedStops.unsubscribe());
+
+    effect(() => this.focusMode.on.set(!this.wide() && this.statsLevel() === 'focus'));
+
+    // Each step's height is noted whenever it shows, for the drags to come.
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      if (typeof ResizeObserver === 'undefined') {
+        return;
+      }
+      const observer = new ResizeObserver(([entry]) => {
+        if (this.drag() === null && !this.wide()) {
+          this.stepHeights[this.statsLevel()] = entry.target.getBoundingClientRect().height;
+        }
+      });
+      observer.observe(this.panel().nativeElement);
+      destroyRef.onDestroy(() => observer.disconnect());
+    });
+    inject(DestroyRef).onDestroy(() => this.focusMode.on.set(false));
 
     // The connected cube is led to the scramble again whenever its state is taken whole.
     effect(() => {
@@ -305,13 +359,18 @@ export class TimerPage implements OnDestroy {
   private sheetOpen(): boolean {
     return (
       this.solveSheet().isOpen() ||
-      this.historySheet().isOpen() ||
       this.pickerSheet().isOpen() ||
       this.cubeSheet().isOpen() ||
       this.previewOpen() ||
       this.cubeView().isOpen() ||
+      this.timerOptions().isOpen() ||
       this.shortcutsDialog().nativeElement.hasAttribute('open')
     );
+  }
+
+  protected openOptions(): void {
+    this.cancel();
+    this.timerOptions().open();
   }
 
   protected openCubeView(): void {
@@ -396,6 +455,108 @@ export class TimerPage implements OnDestroy {
     this.panelCollapsed.update((collapsed) => !collapsed);
     localStorage.setItem(PANEL_COLLAPSED_KEY, String(this.panelCollapsed()));
   }
+  protected onGripDown(event: PointerEvent): void {
+    (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
+    const box = this.panel().nativeElement.getBoundingClientRect();
+    this.grip = { from: event.clientY, height: box.height, bottom: innerHeight - box.bottom };
+    this.stepHeights[this.statsLevel()] = box.height;
+    this.swiped = false;
+  }
+
+  // The panel follows the finger, from a strip above the tab bar up to the top of the screen.
+  protected onGripMove(event: PointerEvent): void {
+    const grip = this.grip;
+    if (grip === null) {
+      return;
+    }
+    if (this.drag() === null && Math.abs(event.clientY - grip.from) < TAP) {
+      return;
+    }
+    if (this.drag() === null) {
+      // The panel starts from where the finger is now: the few pixels of the tap zone are not a jump.
+      grip.from = event.clientY;
+      if (this.statsLevel() !== 'full') {
+        this.dragSpace.set(grip.height);
+      }
+    }
+    const shortest = Math.min(this.heightOf('focus'), grip.height);
+    const tallest = Math.max(innerHeight - grip.bottom - TOP_GAP, grip.height);
+    this.drag.set({
+      height: Math.min(Math.max(grip.height - (event.clientY - grip.from), shortest), tallest),
+      bottom: grip.bottom,
+    });
+  }
+
+  protected onGripUp(): void {
+    const grip = this.grip;
+    const drag = this.drag();
+    this.grip = null;
+    if (grip === null || drag === null) {
+      return;
+    }
+    this.swiped = true;
+    const tallest = Math.max(innerHeight - grip.bottom - TOP_GAP, grip.height);
+    const distance = (level: StatsLevel): number =>
+      Math.abs(drag.height - (level === 'full' ? tallest : this.heightOf(level)));
+    // A released drag settles on the step whose height is nearest to where the finger let go.
+    this.setStatsLevel(
+      STATS_LEVELS.reduce((nearest, level) =>
+        distance(level) < distance(nearest) ? level : nearest,
+      ),
+    );
+  }
+
+  private heightOf(level: StatsLevel): number {
+    return this.stepHeights[level] ?? STEP_HEIGHTS[level];
+  }
+
+  protected onHandleClick(): void {
+    if (this.swiped) {
+      this.swiped = false;
+    } else {
+      this.setStatsLevel(this.statsLevel() === 'folded' ? 'latest' : 'folded');
+    }
+  }
+
+  protected onHandleKey(event: KeyboardEvent): void {
+    if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      this.stepStats(1);
+    } else if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      this.stepStats(-1);
+    }
+  }
+
+  private stepStats(step: 1 | -1): void {
+    this.setStatsLevel(this.stepFrom(this.statsLevel(), step));
+  }
+
+  private stepFrom(level: StatsLevel, step: 1 | -1): StatsLevel {
+    const index = STATS_LEVELS.indexOf(level) + step;
+
+    return STATS_LEVELS[Math.min(Math.max(index, 0), STATS_LEVELS.length - 1)];
+  }
+
+  // The browser morphs the panel from its old box, dragged or not, to its new one, where it can.
+  private setStatsLevel(level: StatsLevel): void {
+    localStorage.setItem(STATS_LEVEL_KEY, level === 'full' ? 'latest' : level);
+    const apply = (): void => {
+      this.statsLevel.set(level);
+      this.drag.set(null);
+      this.dragSpace.set(null);
+      this.changes.detectChanges();
+    };
+    if (
+      typeof document.startViewTransition !== 'function' ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      apply();
+    } else {
+      // A newer step skips the running morph: the page still updates, only the motion is lost.
+      document.startViewTransition(apply).ready.catch(() => undefined);
+    }
+  }
 
   protected onTypedScramble(event: Event): void {
     this.setTyped((event.target as HTMLTextAreaElement).value);
@@ -432,22 +593,17 @@ export class TimerPage implements OnDestroy {
     this.pickerSheet().open();
   }
 
-  protected openHistory(): void {
-    this.cancel();
-    this.historySheet().open();
-  }
-
   protected moveSolves(solves: Solve[]): void {
     this.solveSheet().openMove(solves);
   }
 
-  protected removeSolve(numbered: NumberedSolve): void {
-    void this.undo.remove([numbered]);
-  }
-
   // A move from the history ends its selection, as a delete does.
   protected onMoved(): void {
-    this.historySheet().endSelection();
+    this.historyList()?.endSelection();
+  }
+
+  protected removeSolve(numbered: NumberedSolve): void {
+    void this.undo.remove([numbered]);
   }
 
   // A solve needs a cube, and a scramble that can be recorded: generated, or typed and valid.

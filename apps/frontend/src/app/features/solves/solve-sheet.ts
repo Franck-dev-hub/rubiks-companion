@@ -1,5 +1,6 @@
 import { Component, ElementRef, computed, inject, output, signal, viewChild } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { SheetHandle } from '../../core/sheet-handle';
 import { LanguageService } from '../../core/language.service';
 import { CubesService } from '../cubes/cubes.service';
 import { Solve } from './solve';
@@ -16,7 +17,7 @@ export interface NumberedSolve {
 // The options of one solve, its scramble, date, move and delete, or the move of several solves.
 @Component({
   selector: 'app-solve-sheet',
-  imports: [RecordBadges, TranslocoPipe],
+  imports: [SheetHandle, RecordBadges, TranslocoPipe],
   templateUrl: './solve-sheet.html',
   styleUrl: './solve-sheet.scss',
 })
@@ -30,10 +31,10 @@ export class SolveSheet {
 
   protected readonly current = signal<NumberedSolve | null>(null);
   protected readonly step = signal<'options' | 'move'>('options');
-  protected readonly isBest = computed(() => {
+  protected readonly topRecord = computed(() => {
     const id = this.current()?.solve.id;
 
-    return id !== undefined && this.solves.personalBests().has(id);
+    return id === undefined ? null : this.solves.topRecord(id);
   });
   // The solves to move: the one of the options, or a selection from the history.
   protected readonly moving = signal<Solve[]>([]);

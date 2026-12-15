@@ -2,6 +2,7 @@
 <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
 <dialog #dialog class="picker-sheet" aria-labelledby="picker-title" (click)="onDialogClick($event)">
   <div class="picker-sheet__body">
+    <app-sheet-handle />
     @switch (step()) {
       @case ('pick') {
         <div class="picker-sheet__head picker-sheet__head--tools">
@@ -809,8 +810,6 @@
                 }
               </div>
             </section>
-          } @else {
-            <p class="picker-sheet__hint">{{ 'picker.lastCube' | transloco }}</p>
           }
         }
       }

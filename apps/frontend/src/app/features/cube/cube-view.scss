@@ -1,4 +1,5 @@
 @use '../../../styles/interaction';
+@use '../../../styles/sheet';
 
 .cube-view {
   width: 100%;
@@ -54,51 +55,8 @@
     cursor: pointer;
 
     @include interaction.hover-link;
-  }
 
-  &__stage {
-    position: relative;
-    padding: 14px;
-    border-radius: 16px;
-    background: var(--color-preview);
-  }
-
-  &__model {
-    width: 100%;
-
-    &--by-hand {
-      cursor: grab;
-      touch-action: none;
-    }
-  }
-
-  &__tools {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    display: flex;
-    gap: 6px;
-  }
-
-  &__tool {
-    min-width: 44px;
-    min-height: 36px;
-    padding: 0 10px;
-    border: 0;
-    border-radius: 10px;
-    background: var(--color-surface);
-    color: var(--color-ink);
-    font: inherit;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-
-    @include interaction.hover;
-
-    &--on {
-      background: var(--color-accent);
-      color: var(--color-on-accent);
-    }
+    @include sheet.wide-only;
   }
 
   &__primary {
@@ -113,32 +71,5 @@
     cursor: pointer;
 
     @include interaction.hover-accent;
-
-    &:disabled {
-      opacity: 0.6;
-      cursor: progress;
-    }
-  }
-
-  &__solution {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin: 0;
-    color: var(--color-ink-soft);
-    font-size: 15px;
-  }
-
-  &__moves {
-    color: var(--color-ink);
-    font-size: 19px;
-    font-weight: 650;
-    line-height: 1.5;
-    word-spacing: 0.2em;
-  }
-
-  &__count {
-    color: var(--color-muted);
-    font-size: 14px;
   }
 }

@@ -1,6 +1,6 @@
 {
   "timer": {
-    "settings": "Timer settings",
+    "settings": "Timer options",
     "scrambleLoading": "Generating a scramble…",
     "scrambleFailed": "No scramble could be generated.",
     "retry": "Retry",
@@ -37,7 +37,8 @@
     "previewOpen": "Show the scramble large",
     "preview": "Scrambled puzzle",
     "collapsePanel": "Fold the solves",
-    "expandPanel": "Unfold the solves"
+    "expandPanel": "Unfold the solves",
+    "statsHandle": "Swipe up for more solves"
   },
   "settings": {
     "title": "Settings",
@@ -90,11 +91,8 @@
     "cubeDeleted": "Cube {name} deleted"
   },
   "history": {
-    "open": "{count, plural, one {# solve} other {All # solves}}",
-    "close": "Close",
     "select": "Select",
     "done": "Done",
-    "selectTitle": "Select solves",
     "today": "Today",
     "yesterday": "Yesterday",
     "todayShort": "Today",
@@ -168,7 +166,6 @@
     "reorder": "Arrange",
     "moveUp": "Move up",
     "moveDown": "Move down",
-    "lastCube": "This is your only cube: the app keeps one to record into. Add another first.",
     "unofficial": "Not a WCA event.",
     "deleteWhat": "Its sessions and solves go with it.",
     "sessionCount": "{count, plural, one {# session} other {# sessions}}",
@@ -364,9 +361,18 @@
     "scrambled": "Scrambled!",
     "recentre": "Recentre",
     "solve": "Solve",
-    "alreadySolved": "Already solved.",
-    "solveFailed": "No solution found.",
-    "oneMove": "1 move",
-    "moveCount": "{{ count }} moves"
+    "about": "About this cube",
+    "solved": "Solved!",
+    "movesLeft": "Moves left",
+    "working": "Working out the moves…",
+    "notConnected": "No cube connected."
+  },
+  "timerOptions": {
+    "title": "Timer options",
+    "app": "App settings",
+    "appHint": "Theme, language and data."
+  },
+  "sheet": {
+    "close": "Close"
   }
 }
