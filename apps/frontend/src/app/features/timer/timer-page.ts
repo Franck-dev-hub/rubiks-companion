@@ -9,8 +9,11 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
+import { BreakpointObserver } from '@angular/cdk/layout';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { SettingsSheet } from '../settings/settings-sheet';
+import { map } from 'rxjs';
 import { CubeIcon } from '../cubes/cube-icon';
 import { PickerSheet } from '../cubes/picker-sheet';
 import { HistorySheet } from '../solves/history-sheet';
@@ -30,11 +33,14 @@ import { ScrambleService } from './scramble.service';
 import { TimerSettingsService } from './timer-settings.service';
 import { INITIAL_TIMER_STATE, TimerEvent, TimerState, isArmed, transition } from './timer-machine';
 
+const SOLVES_PAGE = 50;
+const PANEL_COLLAPSED_KEY = 'rubiks-companion.solves-panel-collapsed';
+
 @Component({
   selector: 'app-timer-page',
   imports: [
     TranslocoPipe,
-    SettingsSheet,
+    RouterLink,
     SolveSheet,
     HistorySheet,
     UndoToast,
@@ -85,7 +91,6 @@ export class TimerPage implements OnDestroy {
   });
   private readonly now = signal(0);
   private frame: number | null = null;
-  private readonly settingsSheet = viewChild.required(SettingsSheet);
   private readonly solveSheet = viewChild.required(SolveSheet);
   private readonly historySheet = viewChild.required(HistorySheet);
   private readonly pickerSheet = viewChild.required(PickerSheet);
@@ -131,14 +136,39 @@ export class TimerPage implements OnDestroy {
       ? inspectionView(this.now() - state.inspectionStart, this.settings.countdown())
       : null;
   });
+  protected readonly wide = toSignal(
+    inject(BreakpointObserver)
+      .observe('(min-width: 56rem)')
+      .pipe(map((state) => state.matches)),
+    { initialValue: false },
+  );
+  // A phone shows three solves. The desktop column scrolls through all, drawn a page at a time.
+  private readonly pagesShown = signal(1);
+  private readonly moreSentinel = viewChild<ElementRef<HTMLElement>>('moreSentinel');
+  protected readonly panelCollapsed = signal(localStorage.getItem(PANEL_COLLAPSED_KEY) === 'true');
   protected readonly latestSolves = computed<NumberedSolve[]>(() => {
     const solves = this.solves.solves();
 
-    return solves.slice(0, 3).map((solve, index) => ({ solve, number: solves.length - index }));
+    return solves
+      .slice(0, this.wide() ? this.pagesShown() * SOLVES_PAGE : 3)
+      .map((solve, index) => ({ solve, number: solves.length - index }));
   });
   protected readonly formatSolve = formatSolve;
 
   constructor() {
+    // Thousands of imported solves would be thousands of rows: the next page comes near the bottom.
+    effect((onCleanup) => {
+      const sentinel = this.moreSentinel()?.nativeElement;
+      if (sentinel === undefined || typeof IntersectionObserver === 'undefined') {
+        return;
+      }
+      const observer = new IntersectionObserver(
+        ([entry]) => entry.isIntersecting && this.pagesShown.update((pages) => pages + 1),
+        { rootMargin: '400px' },
+      );
+      observer.observe(sentinel);
+      onCleanup(() => observer.disconnect());
+    });
     void this.solves.load();
 
     // A first scramble once the session is known, a new one each time its event or the mode changes.
@@ -232,7 +262,6 @@ export class TimerPage implements OnDestroy {
 
   private sheetOpen(): boolean {
     return (
-      this.settingsSheet().isOpen() ||
       this.solveSheet().isOpen() ||
       this.historySheet().isOpen() ||
       this.pickerSheet().isOpen() ||
@@ -309,9 +338,9 @@ export class TimerPage implements OnDestroy {
     }
   }
 
-  protected openSettings(): void {
-    this.cancel();
-    this.settingsSheet().open();
+  protected togglePanel(): void {
+    this.panelCollapsed.update((collapsed) => !collapsed);
+    localStorage.setItem(PANEL_COLLAPSED_KEY, String(this.panelCollapsed()));
   }
 
   protected onTypedScramble(event: Event): void {

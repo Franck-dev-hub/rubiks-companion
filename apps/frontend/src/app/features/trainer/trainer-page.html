@@ -1,0 +1,166 @@
+<div class="trainer">
+  <header class="trainer__header">
+    <h1 class="trainer__title">{{ 'trainer.title' | transloco }}</h1>
+    <label class="trainer__search">
+      <svg class="trainer__search-icon" aria-hidden="true" viewBox="0 0 20 20">
+        <circle cx="9" cy="9" r="6" />
+        <path d="M13.5 13.5L17 17" />
+      </svg>
+      <input
+        class="trainer__search-input"
+        type="search"
+        [attr.aria-label]="'trainer.search' | transloco"
+        [placeholder]="'trainer.search' | transloco"
+        [value]="query()"
+        (input)="search($event)"
+      />
+    </label>
+  </header>
+
+  <div class="trainer__filters" role="group" [attr.aria-label]="'trainer.puzzles' | transloco">
+    <span class="trainer__chip trainer__chip--on trainer__chip--static">
+      3x3
+      <span class="trainer__chip-count">{{ cards().length }}</span>
+    </span>
+  </div>
+  <div class="trainer__filters" role="group" [attr.aria-label]="'trainer.methods' | transloco">
+    <button
+      class="trainer__chip"
+      type="button"
+      [class.trainer__chip--on]="method() === null"
+      [attr.aria-pressed]="method() === null"
+      (click)="method.set(null)"
+    >
+      {{ 'trainer.allMethods' | transloco }}
+    </button>
+    @for (each of methods; track each.method) {
+      <button
+        class="trainer__chip"
+        type="button"
+        [class.trainer__chip--on]="method() === each.method"
+        [attr.aria-pressed]="method() === each.method"
+        (click)="method.set(each.method)"
+      >
+        {{ 'trainer.method.' + each.method | transloco }}
+        <span class="trainer__chip-count">{{ each.count }}</span>
+      </button>
+    }
+  </div>
+
+  <main class="trainer__main">
+    <section class="trainer__due" [attr.aria-label]="'trainer.dueTitle' | transloco">
+      <p class="trainer__due-text">
+        <span class="trainer__due-count">{{ dueCount() }}</span>
+        {{ 'trainer.dueToday' | transloco: { count: dueCount() } }}
+      </p>
+      @if (dueCount() > 0) {
+        <a class="trainer__start" routerLink="/trainer/due/drill">{{
+          'trainer.startReview' | transloco
+        }}</a>
+      }
+    </section>
+
+    @if (foundCases().length > 0) {
+      <h2 class="trainer__heading">
+        {{ 'trainer.cases' | transloco: { count: foundCases().length } }}
+      </h2>
+      <ul class="trainer__list">
+        @for (found of foundCases(); track found.trainerCase.id) {
+          <li>
+            <a class="trainer__case" [routerLink]="['/trainer', found.sets[0].id]">
+              <span class="trainer__case-picture">
+                <app-case-picture
+                  [algorithm]="found.trainerCase.algorithms[0]"
+                  [picture]="found.sets[0].picture"
+                  [edgesOnly]="!!found.trainerCase.edgesOnly"
+                  [label]="caseLabel(found.trainerCase)"
+                />
+              </span>
+              <span class="trainer__case-name">{{ caseLabel(found.trainerCase) }}</span>
+              <span class="trainer__meta">
+                @for (set of found.sets; track set.id) {
+                  <span>{{ 'trainer.sets.' + set.id + '.name' | transloco }}</span>
+                }
+              </span>
+            </a>
+          </li>
+        }
+      </ul>
+    }
+
+    <div class="trainer__progress" role="group" [attr.aria-label]="'trainer.filters' | transloco">
+      @for (each of filters; track each) {
+        <button
+          class="trainer__segment"
+          type="button"
+          [class.trainer__segment--on]="filter() === each"
+          [attr.aria-pressed]="filter() === each"
+          (click)="filter.set(each)"
+        >
+          {{ 'trainer.filter.' + each | transloco }}
+        </button>
+      }
+    </div>
+
+    <h2 class="trainer__heading">
+      {{ 'trainer.setCount' | transloco: { count: shownCards().length } }}
+    </h2>
+    @if (shownCards().length === 0) {
+      <p class="trainer__empty">{{ 'trainer.noMatch' | transloco }}</p>
+    }
+    <ul class="trainer__list">
+      @for (card of shownCards(); track card.set.id) {
+        <li>
+          <a class="trainer__card" [routerLink]="['/trainer', card.set.id]">
+            <span class="trainer__card-top">
+              <span class="trainer__card-picture">
+                <app-case-picture
+                  [algorithm]="card.set.cases[0].algorithms[0]"
+                  [picture]="card.set.picture"
+                  [label]="'trainer.sets.' + card.set.id + '.name' | transloco"
+                />
+              </span>
+              <span class="trainer__card-text">
+                <span class="trainer__card-name">
+                  {{ 'trainer.sets.' + card.set.id + '.name' | transloco }}
+                  @if (card.due > 0) {
+                    <span class="trainer__badge">{{
+                      'trainer.dueBadge' | transloco: { count: card.due }
+                    }}</span>
+                  }
+                </span>
+                <span class="trainer__level trainer__level--{{ card.set.level }}">{{
+                  'trainer.level.' + card.set.level | transloco
+                }}</span>
+                <span class="trainer__meta">{{
+                  'trainer.sets.' + card.set.id + '.description' | transloco
+                }}</span>
+                <span class="trainer__meta">{{
+                  'trainer.caseCount' | transloco: { count: card.set.cases.length }
+                }}</span>
+              </span>
+            </span>
+            <span class="trainer__bar" aria-hidden="true">
+              @for (state of states; track state) {
+                @if (card.counts[state] > 0) {
+                  <span
+                    class="trainer__bar-part trainer__bar-part--{{ state }}"
+                    [style.flex]="card.counts[state]"
+                  ></span>
+                }
+              }
+            </span>
+            <span class="trainer__states">
+              @for (state of states; track state) {
+                <span class="trainer__state">
+                  <app-learning-mark [state]="state" />
+                  {{ 'trainer.state.' + state | transloco: { count: card.counts[state] } }}
+                </span>
+              }
+            </span>
+          </a>
+        </li>
+      }
+    </ul>
+  </main>
+</div>

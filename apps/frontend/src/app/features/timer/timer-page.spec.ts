@@ -1,5 +1,8 @@
 import 'fake-indexeddb/auto';
+import { BreakpointObserver, BreakpointState } from '@angular/cdk/layout';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { BehaviorSubject, map } from 'rxjs';
 import { LOCAL_STORE, openLocalStore } from '../../core/local-store';
 import { CubesService } from '../cubes/cubes.service';
 import { SolvesService } from '../solves/solves.service';
@@ -38,20 +41,31 @@ describe('TimerPage', () => {
 
   let fixture: ComponentFixture<TimerPage>;
   let element: HTMLElement;
+  // A phone unless a test says otherwise: jsdom's window is desktop wide.
+  const wide = new BehaviorSubject(false);
 
   async function createPage(
     generator: (event: string) => Promise<string> = async () => "R U R' U'",
     waitForScramble = true,
   ): Promise<void> {
+    wide.next(false);
     TestBed.configureTestingModule({
       imports: [TimerPage, ...translocoTesting()],
       providers: [
+        provideRouter([]),
         ...translocoTestingProviders,
         {
           provide: LOCAL_STORE,
           useValue: openLocalStore(`timer-${crypto.getRandomValues(new Uint32Array(1))[0]}`),
         },
         { provide: SCRAMBLE_GENERATOR, useValue: generator },
+        {
+          provide: BreakpointObserver,
+          useValue: {
+            observe: () =>
+              wide.pipe(map((matches): BreakpointState => ({ matches, breakpoints: {} }))),
+          },
+        },
       ],
     });
     fixture = TestBed.createComponent(TimerPage);
@@ -140,24 +154,6 @@ describe('TimerPage', () => {
       );
       expect(element.querySelector('.timer-page__time')?.textContent).toBe('12.00+');
     });
-    it('leaves the keys to the settings while they are open', () => {
-      (element.querySelector('[aria-label="Timer settings"]') as HTMLButtonElement).click();
-      key('keydown', 1_000);
-      key('keyup', 1_500);
-      fixture.detectChanges();
-
-      expect(element.querySelector('.timer-page--focused')).toBeNull();
-    });
-
-    it('starts at once after the settings close', () => {
-      (element.querySelector('[aria-label="Timer settings"]') as HTMLButtonElement).click();
-      (element.querySelector('.settings-sheet__close') as HTMLButtonElement).click();
-      key('keydown', 1_000);
-      fixture.detectChanges();
-
-      expect(element.querySelector('.timer-page--focused')).not.toBeNull();
-    });
-
     it('does not arm a hold cut by the window losing focus', async () => {
       key('keydown', 1_000);
       window.dispatchEvent(new Event('blur'));
@@ -457,6 +453,29 @@ describe('TimerPage', () => {
       expect(rows()).toEqual(['4 13.00', '3 12.00', '2 11.00']);
     });
 
+    it('lists every solve in the desktop column, with no link to the history', async () => {
+      wide.next(true);
+      await solveTimes(...Array.from({ length: 14 }, (_, index) => 10_000 + index * 1_000));
+
+      expect(rows()).toHaveLength(14);
+      expect(element.querySelector('.timer-page__all')).toBeNull();
+      expect(element.querySelector('.timer-page__panel-title')?.textContent?.trim()).toBe(
+        '14 solves',
+      );
+    });
+
+    it('folds the desktop column, and remembers it', async () => {
+      wide.next(true);
+      await solveTimes(10_000);
+      (element.querySelector('.timer-page__panel-toggle') as HTMLButtonElement).click();
+      fixture.detectChanges();
+
+      expect(element.querySelector('.timer-page__panel--collapsed')).not.toBeNull();
+      expect(element.querySelector('.timer-page__solve-time')?.textContent).toBe('10.00');
+      expect(localStorage.getItem('rubiks-companion.solves-panel-collapsed')).toBe('true');
+      localStorage.removeItem('rubiks-companion.solves-panel-collapsed');
+    });
+
     it('gives the last solve a penalty from the number keys', async () => {
       await solveTimes(10_000);
 
@@ -464,6 +483,12 @@ describe('TimerPage', () => {
       await expectText('.timer-page__solve-time', '12.00+');
       key('keydown', 21_000, 'Digit3');
       await expectText('.timer-page__solve-time', 'DNF');
+    });
+
+    it('opens the settings page', () => {
+      expect(
+        element.querySelector('[aria-label="Timer settings"]')?.getAttribute('href'),
+      ).toBe('/settings');
     });
 
     it('lists the shortcuts on ?', async () => {

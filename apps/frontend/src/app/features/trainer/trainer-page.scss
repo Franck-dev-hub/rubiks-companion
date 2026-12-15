@@ -1,0 +1,350 @@
+@use '../../../styles/interaction';
+
+.trainer {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 24px) 16px 16px;
+  box-sizing: border-box;
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  &__title {
+    margin: 0 4px;
+    font-size: 30px;
+    font-weight: 740;
+    font-stretch: 85%;
+  }
+
+  &__search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 14px;
+    border-radius: 14px;
+    background: var(--color-surface);
+    color: var(--color-muted);
+
+    &:focus-within {
+      outline: 3px solid var(--color-accent);
+      outline-offset: 2px;
+    }
+  }
+
+  &__search-icon {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+
+  &__search-input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-ink);
+    font-size: 16px;
+    outline: none;
+  }
+
+  &__filters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 -16px;
+    padding: 10px 16px;
+    overflow-x: auto;
+    // Swiped on a phone: a scrollbar would only take room.
+    scrollbar-width: none;
+  }
+
+  &__chip {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 20px;
+    background: var(--color-surface);
+    font-size: 14px;
+    font-weight: 620;
+    cursor: pointer;
+
+    &--on {
+      background: var(--color-accent);
+      color: var(--color-on-accent);
+
+      @include interaction.hover-accent;
+    }
+
+    // The only puzzle for now: a label, not a control, so no hover.
+    &--static {
+      pointer-events: none;
+    }
+
+    @include interaction.hover-ring;
+  }
+
+  &__chip-count {
+    min-width: 20px;
+    padding: 1px 6px;
+    border-radius: 10px;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-size: 12px;
+    text-align: center;
+  }
+
+  &__filters + &__filters {
+    padding-top: 0;
+  }
+
+  &__progress {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 14px;
+    background: var(--color-surface);
+  }
+
+  &__segment {
+    flex: 1;
+    min-height: 40px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 620;
+    cursor: pointer;
+
+    &--on {
+      background: var(--color-ground);
+    }
+
+    @include interaction.hover;
+  }
+
+  // A learner reads the level by its word: the dots only repeat it, one per level.
+  &__level {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-ink-soft);
+    font-size: 13px;
+    font-weight: 620;
+
+    &::before {
+      color: var(--color-accent);
+      letter-spacing: 1px;
+    }
+
+    &--beginner::before {
+      content: '●○○○' / '';
+    }
+
+    &--intermediate::before {
+      content: '●●○○' / '';
+    }
+
+    &--advanced::before {
+      content: '●●●○' / '';
+    }
+
+    &--expert::before {
+      content: '●●●●' / '';
+    }
+  }
+
+  &__main {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 6px;
+  }
+
+  &__due {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    border-radius: 20px;
+    background: var(--color-surface);
+  }
+
+  &__due-text {
+    display: flex;
+    flex: 1;
+    align-items: baseline;
+    gap: 8px;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 620;
+  }
+
+  &__due-count {
+    font-size: 40px;
+    font-weight: 760;
+    font-stretch: 70%;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  &__start {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 18px;
+    border-radius: 14px;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 680;
+    text-decoration: none;
+
+    @include interaction.hover-accent;
+  }
+
+  &__heading {
+    margin: 6px 4px 0;
+    color: var(--color-muted);
+    font-size: 15px;
+    font-weight: 650;
+  }
+
+  &__empty {
+    margin: 0 4px;
+    color: var(--color-muted);
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__card,
+  &__case {
+    display: flex;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 18px;
+    background: var(--color-surface);
+    color: inherit;
+    text-decoration: none;
+
+    @include interaction.hover-ring;
+  }
+
+  &__card {
+    flex-direction: column;
+
+    @include interaction.hover-ring;
+  }
+
+  &__case {
+    align-items: center;
+  }
+
+  &__card-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  &__card-picture {
+    flex-shrink: 0;
+    width: 68px;
+  }
+
+  &__case-picture {
+    flex-shrink: 0;
+    width: 48px;
+  }
+
+  &__card-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  &__card-name,
+  &__case-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 19px;
+    font-weight: 720;
+    font-stretch: 88%;
+  }
+
+  &__case-name {
+    flex: 1;
+  }
+
+  &__badge {
+    padding: 2px 8px;
+    border-radius: 8px;
+    background: var(--color-ground);
+    font-size: 12px;
+    font-weight: 650;
+    font-stretch: 100%;
+  }
+
+  &__meta {
+    display: flex;
+    flex-direction: column;
+    color: var(--color-muted);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__bar {
+    display: flex;
+    gap: 2px;
+    height: 10px;
+    overflow: hidden;
+    border-radius: 5px;
+  }
+
+  &__bar-part {
+    &--known {
+      background: var(--color-accent);
+    }
+
+    &--learning {
+      background: color-mix(in srgb, var(--color-accent) 50%, var(--color-surface));
+    }
+
+    &--new {
+      background: var(--color-line);
+    }
+  }
+
+  &__states {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    color: var(--color-muted);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__state {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+}

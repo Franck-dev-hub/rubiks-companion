@@ -1,0 +1,73 @@
+<div class="set-page">
+  <a class="set-page__back" routerLink="/trainer">
+    <svg class="set-page__back-icon" aria-hidden="true" viewBox="0 0 16 16">
+      <path d="M10 3L5 8l5 5" />
+    </svg>
+    {{ 'trainer.title' | transloco }}
+  </a>
+  @if (algorithmSet(); as algorithmSet) {
+    <h1 class="set-page__title">{{ 'trainer.sets.' + algorithmSet.id + '.name' | transloco }}</h1>
+    <div class="set-page__filters" role="group" [attr.aria-label]="'trainer.filters' | transloco">
+      @for (each of filters; track each) {
+        <button
+          class="set-page__filter"
+          type="button"
+          [class.set-page__filter--on]="filter() === each"
+          [attr.aria-pressed]="filter() === each"
+          (click)="filter.set(each)"
+        >
+          {{ 'trainer.filter.' + each | transloco }}
+        </button>
+      }
+    </div>
+
+    <ul class="set-page__grid">
+      @for (tile of tiles(); track tile.trainerCase.id) {
+        <li>
+          <a
+            class="set-page__tile"
+            [routerLink]="['/trainer', algorithmSet.id, 'drill']"
+            [queryParams]="{ caseId: tile.trainerCase.id }"
+            [attr.aria-label]="
+              'trainer.practice' | transloco: { name: caseLabel(tile.trainerCase) }
+            "
+          >
+            <app-case-picture
+              [algorithm]="tile.trainerCase.algorithms[0]"
+              [picture]="algorithmSet.picture"
+              [edgesOnly]="!!tile.trainerCase.edgesOnly"
+              [label]="caseLabel(tile.trainerCase)"
+            />
+            <span class="set-page__name">
+              {{ tile.trainerCase.name }}
+              @if (tile.progress.due) {
+                <span class="set-page__due">{{ 'trainer.filter.due' | transloco }}</span>
+              }
+            </span>
+            <span class="set-page__meta">
+              <app-learning-mark [state]="tile.progress.state" />
+              <span class="set-page__state">{{
+                'trainer.stateName.' + tile.progress.state | transloco
+              }}</span>
+              {{ time(tile.progress.averageMs) }}
+            </span>
+          </a>
+        </li>
+      }
+    </ul>
+
+    <a class="set-page__drill" [routerLink]="['/trainer', algorithmSet.id, 'drill']">
+      {{
+        'trainer.drill'
+          | transloco: { name: ('trainer.sets.' + algorithmSet.id + '.name' | transloco) }
+      }}
+      @if (dueCount() > 0) {
+        <span class="set-page__drill-due">{{
+          'trainer.dueFirst' | transloco: { count: dueCount() }
+        }}</span>
+      }
+    </a>
+  } @else {
+    <p>{{ 'trainer.noMatch' | transloco }}</p>
+  }
+</div>

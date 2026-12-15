@@ -2,22 +2,18 @@ import 'fake-indexeddb/auto';
 import { TestBed } from '@angular/core/testing';
 import { TranslocoService } from '@jsverse/transloco';
 import { LanguageService } from '../../core/language.service';
-import {
-  translocoTesting,
-  translocoTestingProviders,
-  stubDialog,
-} from '../../../testing/transloco-testing';
+import { provideRouter } from '@angular/router';
+import { translocoTesting, translocoTestingProviders } from '../../../testing/transloco-testing';
 import { TimerSettingsService } from '../timer/timer-settings.service';
-import { SettingsSheet } from './settings-sheet';
+import { SettingsPage } from './settings-page';
 
-describe('SettingsSheet', () => {
+describe('SettingsPage', () => {
   function open() {
     TestBed.configureTestingModule({
-      imports: [SettingsSheet, ...translocoTesting()],
-      providers: [...translocoTestingProviders],
+      imports: [SettingsPage, ...translocoTesting()],
+      providers: [provideRouter([]), ...translocoTestingProviders],
     });
-    const fixture = TestBed.createComponent(SettingsSheet);
-    fixture.componentInstance.open();
+    const fixture = TestBed.createComponent(SettingsPage);
     fixture.detectChanges();
     const element = fixture.nativeElement as HTMLElement;
     const button = (text: string) =>
@@ -28,13 +24,12 @@ describe('SettingsSheet', () => {
     return { fixture, element, button };
   }
 
-  beforeAll(stubDialog);
   beforeEach(() => localStorage.clear());
 
   it('opens the csTimer import, and goes back to the settings', () => {
     const { fixture, element } = open();
 
-    (element.querySelector('.settings-sheet__link-row') as HTMLButtonElement).click();
+    (element.querySelector('.settings-page__link-row') as HTMLButtonElement).click();
     fixture.detectChanges();
     expect(element.querySelector('.cstimer-import__title')?.textContent?.trim()).toBe(
       'Import from csTimer',
@@ -42,7 +37,7 @@ describe('SettingsSheet', () => {
 
     (element.querySelector('.cstimer-import__back') as HTMLButtonElement).click();
     fixture.detectChanges();
-    expect(element.querySelector('.settings-sheet__title')?.textContent?.trim()).toBe('Settings');
+    expect(element.querySelector('.settings-page__title')?.textContent?.trim()).toBe('Settings');
   });
 
   it('switches the language and the text follows', async () => {
@@ -55,7 +50,7 @@ describe('SettingsSheet', () => {
 
     expect(TestBed.inject(LanguageService).language()).toBe('fr');
     expect(TestBed.inject(TranslocoService).getActiveLang()).toBe('fr');
-    expect(element.querySelector('h2')?.textContent).toBe('Réglages');
+    expect(element.querySelector('h1')?.textContent).toBe('Réglages');
     expect(document.documentElement.lang).toBe('fr');
   });
 
@@ -100,11 +95,9 @@ describe('SettingsSheet', () => {
     expect(localStorage.getItem('rubiks-companion.scrambles')).toBe('typed');
   });
 
-  it('closes', () => {
-    const { fixture, button } = open();
+  it('leads back to the timer', () => {
+    const { element } = open();
 
-    button('Close').click();
-
-    expect(fixture.componentInstance.isOpen()).toBe(false);
+    expect(element.querySelector('.settings-page__back')?.getAttribute('href')).toBe('/');
   });
 });

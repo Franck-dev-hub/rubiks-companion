@@ -35,11 +35,12 @@
     "dnfFor": "DNF sulla risoluzione {number}",
     "solveOptions": "Opzioni della risoluzione {number}",
     "previewOpen": "Mostra la mescolata in grande",
-    "preview": "Puzzle mescolato"
+    "preview": "Puzzle mescolato",
+    "collapsePanel": "Comprimi le risoluzioni",
+    "expandPanel": "Espandi le risoluzioni"
   },
   "settings": {
     "title": "Impostazioni",
-    "close": "Chiudi",
     "inspection": "Ispezione (modalità gara)",
     "inspectionHint": "15 secondi per osservare il cubo.",
     "theme": "Tema",
@@ -230,5 +231,98 @@
     "undo": "Annulla l'ultima eliminazione",
     "help": "Mostra queste scorciatoie",
     "close": "Chiudi"
+  },
+  "nav": {
+    "label": "Sezioni",
+    "trainer": "Allenamento",
+    "timer": "Timer",
+    "stats": "Statistiche",
+    "collapse": "Comprimi il menu",
+    "expand": "Espandi il menu"
+  },
+  "stats": {
+    "title": "Statistiche",
+    "soonTitle": "Prossimamente"
+  },
+  "trainer": {
+    "title": "Allenamento",
+    "search": "Cerca set o casi",
+    "filters": "Filtri",
+    "filter": {
+      "all": "Tutti",
+      "due": "Da ripassare",
+      "learning": "In studio",
+      "new": "Non iniziati"
+    },
+    "dueTitle": "Da ripassare oggi",
+    "dueToday": "{count, plural, one {caso da ripassare oggi} other {casi da ripassare oggi}}",
+    "startReview": "Inizia il ripasso",
+    "cases": "{count, plural, one {# caso} other {# casi}}",
+    "setCount": "{count, plural, one {# set} other {# set}}",
+    "noMatch": "Nessun set o caso corrisponde.",
+    "dueBadge": "{count} da ripassare",
+    "caseCount": "{count, plural, one {# caso} other {# casi}}",
+    "state": {
+      "known": "{count, plural, one {# imparato} other {# imparati}}",
+      "learning": "{count, plural, one {# in studio} other {# in studio}}",
+      "new": "{count, plural, one {# nuovo} other {# nuovi}}"
+    },
+    "stateName": {
+      "known": "Imparato",
+      "learning": "In studio",
+      "new": "Nuovo"
+    },
+    "sets": {
+      "oll-2look": {
+        "name": "OLL in 2 fasi",
+        "description": "Orientare l'ultimo strato in due fasi"
+      },
+      "pll-2look": {
+        "name": "PLL in 2 fasi",
+        "description": "Permutare l'ultimo strato in due fasi"
+      },
+      "pll": {
+        "name": "PLL",
+        "description": "Permutare l'ultimo strato in una fase"
+      }
+    },
+    "drill": "Allenati: {name}",
+    "dueFirst": "prima {count} da ripassare",
+    "review": "Ripasso",
+    "done": "{count, plural, one {# caso allenato} other {# casi allenati}}",
+    "backToSets": "Torna ai set",
+    "recognition": "Riconoscimento",
+    "execution": "Esecuzione",
+    "total": "Totale",
+    "target": "Obiettivo",
+    "box": "Scatola {box} di 4.",
+    "backIn": "{days, plural, =0 {Torna oggi.} one {Torna domani.} other {Torna tra # giorni.}}",
+    "wrongCase": "Caso sbagliato",
+    "nextCase": "Caso successivo",
+    "setupLoading": "Ricerca della preparazione…",
+    "setup": "Prepara il caso",
+    "recognise": "Riconosci",
+    "execute": "Esegui",
+    "tapHint": {
+      "ready": "Con il caso pronto, tocca o premi Spazio per partire",
+      "recognising": "Tocca quando riconosci il caso",
+      "executing": "Tocca quando è risolto"
+    },
+    "practice": "Allenati su {name}",
+    "drillCount": "{count, plural, one {# prova} other {# prove}}",
+    "puzzles": "Puzzle",
+    "methods": "Metodi",
+    "allMethods": "Tutti i metodi",
+    "level": {
+      "beginner": "Principiante",
+      "intermediate": "Intermedio",
+      "advanced": "Avanzato",
+      "expert": "Esperto"
+    },
+    "method": {
+      "cfop": "CFOP",
+      "zz": "ZZ",
+      "roux": "Roux"
+    }
   }
 }

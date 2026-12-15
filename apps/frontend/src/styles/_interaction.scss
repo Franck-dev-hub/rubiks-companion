@@ -1,0 +1,54 @@
+// A wash laid over the background, so one rule fits light, dark and accent fills alike.
+// Extended, not copied: a file with a dozen controls emits one rule.
+%hover {
+  @media (hover: hover) {
+    &:hover {
+      background-image: linear-gradient(var(--color-hover), var(--color-hover));
+    }
+  }
+}
+
+// White controls on the ground: a wash would fade them into it, a ring lifts them instead.
+%hover-ring {
+  @media (hover: hover) {
+    &:hover {
+      box-shadow: inset 0 0 0 1.5px var(--color-line);
+    }
+  }
+}
+
+%hover-link {
+  @media (hover: hover) {
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+}
+
+// Accent fills only change shade: a wash or a ring muddies the blue. Last, so it wins over the ring.
+%hover-accent {
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--color-accent-hover);
+      background-image: none;
+      box-shadow: none;
+    }
+  }
+}
+
+@mixin hover {
+  @extend %hover;
+}
+
+@mixin hover-link {
+  @extend %hover-link;
+}
+
+@mixin hover-ring {
+  @extend %hover-ring;
+}
+
+@mixin hover-accent {
+  @extend %hover-accent;
+}

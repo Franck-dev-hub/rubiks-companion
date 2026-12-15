@@ -35,11 +35,12 @@
     "dnfFor": "DNF en la resolución {number}",
     "solveOptions": "Opciones de la resolución {number}",
     "previewOpen": "Ver la mezcla en grande",
-    "preview": "Puzle mezclado"
+    "preview": "Puzle mezclado",
+    "collapsePanel": "Plegar las resoluciones",
+    "expandPanel": "Desplegar las resoluciones"
   },
   "settings": {
     "title": "Ajustes",
-    "close": "Cerrar",
     "inspection": "Inspección (modo competición)",
     "inspectionHint": "15 segundos para observar el cubo.",
     "theme": "Tema",
@@ -230,5 +231,98 @@
     "undo": "Deshacer el último borrado",
     "help": "Mostrar estos atajos",
     "close": "Cerrar"
+  },
+  "nav": {
+    "label": "Secciones",
+    "trainer": "Entrenador",
+    "timer": "Cronómetro",
+    "stats": "Estadísticas",
+    "collapse": "Plegar el menú",
+    "expand": "Desplegar el menú"
+  },
+  "stats": {
+    "title": "Estadísticas",
+    "soonTitle": "Próximamente"
+  },
+  "trainer": {
+    "title": "Entrenador",
+    "search": "Buscar conjuntos o casos",
+    "filters": "Filtros",
+    "filter": {
+      "all": "Todos",
+      "due": "Pendientes",
+      "learning": "Aprendiendo",
+      "new": "Sin empezar"
+    },
+    "dueTitle": "Pendientes hoy",
+    "dueToday": "{count, plural, one {caso pendiente hoy} other {casos pendientes hoy}}",
+    "startReview": "Empezar repaso",
+    "cases": "{count, plural, one {# caso} other {# casos}}",
+    "setCount": "{count, plural, one {# conjunto} other {# conjuntos}}",
+    "noMatch": "Ningún conjunto ni caso coincide.",
+    "dueBadge": "{count} pendientes",
+    "caseCount": "{count, plural, one {# caso} other {# casos}}",
+    "state": {
+      "known": "{count, plural, one {# sabido} other {# sabidos}}",
+      "learning": "{count, plural, one {# aprendiendo} other {# aprendiendo}}",
+      "new": "{count, plural, one {# nuevo} other {# nuevos}}"
+    },
+    "stateName": {
+      "known": "Sabido",
+      "learning": "Aprendiendo",
+      "new": "Nuevo"
+    },
+    "sets": {
+      "oll-2look": {
+        "name": "OLL en 2 pasos",
+        "description": "Orientar la última capa en dos pasos"
+      },
+      "pll-2look": {
+        "name": "PLL en 2 pasos",
+        "description": "Permutar la última capa en dos pasos"
+      },
+      "pll": {
+        "name": "PLL",
+        "description": "Permutar la última capa en un paso"
+      }
+    },
+    "drill": "Practicar {name}",
+    "dueFirst": "{count} pendientes primero",
+    "review": "Repaso",
+    "done": "{count, plural, one {# caso practicado} other {# casos practicados}}",
+    "backToSets": "Volver a los conjuntos",
+    "recognition": "Reconocimiento",
+    "execution": "Ejecución",
+    "total": "Total",
+    "target": "Objetivo",
+    "box": "Caja {box} de 4.",
+    "backIn": "{days, plural, =0 {Vuelve hoy.} one {Vuelve mañana.} other {Vuelve en # días.}}",
+    "wrongCase": "Caso equivocado",
+    "nextCase": "Siguiente caso",
+    "setupLoading": "Buscando la preparación…",
+    "setup": "Prepara el caso",
+    "recognise": "Reconocer",
+    "execute": "Ejecutar",
+    "tapHint": {
+      "ready": "Con el caso preparado, toca o pulsa Espacio para empezar",
+      "recognising": "Toca cuando reconozcas el caso",
+      "executing": "Toca cuando esté resuelto"
+    },
+    "practice": "Practicar {name}",
+    "drillCount": "{count, plural, one {# intento} other {# intentos}}",
+    "puzzles": "Puzles",
+    "methods": "Métodos",
+    "allMethods": "Todos los métodos",
+    "level": {
+      "beginner": "Principiante",
+      "intermediate": "Intermedio",
+      "advanced": "Avanzado",
+      "expert": "Experto"
+    },
+    "method": {
+      "cfop": "CFOP",
+      "zz": "ZZ",
+      "roux": "Roux"
+    }
   }
 }

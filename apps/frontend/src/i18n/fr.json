@@ -35,11 +35,12 @@
     "dnfFor": "DNF sur la résolution {number}",
     "solveOptions": "Options de la résolution {number}",
     "previewOpen": "Voir le mélange en grand",
-    "preview": "Puzzle mélangé"
+    "preview": "Puzzle mélangé",
+    "collapsePanel": "Replier les résolutions",
+    "expandPanel": "Déplier les résolutions"
   },
   "settings": {
     "title": "Réglages",
-    "close": "Fermer",
     "inspection": "Inspection (mode compétition)",
     "inspectionHint": "15 secondes pour observer le cube.",
     "theme": "Thème",
@@ -230,5 +231,98 @@
     "undo": "Annuler la dernière suppression",
     "help": "Afficher ces raccourcis",
     "close": "Fermer"
+  },
+  "nav": {
+    "label": "Sections",
+    "trainer": "Entraîneur",
+    "timer": "Chrono",
+    "stats": "Stats",
+    "collapse": "Replier le menu",
+    "expand": "Déplier le menu"
+  },
+  "stats": {
+    "title": "Stats",
+    "soonTitle": "Bientôt"
+  },
+  "trainer": {
+    "title": "Entraîneur",
+    "search": "Chercher un jeu ou un cas",
+    "filters": "Filtres",
+    "filter": {
+      "all": "Tous",
+      "due": "À revoir",
+      "learning": "En apprentissage",
+      "new": "Pas commencé"
+    },
+    "dueTitle": "À revoir aujourd'hui",
+    "dueToday": "{count, plural, one {cas à revoir aujourd'hui} other {cas à revoir aujourd'hui}}",
+    "startReview": "Commencer",
+    "cases": "{count, plural, one {# cas} other {# cas}}",
+    "setCount": "{count, plural, one {# jeu} other {# jeux}}",
+    "noMatch": "Aucun jeu ni cas ne correspond.",
+    "dueBadge": "{count} à revoir",
+    "caseCount": "{count, plural, one {# cas} other {# cas}}",
+    "state": {
+      "known": "{count, plural, one {# connu} other {# connus}}",
+      "learning": "{count, plural, one {# en apprentissage} other {# en apprentissage}}",
+      "new": "{count, plural, one {# nouveau} other {# nouveaux}}"
+    },
+    "stateName": {
+      "known": "Connu",
+      "learning": "En apprentissage",
+      "new": "Nouveau"
+    },
+    "sets": {
+      "oll-2look": {
+        "name": "OLL en 2 temps",
+        "description": "Orienter la dernière couche en deux étapes"
+      },
+      "pll-2look": {
+        "name": "PLL en 2 temps",
+        "description": "Permuter la dernière couche en deux étapes"
+      },
+      "pll": {
+        "name": "PLL",
+        "description": "Permuter la dernière couche en une étape"
+      }
+    },
+    "drill": "S'entraîner : {name}",
+    "dueFirst": "{count} à revoir d'abord",
+    "review": "Révision",
+    "done": "{count, plural, one {# cas travaillé} other {# cas travaillés}}",
+    "backToSets": "Retour aux jeux",
+    "recognition": "Reconnaissance",
+    "execution": "Exécution",
+    "total": "Total",
+    "target": "Cible",
+    "box": "Boîte {box} sur 4.",
+    "backIn": "{days, plural, =0 {Revient aujourd'hui.} one {Revient demain.} other {Revient dans # jours.}}",
+    "wrongCase": "Mauvais cas",
+    "nextCase": "Cas suivant",
+    "setupLoading": "Recherche de la mise en place…",
+    "setup": "Mets le cube dans le cas",
+    "recognise": "Reconnaître",
+    "execute": "Exécuter",
+    "tapHint": {
+      "ready": "Une fois le cas en place, touche ou appuie sur Espace pour lancer",
+      "recognising": "Touche quand tu reconnais le cas",
+      "executing": "Touche quand il est résolu"
+    },
+    "practice": "S'entraîner sur {name}",
+    "drillCount": "{count, plural, one {# essai} other {# essais}}",
+    "puzzles": "Puzzles",
+    "methods": "Méthodes",
+    "allMethods": "Toutes les méthodes",
+    "level": {
+      "beginner": "Débutant",
+      "intermediate": "Intermédiaire",
+      "advanced": "Avancé",
+      "expert": "Expert"
+    },
+    "method": {
+      "cfop": "CFOP",
+      "zz": "ZZ",
+      "roux": "Roux"
+    }
   }
 }
