@@ -1,6 +1,6 @@
 {
   "timer": {
-    "settings": "Ajustes del cronómetro",
+    "settings": "Opciones del cronómetro",
     "scrambleLoading": "Generando una mezcla…",
     "scrambleFailed": "No se ha podido generar ninguna mezcla.",
     "retry": "Reintentar",
@@ -37,7 +37,8 @@
     "previewOpen": "Ver la mezcla en grande",
     "preview": "Puzle mezclado",
     "collapsePanel": "Plegar las resoluciones",
-    "expandPanel": "Desplegar las resoluciones"
+    "expandPanel": "Desplegar las resoluciones",
+    "statsHandle": "Desliza hacia arriba para ver más tiempos"
   },
   "settings": {
     "title": "Ajustes",
@@ -56,7 +57,15 @@
       "typed": "Manual",
       "none": "Ninguna"
     },
-    "data": "Datos"
+    "data": "Datos",
+    "smartCube": {
+      "title": "Cubo inteligente",
+      "stopOnSolved": "Parada automática",
+      "stopOnSolvedHint": "El cronómetro se detiene en cuanto el cubo está resuelto.",
+      "view": "Vista del cubo",
+      "flat": "Plano",
+      "threeD": "3D"
+    }
   },
   "solveSheet": {
     "title": "Resolución {number}",
@@ -82,11 +91,8 @@
     "cubeDeleted": "Cubo {name} eliminado"
   },
   "history": {
-    "open": "{count, plural, one {# resolución} other {Las # resoluciones}}",
-    "close": "Cerrar",
     "select": "Seleccionar",
     "done": "Hecho",
-    "selectTitle": "Seleccionar resoluciones",
     "today": "Hoy",
     "yesterday": "Ayer",
     "todayShort": "Hoy",
@@ -160,7 +166,6 @@
     "reorder": "Organizar",
     "moveUp": "Subir",
     "moveDown": "Bajar",
-    "lastCube": "Es tu único cubo: la aplicación conserva uno para registrar. Añade otro primero.",
     "unofficial": "No es una prueba WCA.",
     "deleteWhat": "Sus sesiones y resoluciones se van con él.",
     "sessionCount": "{count, plural, one {# sesión} other {# sesiones}}",
@@ -324,5 +329,50 @@
       "zz": "ZZ",
       "roux": "Roux"
     }
+  },
+  "smartCube": {
+    "open": "Cubo inteligente",
+    "openConnected": "Cubo inteligente, conectado",
+    "title": "Cubo inteligente",
+    "close": "Cerrar",
+    "connect": "Conectar un cubo",
+    "connecting": "Elige tu cubo en la lista del navegador…",
+    "markSolved": "Reiniciar",
+    "disconnect": "Desconectar",
+    "lost": "El cubo ya no está conectado. Comprueba que está encendido y cerca.",
+    "reconnect": "Volver a conectar",
+    "failed": "La conexión ha fallado. Enciende el cubo, tenlo cerca y vuelve a intentarlo.",
+    "unsupported": "Necesita Chrome o Edge.",
+    "linux": "No compatible. App de escritorio en construcción.",
+    "battery": "Batería {{ percent }} %",
+    "model": "Modelo",
+    "software": "Software",
+    "hardware": "Hardware",
+    "protocol": "Protocolo",
+    "address": "Dirección",
+    "gyroscope": "Giroscopio",
+    "addressLabel": "Dirección de {{ cube }}",
+    "addressHint": "En la app de GAN o en los ajustes Bluetooth del móvil.",
+    "addressInvalid": "Seis pares de cifras o letras de la A a la F, como AB:CD:EF:01:23:45.",
+    "addressSubmit": "Conectar",
+    "cancel": "Cancelar",
+    "live": "Tu cubo",
+    "liveOpen": "Ampliar tu cubo",
+    "scrambled": "¡Mezclado!",
+    "recentre": "Recentrar",
+    "solve": "Resolver",
+    "about": "Sobre este cubo",
+    "solved": "¡Resuelto!",
+    "movesLeft": "Movimientos restantes",
+    "working": "Calculando los movimientos…",
+    "notConnected": "Ningún cubo conectado."
+  },
+  "timerOptions": {
+    "title": "Opciones del cronómetro",
+    "app": "Ajustes de la app",
+    "appHint": "Tema, idioma y datos."
+  },
+  "sheet": {
+    "close": "Cerrar"
   }
 }

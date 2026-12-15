@@ -12,7 +12,8 @@ related:
 
 ## Scope
 
-- A page that connects to the GAN 356 i 3 over Web Bluetooth.
+- A Bluetooth button in the timer bar opens a panel that connects to the GAN 356 i 3 over Web Bluetooth, and asks the cube's MAC address once when Chrome cannot read it.
+- Browsers without Web Bluetooth, such as Firefox, say so instead of failing.
 - Moves shown live, and the cube state drawn as a flat net.
 - Disconnection and reconnection handled.
 - The cube driver behind an interface, so another cube is a new driver.
@@ -22,11 +23,3 @@ related:
 ## Done when
 
 The screen follows the cube, and a solve times itself, on a computer and on an Android phone.
-
-## To check first
-
-- Which library: `gan-web-bluetooth` has had no release since 2024, `smartcube-web-bluetooth` covers more brands, and cubing.js, already a dependency, has a `bluetooth` module.\
-  The choice must handle the GAN Gen2 protocol and its MAC address, and goes into the cube driver note.
-- How `connectGanCube` gets the MAC address the GAN encryption needs: a callback, or `watchAdvertisements` behind a Chrome flag.
-- Testing on the phone before prod HTTPS exists: Web Bluetooth needs a secure context, and a LAN address over HTTP is not one.\
-  Options: Chrome's `unsafely-treat-insecure-origin-as-secure` flag, or a USB port forward to `localhost`.

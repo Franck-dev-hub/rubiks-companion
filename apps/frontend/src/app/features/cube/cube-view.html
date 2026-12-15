@@ -1,0 +1,19 @@
+<!-- The keyboard closes it with Escape, natively: the backdrop tap is only a pointer shortcut. -->
+<!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+<dialog #dialog class="cube-view" aria-labelledby="cube-view-title" (click)="onDialogClick($event)">
+  <div class="cube-view__body">
+    <app-sheet-handle />
+    <div class="cube-view__head">
+      <h2 id="cube-view-title" class="cube-view__title">{{ 'smartCube.live' | transloco }}</h2>
+      <button type="button" class="cube-view__close" (click)="close()">
+        {{ 'smartCube.close' | transloco }}
+      </button>
+    </div>
+
+    <app-cube-stage [colours]="colours()" />
+
+    <button type="button" class="cube-view__primary" (click)="openSolve()">
+      {{ 'smartCube.solve' | transloco }}
+    </button>
+  </div>
+</dialog>

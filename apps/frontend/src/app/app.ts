@@ -1,6 +1,7 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { FocusModeService } from './core/focus-mode.service';
 
 const COLLAPSED_KEY = 'rubiks-companion.sidebar-collapsed';
 
@@ -12,6 +13,7 @@ const COLLAPSED_KEY = 'rubiks-companion.sidebar-collapsed';
 })
 export class App {
   // Desktop only: the sidebar keeps its icons, and the choice survives a reload.
+  protected readonly focusMode = inject(FocusModeService);
   protected readonly collapsed = signal(localStorage.getItem(COLLAPSED_KEY) === 'true');
 
   // Always an odd number of tabs, so the timer, the main one, sits in the middle.

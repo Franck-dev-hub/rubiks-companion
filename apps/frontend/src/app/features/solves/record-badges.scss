@@ -1,0 +1,30 @@
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+  max-height: 18px;
+  overflow: hidden;
+}
+
+.record-badges__badge {
+  padding: 1px 6px;
+  border-radius: 6px;
+  color: var(--color-surface);
+  font-size: 11px;
+  font-weight: 760;
+  font-stretch: 100%;
+  line-height: 16px;
+
+  &--pb {
+    background: var(--color-best);
+  }
+
+  &--ao5 {
+    background: var(--color-ao5);
+  }
+
+  &--ao12 {
+    background: var(--color-ao12);
+  }
+}

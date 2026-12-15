@@ -4,7 +4,6 @@ import { TranslocoService } from '@jsverse/transloco';
 import { LanguageService } from '../../core/language.service';
 import { provideRouter } from '@angular/router';
 import { translocoTesting, translocoTestingProviders } from '../../../testing/transloco-testing';
-import { TimerSettingsService } from '../timer/timer-settings.service';
 import { SettingsPage } from './settings-page';
 
 describe('SettingsPage', () => {
@@ -61,38 +60,6 @@ describe('SettingsPage', () => {
     TestBed.tick();
 
     expect(document.documentElement.dataset['theme']).toBe('dark');
-  });
-
-  it('turns inspection on', () => {
-    const { element } = open();
-
-    (element.querySelector('[role="switch"]') as HTMLButtonElement).click();
-
-    expect(TestBed.inject(TimerSettingsService).inspection()).toBe(true);
-  });
-
-  it('offers the countdown only once inspection is on, and turns it off', () => {
-    const { fixture, element } = open();
-    const switches = () => element.querySelectorAll<HTMLButtonElement>('[role="switch"]');
-    expect(switches()).toHaveLength(1);
-
-    switches()[0].click();
-    fixture.detectChanges();
-    switches()[1].click();
-    TestBed.tick();
-
-    expect(TestBed.inject(TimerSettingsService).countdown()).toBe(false);
-    expect(localStorage.getItem('rubiks-companion.inspection-countdown')).toBe('off');
-  });
-
-  it('switches to typed scrambles', () => {
-    const { button } = open();
-
-    button('Manual').click();
-    TestBed.tick();
-
-    expect(TestBed.inject(TimerSettingsService).scrambles()).toBe('typed');
-    expect(localStorage.getItem('rubiks-companion.scrambles')).toBe('typed');
   });
 
   it('leads back to the timer', () => {

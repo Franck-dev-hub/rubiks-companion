@@ -11,65 +11,6 @@
       </a>
       <h1 class="settings-page__title">{{ 'settings.title' | transloco }}</h1>
 
-      <div class="settings-page__row">
-        <span class="settings-page__text">
-          <span class="settings-page__label" id="inspection-label">{{
-            'settings.inspection' | transloco
-          }}</span>
-          <span class="settings-page__hint">{{ 'settings.inspectionHint' | transloco }}</span>
-        </span>
-        <button
-          type="button"
-          role="switch"
-          class="settings-page__switch"
-          aria-labelledby="inspection-label"
-          [class.settings-page__switch--checked]="timer.inspection()"
-          [attr.aria-checked]="timer.inspection()"
-          (click)="timer.inspection.set(!timer.inspection())"
-        >
-          <span class="settings-page__knob"></span>
-        </button>
-      </div>
-
-      @if (timer.inspection()) {
-        <div class="settings-page__row settings-page__row--nested">
-          <span class="settings-page__text">
-            <span class="settings-page__label" id="countdown-label">{{
-              'settings.countdown' | transloco
-            }}</span>
-            <span class="settings-page__hint">{{ 'settings.countdownHint' | transloco }}</span>
-          </span>
-          <button
-            type="button"
-            role="switch"
-            class="settings-page__switch"
-            aria-labelledby="countdown-label"
-            [class.settings-page__switch--checked]="timer.countdown()"
-            [attr.aria-checked]="timer.countdown()"
-            (click)="timer.countdown.set(!timer.countdown())"
-          >
-            <span class="settings-page__knob"></span>
-          </button>
-        </div>
-      }
-
-      <fieldset class="settings-page__group">
-        <legend class="settings-page__legend">{{ 'settings.scrambles.title' | transloco }}</legend>
-        <div class="settings-page__segments">
-          @for (option of scrambleModes; track option.value) {
-            <button
-              type="button"
-              class="settings-page__segment"
-              [class.settings-page__segment--pressed]="timer.scrambles() === option.value"
-              [attr.aria-pressed]="timer.scrambles() === option.value"
-              (click)="timer.scrambles.set(option.value)"
-            >
-              {{ option.label | transloco }}
-            </button>
-          }
-        </div>
-      </fieldset>
-
       <fieldset class="settings-page__group">
         <legend class="settings-page__legend">{{ 'settings.theme' | transloco }}</legend>
         <div class="settings-page__segments">

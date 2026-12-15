@@ -1,6 +1,6 @@
 {
   "timer": {
-    "settings": "Réglages du chrono",
+    "settings": "Options du chrono",
     "scrambleLoading": "Mélange en cours de génération…",
     "scrambleFailed": "Aucun mélange n'a pu être généré.",
     "retry": "Réessayer",
@@ -37,7 +37,8 @@
     "previewOpen": "Voir le mélange en grand",
     "preview": "Puzzle mélangé",
     "collapsePanel": "Replier les résolutions",
-    "expandPanel": "Déplier les résolutions"
+    "expandPanel": "Déplier les résolutions",
+    "statsHandle": "Glisser vers le haut pour plus de résolutions"
   },
   "settings": {
     "title": "Réglages",
@@ -56,7 +57,15 @@
       "typed": "Manuel",
       "none": "Aucun"
     },
-    "data": "Données"
+    "data": "Données",
+    "smartCube": {
+      "title": "Cube connecté",
+      "stopOnSolved": "Arrêt automatique",
+      "stopOnSolvedHint": "Le chrono s'arrête dès que le cube est résolu.",
+      "view": "Vue du cube",
+      "flat": "À plat",
+      "threeD": "3D"
+    }
   },
   "solveSheet": {
     "title": "Résolution {number}",
@@ -82,11 +91,8 @@
     "cubeDeleted": "Cube {name} supprimé"
   },
   "history": {
-    "open": "{count, plural, one {# résolution} other {Toutes les # résolutions}}",
-    "close": "Fermer",
     "select": "Sélectionner",
     "done": "Terminé",
-    "selectTitle": "Sélectionner des résolutions",
     "today": "Aujourd'hui",
     "yesterday": "Hier",
     "todayShort": "Auj.",
@@ -160,7 +166,6 @@
     "reorder": "Organiser",
     "moveUp": "Monter",
     "moveDown": "Descendre",
-    "lastCube": "C'est votre seul cube : l'application en garde un pour enregistrer. Ajoutez-en un autre d'abord.",
     "unofficial": "Hors épreuves WCA.",
     "deleteWhat": "Ses sessions et ses résolutions partent avec lui.",
     "sessionCount": "{count, plural, one {# session} other {# sessions}}",
@@ -324,5 +329,50 @@
       "zz": "ZZ",
       "roux": "Roux"
     }
+  },
+  "smartCube": {
+    "open": "Cube connecté",
+    "openConnected": "Cube connecté, en ligne",
+    "title": "Cube connecté",
+    "close": "Fermer",
+    "connect": "Connecter un cube",
+    "connecting": "Choisis ton cube dans la liste du navigateur…",
+    "markSolved": "Réinitialiser",
+    "disconnect": "Déconnecter",
+    "lost": "Le cube n'est plus connecté. Vérifie qu'il est allumé et proche.",
+    "reconnect": "Reconnecter",
+    "failed": "La connexion a échoué. Allume le cube, garde-le proche et réessaie.",
+    "unsupported": "Nécessite Chrome ou Edge.",
+    "linux": "Pas pris en charge. Application de bureau en construction.",
+    "battery": "Batterie {{ percent }} %",
+    "model": "Modèle",
+    "software": "Logiciel",
+    "hardware": "Matériel",
+    "protocol": "Protocole",
+    "address": "Adresse",
+    "gyroscope": "Gyroscope",
+    "addressLabel": "Adresse de {{ cube }}",
+    "addressHint": "Dans l'application GAN ou les réglages Bluetooth du téléphone.",
+    "addressInvalid": "Six paires de chiffres ou de lettres de A à F, comme AB:CD:EF:01:23:45.",
+    "addressSubmit": "Connecter",
+    "cancel": "Annuler",
+    "live": "Ton cube",
+    "liveOpen": "Agrandir ton cube",
+    "scrambled": "Mélangé !",
+    "recentre": "Recentrer",
+    "solve": "Résoudre",
+    "about": "À propos du cube",
+    "solved": "Résolu !",
+    "movesLeft": "Mouvements restants",
+    "working": "Calcul des mouvements…",
+    "notConnected": "Aucun cube connecté."
+  },
+  "timerOptions": {
+    "title": "Options du chrono",
+    "app": "Réglages de l'app",
+    "appHint": "Thème, langue et données."
+  },
+  "sheet": {
+    "close": "Fermer"
   }
 }

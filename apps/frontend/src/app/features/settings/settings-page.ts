@@ -4,11 +4,6 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { LANGUAGES, Language, LanguageService } from '../../core/language.service';
 import { ThemeChoice, ThemeService } from '../../core/theme.service';
 import { CsTimerImport } from '../import/cstimer-import';
-import {
-  SCRAMBLE_MODES,
-  ScrambleMode,
-  TimerSettingsService,
-} from '../timer/timer-settings.service';
 
 // Each language named in itself, so a reader lost in another language finds theirs.
 const LANGUAGE_NAMES: Record<Language, string> = {
@@ -25,7 +20,6 @@ const LANGUAGE_NAMES: Record<Language, string> = {
   styleUrl: './settings-page.scss',
 })
 export class SettingsPage {
-  protected readonly timer = inject(TimerSettingsService);
   protected readonly theme = inject(ThemeService);
   protected readonly language = inject(LanguageService);
 
@@ -34,9 +28,6 @@ export class SettingsPage {
     { value: 'light', label: 'settings.themeLight' },
     { value: 'dark', label: 'settings.themeDark' },
   ];
-  protected readonly scrambleModes: { value: ScrambleMode; label: string }[] = SCRAMBLE_MODES.map(
-    (value) => ({ value, label: `settings.scrambles.${value}` }),
-  );
   protected readonly languages = LANGUAGES.map((value) => ({ value, name: LANGUAGE_NAMES[value] }));
 
   protected readonly step = signal<'settings' | 'import'>('settings');

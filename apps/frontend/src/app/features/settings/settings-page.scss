@@ -1,3 +1,4 @@
+@use '../../../styles/controls';
 @use '../../../styles/interaction';
 
 .settings-page {
@@ -43,15 +44,6 @@
     font-stretch: 85%;
   }
 
-  &__row {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 12px 14px;
-    border-radius: 14px;
-    background: var(--color-surface);
-  }
-
   &__link-row {
     display: flex;
     align-items: center;
@@ -67,11 +59,6 @@
     cursor: pointer;
 
     @include interaction.hover-ring;
-  }
-
-  // Belongs to the row above it: inspection.
-  &__row--nested {
-    margin-top: -14px;
   }
 
   &__text {
@@ -92,31 +79,10 @@
     line-height: 1.4;
   }
 
-  &__switch {
-    display: flex;
-    flex-shrink: 0;
-    width: 56px;
-    height: 34px;
-    padding: 3px;
-    border: 0;
-    border-radius: 17px;
-    background: var(--color-line);
-    cursor: pointer;
-
-    &--checked {
-      justify-content: flex-end;
-      background: var(--sticker-green);
-    }
-  }
-
-  &__knob {
-    width: 28px;
-    height: 28px;
-    border-radius: 14px;
-    background: #fff;
-  }
-
   &__group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
     margin: 0;
     padding: 0;
     border: 0;
@@ -129,30 +95,11 @@
   }
 
   &__segments {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 4px;
-    padding: 4px;
-    border-radius: 12px;
-    background: var(--color-surface);
+    @include controls.segments(var(--color-surface));
   }
 
   &__segment {
-    min-height: 48px;
-    padding: 4px 6px;
-    border: 0;
-    border-radius: 9px;
-    line-height: 1.2;
-    background: transparent;
-    font-size: 14px;
-    cursor: pointer;
-
-    &--pressed {
-      background: var(--color-ground);
-      font-weight: 650;
-    }
-
-    @include interaction.hover;
+    @include controls.segment(var(--color-ground));
   }
 
   &__options {

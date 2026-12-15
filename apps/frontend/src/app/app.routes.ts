@@ -21,6 +21,10 @@ export const routes: Routes = [
     loadComponent: () => import('./features/stats/stats-page').then((page) => page.StatsPage),
   },
   {
+    path: 'solve',
+    loadComponent: () => import('./features/cube/solve-page').then((page) => page.SolvePage),
+  },
+  {
     path: 'settings',
     loadComponent: () =>
       import('./features/settings/settings-page').then((page) => page.SettingsPage),

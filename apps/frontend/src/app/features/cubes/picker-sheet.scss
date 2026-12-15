@@ -1,4 +1,5 @@
 @use '../../../styles/interaction';
+@use '../../../styles/sheet';
 
 .picker-sheet {
   width: 100%;
@@ -164,6 +165,8 @@
     cursor: pointer;
 
     @include interaction.hover;
+
+    @include sheet.wide-only;
   }
 
   &__add {
@@ -624,6 +627,19 @@
     &--grow {
       flex: 1;
     }
+
+    &--with-mark {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+  }
+
+  &__smart {
+    flex-shrink: 0;
+    width: 15px;
+    height: 15px;
+    color: var(--color-accent);
   }
 
   &__detail,

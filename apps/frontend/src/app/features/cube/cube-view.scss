@@ -1,0 +1,75 @@
+@use '../../../styles/interaction';
+@use '../../../styles/sheet';
+
+.cube-view {
+  width: 100%;
+  max-width: 32rem;
+  max-height: 92dvh;
+  overflow-y: auto;
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 26px 26px 0 0;
+  background: var(--color-surface);
+  color: var(--color-ink);
+
+  &::backdrop {
+    background: var(--color-scrim);
+    opacity: 0.7;
+  }
+
+  @media (min-width: 40rem) {
+    margin: auto;
+    border-radius: 26px;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px 20px calc(24px + env(safe-area-inset-bottom));
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    font-stretch: 88%;
+  }
+
+  &__close {
+    min-height: 44px;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: var(--color-accent);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+
+    @include interaction.hover-link;
+
+    @include sheet.wide-only;
+  }
+
+  &__primary {
+    min-height: 52px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 680;
+    cursor: pointer;
+
+    @include interaction.hover-accent;
+  }
+}

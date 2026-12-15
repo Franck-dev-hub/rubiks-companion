@@ -1,4 +1,5 @@
 @use '../../../styles/interaction';
+@use '../../../styles/sheet';
 
 .timer-page {
   display: flex;
@@ -8,6 +9,11 @@
   margin: 0 auto;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top);
+
+  // Focus mode keeps the scramble, its cube, the timer and the drawer's handle.
+  &--focus-mode .timer-page__bar {
+    display: none;
+  }
 
   &--focused {
     // Full screen while timing, so a tap anywhere stops the timer.
@@ -62,6 +68,12 @@
     justify-content: space-between;
     gap: 12px;
     padding: 16px 16px 8px;
+  }
+
+  // Pushes the buttons that follow to the end of the bar, whichever of them show.
+  &__picker,
+  &__brand {
+    margin-right: auto;
   }
 
   &__picker {
@@ -128,16 +140,8 @@
     color: inherit;
     cursor: pointer;
 
-    // Pushes the buttons that follow to the end of the bar, beside the picker.
-    &--push {
-      margin-left: auto;
-    }
-
-    // The desktop sidebar holds the settings.
-    &--settings {
-      @media (min-width: 56rem) {
-        display: none;
-      }
+    &--linked {
+      color: var(--color-accent);
     }
 
     @include interaction.hover-ring;
@@ -159,6 +163,20 @@
     border-radius: 10px;
     background: var(--color-preview);
     cursor: zoom-in;
+  }
+
+  // Sits under the scramble drawing, to compare the cube in hand with the one asked.
+  &__live {
+    align-self: flex-end;
+    width: 104px;
+    margin: 8px 20px 0 0;
+    padding: 6px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--color-preview);
+    cursor: pointer;
+
+    @include interaction.hover-ring;
   }
 
   &__preview-image {
@@ -185,6 +203,10 @@
     aspect-ratio: 6 / 5;
   }
 
+  &__scrambled {
+    color: var(--color-best);
+  }
+
   &__scramble {
     flex: 1;
     margin: 0;
@@ -209,6 +231,7 @@
   &__pad {
     display: flex;
     flex: 1;
+    view-transition-name: timer-pad;
     flex-direction: column;
     gap: 14px;
     align-items: center;
@@ -462,18 +485,86 @@
     padding: 20px 20px calc(28px + env(safe-area-inset-bottom));
     border-radius: 26px 26px 0 0;
     background: var(--color-surface);
+    view-transition-name: stats-panel;
+  }
+
+  // Focus mode: only the handle stays, to pull the rest back.
+  &__panel--focus {
+    padding-bottom: calc(8px + env(safe-area-inset-bottom));
+  }
+
+  &__panel--focus &__stats,
+  &__panel--focus &__solves,
+  &__panel--focus &__empty {
+    display: none;
+  }
+
+  // Last step up: the same panel, stretched from the top of the screen to the tab bar.
+  &__panel--full {
+    position: fixed;
+    inset: calc(env(safe-area-inset-top) + 24px) 0
+      calc(var(--nav-height) + env(safe-area-inset-bottom));
+    z-index: 2;
+    max-width: 40rem;
+    margin: 0 auto;
+    padding-bottom: 12px;
+  }
+
+  // Under a finger: lifted above the page, its height and place set inline as it moves.
+  // After the full step, so it wins over its top.
+  &__panel--dragging {
+    position: fixed;
+    // The height set inline is the box measured on the grab, padding included.
+    box-sizing: border-box;
+    top: auto;
+    right: 0;
+    left: 0;
+    z-index: 2;
+    max-width: 40rem;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  &__panel-space {
+    flex-shrink: 0;
+  }
+
+  // Swiped up or down, or tapped.
+  &__handle {
+    @include sheet.handle;
+
+    width: auto;
+    margin: -20px -20px -12px;
+  }
+
+  &__handle-bar {
+    @include sheet.handle-bar;
   }
 
   &__stats {
     display: grid;
+    touch-action: none;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
     margin: 0 0 8px;
   }
 
+  // Each stat wears the colour of its record badge, to tell them apart.
   &__stat-label {
     color: var(--color-muted);
     font-size: 13px;
+
+    &--ao5 {
+      color: var(--color-ao5);
+    }
+
+    &--ao12 {
+      color: var(--color-ao12);
+    }
+
+    &--best {
+      color: var(--color-best);
+    }
   }
 
   &__stat-value {
@@ -540,22 +631,24 @@
     &--best {
       color: var(--color-best);
     }
+
+    &--ao5 {
+      color: var(--color-ao5);
+    }
+
+    &--ao12 {
+      color: var(--color-ao12);
+    }
   }
 
   // Beside its time: the gap before the buttons moves after the badge.
-  &__solve-time:has(+ &__pb) {
+  &__solve-time:has(+ &__badges) {
     flex: 0 1 auto;
   }
 
-  &__pb {
+  &__badges {
+    flex: 0 1 auto;
     margin-right: auto;
-    padding: 1px 6px;
-    border-radius: 6px;
-    background: var(--color-best);
-    color: var(--color-surface);
-    font-size: 11px;
-    font-weight: 760;
-    font-stretch: 100%;
   }
 
   &__penalty {
@@ -593,27 +686,15 @@
   }
 
   // Floats just above the panel, so no solve row is hidden while undo is offered.
+  // At the foot of the screen, above the drawer at any step and its selection bar.
   &__toast {
-    position: absolute;
+    position: fixed;
     right: 12px;
-    bottom: calc(100% + 8px);
+    bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + 12px);
     left: 12px;
+    z-index: 3;
     max-width: 32rem;
     margin: 0 auto;
-  }
-
-  &__all {
-    min-height: 48px;
-    border: 0;
-    border-radius: 12px;
-    background: var(--color-ground);
-    color: inherit;
-    font: inherit;
-    font-size: 15px;
-    font-weight: 620;
-    cursor: pointer;
-
-    @include interaction.hover;
   }
 
   &__shortcuts {
@@ -757,7 +838,7 @@
     &__panel--collapsed &__number,
     &__panel--collapsed &__penalty,
     &__panel--collapsed &__more,
-    &__panel--collapsed &__pb {
+    &__panel--collapsed &__badges {
       display: none;
     }
 

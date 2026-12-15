@@ -7,6 +7,10 @@ export const SCRAMBLE_MODES: readonly ScrambleMode[] = ['generated', 'typed', 'n
 const INSPECTION_KEY = 'rubiks-companion.inspection';
 const COUNTDOWN_KEY = 'rubiks-companion.inspection-countdown';
 const SCRAMBLES_KEY = 'rubiks-companion.scrambles';
+const CUBE_VIEW_KEY = 'rubiks-companion.cube-view';
+const STOP_ON_SOLVED_KEY = 'rubiks-companion.stop-on-solved';
+
+export type CubeViewMode = 'flat' | '3d';
 
 // The timer options, kept on this device.
 @Injectable({ providedIn: 'root' })
@@ -15,11 +19,18 @@ export class TimerSettingsService {
   // Off as in competition: only the judge's calls at 8 and 12 seconds show.
   readonly countdown = signal(localStorage.getItem(COUNTDOWN_KEY) !== 'off');
   readonly scrambles = signal<ScrambleMode>(storedScrambleMode());
+  readonly cubeView = signal<CubeViewMode>(
+    localStorage.getItem(CUBE_VIEW_KEY) === '3d' ? '3d' : 'flat',
+  );
+  // A connected cube stops the timer once solved, with no key to press.
+  readonly stopOnSolved = signal(localStorage.getItem(STOP_ON_SOLVED_KEY) !== 'off');
 
   constructor() {
     effect(() => localStorage.setItem(INSPECTION_KEY, this.inspection() ? 'on' : 'off'));
     effect(() => localStorage.setItem(COUNTDOWN_KEY, this.countdown() ? 'on' : 'off'));
     effect(() => localStorage.setItem(SCRAMBLES_KEY, this.scrambles()));
+    effect(() => localStorage.setItem(CUBE_VIEW_KEY, this.cubeView()));
+    effect(() => localStorage.setItem(STOP_ON_SOLVED_KEY, this.stopOnSolved() ? 'on' : 'off'));
   }
 }
 

@@ -25,6 +25,7 @@
     "cubing": "^0.66.1",
     "idb": "^8.0.4",
     "rxjs": "~7.8.2",
+    "smartcube-web-bluetooth": "https://codeload.github.com/poliva/smartcube-web-bluetooth/tar.gz/2077416d6c828ec926dee424cf1bbfe4c0f25a47",
     "tslib": "^2.9.1",
     "uuid": "^14.0.3"
   },

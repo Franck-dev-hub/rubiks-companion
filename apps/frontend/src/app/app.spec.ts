@@ -11,9 +11,11 @@ describe('App', () => {
     });
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
-    const tabs = [...(fixture.nativeElement as HTMLElement).querySelectorAll('a.app__tab:not(.app__settings)')];
+    const tabs = [
+      ...(fixture.nativeElement as HTMLElement).querySelectorAll('a.app__tab:not(.app__settings)'),
+    ];
 
-    expect(tabs.map((tab) => tab.textContent?.trim())).toEqual(['Trainer', 'Timer', 'Stats']);
+    expect(tabs.map((tab) => tab.textContent?.trim())).toEqual(['Training', 'Timer', 'Stats']);
   });
 
   it('folds the sidebar to its icons from the logo, and remembers it', () => {

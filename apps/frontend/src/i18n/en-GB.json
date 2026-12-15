@@ -1,6 +1,6 @@
 {
   "timer": {
-    "settings": "Timer settings",
+    "settings": "Timer options",
     "scrambleLoading": "Generating a scramble…",
     "scrambleFailed": "No scramble could be generated.",
     "retry": "Retry",
@@ -37,7 +37,8 @@
     "previewOpen": "Show the scramble large",
     "preview": "Scrambled puzzle",
     "collapsePanel": "Fold the solves",
-    "expandPanel": "Unfold the solves"
+    "expandPanel": "Unfold the solves",
+    "statsHandle": "Swipe up for more solves"
   },
   "settings": {
     "title": "Settings",
@@ -56,7 +57,15 @@
       "typed": "Manual",
       "none": "None"
     },
-    "data": "Data"
+    "data": "Data",
+    "smartCube": {
+      "title": "Smart cube",
+      "stopOnSolved": "Stop on solved",
+      "stopOnSolvedHint": "The timer stops as soon as the cube is solved.",
+      "view": "Cube view",
+      "flat": "Flat",
+      "threeD": "3D"
+    }
   },
   "solveSheet": {
     "title": "Solve {number}",
@@ -82,11 +91,8 @@
     "cubeDeleted": "Cube {name} deleted"
   },
   "history": {
-    "open": "{count, plural, one {# solve} other {All # solves}}",
-    "close": "Close",
     "select": "Select",
     "done": "Done",
-    "selectTitle": "Select solves",
     "today": "Today",
     "yesterday": "Yesterday",
     "todayShort": "Today",
@@ -160,7 +166,6 @@
     "reorder": "Arrange",
     "moveUp": "Move up",
     "moveDown": "Move down",
-    "lastCube": "This is your only cube: the app keeps one to record into. Add another first.",
     "unofficial": "Not a WCA event.",
     "deleteWhat": "Its sessions and solves go with it.",
     "sessionCount": "{count, plural, one {# session} other {# sessions}}",
@@ -234,7 +239,7 @@
   },
   "nav": {
     "label": "Sections",
-    "trainer": "Trainer",
+    "trainer": "Training",
     "timer": "Timer",
     "stats": "Stats",
     "collapse": "Collapse the menu",
@@ -245,7 +250,7 @@
     "soonTitle": "Coming soon"
   },
   "trainer": {
-    "title": "Trainer",
+    "title": "Training",
     "search": "Search sets or cases",
     "filters": "Filters",
     "filter": {
@@ -324,5 +329,50 @@
       "zz": "ZZ",
       "roux": "Roux"
     }
+  },
+  "smartCube": {
+    "open": "Smart cube",
+    "openConnected": "Smart cube, connected",
+    "title": "Smart cube",
+    "close": "Close",
+    "connect": "Connect a cube",
+    "connecting": "Pick your cube in the browser's list…",
+    "markSolved": "Reset state",
+    "disconnect": "Disconnect",
+    "lost": "The cube is no longer connected. Check it is on and close by.",
+    "reconnect": "Connect again",
+    "failed": "The connection failed. Turn the cube on, keep it close, and try again.",
+    "unsupported": "Needs Chrome or Edge.",
+    "linux": "Not supported. Desktop app under construction.",
+    "battery": "Battery {{ percent }}%",
+    "model": "Model",
+    "software": "Software",
+    "hardware": "Hardware",
+    "protocol": "Protocol",
+    "address": "Address",
+    "gyroscope": "Gyroscope",
+    "addressLabel": "Address of {{ cube }}",
+    "addressHint": "In the GAN app, or your phone's Bluetooth settings.",
+    "addressInvalid": "Six pairs of digits or letters A to F, such as AB:CD:EF:01:23:45.",
+    "addressSubmit": "Connect",
+    "cancel": "Cancel",
+    "live": "Your cube",
+    "liveOpen": "Show your cube larger",
+    "scrambled": "Scrambled!",
+    "recentre": "Recentre",
+    "solve": "Solve",
+    "about": "About this cube",
+    "solved": "Solved!",
+    "movesLeft": "Moves left",
+    "working": "Working out the moves…",
+    "notConnected": "No cube connected."
+  },
+  "timerOptions": {
+    "title": "Timer options",
+    "app": "App settings",
+    "appHint": "Theme, language and data."
+  },
+  "sheet": {
+    "close": "Close"
   }
 }

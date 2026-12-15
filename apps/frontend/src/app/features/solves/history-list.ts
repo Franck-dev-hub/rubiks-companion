@@ -8,16 +8,17 @@ import { NumberedSolve } from './solve-sheet';
 import { formatCentiseconds, formatSolve } from './solve-time';
 import { SolvesService } from './solves.service';
 import { UndoDeleteService } from './undo-delete.service';
-import { UndoToast } from '../../core/undo-toast';
+import { RecordBadges } from './record-badges';
 
 // Every solve of the session, by day, with a scrubber to jump back and a multi-select.
+// The stats panel shows it once pulled up full height.
 @Component({
-  selector: 'app-history-sheet',
-  imports: [TranslocoPipe, UndoToast],
-  templateUrl: './history-sheet.html',
-  styleUrl: './history-sheet.scss',
+  selector: 'app-history-list',
+  imports: [RecordBadges, TranslocoPipe],
+  templateUrl: './history-list.html',
+  styleUrl: './history-list.scss',
 })
-export class HistorySheet {
+export class HistoryList {
   protected readonly solves = inject(SolvesService);
   private readonly undo = inject(UndoDeleteService);
   private readonly language = inject(LanguageService);
@@ -46,28 +47,11 @@ export class HistorySheet {
   // The day last jumped to: near the end of the list it cannot reach the top, yet stays current.
   private jumpedTo: string | null = null;
 
-  private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
   private readonly list = viewChild.required<ElementRef<HTMLElement>>('list');
-
-  open(): void {
-    this.endSelection();
-    this.jumpedTo = null;
-    this.currentDay.set(null);
-    this.dialog().nativeElement.showModal();
-    this.list().nativeElement.scrollTop = 0;
-  }
-
-  isOpen(): boolean {
-    return this.dialog().nativeElement.hasAttribute('open');
-  }
 
   endSelection(): void {
     this.selecting.set(false);
     this.selected.set(new Set());
-  }
-
-  protected close(): void {
-    this.dialog().nativeElement.close();
   }
 
   protected toggleSelecting(): void {
@@ -127,7 +111,7 @@ export class HistorySheet {
 
   protected onScroll(): void {
     const list = this.list().nativeElement;
-    const days = [...list.querySelectorAll<HTMLElement>('.history-sheet__day')];
+    const days = [...list.querySelectorAll<HTMLElement>('.history-list__day')];
     const jumped = days.find((day) => day.dataset['day'] === this.jumpedTo);
     if (
       jumped !== undefined &&
@@ -188,13 +172,6 @@ export class HistorySheet {
 
   protected meanOf(day: HistoryDay): string | null {
     return day.mean === null ? null : formatCentiseconds(day.mean);
-  }
-
-  // A tap on the backdrop lands on the dialog itself, not on its content.
-  protected onDialogClick(event: MouseEvent): void {
-    if (event.target === this.dialog().nativeElement) {
-      this.close();
-    }
   }
 
   private selectedSolves(): NumberedSolve[] {

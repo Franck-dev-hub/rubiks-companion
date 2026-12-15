@@ -1,0 +1,39 @@
+import { Component, ElementRef, inject, viewChild } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { SheetHandle } from '../../core/sheet-handle';
+import { SCRAMBLE_MODES, ScrambleMode, TimerSettingsService } from './timer-settings.service';
+
+// The timer's own options, opened from the gear in its bar.
+@Component({
+  selector: 'app-timer-options',
+  imports: [SheetHandle, RouterLink, TranslocoPipe],
+  templateUrl: './timer-options.html',
+  styleUrl: './timer-options.scss',
+})
+export class TimerOptions {
+  protected readonly settings = inject(TimerSettingsService);
+  protected readonly scrambleModes: { value: ScrambleMode; label: string }[] = SCRAMBLE_MODES.map(
+    (value) => ({ value, label: `settings.scrambles.${value}` }),
+  );
+  private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
+
+  open(): void {
+    this.dialog().nativeElement.showModal();
+  }
+
+  isOpen(): boolean {
+    return this.dialog().nativeElement.hasAttribute('open');
+  }
+
+  protected close(): void {
+    this.dialog().nativeElement.close();
+  }
+
+  // A tap on the backdrop lands on the dialog itself, not on its content.
+  protected onDialogClick(event: MouseEvent): void {
+    if (event.target === this.dialog().nativeElement) {
+      this.close();
+    }
+  }
+}

@@ -1,0 +1,33 @@
+// The bar a thumb grabs to pull a sheet up or down: the whole width and 44px tall, the bar only a hint.
+@mixin handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+
+  // Inside the bar's box: at the sheet's edge, an outer ring would be cut or cross the sheet.
+  &:focus-visible {
+    border-radius: 26px 26px 0 0;
+    outline-offset: -3px;
+  }
+}
+
+@mixin handle-bar {
+  width: 40px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--color-line);
+}
+
+// A sheet's own close button: phones close it with the handle instead.
+// Include it last in the rule: written before a display, Sass emits it first and it loses.
+@mixin wide-only {
+  @media not (min-width: 40rem) {
+    display: none;
+  }
+}
