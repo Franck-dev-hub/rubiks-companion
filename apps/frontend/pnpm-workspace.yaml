@@ -6,3 +6,5 @@ allowBuilds:
   esbuild: true
   lmdb: true
   msgpackr-extract: true
+  # Installed from GitHub, so built on install: pinned to the commit reviewed.
+  smartcube-web-bluetooth@https://codeload.github.com/poliva/smartcube-web-bluetooth/tar.gz/2077416d6c828ec926dee424cf1bbfe4c0f25a47: true

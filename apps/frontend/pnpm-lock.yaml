@@ -205,6 +205,9 @@ importers:
       rxjs:
         specifier: ~7.8.2
         version: 7.8.2
+      smartcube-web-bluetooth:
+        specifier: https://codeload.github.com/poliva/smartcube-web-bluetooth/tar.gz/2077416d6c828ec926dee424cf1bbfe4c0f25a47
+        version: https://codeload.github.com/poliva/smartcube-web-bluetooth/tar.gz/2077416d6c828ec926dee424cf1bbfe4c0f25a47
       tslib:
         specifier: ^2.9.1
         version: 2.9.1
@@ -1662,6 +1665,9 @@ packages:
   '@types/three@0.169.0':
     resolution: {integrity: sha512-oan7qCgJBt03wIaK+4xPWclYRPG9wzcg7Z2f5T8xYTNEF95kh0t0lklxLLYBDo7gQiGLYzE6iF4ta7nXF2bcsw==}
 
+  '@types/web-bluetooth@0.0.20':
+    resolution: {integrity: sha512-g9gZnnXVq7gM7v3tJCWV/qw7w+KeOlSHAhgF9RytFyifW6AF61hdT2ucrYhPq9hLs5JIryeupHV3qGk95dH9ow==}
+
   '@types/web-bluetooth@0.0.22':
     resolution: {integrity: sha512-4O7kU0Ut0irZvFyk3EvgDrzFYBQI80Puhkb65I7eV6WTZX4iOo5zoDrEfjDBRB7x5Stz31csoHO4hAjSiRTALw==}
 
@@ -1793,6 +1799,9 @@ packages:
     resolution: {integrity: sha512-UlXz1bm+5jr58+6wbIbp2doUeFW8j+aQzLQjdP5o3jymYJ4GzQcYgqEKrMXG+4GSaQ3UB6pF6TmtxQwLmLq6gA==}
     engines: {node: '>=0.4.0'}
     hasBin: true
+
+  aes-js@3.1.2:
+    resolution: {integrity: sha512-e5pEa2kBnBOgR4Y/p20pskXI74UEz7de8ZGVo58asOtvSVG5YAbJeELPZxOmt+Bnz3rX753YKhfIn4X4l1PPRQ==}
 
   agent-base@9.0.0:
     resolution: {integrity: sha512-TQf59BsZnytt8GdJKLPfUZ54g/iaUL2OWDSFCCvMOhsHduDQxO8xC4PNeyIkVcA5KwL2phPSv0douC0fgWzmnA==}
@@ -2446,6 +2455,10 @@ packages:
     resolution: {integrity: sha512-YkzBl7mf6lJnQyG73hQg/cP4ScPVne3glI5MWlBRdHawpugolNHSQE6hQQ98JhSLldiMpC0JC38DUgZsKqXrDQ==}
     engines: {node: 20 || >=22}
 
+  lz-string@1.5.0:
+    resolution: {integrity: sha512-h5bgJWpxJNswbU7qCrV0tIKQCaS3blPDrqKWx+QxzuzL1zGUzij9XCWLrSLsJPu5t+eWA/ycetzYAO5IOMcWAQ==}
+    hasBin: true
+
   magic-string@1.4.5:
     resolution: {integrity: sha512-oLLC2+YvQUfAa+vxoufE/yc1icb87M9iXIRqAoR/2EhE/8cb3SF/+Gi0c2By1B+5Vz2e2vQtUvHiu1+63Znh+w==}
 
@@ -2848,6 +2861,10 @@ packages:
   slice-ansi@9.0.1:
     resolution: {integrity: sha512-aBY19bn/XA+hKOKX0qL7Z0UfdBsbQvc9hn993U8ALUjzxCvDcuZqLoRXjGJrUARWAlwMnsRVD9sw2AFNOYvalA==}
     engines: {node: '>=22'}
+
+  smartcube-web-bluetooth@https://codeload.github.com/poliva/smartcube-web-bluetooth/tar.gz/2077416d6c828ec926dee424cf1bbfe4c0f25a47:
+    resolution: {gitHosted: true, integrity: sha512-hLbR5a21lt5VvCODpD5xg74TEnUPek7QlUQOYRTcU5hnfRhXRldP2VVEhwMcDjNQ0oifPhFmBdK0B1/DU0S5oA==, tarball: https://codeload.github.com/poliva/smartcube-web-bluetooth/tar.gz/2077416d6c828ec926dee424cf1bbfe4c0f25a47}
+    version: 4.1.0
 
   source-map-js@1.3.0:
     resolution: {integrity: sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==}
@@ -4274,6 +4291,8 @@ snapshots:
       fflate: 0.8.4
       meshoptimizer: 0.18.1
 
+  '@types/web-bluetooth@0.0.20': {}
+
   '@types/web-bluetooth@0.0.22': {}
 
   '@types/webxr@0.5.24': {}
@@ -4413,6 +4432,8 @@ snapshots:
       acorn: 8.19.2
 
   acorn@8.19.2: {}
+
+  aes-js@3.1.2: {}
 
   agent-base@9.0.0: {}
 
@@ -5069,6 +5090,8 @@ snapshots:
 
   lru-cache@11.6.0: {}
 
+  lz-string@1.5.0: {}
+
   magic-string@1.4.5:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
@@ -5466,6 +5489,13 @@ snapshots:
     dependencies:
       ansi-styles: 6.2.3
       is-fullwidth-code-point: 5.1.0
+
+  smartcube-web-bluetooth@https://codeload.github.com/poliva/smartcube-web-bluetooth/tar.gz/2077416d6c828ec926dee424cf1bbfe4c0f25a47:
+    dependencies:
+      '@types/web-bluetooth': 0.0.20
+      aes-js: 3.1.2
+      lz-string: 1.5.0
+      rxjs: 7.8.2
 
   source-map-js@1.3.0: {}
 
