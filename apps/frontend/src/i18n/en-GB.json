@@ -234,7 +234,7 @@
   },
   "nav": {
     "label": "Sections",
-    "trainer": "Trainer",
+    "trainer": "Training",
     "timer": "Timer",
     "stats": "Stats",
     "collapse": "Collapse the menu",
@@ -245,7 +245,7 @@
     "soonTitle": "Coming soon"
   },
   "trainer": {
-    "title": "Trainer",
+    "title": "Training",
     "search": "Search sets or cases",
     "filters": "Filters",
     "filter": {
