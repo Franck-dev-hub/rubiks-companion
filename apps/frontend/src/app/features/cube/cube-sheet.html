@@ -7,6 +7,7 @@
   (click)="onDialogClick($event)"
 >
   <div class="cube-sheet__body">
+    <app-sheet-handle />
     <div class="cube-sheet__head">
       <h2 id="cube-sheet-title" class="cube-sheet__title">{{ 'smartCube.title' | transloco }}</h2>
       <button type="button" class="cube-sheet__close" (click)="close()">
@@ -104,14 +105,55 @@
               }}</span>
             }
           </div>
-          <dl class="cube-sheet__details">
-            @for (row of detailRows(); track row.label) {
-              <div class="cube-sheet__detail">
-                <dt class="cube-sheet__term">{{ row.label | transloco }}</dt>
-                <dd class="cube-sheet__value">{{ row.value }}</dd>
-              </div>
+          <div class="cube-sheet__row">
+            <span class="cube-sheet__option">
+              <span class="cube-sheet__label" id="stop-on-solved-label">{{
+                'settings.smartCube.stopOnSolved' | transloco
+              }}</span>
+              <span class="cube-sheet__hint">{{
+                'settings.smartCube.stopOnSolvedHint' | transloco
+              }}</span>
+            </span>
+            <button
+              type="button"
+              role="switch"
+              class="cube-sheet__switch"
+              aria-labelledby="stop-on-solved-label"
+              [class.cube-sheet__switch--checked]="settings.stopOnSolved()"
+              [attr.aria-checked]="settings.stopOnSolved()"
+              (click)="settings.stopOnSolved.set(!settings.stopOnSolved())"
+            >
+              <span class="cube-sheet__knob"></span>
+            </button>
+          </div>
+          <div
+            class="cube-sheet__segments"
+            role="group"
+            [attr.aria-label]="'settings.smartCube.view' | transloco"
+          >
+            @for (option of cubeViews; track option.value) {
+              <button
+                type="button"
+                class="cube-sheet__segment"
+                [class.cube-sheet__segment--pressed]="settings.cubeView() === option.value"
+                [attr.aria-pressed]="settings.cubeView() === option.value"
+                (click)="settings.cubeView.set(option.value)"
+              >
+                {{ option.label | transloco }}
+              </button>
             }
-          </dl>
+          </div>
+          <details class="cube-sheet__about">
+            <summary class="cube-sheet__summary">{{ 'smartCube.about' | transloco }}</summary>
+            <dl class="cube-sheet__details">
+              @for (row of detailRows(); track row.label) {
+                <div class="cube-sheet__detail">
+                  <dt class="cube-sheet__term">{{ row.label | transloco }}</dt>
+                  <dd class="cube-sheet__value">{{ row.value }}</dd>
+                </div>
+              }
+            </dl>
+          </details>
           <div class="cube-sheet__actions">
             <button type="button" class="cube-sheet__secondary" (click)="cube.markSolved()">
               {{ 'smartCube.markSolved' | transloco }}

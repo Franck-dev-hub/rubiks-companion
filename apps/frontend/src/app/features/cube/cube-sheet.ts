@@ -1,16 +1,23 @@
 import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { SheetHandle } from '../../core/sheet-handle';
 import { platformOf } from './platform';
+import { CubeViewMode, TimerSettingsService } from '../timer/timer-settings.service';
 import { SmartCubeService, bluetoothAddress } from './smart-cube.service';
 
 @Component({
   selector: 'app-cube-sheet',
-  imports: [TranslocoPipe],
+  imports: [SheetHandle, TranslocoPipe],
   templateUrl: './cube-sheet.html',
   styleUrl: './cube-sheet.scss',
 })
 export class CubeSheet {
   protected readonly cube = inject(SmartCubeService);
+  protected readonly settings = inject(TimerSettingsService);
+  protected readonly cubeViews: { value: CubeViewMode; label: string }[] = [
+    { value: 'flat', label: 'settings.smartCube.flat' },
+    { value: '3d', label: 'settings.smartCube.threeD' },
+  ];
   protected readonly address = signal('');
   protected readonly addressInvalid = signal(false);
   protected readonly platform = platformOf(navigator.userAgent);

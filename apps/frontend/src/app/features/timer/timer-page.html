@@ -1,4 +1,8 @@
-<main class="timer-page" [class.timer-page--focused]="focused()">
+<main
+  class="timer-page"
+  [class.timer-page--focused]="focused()"
+  [class.timer-page--focus-mode]="focusMode.on()"
+>
   <div class="timer-page__body">
     <header class="timer-page__bar">
       @if (cubes.cube(); as cube) {
@@ -85,10 +89,12 @@
           </svg>
         </button>
       }
-      <a
-        class="timer-page__icon-button timer-page__icon-button--settings"
-        routerLink="/settings"
+      <button
+        type="button"
+        class="timer-page__icon-button"
+        aria-haspopup="dialog"
         [attr.aria-label]="'timer.settings' | transloco"
+        (click)="openOptions()"
       >
         <svg
           aria-hidden="true"
@@ -100,11 +106,24 @@
           stroke-width="1.8"
           stroke-linecap="round"
         >
-          <path d="M4 6h8M16 6h2M4 16h2M10 16h8" />
-          <circle cx="14" cy="6" r="2" />
-          <circle cx="8" cy="16" r="2" />
+          <!-- A stopwatch with a gear: the tab bar's stopwatch alone already means the timer. -->
+          <mask id="timer-options-cut">
+            <rect width="22" height="22" fill="#fff" />
+            <circle cx="16.5" cy="16.5" r="5.6" fill="#000" />
+          </mask>
+          <g mask="url(#timer-options-cut)">
+            <circle cx="9.5" cy="11.5" r="6.5" />
+            <path d="M9.5 11.5V8.5" />
+          </g>
+          <path d="M7.5 2.5h4" />
+          <circle cx="16.5" cy="16.5" r="2.6" />
+          <path
+            d="M18.75 17.80L20.22 18.65M16.50 19.10L16.50 20.80M14.25 17.80L12.78 18.65M14.25 15.20L12.78 14.35M16.50 13.90L16.50 12.20M18.75 15.20L20.22 14.35"
+            stroke-width="2.2"
+            stroke-linecap="butt"
+          />
         </svg>
-      </a>
+      </button>
     </header>
 
     @switch (settings.scrambles()) {
@@ -298,7 +317,19 @@
     </div>
   </div>
 
-  <section class="timer-page__panel" [class.timer-page__panel--collapsed]="panelCollapsed()">
+  @if (dragSpace(); as space) {
+    <div class="timer-page__panel-space" aria-hidden="true" [style.height.px]="space"></div>
+  }
+  <section
+    #panel
+    class="timer-page__panel"
+    [class.timer-page__panel--dragging]="drag() !== null"
+    [style.height.px]="drag()?.height"
+    [style.bottom.px]="drag()?.bottom"
+    [class.timer-page__panel--collapsed]="panelCollapsed()"
+    [class.timer-page__panel--full]="!wide() && statsLevel() === 'full'"
+    [class.timer-page__panel--focus]="!wide() && statsLevel() === 'focus'"
+  >
     <app-undo-toast class="timer-page__toast" />
     <div class="timer-page__panel-head">
       <button
@@ -330,7 +361,30 @@
         {{ 'timer.solveCount' | transloco: { count: solves.solves().length } }}
       </h2>
     </div>
-    <dl class="timer-page__stats">
+    @if (!wide()) {
+      <button
+        type="button"
+        class="timer-page__handle"
+        [attr.aria-expanded]="statsLevel() !== 'folded'"
+        [attr.aria-label]="'timer.statsHandle' | transloco"
+        (pointerdown)="onGripDown($event)"
+        (pointermove)="onGripMove($event)"
+        (pointerup)="onGripUp()"
+        (pointercancel)="onGripUp()"
+        (click)="onHandleClick()"
+        (keydown)="onHandleKey($event)"
+      >
+        <span class="timer-page__handle-bar"></span>
+      </button>
+    }
+    <!-- The stats extend the handle's grip: the handle itself is the control for keys and readers. -->
+    <dl
+      class="timer-page__stats"
+      (pointerdown)="!wide() && onGripDown($event)"
+      (pointermove)="onGripMove($event)"
+      (pointerup)="onGripUp()"
+      (pointercancel)="onGripUp()"
+    >
       <div class="timer-page__stat">
         <dt
           class="timer-page__stat-label"
@@ -367,75 +421,82 @@
       </div>
     </dl>
 
-    @if (latestSolves().length > 0) {
-      <div class="timer-page__solves">
-        <ol class="timer-page__latest" [attr.aria-label]="'timer.latestSolves' | transloco">
-          @for (numbered of latestSolves(); track numbered.solve.id) {
-            <li class="timer-page__row">
-              <span class="timer-page__number">{{ numbered.number }}</span>
-              <span
-                class="timer-page__solve-time"
-                [class.timer-page__solve-time--plus-two]="numbered.solve.penalty === '+2'"
-                [class.timer-page__solve-time--dnf]="numbered.solve.penalty === 'DNF'"
-                [class.timer-page__solve-time--best]="solves.personalBests().has(numbered.solve.id)"
-                >{{ formatSolve(numbered.solve) }}</span
-              >
-              @if (solves.records().has(numbered.solve.id)) {
-                <app-record-badges class="timer-page__badges" [solveId]="numbered.solve.id" />
-              }
-              <button
-                type="button"
-                class="timer-page__penalty"
-                [class.timer-page__penalty--pressed]="numbered.solve.penalty === '+2'"
-                [attr.aria-pressed]="numbered.solve.penalty === '+2'"
-                [attr.aria-label]="'timer.plusTwoFor' | transloco: { number: numbered.number }"
-                (click)="togglePenalty(numbered.solve, '+2')"
-              >
-                {{ 'timer.plusTwo' | transloco }}
-              </button>
-              <button
-                type="button"
-                class="timer-page__penalty"
-                [class.timer-page__penalty--pressed]="numbered.solve.penalty === 'DNF'"
-                [attr.aria-pressed]="numbered.solve.penalty === 'DNF'"
-                [attr.aria-label]="'timer.dnfFor' | transloco: { number: numbered.number }"
-                (click)="togglePenalty(numbered.solve, 'DNF')"
-              >
-                {{ 'timer.dnf' | transloco }}
-              </button>
-              <button
-                type="button"
-                class="timer-page__more"
-                aria-haspopup="dialog"
-                [attr.aria-label]="'timer.solveOptions' | transloco: { number: numbered.number }"
-                (click)="openSolve(numbered)"
-              >
-                <svg
-                  aria-hidden="true"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                >
-                  <circle cx="4" cy="10" r="1.8" />
-                  <circle cx="10" cy="10" r="1.8" />
-                  <circle cx="16" cy="10" r="1.8" />
-                </svg>
-              </button>
-            </li>
-          }
-        </ol>
-        @if (latestSolves().length < solves.solves().length) {
-          <span #moreSentinel class="timer-page__more-sentinel" aria-hidden="true"></span>
-        }
-      </div>
-      @if (!wide()) {
-        <button type="button" class="timer-page__all" (click)="openHistory()">
-          {{ 'history.open' | transloco: { count: solves.solves().length } }}
-        </button>
-      }
+    @if (!wide() && statsLevel() === 'full') {
+      <app-history-list (openSolve)="openSolve($event)" (moveSolves)="moveSolves($event)" />
     } @else {
-      <p class="timer-page__empty">{{ 'timer.noSolves' | transloco }}</p>
+      @if (latestSolves().length > 0) {
+        <div class="timer-page__solves">
+          <ol class="timer-page__latest" [attr.aria-label]="'timer.latestSolves' | transloco">
+            @for (numbered of latestSolves(); track numbered.solve.id) {
+              <li class="timer-page__row">
+                <span class="timer-page__number">{{ numbered.number }}</span>
+                <span
+                  class="timer-page__solve-time"
+                  [class.timer-page__solve-time--plus-two]="numbered.solve.penalty === '+2'"
+                  [class.timer-page__solve-time--dnf]="numbered.solve.penalty === 'DNF'"
+                  [class.timer-page__solve-time--best]="
+                    solves.topRecord(numbered.solve.id) === 'pb'
+                  "
+                  [class.timer-page__solve-time--ao5]="
+                    solves.topRecord(numbered.solve.id) === 'ao5'
+                  "
+                  [class.timer-page__solve-time--ao12]="
+                    solves.topRecord(numbered.solve.id) === 'ao12'
+                  "
+                  >{{ formatSolve(numbered.solve) }}</span
+                >
+                @if (solves.records().has(numbered.solve.id)) {
+                  <app-record-badges class="timer-page__badges" [solveId]="numbered.solve.id" />
+                }
+                <button
+                  type="button"
+                  class="timer-page__penalty"
+                  [class.timer-page__penalty--pressed]="numbered.solve.penalty === '+2'"
+                  [attr.aria-pressed]="numbered.solve.penalty === '+2'"
+                  [attr.aria-label]="'timer.plusTwoFor' | transloco: { number: numbered.number }"
+                  (click)="togglePenalty(numbered.solve, '+2')"
+                >
+                  {{ 'timer.plusTwo' | transloco }}
+                </button>
+                <button
+                  type="button"
+                  class="timer-page__penalty"
+                  [class.timer-page__penalty--pressed]="numbered.solve.penalty === 'DNF'"
+                  [attr.aria-pressed]="numbered.solve.penalty === 'DNF'"
+                  [attr.aria-label]="'timer.dnfFor' | transloco: { number: numbered.number }"
+                  (click)="togglePenalty(numbered.solve, 'DNF')"
+                >
+                  {{ 'timer.dnf' | transloco }}
+                </button>
+                <button
+                  type="button"
+                  class="timer-page__more"
+                  aria-haspopup="dialog"
+                  [attr.aria-label]="'timer.solveOptions' | transloco: { number: numbered.number }"
+                  (click)="openSolve(numbered)"
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                  >
+                    <circle cx="4" cy="10" r="1.8" />
+                    <circle cx="10" cy="10" r="1.8" />
+                    <circle cx="16" cy="10" r="1.8" />
+                  </svg>
+                </button>
+              </li>
+            }
+          </ol>
+          @if (latestSolves().length < solves.solves().length) {
+            <span #moreSentinel class="timer-page__more-sentinel" aria-hidden="true"></span>
+          }
+        </div>
+      } @else {
+        <p class="timer-page__empty">{{ 'timer.noSolves' | transloco }}</p>
+      }
     }
   </section>
 </main>
@@ -483,6 +544,6 @@
 
 <app-picker-sheet />
 <app-cube-sheet />
+<app-timer-options />
 <app-cube-view [colours]="cubes.cube()?.colours ?? null" />
 <app-solve-sheet (removed)="removeSolve($event)" (moved)="onMoved()" />
-<app-history-sheet (openSolve)="openSolve($event)" (moveSolves)="moveSolves($event)" />

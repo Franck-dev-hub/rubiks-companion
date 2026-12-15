@@ -1,6 +1,6 @@
 {
   "timer": {
-    "settings": "Ajustes del cronómetro",
+    "settings": "Opciones del cronómetro",
     "scrambleLoading": "Generando una mezcla…",
     "scrambleFailed": "No se ha podido generar ninguna mezcla.",
     "retry": "Reintentar",
@@ -37,7 +37,8 @@
     "previewOpen": "Ver la mezcla en grande",
     "preview": "Puzle mezclado",
     "collapsePanel": "Plegar las resoluciones",
-    "expandPanel": "Desplegar las resoluciones"
+    "expandPanel": "Desplegar las resoluciones",
+    "statsHandle": "Desliza hacia arriba para ver más tiempos"
   },
   "settings": {
     "title": "Ajustes",
@@ -90,11 +91,8 @@
     "cubeDeleted": "Cubo {name} eliminado"
   },
   "history": {
-    "open": "{count, plural, one {# resolución} other {Las # resoluciones}}",
-    "close": "Cerrar",
     "select": "Seleccionar",
     "done": "Hecho",
-    "selectTitle": "Seleccionar resoluciones",
     "today": "Hoy",
     "yesterday": "Ayer",
     "todayShort": "Hoy",
@@ -168,7 +166,6 @@
     "reorder": "Organizar",
     "moveUp": "Subir",
     "moveDown": "Bajar",
-    "lastCube": "Es tu único cubo: la aplicación conserva uno para registrar. Añade otro primero.",
     "unofficial": "No es una prueba WCA.",
     "deleteWhat": "Sus sesiones y resoluciones se van con él.",
     "sessionCount": "{count, plural, one {# sesión} other {# sesiones}}",
@@ -364,9 +361,18 @@
     "scrambled": "¡Mezclado!",
     "recentre": "Recentrar",
     "solve": "Resolver",
-    "alreadySolved": "Ya resuelto.",
-    "solveFailed": "No se encontró solución.",
-    "oneMove": "1 movimiento",
-    "moveCount": "{{ count }} movimientos"
+    "about": "Sobre este cubo",
+    "solved": "¡Resuelto!",
+    "movesLeft": "Movimientos restantes",
+    "working": "Calculando los movimientos…",
+    "notConnected": "Ningún cubo conectado."
+  },
+  "timerOptions": {
+    "title": "Opciones del cronómetro",
+    "app": "Ajustes de la app",
+    "appHint": "Tema, idioma y datos."
+  },
+  "sheet": {
+    "close": "Cerrar"
   }
 }

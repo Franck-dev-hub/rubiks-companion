@@ -13,7 +13,7 @@ function asMove(face: string, turns: number): string | null {
   return ['', face, `${face}2`, `${face}'`][turns] || null;
 }
 
-// The moves left to scramble the connected cube, worked out again whenever it strays.
+// The moves left to bring the connected cube to a scramble, worked out again whenever it strays.
 @Injectable()
 export class ScrambleGuide {
   private readonly cube = inject(SmartCubeService);

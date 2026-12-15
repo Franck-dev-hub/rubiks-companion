@@ -190,3 +190,12 @@
     }
   }
 }
+
+// Focus mode: no tab bar, and the pages size themselves as if there were none.
+.app--focus {
+  --nav-height: 0px;
+
+  .app__nav {
+    display: none;
+  }
+}

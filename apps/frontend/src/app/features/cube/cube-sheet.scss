@@ -1,4 +1,6 @@
+@use '../../../styles/controls';
 @use '../../../styles/interaction';
+@use '../../../styles/sheet';
 
 .cube-sheet {
   width: 100%;
@@ -54,6 +56,8 @@
     cursor: pointer;
 
     @include interaction.hover-link;
+
+    @include sheet.wide-only;
   }
 
   &__text {
@@ -93,6 +97,50 @@
     color: var(--color-muted);
     font-size: 14px;
     font-variant-numeric: tabular-nums;
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__option {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__hint {
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  &__switch {
+    @include controls.switch;
+  }
+
+  &__knob {
+    @include controls.knob;
+  }
+
+  &__segments {
+    @include controls.segments(var(--color-ground));
+  }
+
+  &__segment {
+    @include controls.segment(var(--color-surface));
+  }
+
+  &__summary {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    color: var(--color-muted);
+    font-size: 15px;
+    cursor: pointer;
   }
 
   &__details {

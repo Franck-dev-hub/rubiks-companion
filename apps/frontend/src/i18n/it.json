@@ -1,6 +1,6 @@
 {
   "timer": {
-    "settings": "Impostazioni del timer",
+    "settings": "Opzioni del timer",
     "scrambleLoading": "Generazione della mescolata…",
     "scrambleFailed": "Impossibile generare una mescolata.",
     "retry": "Riprova",
@@ -37,7 +37,8 @@
     "previewOpen": "Mostra la mescolata in grande",
     "preview": "Puzzle mescolato",
     "collapsePanel": "Comprimi le risoluzioni",
-    "expandPanel": "Espandi le risoluzioni"
+    "expandPanel": "Espandi le risoluzioni",
+    "statsHandle": "Scorri verso l'alto per altri tempi"
   },
   "settings": {
     "title": "Impostazioni",
@@ -90,11 +91,8 @@
     "cubeDeleted": "Cubo {name} eliminato"
   },
   "history": {
-    "open": "{count, plural, one {# risoluzione} other {Tutte le # risoluzioni}}",
-    "close": "Chiudi",
     "select": "Seleziona",
     "done": "Fatto",
-    "selectTitle": "Seleziona risoluzioni",
     "today": "Oggi",
     "yesterday": "Ieri",
     "todayShort": "Oggi",
@@ -168,7 +166,6 @@
     "reorder": "Organizza",
     "moveUp": "Sposta su",
     "moveDown": "Sposta giù",
-    "lastCube": "È il tuo unico cubo: l'app ne mantiene uno per registrare. Aggiungine prima un altro.",
     "unofficial": "Non è una gara WCA.",
     "deleteWhat": "Le sue sessioni e risoluzioni vanno con lui.",
     "sessionCount": "{count, plural, one {# sessione} other {# sessioni}}",
@@ -364,9 +361,18 @@
     "scrambled": "Mescolato!",
     "recentre": "Ricentra",
     "solve": "Risolvi",
-    "alreadySolved": "Già risolto.",
-    "solveFailed": "Nessuna soluzione trovata.",
-    "oneMove": "1 mossa",
-    "moveCount": "{{ count }} mosse"
+    "about": "Informazioni sul cubo",
+    "solved": "Risolto!",
+    "movesLeft": "Mosse rimaste",
+    "working": "Calcolo delle mosse…",
+    "notConnected": "Nessun cubo collegato."
+  },
+  "timerOptions": {
+    "title": "Opzioni del timer",
+    "app": "Impostazioni dell'app",
+    "appHint": "Tema, lingua e dati."
+  },
+  "sheet": {
+    "close": "Chiudi"
   }
 }

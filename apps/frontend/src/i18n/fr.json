@@ -1,6 +1,6 @@
 {
   "timer": {
-    "settings": "Réglages du chrono",
+    "settings": "Options du chrono",
     "scrambleLoading": "Mélange en cours de génération…",
     "scrambleFailed": "Aucun mélange n'a pu être généré.",
     "retry": "Réessayer",
@@ -37,7 +37,8 @@
     "previewOpen": "Voir le mélange en grand",
     "preview": "Puzzle mélangé",
     "collapsePanel": "Replier les résolutions",
-    "expandPanel": "Déplier les résolutions"
+    "expandPanel": "Déplier les résolutions",
+    "statsHandle": "Glisser vers le haut pour plus de résolutions"
   },
   "settings": {
     "title": "Réglages",
@@ -90,11 +91,8 @@
     "cubeDeleted": "Cube {name} supprimé"
   },
   "history": {
-    "open": "{count, plural, one {# résolution} other {Toutes les # résolutions}}",
-    "close": "Fermer",
     "select": "Sélectionner",
     "done": "Terminé",
-    "selectTitle": "Sélectionner des résolutions",
     "today": "Aujourd'hui",
     "yesterday": "Hier",
     "todayShort": "Auj.",
@@ -168,7 +166,6 @@
     "reorder": "Organiser",
     "moveUp": "Monter",
     "moveDown": "Descendre",
-    "lastCube": "C'est votre seul cube : l'application en garde un pour enregistrer. Ajoutez-en un autre d'abord.",
     "unofficial": "Hors épreuves WCA.",
     "deleteWhat": "Ses sessions et ses résolutions partent avec lui.",
     "sessionCount": "{count, plural, one {# session} other {# sessions}}",
@@ -364,9 +361,18 @@
     "scrambled": "Mélangé !",
     "recentre": "Recentrer",
     "solve": "Résoudre",
-    "alreadySolved": "Déjà résolu.",
-    "solveFailed": "Aucune solution trouvée.",
-    "oneMove": "1 mouvement",
-    "moveCount": "{{ count }} mouvements"
+    "about": "À propos du cube",
+    "solved": "Résolu !",
+    "movesLeft": "Mouvements restants",
+    "working": "Calcul des mouvements…",
+    "notConnected": "Aucun cube connecté."
+  },
+  "timerOptions": {
+    "title": "Options du chrono",
+    "app": "Réglages de l'app",
+    "appHint": "Thème, langue et données."
+  },
+  "sheet": {
+    "close": "Fermer"
   }
 }

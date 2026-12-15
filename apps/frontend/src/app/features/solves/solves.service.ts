@@ -58,6 +58,11 @@ export class SolvesService {
 
     return records;
   });
+  // The record a solve's time is coloured after: the first of its badges, the most telling.
+  topRecord(id: string): Record | null {
+    return this.records().get(id)?.[0] ?? null;
+  }
+
   // The average the selected event is ranked on: ao5, or mo3 for the long events.
   readonly rankingAverage = computed(() => {
     const average = this.cubes.event()?.average ?? 'ao5';

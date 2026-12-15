@@ -7,6 +7,7 @@ import {
 } from '@angular/cdk/drag-drop';
 import { Component, ElementRef, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { SheetHandle } from '../../core/sheet-handle';
 import { NOW } from '../../core/clock';
 import { UndoService } from '../../core/undo.service';
 import { UndoToast } from '../../core/undo-toast';
@@ -33,7 +34,7 @@ export const NAME_MAX_LENGTH = 40;
 // Picks the cube, event and session the timer records into, and creates sessions and cubes.
 @Component({
   selector: 'app-picker-sheet',
-  imports: [TranslocoPipe, CubeIcon, UndoToast, CdkDropList, CdkDrag, CdkDragHandle],
+  imports: [SheetHandle, TranslocoPipe, CubeIcon, UndoToast, CdkDropList, CdkDrag, CdkDragHandle],
   templateUrl: './picker-sheet.html',
   styleUrl: './picker-sheet.scss',
 })

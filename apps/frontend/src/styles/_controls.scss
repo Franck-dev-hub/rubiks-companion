@@ -1,0 +1,57 @@
+@use 'interaction';
+
+// On and off, as a sliding knob: the role="switch" button carries the state.
+@mixin switch {
+  display: flex;
+  flex-shrink: 0;
+  width: 56px;
+  height: 34px;
+  padding: 3px;
+  border: 0;
+  border-radius: 17px;
+  background: var(--color-line);
+  cursor: pointer;
+
+  &--checked {
+    justify-content: flex-end;
+    background: var(--sticker-green);
+  }
+}
+
+@mixin knob {
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  background: #fff;
+}
+
+// One choice among a few, side by side. The track contrasts with what it sits on.
+@mixin segments($track) {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: $track;
+}
+
+@mixin segment($pressed) {
+  min-height: 48px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 9px;
+  line-height: 1.2;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+
+  &--pressed {
+    background: $pressed;
+    font-weight: 650;
+  }
+
+  @include interaction.hover;
+}

@@ -1,6 +1,7 @@
 import { SOLVED_FACELETS, turn } from '../cube/facelets';
 import { SmartCubeService } from '../cube/smart-cube.service';
 import 'fake-indexeddb/auto';
+import { FocusModeService } from '../../core/focus-mode.service';
 import { BreakpointObserver, BreakpointState } from '@angular/cdk/layout';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
@@ -446,13 +447,105 @@ describe('TimerPage', () => {
       fixture.detectChanges();
     };
 
-    beforeEach(() => createPage());
+    // Unfolded to the latest three: folded, a phone shows only the last solve.
+    beforeEach(() => {
+      localStorage.setItem('rubiks-companion.stats-level', 'latest');
+
+      return createPage();
+    });
     afterEach(() => vi.useRealTimers());
 
     it('lists only the last 3 solves, numbered in the session', async () => {
       await solveTimes(10_000, 11_000, 12_000, 13_000);
 
       expect(rows()).toEqual(['4 13.00', '3 12.00', '2 11.00']);
+    });
+
+    it('folds the stats on a phone, then unfolds them step by step, up to every solve', async () => {
+      await solveTimes(10_000, 11_000, 12_000, 13_000);
+      const handle = element.querySelector('.timer-page__handle') as HTMLButtonElement;
+      const press = (key: string): void => {
+        handle.dispatchEvent(new KeyboardEvent('keydown', { key }));
+        fixture.detectChanges();
+      };
+
+      press('ArrowDown');
+      expect(rows()).toEqual(['4 13.00']);
+      expect(localStorage.getItem('rubiks-companion.stats-level')).toBe('folded');
+
+      handle.click();
+      fixture.detectChanges();
+      expect(rows()).toHaveLength(3);
+
+      press('ArrowUp');
+      expect(element.querySelector('.timer-page__panel--full')).not.toBeNull();
+      expect(element.querySelectorAll('.history-list__row')).toHaveLength(4);
+      expect(localStorage.getItem('rubiks-companion.stats-level')).toBe('latest');
+    });
+
+    it('folds down to focus mode, without the tab bar or the top bar, and back', async () => {
+      await solveTimes(10_000);
+      const handle = element.querySelector('.timer-page__handle') as HTMLButtonElement;
+      const focusMode = TestBed.inject(FocusModeService);
+      handle.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
+      handle.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
+      fixture.detectChanges();
+
+      expect(focusMode.on()).toBe(true);
+      expect(element.querySelector('.timer-page--focus-mode')).not.toBeNull();
+      expect(localStorage.getItem('rubiks-companion.stats-level')).toBe('focus');
+
+      handle.click();
+      fixture.detectChanges();
+      expect(focusMode.on()).toBe(false);
+      expect(rows()).toEqual(['1 10.00']);
+    });
+
+    it('follows a finger up the grip, then settles one step higher', async () => {
+      await solveTimes(10_000, 11_000, 12_000, 13_000);
+      const handle = element.querySelector('.timer-page__handle') as HTMLButtonElement;
+      handle.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown' }));
+      handle.setPointerCapture = () => undefined;
+      const panel = element.querySelector('.timer-page__panel') as HTMLElement;
+      // jsdom lays nothing out: a folded panel on a 768 px high window.
+      panel.getBoundingClientRect = () => ({ height: 150, bottom: 700 }) as DOMRect;
+
+      handle.dispatchEvent(new PointerEvent('pointerdown', { clientY: 700 }));
+      handle.dispatchEvent(new PointerEvent('pointermove', { clientY: 690 }));
+      handle.dispatchEvent(new PointerEvent('pointermove', { clientY: 590 }));
+      fixture.detectChanges();
+      expect(panel.classList).toContain('timer-page__panel--dragging');
+      expect(panel.style.height).toBe('250px');
+
+      handle.dispatchEvent(new PointerEvent('pointerup', { clientY: 590 }));
+      handle.click();
+      fixture.detectChanges();
+      expect(panel.classList).not.toContain('timer-page__panel--dragging');
+      expect(rows()).toHaveLength(3);
+    });
+
+    it('settles a released drag on the nearest step, from focus to the whole history', async () => {
+      await solveTimes(10_000);
+      const handle = element.querySelector('.timer-page__handle') as HTMLButtonElement;
+      handle.setPointerCapture = () => undefined;
+      const panel = element.querySelector('.timer-page__panel') as HTMLElement;
+      // jsdom lays nothing out: an unfolded panel on a 768 px high window.
+      panel.getBoundingClientRect = () => ({ height: 300, bottom: 700 }) as DOMRect;
+      const drag = (to: number): void => {
+        handle.dispatchEvent(new PointerEvent('pointerdown', { clientY: 400 }));
+        handle.dispatchEvent(new PointerEvent('pointermove', { clientY: 410 }));
+        handle.dispatchEvent(new PointerEvent('pointermove', { clientY: to }));
+        handle.dispatchEvent(new PointerEvent('pointerup', { clientY: to }));
+        handle.click();
+        fixture.detectChanges();
+      };
+
+      drag(800);
+      expect(element.querySelector('.timer-page__panel--focus')).not.toBeNull();
+
+      panel.getBoundingClientRect = () => ({ height: 44, bottom: 768 }) as DOMRect;
+      drag(-400);
+      expect(element.querySelector('.timer-page__panel--full')).not.toBeNull();
     });
 
     it('lists every solve in the desktop column, with no link to the history', async () => {
@@ -530,10 +623,11 @@ describe('TimerPage', () => {
       expect(element.querySelectorAll('.cube-view .cube-net__sticker')).toHaveLength(54);
     });
 
-    it('opens the settings page', () => {
-      expect(element.querySelector('[aria-label="Timer settings"]')?.getAttribute('href')).toBe(
-        '/settings',
-      );
+    it('opens the timer options from the gear', () => {
+      (element.querySelector('[aria-label="Timer options"]') as HTMLButtonElement).click();
+      fixture.detectChanges();
+
+      expect(element.querySelector('.timer-options')?.hasAttribute('open')).toBe(true);
     });
 
     it('lists the shortcuts on ?', async () => {
@@ -607,20 +701,19 @@ describe('TimerPage', () => {
       });
     });
 
-    it('opens every solve from the panel, and moves a selection from there', async () => {
+    it('moves a selection from the full panel', async () => {
       await solveTimes(10_000, 11_000);
       const cubes = TestBed.inject(CubesService);
       await cubes.addSession(cubes.session()?.cubeId as string, '333', 'Training', 'green');
 
-      const all = element.querySelector('.timer-page__all') as HTMLButtonElement;
-      expect(all.textContent?.trim()).toBe('All 2 solves');
-      all.click();
+      const handle = element.querySelector('.timer-page__handle') as HTMLButtonElement;
+      handle.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp' }));
       fixture.detectChanges();
-      (element.querySelector('.history-sheet__link') as HTMLButtonElement).click();
+      (element.querySelector('.history-list__link') as HTMLButtonElement).click();
       fixture.detectChanges();
-      element.querySelectorAll<HTMLInputElement>('.history-sheet__check input')[0].click();
+      element.querySelectorAll<HTMLInputElement>('.history-list__check input')[0].click();
       fixture.detectChanges();
-      (element.querySelector('.history-sheet__bar-move') as HTMLButtonElement).click();
+      (element.querySelector('.history-list__bar-move') as HTMLButtonElement).click();
       fixture.detectChanges();
 
       expect(element.querySelector('.solve-sheet__title')?.textContent?.trim()).toBe(
@@ -630,9 +723,9 @@ describe('TimerPage', () => {
 
       await vi.waitFor(() => {
         fixture.detectChanges();
-        expect(rows()).toEqual(['1 10.00']);
+        expect(element.querySelectorAll('.history-list__row')).toHaveLength(1);
       });
-      expect(element.querySelector('.history-sheet__bar')).toBeNull();
+      expect(element.querySelector('.history-list__bar')).toBeNull();
     });
 
     it('says when no other session can take the solve', async () => {

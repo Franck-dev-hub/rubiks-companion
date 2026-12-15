@@ -1,40 +1,26 @@
 @use '../../../styles/interaction';
 
-.history-sheet {
-  width: 100%;
-  max-width: 32rem;
-  height: 92dvh;
-  max-height: 92dvh;
-  margin: auto auto 0;
-  padding: 0;
-  border: 0;
-  border-radius: 26px 26px 0 0;
-  background: var(--color-surface);
-  color: var(--color-ink);
+:host {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
 
-  &::backdrop {
-    background: var(--color-scrim);
-    opacity: 0.7;
-  }
-
-  @media (min-width: 40rem) {
-    margin: auto;
-    border-radius: 26px;
-  }
-
-  &__body {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-  }
+.history-list {
+  // Fills what the panel leaves below its stats: the list scrolls inside.
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
 
   &__head {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 18px 20px 8px;
+    padding: 0 0 8px;
   }
 
   &__title {
@@ -42,10 +28,6 @@
     font-size: 24px;
     font-weight: 700;
     font-stretch: 88%;
-  }
-
-  &__select-all {
-    padding: 0 16px 4px;
   }
 
   &__links {
@@ -71,7 +53,7 @@
   &__list {
     position: relative;
     flex: 1;
-    padding: 0 16px calc(96px + env(safe-area-inset-bottom));
+    padding: 0 0 88px;
     overflow-y: auto;
     overscroll-behavior: contain;
 
@@ -172,6 +154,14 @@
     &--best {
       color: var(--color-best);
     }
+
+    &--ao5 {
+      color: var(--color-ao5);
+    }
+
+    &--ao12 {
+      color: var(--color-ao12);
+    }
   }
 
   // Beside its time: the gap before the buttons moves after the badge.
@@ -222,7 +212,7 @@
     position: absolute;
     top: 88px;
     right: 6px;
-    bottom: calc(96px + env(safe-area-inset-bottom));
+    bottom: 88px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -255,9 +245,9 @@
 
   &__bottom {
     position: absolute;
-    right: 12px;
-    bottom: calc(16px + env(safe-area-inset-bottom));
-    left: 12px;
+    right: 0;
+    bottom: 8px;
+    left: 0;
     display: flex;
     flex-direction: column;
     gap: 8px;
