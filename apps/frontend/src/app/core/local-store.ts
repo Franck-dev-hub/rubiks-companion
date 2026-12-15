@@ -3,21 +3,24 @@ import { DBSchema, IDBPDatabase, IDBPTransaction, StoreNames, openDB } from 'idb
 import { v7 as uuidv7 } from 'uuid';
 import { Cube, Session } from '../features/cubes/cube';
 import { Solve } from '../features/solves/solve';
+import { Drill } from '../features/trainer/drill';
 
 const DATABASE_NAME = 'rubiks-companion';
 // Bump on each schema change, with its upgrade step in openLocalStore.
-const DATABASE_VERSION = 2;
+const DATABASE_VERSION = 3;
 
 export interface CompanionDatabase extends DBSchema {
   solves: { key: string; value: Solve };
   cubes: { key: string; value: Cube };
   sessions: { key: string; value: Session };
+  drills: { key: string; value: Drill };
 }
 
 interface Records {
   solves: Solve;
   cubes: Cube;
   sessions: Session;
+  drills: Drill;
 }
 
 // The device's copy of the user's data, tombstones included: callers decide what to show.
@@ -85,6 +88,9 @@ export async function openLocalStore(name = DATABASE_NAME): Promise<LocalStore> 
         upgrading.createObjectStore('cubes', { keyPath: 'id' });
         upgrading.createObjectStore('sessions', { keyPath: 'id' });
         await attachSolvesToDefaultSession(transaction);
+      }
+      if (oldVersion < 3) {
+        upgrading.createObjectStore('drills', { keyPath: 'id' });
       }
     },
   });

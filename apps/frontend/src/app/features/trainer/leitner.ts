@@ -1,0 +1,90 @@
+import { Drill, drillTime } from './drill';
+
+// Days before a case comes back, by box: see docs/architecture/spaced-repetition.md.
+export const BOX_DELAYS_DAYS = [0, 1, 3, 7, 21] as const;
+export const TOP_BOX = BOX_DELAYS_DAYS.length - 1;
+// Below this many timed drills on a set, its average says little: every drill not failed moves up.
+export const TARGET_MIN_DRILLS = 3;
+export const TARGET_DRILLS = 12;
+
+export type LearningState = 'new' | 'learning' | 'known';
+
+export interface CaseProgress {
+  box: number;
+  state: LearningState;
+  due: boolean;
+  // Null for a case never drilled.
+  dueAt: number | null;
+  averageMs: number | null;
+}
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+// Replayed from the drills each time, so new delays or rules apply to past drills without a migration.
+export function progressByCase(drills: readonly Drill[], now: number): Map<string, CaseProgress> {
+  const live = drills
+    .filter((drill) => drill.deletedAt === null)
+    .sort((a, b) => a.createdAt - b.createdAt);
+  const boxes = new Map<string, number>();
+  const last = new Map<string, number>();
+  const times = new Map<string, number[]>();
+  const setTimes = new Map<string, number[]>();
+
+  for (const drill of live) {
+    const previous = setTimes.get(drill.setId) ?? [];
+    const target =
+      previous.length < TARGET_MIN_DRILLS ? null : mean(previous.slice(-TARGET_DRILLS));
+    const box = boxes.get(drill.caseId) ?? 0;
+    const passed = !drill.failed && (target === null || drillTime(drill) <= target);
+    boxes.set(drill.caseId, passed ? Math.min(box + 1, TOP_BOX) : 1);
+    last.set(drill.caseId, drill.createdAt);
+    if (!drill.failed) {
+      setTimes.set(drill.setId, [...previous, drillTime(drill)]);
+      times.set(drill.caseId, [...(times.get(drill.caseId) ?? []), drillTime(drill)]);
+    }
+  }
+
+  const progress = new Map<string, CaseProgress>();
+  for (const [caseId, box] of boxes) {
+    const dueAt = startOfDay(last.get(caseId)!) + BOX_DELAYS_DAYS[box] * DAY_MS;
+    const caseTimes = times.get(caseId) ?? [];
+    progress.set(caseId, {
+      box,
+      state: box >= 3 ? 'known' : 'learning',
+      due: dueAt <= now,
+      dueAt,
+      averageMs: caseTimes.length > 0 ? mean(caseTimes.slice(-TARGET_DRILLS)) : null,
+    });
+  }
+
+  return progress;
+}
+
+export const NEW_CASE: CaseProgress = {
+  box: 0,
+  state: 'new',
+  due: false,
+  dueAt: null,
+  averageMs: null,
+};
+
+export function targetMs(drills: readonly Drill[], setId: string): number | null {
+  const times = drills
+    .filter((drill) => drill.deletedAt === null && drill.setId === setId && !drill.failed)
+    .sort((a, b) => a.createdAt - b.createdAt)
+    .map(drillTime);
+
+  return times.length < TARGET_MIN_DRILLS ? null : mean(times.slice(-TARGET_DRILLS));
+}
+
+function mean(values: number[]): number {
+  return values.reduce((sum, value) => sum + value, 0) / values.length;
+}
+
+// A case drilled in the evening is due the next morning, not 24 hours later.
+function startOfDay(at: number): number {
+  const day = new Date(at);
+  day.setHours(0, 0, 0, 0);
+
+  return day.getTime();
+}
