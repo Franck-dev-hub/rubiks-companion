@@ -42,11 +42,21 @@
     font-stretch: 88%;
   }
 
+  &__result {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
   &__time {
     font-size: 28px;
     font-weight: 700;
     font-stretch: 75%;
     font-variant-numeric: tabular-nums;
+
+    &--best {
+      color: var(--color-best);
+    }
 
     &--plus-two {
       color: var(--color-plus-two);

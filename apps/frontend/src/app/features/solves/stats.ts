@@ -1,6 +1,8 @@
 import { Solve } from './solve';
 import { Result, resultOf } from './solve-time';
 
+export type Record = 'pb' | 'ao5' | 'ao12';
+
 export function bestSingle(solves: readonly Solve[]): number | null {
   const times = solves
     .map((solve) => resultOf(solve.timeMs, solve.penalty))
@@ -18,6 +20,21 @@ export function personalBests(newestFirst: readonly Solve[]): Set<string> {
     if (result !== 'DNF' && result < best) {
       best = result;
       bests.add(solve.id);
+    }
+  }
+
+  return bests;
+}
+
+// The solves that closed an average of `count` better than every earlier one.
+export function averageBests(count: number, newestFirst: readonly Solve[]): Set<string> {
+  const bests = new Set<string>();
+  let best = Number.POSITIVE_INFINITY;
+  for (let index = newestFirst.length - count; index >= 0; index--) {
+    const average = averageOf(count, newestFirst.slice(index));
+    if (typeof average === 'number' && average < best) {
+      best = average;
+      bests.add(newestFirst[index].id);
     }
   }
 

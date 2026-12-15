@@ -9,11 +9,12 @@ import { formatCentiseconds, formatSolve } from './solve-time';
 import { SolvesService } from './solves.service';
 import { UndoDeleteService } from './undo-delete.service';
 import { UndoToast } from '../../core/undo-toast';
+import { RecordBadges } from './record-badges';
 
 // Every solve of the session, by day, with a scrubber to jump back and a multi-select.
 @Component({
   selector: 'app-history-sheet',
-  imports: [TranslocoPipe, UndoToast],
+  imports: [RecordBadges, TranslocoPipe, UndoToast],
   templateUrl: './history-sheet.html',
   styleUrl: './history-sheet.scss',
 })
