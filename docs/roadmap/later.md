@@ -29,3 +29,5 @@ Not planned in detail, in no fixed order.
 - Gamification: goals, streaks and rewards for training, without pushing for screen time.
 - Friends: add a friend, compare scores, and race the same scramble in a battle.
 - Demo data for four kinds of cuber (occasional, casual, regular, pro), loaded locally or through a demo account, to check each screen with a realistic history.
+- Solve with a method: the solve page guides the connected cube step by step through a method such as CFOP, instead of the shortest solution.
+- In focus mode, the timer's top bar slides away instead of vanishing.
