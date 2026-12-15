@@ -17,7 +17,7 @@ It starts with the 3x3x3 OLL and PLL: the sets a CFOP learner meets first.
 ## Scope
 
 - Algorithm sets as data, each case with its picture and one or more algorithms: see the algorithm sets note.
-- 2-look OLL and PLL, then full OLL and PLL.
+- 2-look OLL and PLL, and full PLL. Full OLL comes later, with the other sets: see the later note.
 - A scramble that sets up the chosen case, and the time of each attempt.
 - Recognition apart from execution: a first tap when the case is recognised, a second when it is solved.
 - A learning state per case (new, learning, known) and spaced repetition: see the spaced repetition note.
