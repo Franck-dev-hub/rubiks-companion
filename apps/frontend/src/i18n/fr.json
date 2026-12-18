@@ -58,6 +58,7 @@
       "none": "Aucun"
     },
     "data": "Données",
+    "version": "Version",
     "smartCube": {
       "title": "Cube connecté",
       "stopOnSolved": "Arrêt automatique",

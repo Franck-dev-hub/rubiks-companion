@@ -23,8 +23,11 @@ RUN pnpm build
 # ---------------------------------------------------------------------------
 FROM nginx:alpine AS runtime
 
-COPY docker/nginx/default.conf /etc/nginx/conf.d/default.conf
+# The nginx entrypoint writes conf.d/default.conf from this template at each start.
+COPY docker/nginx/default.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=build /app/dist/frontend/browser /usr/share/nginx/html
+
+ENV APP_VERSION=dev
 
 EXPOSE 80
 

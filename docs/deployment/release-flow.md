@@ -24,6 +24,10 @@ tag vX.Y.Z on the last rc commit --> Release to prod, no build --> <service>:pro
           pg_dump, git checkout, compose pull, up -d, /health, Telegram
 ```
 
+The app shows the deployed tag, not a version built in: the same image runs under the rc tag, then the final one.\
+The pull script exports it as `APP_VERSION`, compose passes it to the frontend container, and nginx serves it at `/version.json`.\
+Without it, or in dev, the app shows `dev`.
+
 Images live under `ghcr.io/franck-dev-hub/rubiks-companion/`, apart from card-vault's.
 
 ## Why
@@ -31,6 +35,7 @@ Images live under `ghcr.io/franck-dev-hub/rubiks-companion/`, apart from card-va
 Prod runs the very image an rc built, byte for byte, with the same flow as card-vault.
 
 - A build on the final tag: prod would run an image no one tried.
+- A version written at build: prod would show the rc tag.
 - A preprod environment as in card-vault: no second machine, and a single user can try the rc locally.
 
 ## Revisit if

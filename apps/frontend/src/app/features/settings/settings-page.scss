@@ -79,6 +79,25 @@
     line-height: 1.4;
   }
 
+  &__version {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--color-surface);
+  }
+
+  &__version-value {
+    min-width: 0;
+    color: var(--color-muted);
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
   &__group {
     display: flex;
     flex-direction: column;

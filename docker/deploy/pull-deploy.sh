@@ -200,6 +200,8 @@ deploy() {
     log "Checking out ${DEPLOYED_REF}"
     git checkout -q "$DEPLOYED_REF" || return 1
 
+    # Shown in the app: the same image runs under an rc tag, then under the final one.
+    export APP_VERSION="$DEPLOYED_REF"
     log "Pulling ${PROJECT_IMAGE_TAG}"
     compose pull -q || return 1
     log "Starting the stack"

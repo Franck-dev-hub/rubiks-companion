@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { AppVersionService } from '../../core/app-version.service';
 import { LANGUAGES, Language, LanguageService } from '../../core/language.service';
 import { ThemeChoice, ThemeService } from '../../core/theme.service';
 import { CsTimerImport } from '../import/cstimer-import';
@@ -22,6 +23,7 @@ const LANGUAGE_NAMES: Record<Language, string> = {
 export class SettingsPage {
   protected readonly theme = inject(ThemeService);
   protected readonly language = inject(LanguageService);
+  protected readonly appVersion = inject(AppVersionService);
 
   protected readonly themes: { value: ThemeChoice; label: string }[] = [
     { value: 'system', label: 'settings.themeSystem' },

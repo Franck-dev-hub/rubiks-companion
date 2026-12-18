@@ -58,6 +58,7 @@
       "none": "Ninguna"
     },
     "data": "Datos",
+    "version": "Versión",
     "smartCube": {
       "title": "Cubo inteligente",
       "stopOnSolved": "Parada automática",
