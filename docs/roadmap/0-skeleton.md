@@ -24,9 +24,3 @@ The infrastructure of card-vault, without what this project does not need yet.
 
 - `castor ci` passes.
 - A tag `v0.1.0-rc.1`, then `v0.1.0`, puts the empty app online.
-
-## Open points
-
-- Cloudflare tunnel: a route from the chosen domain to `127.0.0.1:${HTTP_PORT}` on the server.\
-  To confirm: `cloudflared` runs on the host, not in a container, or it cannot reach that loopback port.
-- First run of the `CI images` workflow: the pull request checks need the `ci/php` image it pushes.
