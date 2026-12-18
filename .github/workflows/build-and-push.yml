@@ -47,7 +47,8 @@ jobs:
   build-and-push:
     name: Build and push ${{ matrix.name }}
     needs: [release-branch, versions]
-    runs-on: ubuntu-latest
+    # The prod server is an arm64 Mac mini: an amd64 runner builds images it cannot pull.
+    runs-on: ubuntu-24.04-arm
     env:
       REGISTRY: ${{ fromJSON(needs.versions.outputs.env).DOCKER_REGISTRY }}
     strategy:
