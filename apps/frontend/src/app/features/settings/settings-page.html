@@ -68,6 +68,11 @@
           </svg>
         </button>
       </fieldset>
+
+      <p class="settings-page__version">
+        <span class="settings-page__label">{{ 'settings.version' | transloco }}</span>
+        <span class="settings-page__version-value">{{ appVersion.version() }}</span>
+      </p>
     }
   </div>
 </main>

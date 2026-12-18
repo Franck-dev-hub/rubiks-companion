@@ -62,6 +62,35 @@ describe('SettingsPage', () => {
     expect(document.documentElement.dataset['theme']).toBe('dark');
   });
 
+  it('shows the version last', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => Response.json({ version: 'v0.1.2' })),
+    );
+    const { fixture, element } = open();
+    await new Promise((resolve) => setTimeout(resolve));
+    fixture.detectChanges();
+    vi.unstubAllGlobals();
+    const row = element.querySelector('.settings-page__body')?.lastElementChild;
+
+    expect(row?.classList).toContain('settings-page__version');
+    expect(row?.querySelector('.settings-page__label')?.textContent?.trim()).toBe('Version');
+    expect(row?.querySelector('.settings-page__version-value')?.textContent?.trim()).toBe('v0.1.2');
+  });
+
+  it('shows dev without a deployed version', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('', { status: 404 })),
+    );
+    const { fixture, element } = open();
+    await new Promise((resolve) => setTimeout(resolve));
+    fixture.detectChanges();
+    vi.unstubAllGlobals();
+
+    expect(element.querySelector('.settings-page__version-value')?.textContent?.trim()).toBe('dev');
+  });
+
   it('leads back to the timer', () => {
     const { element } = open();
 

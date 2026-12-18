@@ -92,5 +92,6 @@
       </svg>
       <span class="app__label">{{ 'settings.title' | transloco }}</span>
     </a>
+    <p class="app__version">{{ collapsed() ? appVersion.major() : appVersion.version() }}</p>
   </nav>
 </div>

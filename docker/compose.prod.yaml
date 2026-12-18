@@ -19,6 +19,8 @@ services:
   frontend:
     image: ${DOCKER_REGISTRY:?error}/frontend:${PROJECT_IMAGE_TAG:?error}
     build: !reset
+    environment:
+      APP_VERSION: ${APP_VERSION:-dev}
 
   migrate:
     image: ${DOCKER_REGISTRY:?error}/api:${PROJECT_IMAGE_TAG:?error}
