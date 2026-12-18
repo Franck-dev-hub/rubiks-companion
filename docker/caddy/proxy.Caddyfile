@@ -1,5 +1,5 @@
 # Front proxy (Caddy) - production entry point, HTTP only
-# The Cloudflare tunnel terminates TLS and reaches this port on 127.0.0.1.
+# The nginx of the server terminates TLS and reaches this port on 127.0.0.1.
 # Routes /api/* to the FrankenPHP API, everything else to the Angular frontend.
 :80 {
 	encode zstd gzip

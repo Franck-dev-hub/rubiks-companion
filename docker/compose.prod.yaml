@@ -3,7 +3,7 @@ name: ${PROJECT_NAME:?error}
 # Production overrides: pull GHCR images by a required tag, run migrations on boot, then the stack.
 services:
   caddy:
-    # Loopback only: the Cloudflare tunnel is the way in, and card-vault owns 80 and 443.
+    # Loopback only: the nginx of the server is the way in, and card-vault owns 80 and 443.
     ports:
       - "127.0.0.1:${HTTP_PORT:?error}:80"
 

@@ -1,6 +1,6 @@
 ---
 name: server-install
-description: "Install the stack and the pull deploy agent on the server, and route the tunnel."
+description: "Install the stack and the pull deploy agent on the server, and add the nginx entry."
 related:
   - release-flow.md
   - manual-steps.md
@@ -13,8 +13,9 @@ related:
 1. Clone the repository into `~/Server/rubiks-companion`.
 2. Create `.env.prod.local` there, with real values for `APP_SECRET` and `POSTGRES_PASSWORD`, and `HTTP_PORT` if 8090 is taken.\
    The deploy refuses to run while a secret is still `change-me`.
-3. In the Cloudflare tunnel, route the chosen domain to `http://127.0.0.1:<HTTP_PORT>`.\
-   This works when `cloudflared` runs on the host: from a container, `127.0.0.1` is the container itself.
+3. In the server's nginx, add `rubiks.home.card-vault.fr`, proxied to `http://host.docker.internal:<HTTP_PORT>`.\
+   nginx runs in a container, where `127.0.0.1` is the container itself.\
+   The wildcard DNS `*.home.card-vault.fr` and the nginx certificate already cover this name.
 4. Write the Telegram bot token and chat id in `~/.config/rubiks-companion-deploy/env`, readable by you only (`chmod 600`):
 
    ```
