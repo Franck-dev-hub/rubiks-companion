@@ -27,7 +27,6 @@ The infrastructure of card-vault, without what this project does not need yet.
 
 ## Open points
 
-- Domain name: `.env.prod` holds a placeholder.
 - Cloudflare tunnel: a route from the chosen domain to `127.0.0.1:${HTTP_PORT}` on the server.\
   To confirm: `cloudflared` runs on the host, not in a container, or it cannot reach that loopback port.
 - First run of the `CI images` workflow: the pull request checks need the `ci/php` image it pushes.
