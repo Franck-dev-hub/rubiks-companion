@@ -23,7 +23,7 @@ related:
    TELEGRAM_CHAT_ID=<chat id>
    ```
 
-   card-vault's bot can be reused.
+   Use the server's alert bot, the one Uptime Kuma and Diun already use.
 5. Write the agent, then load it:
 
    ```bash

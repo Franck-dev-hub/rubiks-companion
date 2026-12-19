@@ -12,6 +12,7 @@ Not planned in detail, in no fixed order.
 
 - Trainers for the other puzzles, one set at a time: 2x2x2 CLL and EG, pyraminx L4E, skewb, square-1, megaminx last layer.
 - Open registration: sign-up, password reset, GDPR pages.
+  Once it works, the app goes public (`../architecture/proxy.md`).
 - More smart cube brands, through the cube driver.
 - Replay of a solve, move by move.
 - Learning paths for other methods than CFOP.
