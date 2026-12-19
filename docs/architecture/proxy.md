@@ -24,6 +24,9 @@ The FrankenPHP container embeds its own Caddy on port 8000.
 Caddy speaks HTTP only, on `127.0.0.1:${HTTP_PORT}`.\
 The server's nginx terminates TLS and forwards to that port.
 
+The preprod runs the same Caddy on `127.0.0.1:8092`, from `proxy.preprod.Caddyfile`: a basic auth in front of every route.\
+Both Caddyfiles import their routes from `proxy.routes.caddy`.
+
 ## Why
 
 card-vault's stack owns ports 80 and 443 on the server, so this stack publishes neither.\

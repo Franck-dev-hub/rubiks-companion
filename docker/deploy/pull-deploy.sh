@@ -1,20 +1,23 @@
 #!/usr/bin/env bash
 #######################################
-# Deploys the prod stack when the api image tagged :prod changes on the registry:
-# backs up the database, checks out its git tag, pulls the images, restarts the
-# stack, probes /health and reports to Telegram. Run by launchd every 5 minutes,
-# see docs/deployment/release-flow.md.
+# Deploys the prod or preprod stack when the api image tagged :prod or :preprod
+# changes on the registry: backs up the database, checks out its git tag, pulls
+# the images, restarts the stack, probes /health and reports to Telegram. Run by
+# launchd every 5 minutes, see docs/deployment/release-flow.md.
 # Globals:
-#   RUBIKS_DIR      Checkout of this repository, defaults to ~/Server/rubiks-companion.
+#   DEPLOY_TARGET   prod (default) or preprod: the watched tag, the compose project
+#                   and every default path below.
+#   RUBIKS_DIR      Checkout of this repository, defaults to ~/Server/<name>, where
+#                   <name> is rubiks-companion or rubiks-companion-preprod.
 #   RUBIKS_BACKUP_DIR
 #                   Database dumps, the last 7 kept, defaults to
-#                   ~/Server/backups/rubiks-companion.
+#                   ~/Server/backups/<name>.
 #   TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
 #                   Telegram bot and chat, read from DEPLOY_ENV_FILE when unset.
 #                   No notification when empty.
 #   DEPLOY_ENV_FILE Private env file, defaults to ~/.config/rubiks-companion-deploy/env.
 #   DRY_RUN         1 prints the decision and changes nothing.
-#   XDG_STATE_HOME  Parent of the state folder, defaults to ~/.local/state.
+#   XDG_STATE_HOME  Parent of the state folder <name>-deploy, defaults to ~/.local/state.
 # Arguments:
 #   None
 # Outputs:
@@ -25,20 +28,6 @@
 #######################################
 set -euo pipefail
 
-readonly RUBIKS_DIR="${RUBIKS_DIR:-$HOME/Server/rubiks-companion}"
-readonly RUBIKS_BACKUP_DIR="${RUBIKS_BACKUP_DIR:-$HOME/Server/backups/rubiks-companion}"
-readonly DEPLOY_ENV_FILE="${DEPLOY_ENV_FILE:-$HOME/.config/rubiks-companion-deploy/env}"
-readonly DRY_RUN="${DRY_RUN:-0}"
-readonly STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/rubiks-companion-deploy"
-readonly WATCHED_TAG=prod
-readonly SERVICES="api frontend"
-readonly HEALTH_TRIES=30
-readonly HEALTH_DELAY=10
-readonly BACKUP_KEEP=7
-readonly FINAL_TAG='^v[0-9]+\.[0-9]+\.[0-9]+$'
-readonly RC_TAG='^v[0-9]+\.[0-9]+\.[0-9]+-rc\.[0-9]+$'
-readonly MANIFEST_TYPES="application/vnd.oci.image.index.v1+json,application/vnd.oci.image.manifest.v1+json,application/vnd.docker.distribution.manifest.list.v2+json,application/vnd.docker.distribution.manifest.v2+json"
-
 log() {
     echo "$(date '+%F %T') $*"
 }
@@ -47,9 +36,48 @@ err() {
     echo "$(date '+%F %T') ERROR: $*" >&2
 }
 
+readonly DEPLOY_TARGET="${DEPLOY_TARGET:-prod}"
+case "$DEPLOY_TARGET" in
+    prod)
+        readonly NAME=rubiks-companion
+        readonly NOTIFY_PREFIX=rubiks-companion
+        readonly SECRETS_FILE=.env.prod.local
+        readonly SECRET_KEYS="APP_SECRET POSTGRES_PASSWORD"
+        COMPOSE_ARGS=(-f docker/compose.yaml -f docker/compose.prod.yaml
+            --env-file .env --env-file .env.prod --env-file .env.prod.local)
+        ;;
+    preprod)
+        readonly NAME=rubiks-companion-preprod
+        readonly NOTIFY_PREFIX="rubiks-companion preprod"
+        readonly SECRETS_FILE=.env.preprod.local
+        readonly SECRET_KEYS="APP_SECRET POSTGRES_PASSWORD PREPROD_AUTH_USER PREPROD_AUTH_HASH"
+        # Its own project name, so its volumes, and thus its database, are not the prod ones.
+        COMPOSE_ARGS=(-p rubiks-preprod
+            -f docker/compose.yaml -f docker/compose.prod.yaml -f docker/compose.preprod.yaml
+            --env-file .env --env-file .env.prod --env-file .env.preprod --env-file .env.preprod.local)
+        ;;
+    *)
+        err "DEPLOY_TARGET must be prod or preprod, not ${DEPLOY_TARGET}"
+        exit 1
+        ;;
+esac
+readonly WATCHED_TAG=$DEPLOY_TARGET
+readonly RUBIKS_DIR="${RUBIKS_DIR:-$HOME/Server/$NAME}"
+readonly RUBIKS_BACKUP_DIR="${RUBIKS_BACKUP_DIR:-$HOME/Server/backups/$NAME}"
+readonly DEPLOY_ENV_FILE="${DEPLOY_ENV_FILE:-$HOME/.config/rubiks-companion-deploy/env}"
+readonly DRY_RUN="${DRY_RUN:-0}"
+readonly STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/$NAME-deploy"
+readonly SERVICES="api frontend"
+readonly HEALTH_TRIES=30
+readonly HEALTH_DELAY=10
+readonly BACKUP_KEEP=7
+readonly FINAL_TAG='^v[0-9]+\.[0-9]+\.[0-9]+$'
+readonly RC_TAG='^v[0-9]+\.[0-9]+\.[0-9]+-rc\.[0-9]+$'
+readonly MANIFEST_TYPES="application/vnd.oci.image.index.v1+json,application/vnd.oci.image.manifest.v1+json,application/vnd.docker.distribution.manifest.list.v2+json,application/vnd.docker.distribution.manifest.v2+json"
+
 # Reads one value without sourcing: an env file is not a shell script.
 env_value() {
-    sed -n -E "s/^$2=\"?([^\"]*)\"?$/\1/p" "$1" | tail -n 1
+    sed -n -E "s/^$2=[\"']?([^\"']*)[\"']?$/\1/p" "$1" | tail -n 1
 }
 
 # Returns 1 when the tag does not exist, 2 when the registry fails.
@@ -94,25 +122,25 @@ lock() {
     trap 'rm -rf "$STATE_DIR/lock"' EXIT
 }
 
-# A placeholder secret would run the stack on a value published in the repository.
+# A missing or placeholder secret would run the stack on a value published in the repository.
 check_secrets() {
-    local file=".env.prod.local" key
+    local key value
 
-    if [[ ! -f "$file" ]]; then
-        err "${file} is missing in ${RUBIKS_DIR}"
+    if [[ ! -f "$SECRETS_FILE" ]]; then
+        err "${SECRETS_FILE} is missing in ${RUBIKS_DIR}"
         return 1
     fi
-    for key in APP_SECRET POSTGRES_PASSWORD; do
-        if grep -q "^${key}=change-me$" "$file"; then
-            err "${key} is still a placeholder in ${file}"
+    for key in $SECRET_KEYS; do
+        value=$(env_value "$SECRETS_FILE" "$key")
+        if [[ -z "$value" || "$value" == change-me ]]; then
+            err "${key} is missing, empty or still a placeholder in ${SECRETS_FILE}"
             return 1
         fi
     done
 }
 
 compose() {
-    docker compose -f docker/compose.yaml -f docker/compose.prod.yaml \
-        --env-file .env --env-file .env.prod --env-file .env.prod.local "$@"
+    docker compose "${COMPOSE_ARGS[@]}" "$@"
 }
 
 # Prints the highest tag on the commit that matches the pattern, fails when there is none.
@@ -271,7 +299,7 @@ main() {
             echo "$digest" > "$STATE_DIR/deployed"
             rm -f "$STATE_DIR/failed"
             log "Deployed ${DEPLOYED_REF}"
-            notify "rubiks-companion: ${DEPLOYED_REF} is live."
+            notify "${NOTIFY_PREFIX}: ${DEPLOYED_REF} is live."
             ;;
         3)
             if [[ "$(cat "$STATE_DIR/waiting" 2>/dev/null || true)" != "$digest" ]]; then
@@ -284,7 +312,7 @@ main() {
             # The stack no longer runs the last good digest: promoting it again must redeploy.
             rm -f "$STATE_DIR/deployed"
             err "deploy of ${digest} failed"
-            notify "rubiks-companion: deploy of ${DEPLOYED_REF:-$digest} failed, see ~/Library/Logs/rubiks-companion-deploy.log."
+            notify "${NOTIFY_PREFIX}: deploy of ${DEPLOYED_REF:-$digest} failed, see ~/Library/Logs/${NAME}-deploy.log."
             return 1
             ;;
     esac

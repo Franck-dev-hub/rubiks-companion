@@ -19,3 +19,5 @@ A failed secret check or dump leaves the repository and the stack as they were.
 | Retry a failed release      | `rm ~/.local/state/rubiks-companion-deploy/failed`              |
 | Run now                     | `launchctl kickstart gui/$(id -u)/rubiks-companion.deploy`      |
 | Stop                        | `launchctl bootout gui/$(id -u)/rubiks-companion.deploy`        |
+
+For the preprod, add `-preprod` after `rubiks-companion` in each command, and run the dry run with `DEPLOY_TARGET=preprod`.

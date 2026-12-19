@@ -88,6 +88,8 @@ jobs:
           tags: |
             type=sha,format=long
             type=ref,event=tag
+            # Watched by the preprod deploy agent: the last rc built goes to preprod.
+            type=raw,value=preprod
 
       - name: Build and push ${{ matrix.name }}
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
