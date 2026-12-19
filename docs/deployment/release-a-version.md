@@ -21,7 +21,7 @@ related:
    ```
 
    The CI builds the images, and within 5 minutes the preprod runs them.
-3. Try the rc on `https://rubiks-preprod.home.card-vault.fr:8443`.\
+3. Try the rc on `https://rubiks-preprod.home.tabularium.fr:8443`.\
    Push the fixes to `release/X.Y.Z`, then tag `vX.Y.Z-rc.2`, and so on.
 4. Once the rc is right on the preprod, put the final tag on the commit of the last rc:
 
