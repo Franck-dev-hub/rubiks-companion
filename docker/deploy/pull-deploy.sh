@@ -41,7 +41,6 @@ readonly DEPLOY_TARGET="${DEPLOY_TARGET:-prod}"
 case "$DEPLOY_TARGET" in
     prod)
         readonly NAME=rubiks-companion
-        readonly NOTIFY_PREFIX="rubiks-companion prod"
         readonly SECRETS_FILE=.env.prod.local
         readonly SECRET_KEYS="APP_SECRET POSTGRES_PASSWORD"
         COMPOSE_ARGS=(-f docker/compose.yaml -f docker/compose.prod.yaml
@@ -49,7 +48,6 @@ case "$DEPLOY_TARGET" in
         ;;
     preprod)
         readonly NAME=rubiks-companion-preprod
-        readonly NOTIFY_PREFIX="rubiks-companion preprod"
         readonly SECRETS_FILE=.env.preprod.local
         readonly SECRET_KEYS="APP_SECRET POSTGRES_PASSWORD PREPROD_AUTH_USER PREPROD_AUTH_HASH"
         # Its own project name, so its volumes, and thus its database, are not the prod ones.
@@ -94,23 +92,21 @@ layered_value() {
 }
 
 # Who can reach the stack, and where, for the deploy message.
-access_line() {
-    local url
-
-    url=$(layered_value DEFAULT_URI)
+access_word() {
     case "$(layered_value PROJECT_ACCESS)" in
-        public) echo "🌍 Public : ${url}" ;;
-        private) echo "🔒 Privé : ${url}" ;;
-        *) echo "$url" ;;
+        public) echo public ;;
+        private) echo privé ;;
     esac
 }
 
 live_message() {
-    printf '🧊 ✅ %s : %s en ligne\n%s' "$NOTIFY_PREFIX" "$1" "$(access_line)"
+    printf '🟢 <b>%s - DEPLOY</b> %s\nrubiks-companion\n<code>%s en ligne</code>\n%s' \
+        "$(tr '[:lower:]' '[:upper:]' <<< "$DEPLOY_TARGET")" "$(access_word)" "$1" "$(layered_value DEFAULT_URI)"
 }
 
 failed_message() {
-    printf '🧊 ❌ %s : échec du déploiement de %s\nJournal : ~/Library/Logs/%s-deploy.log' "$NOTIFY_PREFIX" "$1" "$NAME"
+    printf '🔴 <b>%s - DEPLOY</b> %s\nrubiks-companion\n<code>%s en échec</code>\n~/Library/Logs/%s-deploy.log' \
+        "$(tr '[:lower:]' '[:upper:]' <<< "$DEPLOY_TARGET")" "$(access_word)" "$1" "$NAME"
 }
 
 # Returns 1 when the tag does not exist, 2 when the registry fails.
@@ -136,6 +132,7 @@ notify() {
     printf 'url = "https://api.telegram.org/bot%s/sendMessage"\n' "$TELEGRAM_BOT_TOKEN" \
         | curl -fsS --max-time 20 -o /dev/null -K - \
             --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=$1" \
+            --data-urlencode parse_mode=HTML --data-urlencode 'link_preview_options={"is_disabled":true}' \
         || err "Telegram notification failed"
 }
 
