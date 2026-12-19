@@ -6,6 +6,7 @@ services:
     restart: unless-stopped
     volumes:
       - ./caddy/proxy.Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy/proxy.routes.caddy:/etc/caddy/proxy.routes.caddy:ro
       - caddy_data:/data
       - caddy_config:/config
     depends_on:

@@ -1,29 +1,5 @@
 # Front proxy (Caddy) - production entry point, HTTP only
 # The nginx of the server terminates TLS and reaches this port on 127.0.0.1.
-# Routes /api/* to the FrankenPHP API, everything else to the Angular frontend.
 :80 {
-	encode zstd gzip
-
-	handle /api {
-		reverse_proxy api:8000
-	}
-
-	handle /api/* {
-		reverse_proxy api:8000
-	}
-
-	handle /bundles/* {
-		reverse_proxy api:8000
-	}
-
-	handle {
-		reverse_proxy frontend:80
-	}
-
-	header {
-		X-Content-Type-Options nosniff
-		X-Frame-Options DENY
-		Referrer-Policy no-referrer
-		Strict-Transport-Security "max-age=31536000; includeSubDomains"
-	}
+	import proxy.routes.caddy
 }

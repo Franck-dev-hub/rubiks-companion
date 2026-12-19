@@ -1,0 +1,26 @@
+# Routes /api/* to the FrankenPHP API, everything else to the Angular frontend.
+# Imported by proxy.Caddyfile and proxy.preprod.Caddyfile.
+encode zstd gzip
+
+handle /api {
+	reverse_proxy api:8000
+}
+
+handle /api/* {
+	reverse_proxy api:8000
+}
+
+handle /bundles/* {
+	reverse_proxy api:8000
+}
+
+handle {
+	reverse_proxy frontend:80
+}
+
+header {
+	X-Content-Type-Options nosniff
+	X-Frame-Options DENY
+	Referrer-Policy no-referrer
+	Strict-Transport-Security "max-age=31536000; includeSubDomains"
+}

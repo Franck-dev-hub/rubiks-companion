@@ -1,0 +1,9 @@
+# Preprod overrides, layered on compose.prod.yaml: a basic auth in front of the whole stack.
+# The project name comes from `-p rubiks-preprod`, see docker/deploy/pull-deploy.sh.
+services:
+  caddy:
+    volumes:
+      - ./caddy/proxy.preprod.Caddyfile:/etc/caddy/Caddyfile:ro
+    environment:
+      PREPROD_AUTH_USER: ${PREPROD_AUTH_USER:?error}
+      PREPROD_AUTH_HASH: ${PREPROD_AUTH_HASH:?error}
