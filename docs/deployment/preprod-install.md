@@ -73,5 +73,5 @@ Install it once an rc has pushed `:preprod`: before that, its agent logs one reg
 
    It reads the Telegram bot of prod, in `~/.config/rubiks-companion-deploy/env`.
 
-Within 5 minutes, Telegram says `rubiks-companion preprod: vX.Y.Z-rc.N is live.`\
+Within 5 minutes, Telegram says `vX.Y.Z-rc.N en ligne`.\
 As for prod, never edit a committed file in this clone.
