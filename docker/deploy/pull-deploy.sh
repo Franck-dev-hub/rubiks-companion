@@ -17,6 +17,7 @@
 #                   No notification when empty.
 #   DEPLOY_ENV_FILE Private env file, defaults to ~/.config/rubiks-companion-deploy/env.
 #   DRY_RUN         1 prints the decision and changes nothing.
+#   DEMO            1 sends a sample of each Telegram message and changes nothing.
 #   XDG_STATE_HOME  Parent of the state folder <name>-deploy, defaults to ~/.local/state.
 # Arguments:
 #   None
@@ -40,7 +41,7 @@ readonly DEPLOY_TARGET="${DEPLOY_TARGET:-prod}"
 case "$DEPLOY_TARGET" in
     prod)
         readonly NAME=rubiks-companion
-        readonly NOTIFY_PREFIX=rubiks-companion
+        readonly NOTIFY_PREFIX="rubiks-companion prod"
         readonly SECRETS_FILE=.env.prod.local
         readonly SECRET_KEYS="APP_SECRET POSTGRES_PASSWORD"
         COMPOSE_ARGS=(-f docker/compose.yaml -f docker/compose.prod.yaml
@@ -78,6 +79,38 @@ readonly MANIFEST_TYPES="application/vnd.oci.image.index.v1+json,application/vnd
 # Reads one value without sourcing: an env file is not a shell script.
 env_value() {
     sed -n -E "s/^$2=[\"']?([^\"']*)[\"']?$/\1/p" "$1" | tail -n 1
+}
+
+# Last non-empty value across the --env-file entries of COMPOSE_ARGS, in their order.
+layered_value() {
+    local i found value=""
+
+    for ((i = 0; i < ${#COMPOSE_ARGS[@]} - 1; i++)); do
+        [[ "${COMPOSE_ARGS[i]}" == --env-file && -f "${COMPOSE_ARGS[i + 1]}" ]] || continue
+        found=$(env_value "${COMPOSE_ARGS[i + 1]}" "$1")
+        [[ -z "$found" ]] || value=$found
+    done
+    echo "$value"
+}
+
+# Who can reach the stack, and where, for the deploy message.
+access_line() {
+    local url
+
+    url=$(layered_value DEFAULT_URI)
+    case "$(layered_value PROJECT_ACCESS)" in
+        public) echo "🌍 Public : ${url}" ;;
+        private) echo "🔒 Privé : ${url}" ;;
+        *) echo "$url" ;;
+    esac
+}
+
+live_message() {
+    printf '✅ %s : %s en ligne\n%s' "$NOTIFY_PREFIX" "$1" "$(access_line)"
+}
+
+failed_message() {
+    printf '❌ %s : échec du déploiement de %s\nJournal : ~/Library/Logs/%s-deploy.log' "$NOTIFY_PREFIX" "$1" "$NAME"
 }
 
 # Returns 1 when the tag does not exist, 2 when the registry fails.
@@ -261,6 +294,12 @@ main() {
     fi
     DEPLOYED_REF=""
 
+    if [[ "${DEMO:-0}" == 1 ]]; then
+        notify "$(live_message "DÉMO $(git describe --tags 2>/dev/null || echo vX.Y.Z)")"
+        notify "$(failed_message "DÉMO vX.Y.Z")"
+        return 0
+    fi
+
     status=0
     digest=$(registry_digest api "$WATCHED_TAG") || status=$?
     if ((status != 0)); then
@@ -299,7 +338,7 @@ main() {
             echo "$digest" > "$STATE_DIR/deployed"
             rm -f "$STATE_DIR/failed"
             log "Deployed ${DEPLOYED_REF}"
-            notify "${NOTIFY_PREFIX}: ${DEPLOYED_REF} is live."
+            notify "$(live_message "$DEPLOYED_REF")"
             ;;
         3)
             if [[ "$(cat "$STATE_DIR/waiting" 2>/dev/null || true)" != "$digest" ]]; then
@@ -312,7 +351,7 @@ main() {
             # The stack no longer runs the last good digest: promoting it again must redeploy.
             rm -f "$STATE_DIR/deployed"
             err "deploy of ${digest} failed"
-            notify "${NOTIFY_PREFIX}: deploy of ${DEPLOYED_REF:-$digest} failed, see ~/Library/Logs/${NAME}-deploy.log."
+            notify "$(failed_message "${DEPLOYED_REF:-$digest}")"
             return 1
             ;;
     esac
