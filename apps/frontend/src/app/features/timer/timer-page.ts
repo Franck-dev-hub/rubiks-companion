@@ -159,6 +159,8 @@ export class TimerPage implements OnDestroy {
 
   protected readonly formatResult = formatResult;
   protected readonly phase = computed(() => this.state().phase);
+  private readonly running = computed(() => this.phase() === 'running');
+  protected readonly guidePath = computed(() => this.guide.path()?.join(' ') || null);
   protected readonly armed = computed(() => isArmed(this.state(), this.now()));
   protected readonly holding = computed(() => this.phase() === 'holding' && !this.armed());
   protected readonly focused = computed(() =>
@@ -245,6 +247,25 @@ export class TimerPage implements OnDestroy {
     });
     inject(DestroyRef).onDestroy(() => solvedStops.unsubscribe());
 
+    const reached = this.guide.reached.subscribe((at) => {
+      if (this.settings.inspection() && this.cubeStarts()) {
+        this.dispatch({ type: 'inspect', at });
+      }
+    });
+    const left = this.guide.left.subscribe((at) => {
+      if (this.cubeStarts()) {
+        this.dispatch({ type: 'start', at });
+        // At once: the guide works the way out again on this very move otherwise.
+        if (this.running()) {
+          this.guide.follow(null);
+        }
+      }
+    });
+    inject(DestroyRef).onDestroy(() => {
+      reached.unsubscribe();
+      left.unsubscribe();
+    });
+
     effect(() => this.focusMode.on.set(!this.wide() && this.statsLevel() === 'focus'));
 
     // Each step's height is noted whenever it shows, for the drags to come.
@@ -264,9 +285,12 @@ export class TimerPage implements OnDestroy {
     inject(DestroyRef).onDestroy(() => this.focusMode.on.set(false));
 
     // The connected cube is led to the scramble again whenever its state is taken whole.
+    // While running, every move of the solve would start the solver again.
     effect(() => {
       const followed =
-        this.cubes.event()?.puzzle === '333' && this.settings.scrambles() === 'generated'
+        this.cubes.event()?.puzzle === '333' &&
+        this.settings.scrambles() === 'generated' &&
+        !this.running()
           ? this.scramble()
           : null;
       this.smartCube.status();
@@ -354,6 +378,19 @@ export class TimerPage implements OnDestroy {
 
   protected newScramble(): void {
     void this.nextScramble();
+  }
+
+  // Blindfolded, the time includes the memorisation, so it starts before the first move.
+  private cubeStarts(): boolean {
+    const event = this.cubes.event();
+
+    return (
+      event?.puzzle === '333' &&
+      event.kind !== 'bf' &&
+      this.settings.scrambles() === 'generated' &&
+      this.cubes.cube() !== null &&
+      !this.sheetOpen()
+    );
   }
 
   private sheetOpen(): boolean {
@@ -703,8 +740,8 @@ export class TimerPage implements OnDestroy {
 
     this.frame = requestAnimationFrame(() => {
       this.frame = null;
-      this.now.set(performance.now());
-      this.tick();
+      // Sets the time shown, and ends an inspection the cube started once its 17 seconds are up.
+      this.dispatch({ type: 'expire', at: performance.now() });
     });
   }
 

@@ -135,12 +135,10 @@
               <button type="button" class="timer-page__link" (click)="newScramble()">
                 {{ 'timer.retry' | transloco }}
               </button>
-            } @else if (guide.path(); as path) {
-              @if (path.length === 0) {
-                <span class="timer-page__scrambled">{{ 'smartCube.scrambled' | transloco }}</span>
-              } @else {
-                {{ path.join(' ') }}
-              }
+            } @else if (guide.scrambled()) {
+              <span class="timer-page__scrambled">{{ 'smartCube.scrambled' | transloco }}</span>
+            } @else if (guidePath(); as path) {
+              {{ path }}
             } @else {
               {{ scramble() ?? ('timer.scrambleLoading' | transloco) }}
             }

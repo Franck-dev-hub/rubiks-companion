@@ -8,13 +8,18 @@ export const INSPECTION_LIMIT_MS = 17_000;
 
 export type TimerState =
   | { phase: 'idle' }
-  | { phase: 'inspecting'; inspectionStart: number; awaitingRelease: boolean }
-  | { phase: 'holding'; since: number; inspectionStart: number | null }
+  // byCube: the smart cube started the inspection, which then ends on its own at 17 seconds.
+  | { phase: 'inspecting'; inspectionStart: number; awaitingRelease: boolean; byCube?: boolean }
+  | { phase: 'holding'; since: number; inspectionStart: number | null; byCube?: boolean }
   | { phase: 'running'; startedAt: number; penalty: Penalty }
   | { phase: 'stopped'; timeMs: number; penalty: Penalty; awaitingRelease: boolean };
 
+// The cube's events: inspect on the move that reaches the scramble, start on the next one.
+export type CubeEvent =
+  { type: 'inspect'; at: number } | { type: 'start'; at: number } | { type: 'expire'; at: number };
+
 export type TimerEvent =
-  { type: 'press'; at: number } | { type: 'release'; at: number } | { type: 'cancel' };
+  { type: 'press'; at: number } | { type: 'release'; at: number } | { type: 'cancel' } | CubeEvent;
 
 export interface FinishedSolve {
   timeMs: number;
@@ -51,6 +56,10 @@ export function transition(
     return state.phase === 'running' ? next(state) : next(INITIAL_TIMER_STATE);
   }
 
+  if (event.type === 'inspect' || event.type === 'start' || event.type === 'expire') {
+    return fromCube(state, event, withInspection);
+  }
+
   switch (state.phase) {
     case 'idle':
       return event.type === 'press' ? next(startCycle(event.at, withInspection)) : next(state);
@@ -70,7 +79,12 @@ export function transition(
 
       return state.awaitingRelease
         ? next(state)
-        : next({ phase: 'holding', since: event.at, inspectionStart: state.inspectionStart });
+        : next({
+            phase: 'holding',
+            since: event.at,
+            inspectionStart: state.inspectionStart,
+            byCube: state.byCube,
+          });
 
     case 'holding':
       if (event.type === 'press') {
@@ -85,6 +99,7 @@ export function transition(
                 phase: 'inspecting',
                 inspectionStart: state.inspectionStart,
                 awaitingRelease: false,
+                byCube: state.byCube,
               },
         );
       }
@@ -110,6 +125,49 @@ export function transition(
 
       return { state: { phase: 'stopped', ...finished, awaitingRelease: true }, finished };
     }
+  }
+}
+
+function fromCube(state: TimerState, event: CubeEvent, withInspection: boolean): Transition {
+  const next = (nextState: TimerState): Transition => ({ state: nextState, finished: null });
+  const waiting = state.phase === 'idle' || state.phase === 'stopped';
+
+  switch (event.type) {
+    case 'inspect':
+      return withInspection && waiting
+        ? next({
+            phase: 'inspecting',
+            inspectionStart: event.at,
+            awaitingRelease: false,
+            byCube: true,
+          })
+        : next(state);
+
+    case 'start':
+      // The first signal starts the timer, even with the space bar held.
+      if (state.phase === 'inspecting' || state.phase === 'holding') {
+        return next({
+          phase: 'running',
+          startedAt: event.at,
+          penalty:
+            state.inspectionStart === null
+              ? 'none'
+              : inspectionPenalty(event.at - state.inspectionStart),
+        });
+      }
+
+      // With inspection, only an inspection started first lets the cube start the timer.
+      return !withInspection && waiting
+        ? next({ phase: 'running', startedAt: event.at, penalty: 'none' })
+        : next(state);
+
+    case 'expire':
+      return (state.phase === 'inspecting' || state.phase === 'holding') &&
+        state.byCube === true &&
+        state.inspectionStart !== null &&
+        event.at - state.inspectionStart >= INSPECTION_LIMIT_MS
+        ? { state: INITIAL_TIMER_STATE, finished: { timeMs: 0, penalty: 'DNF' } }
+        : next(state);
   }
 }
 
