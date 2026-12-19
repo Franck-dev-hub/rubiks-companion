@@ -15,6 +15,7 @@ A failed secret check or dump leaves the repository and the stack as they were.
 |-----------------------------|-----------------------------------------------------------------|
 | Read the log                | `tail ~/Library/Logs/rubiks-companion-deploy.log`               |
 | See the decision, no change | `DRY_RUN=1 bash docker/deploy/pull-deploy.sh`                   |
+| Test the Telegram messages  | `DEMO=1 bash docker/deploy/pull-deploy.sh`                      |
 | List the dumps              | `ls ~/Server/backups/rubiks-companion`                          |
 | Retry a failed release      | `rm ~/.local/state/rubiks-companion-deploy/failed`              |
 | Run now                     | `launchctl kickstart gui/$(id -u)/rubiks-companion.deploy`      |
