@@ -106,11 +106,11 @@ access_line() {
 }
 
 live_message() {
-    printf '✅ %s : %s en ligne\n%s' "$NOTIFY_PREFIX" "$1" "$(access_line)"
+    printf '🧊 ✅ %s : %s en ligne\n%s' "$NOTIFY_PREFIX" "$1" "$(access_line)"
 }
 
 failed_message() {
-    printf '❌ %s : échec du déploiement de %s\nJournal : ~/Library/Logs/%s-deploy.log' "$NOTIFY_PREFIX" "$1" "$NAME"
+    printf '🧊 ❌ %s : échec du déploiement de %s\nJournal : ~/Library/Logs/%s-deploy.log' "$NOTIFY_PREFIX" "$1" "$NAME"
 }
 
 # Returns 1 when the tag does not exist, 2 when the registry fails.
