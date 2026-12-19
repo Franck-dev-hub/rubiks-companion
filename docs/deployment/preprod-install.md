@@ -10,7 +10,7 @@ related:
 
 # Install the preprod
 
-The preprod runs the last rc on `https://rubiks-preprod.home.card-vault.fr:8443`, behind a basic auth.\
+The preprod runs the last rc on `https://rubiks-preprod.home.tabularium.fr:8443`, behind a basic auth.\
 It is a second stack next to prod, the compose project `rubiks-preprod`, with its own clone, database, port 8092, secrets and deploy agent.
 
 Install it once an rc has pushed `:preprod`: before that, its agent logs one registry error, then waits.
@@ -49,7 +49,7 @@ Install it once an rc has pushed `:preprod`: before that, its agent logs one reg
    http:
      routers:
        rubiks-preprod:
-         rule: "Host(`rubiks-preprod.home.card-vault.fr`)"
+         rule: "Host(`rubiks-preprod.home.tabularium.fr`)"
          service: rubiks-preprod
      services:
        rubiks-preprod:
@@ -59,7 +59,7 @@ Install it once an rc has pushed `:preprod`: before that, its agent logs one reg
    ```
 
    Then run `docker restart proxy-traefik-1`: the file is mounted alone, and Traefik misses an editor that rewrites it.\
-   The wildcard DNS and certificate `*.home.card-vault.fr` already cover this name.
+   The wildcard DNS and certificate `*.home.tabularium.fr` already cover this name.
 5. Check the decision of the agent, which changes nothing, then write the agent and load it:
 
    ```bash
