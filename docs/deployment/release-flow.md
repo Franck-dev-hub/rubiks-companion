@@ -11,20 +11,21 @@ related:
 
 A version is stabilised on a branch `release/X.Y.Z`, cut from `develop` and merged back into it.\
 Each tag `vX.Y.Z-rc.N` on that branch builds one Docker image per service.\
+Each rc also moves `:preprod`: the preprod, behind a basic auth, runs the last rc built.\
 The final tag `vX.Y.Z`, put on the commit of the last rc, builds nothing: prod gets the images of that rc.
 
 The server pulls its releases: nothing in GitHub can reach it.
 
 ```
-tag vX.Y.Z-rc.N on release/X.Y.Z --> Build and Push to GHCR --> <service>:vX.Y.Z-rc.N
+tag vX.Y.Z-rc.N on release/X.Y.Z --> Build and Push to GHCR --> <service>:vX.Y.Z-rc.N, :preprod
 tag vX.Y.Z on the last rc commit --> Release to prod, no build --> <service>:prod
                                                                         |
-                   the server, every 5 minutes: did the digest of api:prod change?
+     the server, every 5 minutes, one agent per stack: did the digest of api:prod, api:preprod change?
                                                                         |
           pg_dump, git checkout, compose pull, up -d, /health, Telegram
 ```
 
-The app shows the deployed tag, not a version built in: the same image runs under the rc tag, then the final one.\
+The app shows the deployed tag, not a version built in: the same image runs under the rc tag in preprod, then the final one in prod.\
 The pull script exports it as `APP_VERSION`, compose passes it to the frontend container, and nginx serves it at `/version.json`.\
 Without it, or in dev, the app shows `dev`.
 
@@ -36,8 +37,10 @@ Prod runs the very image an rc built, byte for byte, with the same flow as card-
 
 - A build on the final tag: prod would run an image no one tried.
 - A version written at build: prod would show the rc tag.
-- A preprod environment as in card-vault: no second machine, and a single user can try the rc locally.
+- An rc tried only locally: the phone, the smart cube and the HTTPS of the server meet only there.
+- The preprod following the last `vX.Y.Z-rc.N`: the agent would list and sort the registry tags, for the same result.
 
 ## Revisit if
 
-- A preprod machine appears: the rc build would then also tag `:preprod` for it, as in card-vault.
+- Two versions are stabilised at once: the last rc built takes the preprod, whatever its version.
+- The API stores data: the preprod may then need a copy of the prod data.
