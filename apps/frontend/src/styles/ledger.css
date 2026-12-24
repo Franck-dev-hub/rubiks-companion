@@ -1,0 +1,130 @@
+/* Rows of links or actions in one rounded block: the account panel, and any list an app adds to it. */
+.ledger {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-panel);
+  /* Framed, not filled: the block reads as one card on the panel without a second grey. */
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+  overflow: hidden;
+}
+
+.ledger__heading {
+  margin: var(--space-2) 0 0;
+  color: var(--ink-soft);
+  font-size: var(--text-caption);
+  line-height: 1.125rem;
+  font-weight: 600;
+}
+
+.ledger__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  /* Airy rows: the panel reads as a few calm choices, not a dense list. */
+  min-height: 84px;
+  padding: 10px var(--space-3);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  /* Its edge is part shadow, part divider: dividers snap, so the shadow must not fade. */
+  transition: none;
+}
+
+.ledger__row:first-child {
+  border-top-left-radius: var(--radius-panel);
+  border-top-right-radius: var(--radius-panel);
+}
+
+.ledger__row:last-child {
+  border-bottom-left-radius: var(--radius-panel);
+  border-bottom-right-radius: var(--radius-panel);
+}
+
+.ledger__row + .ledger__row {
+  border-top: 1px solid var(--line-soft);
+}
+
+/* Inside the row: the block's overflow would clip an outer ring to a line between two rows. */
+.ledger__row:focus-visible {
+  outline-offset: -3px;
+}
+
+.ledger__row--danger {
+  min-height: 64px;
+  color: var(--danger);
+}
+
+.ledger__icon {
+  width: 1.375rem;
+  height: 1.375rem;
+  color: var(--accent);
+}
+
+.ledger__row--danger .ledger__icon {
+  color: var(--danger);
+}
+
+.ledger__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ledger__title {
+  font-weight: 650;
+}
+
+.ledger__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: var(--text-caption);
+  line-height: 1.125rem;
+}
+
+.ledger__end {
+  width: 1.125rem;
+  height: 1.125rem;
+  color: var(--muted);
+}
+
+@media (hover: hover) {
+  /* The edge takes over the row's own lines: the divider above and below, the block's frame on the sides. */
+  .ledger__row:hover {
+    border-top-color: var(--hover-edge);
+    box-shadow:
+      inset 1px 0 var(--hover-edge),
+      inset -1px 0 var(--hover-edge);
+  }
+
+  .ledger__row:hover + .ledger__row {
+    border-top-color: var(--hover-edge);
+  }
+
+  .ledger__row:first-child:hover {
+    box-shadow:
+      inset 1px 0 var(--hover-edge),
+      inset -1px 0 var(--hover-edge),
+      inset 0 1px var(--hover-edge);
+  }
+
+  .ledger__row:last-child:hover {
+    box-shadow:
+      inset 1px 0 var(--hover-edge),
+      inset -1px 0 var(--hover-edge),
+      inset 0 -1px var(--hover-edge);
+  }
+
+  .ledger__row:only-child:hover {
+    box-shadow: inset 0 0 0 1px var(--hover-edge);
+  }
+}

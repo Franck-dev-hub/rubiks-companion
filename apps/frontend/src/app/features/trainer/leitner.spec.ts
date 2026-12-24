@@ -1,4 +1,4 @@
-import { Drill } from './drill';
+import { Drill } from '../../core/drill';
 import { progressByCase, targetMs } from './leitner';
 
 const DAY = 24 * 60 * 60 * 1000;

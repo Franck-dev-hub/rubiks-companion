@@ -40,13 +40,33 @@ jobs:
             exit 1
           fi
 
+      # The app shows these notes after its update: a release without them would show nothing.
+      - name: Check the release has its notes
+        run: |
+          version=${TAG%-rc.*}
+          if ! jq -e --arg v "${version#v}" 'index($v) != null' apps/frontend/public/changelog/index.json > /dev/null; then
+            echo "::error::${TAG} has no release notes: run castor changelog:new ${version#v}"
+            exit 1
+          fi
+
+      # Preprod may still show them: the release to prod refuses them.
+      - name: Note the placeholders left
+        run: .github/scripts/legal-placeholders.sh warning
+
   versions:
     name: Versions
     uses: ./.github/workflows/versions.yml
 
+  ci:
+    name: CI
+    uses: ./.github/workflows/ci.yaml
+    permissions:
+      contents: read
+      packages: read
+
   build-and-push:
     name: Build and push ${{ matrix.name }}
-    needs: [release-branch, versions]
+    needs: [release-branch, versions, ci]
     # The prod server is an arm64 Mac mini: an amd64 runner builds images it cannot pull.
     runs-on: ubuntu-24.04-arm
     env:

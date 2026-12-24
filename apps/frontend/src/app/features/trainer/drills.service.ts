@@ -2,8 +2,8 @@ import { Injectable, InjectionToken, computed, inject, signal } from '@angular/c
 import { v7 as uuidv7 } from 'uuid';
 import { NOW } from '../../core/clock';
 import { LOCAL_STORE } from '../../core/local-store';
-import { AlgorithmSet, AlgorithmSetId, TrainerCase } from './algorithm-sets';
-import { Drill } from './drill';
+import { AlgorithmSet, TrainerCase } from './algorithm-sets';
+import { AlgorithmSetId, Drill } from '../../core/drill';
 import { CaseProgress, NEW_CASE, progressByCase, targetMs } from './leitner';
 
 export type SetupGenerator = (algorithm: string) => Promise<string>;

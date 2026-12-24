@@ -1,12 +1,32 @@
 name: ${PROJECT_NAME:?error}
 
+x-build-args: &build-args
+  PHP_VERSION: ${PHP_VERSION:?error}
+  FRANKENPHP_VERSION: ${FRANKENPHP_VERSION:?error}
+  COMPOSER_VERSION: ${COMPOSER_VERSION:?error}
+  NODEJS_VERSION: ${NODEJS_VERSION:?error}
+  PHP_EXTENSION_INSTALLER_VERSION: ${PHP_EXTENSION_INSTALLER_VERSION:?error}
+  CASTOR_VERSION: ${CASTOR_VERSION:?error}
+  PNPM_VERSION: ${PNPM_VERSION:?error}
+  PHP_EXTENSIONS: ${PHP_EXTENSIONS:?error}
+  USER: ${PROJECT_NAME:?error}
+  USER_ID: ${PROJECT_USER_ID:?error}
+  GROUP_ID: ${PROJECT_GROUP_ID:?error}
+
+x-api-environment: &api-environment
+  APP_SECRET: ${APP_SECRET:?error}
+  DEFAULT_URI: ${DEFAULT_URI:?error}
+  TRUSTED_PROXIES: private_ranges
+  DATABASE_URL: postgresql://${POSTGRES_USER:?error}:${POSTGRES_PASSWORD:?error}@database:5432/${POSTGRES_DB:?error}?serverVersion=${POSTGRES_VERSION:?error}&charset=utf8
+  CONTAINER_USER: ${PROJECT_NAME:?error}
+
 services:
   caddy:
     image: caddy:${CADDY_VERSION:?error}
     restart: unless-stopped
+    command: ["caddy", "run", "--config", "/etc/caddy/proxy.Caddyfile", "--adapter", "caddyfile"]
     volumes:
-      - ./caddy/proxy.Caddyfile:/etc/caddy/Caddyfile:ro
-      - ./caddy/proxy.routes.caddy:/etc/caddy/proxy.routes.caddy:ro
+      - ./caddy:/etc/caddy:ro
       - caddy_data:/data
       - caddy_config:/config
     depends_on:
@@ -21,27 +41,13 @@ services:
       context: ..
       dockerfile: docker/Dockerfile
       target: frankenphp_release
-      args:
-        PHP_VERSION: ${PHP_VERSION:?error}
-        FRANKENPHP_VERSION: ${FRANKENPHP_VERSION:?error}
-        COMPOSER_VERSION: ${COMPOSER_VERSION:?error}
-        NODEJS_VERSION: ${NODEJS_VERSION:?error}
-        PHP_EXTENSION_INSTALLER_VERSION: ${PHP_EXTENSION_INSTALLER_VERSION:?error}
-        CASTOR_VERSION: ${CASTOR_VERSION:?error}
-        PNPM_VERSION: ${PNPM_VERSION:?error}
-        PHP_EXTENSIONS: ${PHP_EXTENSIONS:?error}
-        USER: ${PROJECT_NAME:?error}
-        USER_ID: ${PROJECT_USER_ID:?error}
-        GROUP_ID: ${PROJECT_GROUP_ID:?error}
+      args: *build-args
     restart: unless-stopped
     environment:
+      <<: *api-environment
       APP_ENV: prod
       APP_DEBUG: 0
-      APP_SECRET: ${APP_SECRET:?error}
-      DEFAULT_URI: ${DEFAULT_URI:?error}
-      DATABASE_URL: postgresql://${POSTGRES_USER:?error}:${POSTGRES_PASSWORD:?error}@database:5432/${POSTGRES_DB:?error}?serverVersion=${POSTGRES_VERSION:?error}&charset=utf8
       CADDY_ROOT_FOLDER: /home/${PROJECT_NAME:?error}/sources/api/public
-      CONTAINER_USER: ${PROJECT_NAME:?error}
     volumes:
       - api_var:/home/${PROJECT_NAME:?error}/sources/api/var
     depends_on:
@@ -57,9 +63,6 @@ services:
         NODEJS_VERSION: ${NODEJS_VERSION:?error}
         PNPM_VERSION: ${PNPM_VERSION:?error}
     restart: unless-stopped
-    depends_on:
-      api:
-        condition: service_healthy
 
   database:
     image: postgres:${POSTGRES_VERSION:?error}-alpine
@@ -73,9 +76,9 @@ services:
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:?error} -d ${POSTGRES_DB:?error}"]
       start_period: 10s
-      interval: 10s
+      interval: 5s
       timeout: 5s
-      retries: 5
+      retries: 10
 
 volumes:
   database_data:

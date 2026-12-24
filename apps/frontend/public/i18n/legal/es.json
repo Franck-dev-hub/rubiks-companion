@@ -1,0 +1,168 @@
+{
+  "legal-notice": {
+    "title": "Aviso legal",
+    "updated": "Actualizado el [To complete: fecha].",
+    "sections": [
+      {
+        "heading": "Editor",
+        "paragraphs": [
+          "Rubik's Companion está publicado por [To complete: nombre o empresa, forma jurídica, dirección, número de registro].",
+          "Director de la publicación: [To complete: nombre].",
+          "Contacto: contact@rubiks.home.tabularium.fr"
+        ]
+      },
+      {
+        "heading": "Alojamiento",
+        "paragraphs": [
+          "[To complete: nombre, dirección y teléfono del proveedor]."
+        ]
+      },
+      {
+        "heading": "Propiedad intelectual",
+        "paragraphs": [
+          "Los textos, imágenes y logotipos de Rubik's Companion pertenecen a su editor, salvo indicación contraria. Se prohíbe copiarlos sin autorización escrita."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "title": "Condiciones de uso",
+    "updated": "Actualizado el [To complete: fecha].",
+    "sections": [
+      {
+        "heading": "Objeto",
+        "paragraphs": [
+          "Estas condiciones regulan el uso de Rubik's Companion. Crear una cuenta supone aceptarlas."
+        ]
+      },
+      {
+        "heading": "Cuenta",
+        "paragraphs": [
+          "Mantienes tu contraseña en secreto y respondes de lo que se haga con tu cuenta. Puedes eliminar tu cuenta en cualquier momento desde los Ajustes."
+        ]
+      },
+      {
+        "heading": "Servicio",
+        "paragraphs": [
+          "El servicio se ofrece tal cual. El editor puede modificarlo o detenerlo, avisando a los usuarios cuando sea posible."
+        ]
+      },
+      {
+        "heading": "Ley aplicable",
+        "paragraphs": [
+          "Estas condiciones se rigen por la ley francesa. [To complete: añadir condiciones de venta si la app vende algo.]"
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Privacidad",
+    "updated": "Actualizado el [To complete: fecha].",
+    "sections": [
+      {
+        "heading": "Datos recogidos",
+        "paragraphs": [
+          "Para una cuenta: el correo, el nombre de usuario, el color del avatar y una huella de la contraseña, nunca la contraseña misma.",
+          "Tus resoluciones, tus cubos y tu entrenamiento se quedan en tu navegador: no se envían a nuestros servidores.",
+          "Registros de seguridad: el correo escrito y la dirección IP de los inicios de sesión fallidos, los cambios de contraseña y los cambios de cuenta, para frenar ataques.",
+          "Registro de acceso: la dirección IP, la página pedida y la fecha de cada petición, para rastrear un ataque.",
+          "Recuento de uso: los días en que cada cuenta abrió la app, para contar las cuentas activas. Nunca se comparte ni sirve para publicidad.",
+          "Dispositivos: nombre del navegador y del sistema, último uso. Nunca la dirección IP."
+        ]
+      },
+      {
+        "heading": "Uso",
+        "paragraphs": [
+          "Estos datos solo sirven para gestionar tu cuenta. No se venden ni se comparten.",
+          "Un correo te avisa de un dispositivo nuevo, una contraseña nueva, la desactivación de la verificación en dos pasos o una eliminación."
+        ]
+      },
+      {
+        "heading": "Conservación",
+        "paragraphs": [
+          "Los datos se conservan mientras exista la cuenta y después se eliminan. [To complete: conservación de las copias de seguridad.]",
+          "Registro de acceso: 6 meses. Registros de seguridad: 90 días. Recuento de uso: 13 meses. Cambios hechos por administradores: 1 año. Después se eliminan.",
+          "Dispositivos: 30 días después de su último uso. Una cuenta sin usar durante 3 años: eliminada un mes después de un correo."
+        ]
+      },
+      {
+        "heading": "Tus derechos",
+        "paragraphs": [
+          "Puedes consultar, corregir, exportar o eliminar tus datos. La exportación y la eliminación están en los Ajustes: la eliminación espera 30 días y un inicio de sesión la cancela. Para lo demás, escribe a contact@rubiks.home.tabularium.fr. También puedes reclamar ante tu autoridad de protección de datos."
+        ]
+      }
+    ]
+  },
+  "cookies": {
+    "title": "Cookies",
+    "updated": "Actualizado el [To complete: fecha].",
+    "sections": [
+      {
+        "heading": "Cookies necesarias",
+        "paragraphs": [
+          "Una cookie de sesión mantiene tu sesión abierta. Otra, solo si marcas \"Mantener la sesión\", la mantiene durante 30 días. El servicio las necesita y no requieren consentimiento."
+        ]
+      }
+    ]
+  },
+  "faq": {
+    "title": "Preguntas frecuentes",
+    "sections": [
+      {
+        "heading": "He olvidado mi contraseña",
+        "paragraphs": [
+          "En la página de inicio de sesión, elige \"¿Has olvidado la contraseña?\". Llega por correo un enlace válido una hora."
+        ]
+      },
+      {
+        "heading": "¿Cómo elimino mi cuenta?",
+        "paragraphs": [
+          "En los Ajustes, abre la zona de peligro. La eliminación espera 30 días y un inicio de sesión la cancela."
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contacto",
+    "sections": [
+      {
+        "heading": "Escríbenos",
+        "paragraphs": [
+          "Una pregunta, un problema, una idea: contact@rubiks.home.tabularium.fr",
+          "[To complete: plazo habitual de respuesta.]"
+        ]
+      }
+    ]
+  },
+  "accessibility": {
+    "title": "Accesibilidad",
+    "updated": "Actualizado el [To complete: fecha].",
+    "sections": [
+      {
+        "heading": "Conformidad",
+        "paragraphs": [
+          "Rubik's Companion es [To complete: total, parcialmente o no] conforme con el RGAA 4.1.2, la versión francesa de las WCAG 2.1 AA."
+        ]
+      },
+      {
+        "heading": "Pruebas",
+        "paragraphs": [
+          "Cada versión pasa controles automáticos: reglas WCAG 2.2 AA, zoom del 400 % y texto más espaciado.",
+          "[To complete: fecha y resultado de la última auditoría manual.]"
+        ]
+      },
+      {
+        "heading": "Señalar un problema",
+        "paragraphs": [
+          "¿Hay algo que no puedes usar? Escribe a contact@rubiks.home.tabularium.fr y te ofreceremos otra forma."
+        ]
+      },
+      {
+        "heading": "Recursos",
+        "paragraphs": [
+          "Sin una respuesta adecuada, puedes acudir al Défenseur des droits, el defensor de los derechos en Francia."
+        ]
+      }
+    ]
+  }
+}

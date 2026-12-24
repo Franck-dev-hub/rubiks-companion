@@ -18,7 +18,7 @@ cubing.js is under MPL-2.0 or GPL-3.0-or-later, both compatible with the AGPL of
 ## Angular build
 
 cubing.js finds its worker through its "esbuild workaround", which `setSearchDebug` puts first.\
-The worker chunk then imports `main.js`, so `main.ts` starts Angular only when a `document` exists.
+The worker chunk then imports `main.js`, so the entry point is `src/boot.ts`: it loads `main.ts`, owned by the base, only when a `document` exists.
 
 ## Why
 

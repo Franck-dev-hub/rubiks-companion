@@ -1,12 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import {
-  stubDialog,
-  translocoTesting,
-  translocoTestingProviders,
-} from '../../../testing/transloco-testing';
+import { stubDialog } from '../../../testing/dialog';
+import { translocoTesting, translocoTestingProviders } from '../../../testing/transloco-testing';
 import { TimerOptions } from './timer-options';
-import { TimerSettingsService } from './timer-settings.service';
+import { TimerSettingsService } from '../../core/timer-settings.service';
 
 describe('TimerOptions', () => {
   let fixture: ComponentFixture<TimerOptions>;
@@ -50,6 +47,8 @@ describe('TimerOptions', () => {
   });
 
   it('leads to the app settings', () => {
-    expect(element.querySelector('.timer-options__app')?.getAttribute('href')).toBe('/settings');
+    expect(element.querySelector('.timer-options__app')?.getAttribute('href')).toBe(
+      '/en-GB/settings',
+    );
   });
 });

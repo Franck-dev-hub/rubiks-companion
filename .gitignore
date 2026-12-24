@@ -1,29 +1,14 @@
-# IDEs
 .idea/
 .vscode/
-
-# Environment
-.env
-/.env.dev
-/.env.test
-!/.env
-!/.env.prod
-!/apps/api/.env
+.DS_Store
 .env.local
 .env.*.local
-
-# Node
+# The flag of castor prod:isolate: a deploy must never remove it.
+/docker/caddy/isolated
 node_modules/
 .pnpm-store/
-
-# PHP / Symfony
-apps/api/vendor/
-apps/api/var/
-
-# OS
-.DS_Store
-
-# Misc
-.remember/
-/docs/agents
 /.castor.stub.php
+# A global gitignore often hides .claude/, and AGENTS.md needs this file.
+!/.claude/
+/.claude/*
+!/.claude/standards.md

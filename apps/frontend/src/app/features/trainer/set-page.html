@@ -1,5 +1,5 @@
 <div class="set-page">
-  <a class="set-page__back" routerLink="/trainer">
+  <a class="set-page__back" [routerLink]="'/trainer' | appLink">
     <svg class="set-page__back-icon" aria-hidden="true" viewBox="0 0 16 16">
       <path d="M10 3L5 8l5 5" />
     </svg>
@@ -26,7 +26,7 @@
         <li>
           <a
             class="set-page__tile"
-            [routerLink]="['/trainer', algorithmSet.id, 'drill']"
+            [routerLink]="['/trainer' | appLink, algorithmSet.id, 'drill']"
             [queryParams]="{ caseId: tile.trainerCase.id }"
             [attr.aria-label]="
               'trainer.practice' | transloco: { name: caseLabel(tile.trainerCase) }
@@ -56,7 +56,7 @@
       }
     </ul>
 
-    <a class="set-page__drill" [routerLink]="['/trainer', algorithmSet.id, 'drill']">
+    <a class="set-page__drill" [routerLink]="['/trainer' | appLink, algorithmSet.id, 'drill']">
       {{
         'trainer.drill'
           | transloco: { name: ('trainer.sets.' + algorithmSet.id + '.name' | transloco) }

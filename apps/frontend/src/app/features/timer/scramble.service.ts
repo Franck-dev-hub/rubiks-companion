@@ -1,5 +1,5 @@
 import { Injectable, InjectionToken, inject } from '@angular/core';
-import { EventId, eventById } from '../cubes/events';
+import { EventId, eventById } from '../../shared/cubes/events';
 
 export type ScrambleGenerator = (event: EventId) => Promise<string>;
 

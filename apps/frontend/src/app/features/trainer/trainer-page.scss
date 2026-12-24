@@ -3,7 +3,7 @@
 .trainer {
   max-width: 40rem;
   margin: 0 auto;
-  padding: calc(env(safe-area-inset-top) + 24px) 16px 16px;
+  padding: calc(var(--page-inset) + 24px) 16px 16px;
   box-sizing: border-box;
 
   &__header {
@@ -95,6 +95,7 @@
   }
 
   &__chip-count {
+    box-sizing: content-box;
     min-width: 20px;
     padding: 1px 6px;
     border-radius: 10px;

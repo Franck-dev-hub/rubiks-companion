@@ -76,7 +76,7 @@
       </div>
     </fieldset>
 
-    <a class="timer-options__app" routerLink="/settings" (click)="close()">
+    <a class="timer-options__app" [routerLink]="'/settings' | appLink" (click)="close()">
       <span class="timer-options__text">
         <span class="timer-options__label">{{ 'timerOptions.app' | transloco }}</span>
         <span class="timer-options__hint">{{ 'timerOptions.appHint' | transloco }}</span>
@@ -87,3 +87,8 @@
     </a>
   </div>
 </dialog>
+<!-- Keys built at run time, for the key check. -->
+<!--
+  t(settings.scrambles.title, settings.scrambles.generated, settings.scrambles.typed,
+  settings.scrambles.none)
+-->

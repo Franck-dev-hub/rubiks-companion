@@ -22,5 +22,5 @@ The infrastructure of card-vault, without what this project does not need yet.
 
 ## Done when
 
-- `castor ci` passes.
+- `castor ci:all` passes.
 - A tag `v0.1.0-rc.1`, then `v0.1.0`, puts the empty app online.

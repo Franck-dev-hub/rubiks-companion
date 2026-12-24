@@ -1,0 +1,99 @@
+{
+  "close": "Chiudi",
+  "dismiss": "Chiudi il messaggio",
+  "nav": {
+    "expand": "Espandi il menu",
+    "collapse": "Riduci il menu"
+  },
+  "settings": {
+    "title": "Impostazioni",
+    "appearance": "Aspetto",
+    "language": "Lingua",
+    "theme": {
+      "label": "Tema",
+      "system": "Sistema",
+      "light": "Chiaro",
+      "dark": "Scuro"
+    }
+  },
+  "field": {
+    "optional": "(facoltativo)",
+    "show": "Mostra",
+    "hide": "Nascondi"
+  },
+  "account": {
+    "label": "Account e impostazioni",
+    "menu": "Menu",
+    "signOut": "Esci",
+    "version": "Versione {version}"
+  },
+  "soon": {
+    "text": "Prossimamente.",
+    "interested": "Mi interessa",
+    "notInterested": "Non mi interessa",
+    "saidInterested": "Hai detto che «{feature}» ti interessa.",
+    "saidNotInterested": "Hai detto che «{feature}» non ti interessa.",
+    "undo": "Annulla",
+    "failed": "Invio non riuscito. Riprova."
+  },
+  "error": {
+    "home": "Torna alla pagina iniziale",
+    "retry": "Riprova",
+    "report": "Segnala l’errore",
+    "reported": "Grazie, l’errore è stato segnalato.",
+    "backAt": "Ritorno previsto: {at}.",
+    "reportFailed": "Invio non riuscito. Riprova.",
+    "400": "Richiesta non valida",
+    "403": "Accesso negato",
+    "404": "Pagina non trovata",
+    "500": "Errore del server",
+    "503": "In manutenzione"
+  },
+  "devRows": {
+    "styleguide": "Guida di stile"
+  },
+  "about": {
+    "title": "Informazioni",
+    "home": "Pagina iniziale",
+    "groups": {
+      "help": "Aiuto",
+      "legal": "Note legali"
+    },
+    "pages": {
+      "faq": "Risposte alle domande frequenti",
+      "contact": "Come contattarci",
+      "legal-notice": "Chi pubblica e ospita l’app",
+      "terms": "Le regole d’uso dell’app",
+      "privacy": "Quali dati sono conservati, e perché",
+      "cookies": "Che cosa conserva il tuo browser",
+      "accessibility": "Come tutti possono usare l’app"
+    }
+  },
+  "native": {
+    "update": {
+      "ready": "La versione {version} è pronta.",
+      "available": "La versione {version} è disponibile.",
+      "later": "Più tardi",
+      "desktop": "Riavvia",
+      "android": "Installa",
+      "download": "Scarica"
+    },
+    "changelog": {
+      "title": "Novità",
+      "version": "Versione {version}"
+    }
+  },
+  "placeholders": {
+    "lead": "Testi da completare prima della pubblicazione:",
+    "fold": "Riduci l’avviso",
+    "unfold": "Espandi l’avviso"
+  },
+  "skip": "Vai al contenuto",
+  "header": {
+    "signIn": "Accedi",
+    "signUp": "Crea un account",
+    "open": "Apri l’app",
+    "light": "Passa al tema chiaro",
+    "dark": "Passa al tema scuro"
+  }
+}

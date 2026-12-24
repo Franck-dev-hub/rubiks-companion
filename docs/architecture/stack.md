@@ -10,13 +10,14 @@ related:
 
 | Layer      | Tools                                                    |
 |------------|----------------------------------------------------------|
-| API        | Symfony 7.4, API Platform, Doctrine, FrankenPHP          |
+| API        | Symfony 8.2, API Platform, Doctrine, FrankenPHP          |
 | Web app    | Angular, TypeScript, Vitest, ESLint                      |
 | Data       | PostgreSQL in prod, IndexedDB on each device             |
 | Hosting    | Docker Compose, Caddy, nginx of the server              |
 | Tooling    | Castor, GitHub Actions, Renovate                         |
-| PHP checks | PHPUnit, PHPStan, PHP CS Fixer, Rector                   |
+| PHP checks | PHPUnit, PHPStan, PHP CS Fixer, Rector, Infection        |
 
+The infrastructure, the shell and the design system come from tabularium-starter: see `docs/base/index.md`.\
 Every version lives in `.env`: the Dockerfiles, compose files and workflows read it.
 
 ## Why
