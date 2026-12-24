@@ -1,7 +1,8 @@
 import { Alg } from 'cubing/alg';
 import { KPattern, KPuzzle } from 'cubing/kpuzzle';
 import { puzzles } from 'cubing/puzzles';
-import { ALGORITHM_SETS, AlgorithmSetId, algorithmSet } from './algorithm-sets';
+import { AlgorithmSetId } from '../../core/drill';
+import { ALGORITHM_SETS, algorithmSet } from './algorithm-sets';
 import { LastLayer, caseOf } from './last-layer';
 
 let kpuzzle: KPuzzle;

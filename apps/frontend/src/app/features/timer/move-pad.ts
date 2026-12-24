@@ -1,4 +1,4 @@
-import { Puzzle } from '../cubes/events';
+import { Puzzle } from '../../shared/cubes/events';
 
 // How deep a face move on a big cube turns: the face alone, two layers (Rw), or three (3Rw).
 export type Layer = 'outer' | 'wide' | 'wide3';

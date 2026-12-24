@@ -34,9 +34,11 @@ import { TranslocoPipe } from '@jsverse/transloco';
       display: flex;
       flex-direction: column;
       max-width: 40rem;
-      min-height: calc(100dvh - var(--nav-height) - env(safe-area-inset-bottom));
+      min-height: calc(
+        100dvh - var(--top-height) - var(--nav-height) - env(safe-area-inset-bottom)
+      );
       margin: 0 auto;
-      padding: calc(env(safe-area-inset-top) + 24px) 20px 24px;
+      padding: calc(var(--page-inset) + 24px) 20px 24px;
       box-sizing: border-box;
     }
 

@@ -1,8 +1,8 @@
 import { Component, ElementRef, ViewEncapsulation, effect, inject, input } from '@angular/core';
-import { FaceColours } from '../cubes/cube';
-import { faceFill } from '../cubes/colour';
-import { Puzzle } from '../cubes/events';
-import { scrambleNet } from './scramble-net';
+import { FaceColours } from '../../shared/cubes/cube';
+import { faceFill } from '../../shared/cubes/colour';
+import { Puzzle } from '../../shared/cubes/events';
+import { scrambleNet } from '../../shared/scramble/scramble-net';
 
 // The scrambled puzzle laid flat as cubing.js draws it, in the cube's own colours.
 @Component({

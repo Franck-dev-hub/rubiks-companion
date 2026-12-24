@@ -1,10 +1,7 @@
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import {
-  stubDialog,
-  translocoTesting,
-  translocoTestingProviders,
-} from '../../testing/transloco-testing';
+import { stubDialog } from '../../testing/dialog';
+import { translocoTesting, translocoTestingProviders } from '../../testing/transloco-testing';
 import { SheetHandle } from './sheet-handle';
 
 @Component({

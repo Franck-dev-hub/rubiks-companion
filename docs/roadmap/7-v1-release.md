@@ -11,7 +11,7 @@ related:
 
 ## Scope
 
-- EasyAdmin to manage users and read the stats.
+- The back office of the base manages the users: add the stats of the app to it, see `docs/base/back-office.md`.
 - The web app installable on Android as a PWA (`@angular/pwa`).
 - The domain in place.
 - A landing page at `/` for visitors, with an "Open the app" button: the app moves to `/app`, where the installed PWA opens straight away.

@@ -1,3 +1,14 @@
+## Base
+
+The infrastructure, the shell and the design system come from tabularium-starter: read `docs/base/index.md`.\
+Never edit a file listed in `owned` of `.base.lock`: the next `castor base:update` overwrites it.\
+Run commands through Castor (`castor list`), never on the host directly.
+
+## Project standards
+
+Condensed conventions, kept by the base. The rules of this file win over them:\
+@.claude/standards.md
+
 ## Docs
 
 `docs/` is a Zettelkasten, laid out in `docs/contributing/docs-layout.md`.\
@@ -12,7 +23,7 @@ The glossary is `CONTEXT.md`: use its words in code, docs and commits.
 
 ## Checks
 
-`castor ci` runs every check the CI runs, Docker builds included.
+`castor ci:all` runs every check the CI runs, Docker builds included.
 
 ## Language
 

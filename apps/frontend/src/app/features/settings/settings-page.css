@@ -1,0 +1,20 @@
+/* As narrow as the rows allow: a label far from its control reads as two unrelated things. */
+.settings {
+  width: 100%;
+  max-width: 40rem;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.settings__title {
+  margin: 0;
+  padding: var(--space-5) 0 0;
+  font-family: var(--display-family);
+  font-stretch: var(--display-stretch);
+  font-size: var(--text-display);
+  line-height: 2.25rem;
+  font-weight: 720;
+  letter-spacing: -0.01em;
+}

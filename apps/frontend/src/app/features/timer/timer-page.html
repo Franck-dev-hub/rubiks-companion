@@ -1,8 +1,9 @@
-<main
+<div
   class="timer-page"
   [class.timer-page--focused]="focused()"
   [class.timer-page--focus-mode]="focusMode.on()"
 >
+  <h1 class="visually-hidden">{{ 'app.pages.timer' | transloco }}</h1>
   <div class="timer-page__body">
     <header class="timer-page__bar">
       @if (cubes.cube(); as cube) {
@@ -497,7 +498,7 @@
       }
     }
   </section>
-</main>
+</div>
 
 <!-- Escape closes it natively: a tap anywhere is the pointer's way out. -->
 <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
@@ -545,3 +546,11 @@
 <app-timer-options />
 <app-cube-view [colours]="cubes.cube()?.colours ?? null" />
 <app-solve-sheet (removed)="removeSolve($event)" (moved)="onMoved()" />
+<!-- Keys built at run time, for the key check. -->
+<!--
+  t(timer.inspection.inspecting, timer.inspection.plus-two, timer.inspection.dnf,
+  timer.inspection.inspectingHint, timer.inspection.plus-twoHint, timer.inspection.dnfHint,
+  timer.inspection.call, shortcuts.title, shortcuts.timer, shortcuts.newScramble,
+  shortcuts.picker, shortcuts.session, shortcuts.penalty, shortcuts.undo, shortcuts.help,
+  shortcuts.close)
+-->

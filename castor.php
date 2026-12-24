@@ -10,9 +10,10 @@ use function Castor\import;
 
 defined('CASTOR_USE_CHDIR') || define('CASTOR_USE_CHDIR', true);
 
-guard_min_version('v1.7.0');
+guard_min_version('v1.9.0');
 
-import(__DIR__ . '/.castor/');
+import(__DIR__.'/.castor/');
+import(__DIR__.'/.castor/project/');
 
 #[AsContext(default: true, name: 'default')]
 function default_context(): Context
@@ -29,7 +30,7 @@ function detect_runtime(): Runtime
     $forced = getenv('CASTOR_RUNTIME');
     if (false !== $forced && '' !== $forced) {
         return Runtime::tryFrom($forced)
-            ?? throw new InvalidArgumentException(\sprintf('CASTOR_RUNTIME must be one of: %s.', implode(', ', array_column(Runtime::cases(), 'value'))));
+            ?? throw new InvalidArgumentException(sprintf('CASTOR_RUNTIME must be one of: %s.', implode(', ', array_column(Runtime::cases(), 'value'))));
     }
 
     return false !== getenv('CI') ? Runtime::Ci : Runtime::Host;

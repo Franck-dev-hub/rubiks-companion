@@ -1,0 +1,224 @@
+{
+  "title": "Accedi",
+  "email": "E-mail",
+  "login": "E-mail o nome utente",
+  "submit": "Accedi",
+  "remember": "Resta connesso",
+  "noAccount": "Non hai ancora un account?",
+  "password": {
+    "label": "Password",
+    "example": "••••••••••••••••",
+    "confirmation": "Conferma la password"
+  },
+  "code": {
+    "label": "Codice di verifica",
+    "hint": "Codice di 6 cifre o codice di riserva"
+  },
+  "failure": {
+    "invalid_credentials": "Nome utente o password errati",
+    "too_many_attempts": "Troppi tentativi, riprova tra 15 minuti",
+    "account_suspended": "Account sospeso, contattaci",
+    "invalid_code": "Codice errato, aspetta il prossimo o usa un codice di riserva",
+    "unknown": "Qualcosa non ha funzionato, riprova",
+    "account_paused": "Account in pausa",
+    "account_deleting": "Eliminazione prevista"
+  },
+  "register": {
+    "title": "Crea un account",
+    "username": "Nome utente",
+    "submit": "Crea il mio account",
+    "hasAccount": "Hai già un account?",
+    "usernameExample": "Ado"
+  },
+  "errors": {
+    "username": {
+      "invalid": "Da 3 a 30 caratteri: A-Z a-z 0-9 . - _",
+      "taken": "Nome utente già usato",
+      "same": "Nome utente invariato"
+    },
+    "email": {
+      "invalid": "Indirizzo incompleto",
+      "taken": "Indirizzo già usato",
+      "same": "Indirizzo invariato",
+      "required": "E-mail obbligatoria"
+    },
+    "password": {
+      "too_short": "{missing, plural, one {Manca # carattere} other {Mancano # caratteri}}.",
+      "too_long": "{extra} caratteri di troppo",
+      "contains_identity": "Senza il tuo nome utente né la tua e-mail",
+      "compromised": "Password divulgata, scegline un'altra",
+      "unsupported_character": "Non supportato: {characters}"
+    },
+    "confirmation": {
+      "mismatch": "Le password sono diverse"
+    }
+  },
+  "forgot": {
+    "link": "Password dimenticata?",
+    "title": "Password dimenticata",
+    "lead": "Scrivi la tua e-mail per reimpostare la password.",
+    "submit": "Invia il link",
+    "sent": "Se esiste un account per {email}, un'e-mail è in arrivo. Il link dura un'ora.",
+    "back": "Torna all'accesso",
+    "backToSettings": "Torna alle impostazioni"
+  },
+  "reset": {
+    "title": "Nuova password",
+    "label": "Nuova password",
+    "submit": "Salva",
+    "done": "Password cambiata. Accedi con quella nuova.",
+    "invalid": "Questo link non è più valido: è scaduto o è già stato usato.",
+    "again": "Chiedi un nuovo link"
+  },
+  "checklist": {
+    "length": "Da 16 a 100 caratteri",
+    "characters": "Caratteri comuni",
+    "identity": "Senza il tuo nome utente né la tua e-mail",
+    "match": "Uguale nei due campi",
+    "met": "(fatto)",
+    "todo": "(da fare)",
+    "refused": "Non supportato: {characters}"
+  },
+  "twoFactor": {
+    "section": "Sicurezza",
+    "title": "Verifica in due passaggi",
+    "on": "attiva",
+    "off": "non attiva",
+    "left": "{count, plural, =0 {Nessun codice di riserva rimasto} one {# codice di riserva rimasto} other {# codici di riserva rimasti}}",
+    "start": "Attiva",
+    "cancel": "Annulla",
+    "setup": {
+      "scan": "Scansiona questo codice QR con la tua app di autenticazione",
+      "qr": "Codice QR",
+      "manual": "Inserisci a mano",
+      "byHand": "Inserisci questa chiave nell'app",
+      "code": "Codice 2FA",
+      "submit": "Conferma"
+    },
+    "backup": {
+      "label": "Codici di riserva",
+      "lead": "Conserva questi codici di riserva. Ognuno vale una volta.",
+      "saved": "Fatto"
+    },
+    "renew": {
+      "lead": "I tuoi codici attuali saranno eliminati",
+      "submit": "Genera"
+    },
+    "disable": {
+      "title": "Disattiva la verifica in due passaggi",
+      "lead": "Il tuo account sarà protetto solo dalla password",
+      "submit": "Disattiva"
+    },
+    "failure": {
+      "invalid_code": "Codice errato",
+      "invalid_password": "Password errata",
+      "too_many_attempts": "Troppi tentativi, riprova tra 15 minuti",
+      "already_on": "Già attiva",
+      "unknown": "Qualcosa non ha funzionato, riprova"
+    }
+  },
+  "account": {
+    "profile": "Profilo",
+    "change": "Modifica"
+  },
+  "changePassword": {
+    "title": "Cambia la password",
+    "current": "Password attuale",
+    "submit": "Cambia la password",
+    "done": "Password cambiata"
+  },
+  "changeEmail": {
+    "title": "Cambia l'e-mail",
+    "label": "Nuova e-mail",
+    "submit": "Invia il link",
+    "sent": "Un link è in arrivo a {email}"
+  },
+  "confirmEmail": {
+    "title": "Nuova e-mail",
+    "pending": "Verifica del link…",
+    "done": "La tua e-mail è cambiata. Accedi con quella nuova.",
+    "invalid_link": "Questo link non è più valido: è scaduto o è già stato usato.",
+    "taken": "Questo indirizzo ha già un account.",
+    "unknown": "Qualcosa non ha funzionato, riprova"
+  },
+  "strength": {
+    "label": "Robustezza:",
+    "weak": "debole",
+    "fair": "media",
+    "good": "buona",
+    "strong": "forte"
+  },
+  "changeUsername": {
+    "title": "Cambia il nome utente",
+    "label": "Nuovo nome utente",
+    "hint": "Da 3 a 30 caratteri: A-Z a-z 0-9 . - _",
+    "free": "Questo nome utente è libero",
+    "lead": "Puoi accedere con il nome utente o con l'e-mail",
+    "submit": "Salva",
+    "done": "Nome utente cambiato"
+  },
+  "avatar": {
+    "edit": "Cambia il colore dell'avatar",
+    "title": "Colore dell'avatar",
+    "submit": "Salva",
+    "done": "Avatar cambiato",
+    "hues": {
+      "accent": "Accento",
+      "red": "Rosso",
+      "orange": "Arancione",
+      "amber": "Ambra",
+      "green": "Verde",
+      "teal": "Turchese",
+      "blue": "Blu",
+      "violet": "Viola",
+      "pink": "Rosa",
+      "custom": "Il tuo colore"
+    }
+  },
+  "deleteAccount": {
+    "zone": "Zona di pericolo",
+    "title": "Elimina l'account",
+    "open": "Elimina",
+    "warning": "Accedere prima la annulla.",
+    "confirm": "Scrivi {username} per confermare",
+    "submit": "Elimina",
+    "done": "Eliminazione prevista",
+    "failure": {
+      "confirmation": "Il nome utente non corrisponde.",
+      "last_admin": "L'ultimo amministratore non può andarsene.\nPassa prima il ruolo."
+    },
+    "warningTitle": "Eliminato tra 30 giorni",
+    "label": "Eliminazione dell'account"
+  },
+  "pauseAccount": {
+    "title": "Metti in pausa l'account",
+    "open": "Metti in pausa",
+    "text": "Ogni dispositivo viene disconnesso.\nAccedi per riprendere.",
+    "submit": "Metti in pausa l'account",
+    "done": "Account in pausa",
+    "label": "Pausa dell'account"
+  },
+  "resume": {
+    "account_paused": "Riprendi",
+    "account_deleting": "Conserva l'account"
+  },
+  "devices": {
+    "section": "Dispositivi",
+    "web": "Browser",
+    "app": "App",
+    "on": "su {system}",
+    "current": "Questo dispositivo",
+    "seen": "Visto il {date}",
+    "signOut": "Disconnetti",
+    "signOutDevice": "Disconnetti {device}"
+  },
+  "exportData": {
+    "section": "I tuoi dati",
+    "title": "Esporta i tuoi dati",
+    "label": "File JSON",
+    "open": "Esporta",
+    "submit": "Scarica"
+  },
+  "loginLabel": "Account",
+  "emailExample": "nome@esempio.com"
+}

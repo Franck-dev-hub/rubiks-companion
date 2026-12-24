@@ -10,7 +10,7 @@ related:
 ## Prerequisites
 
 - Docker with Docker Compose
-- Castor >=1.7
+- Castor >=1.9
 - Git
 
 ## Steps
@@ -18,9 +18,7 @@ related:
 ```bash
 git clone https://github.com/Franck-dev-hub/rubiks-companion.git
 cd rubiks-companion
-castor setup:env       # .env.local with random dev secrets, and the pre-push hook
-castor docker:build    # build and start the dev stack, prints the URLs
-castor setup:backend   # install PHP dependencies
+castor setup           # dev secrets, stack, dependencies, database
 ```
 
 The web app answers on `http://rubiks.localhost:8090`.\

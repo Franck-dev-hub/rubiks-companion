@@ -1,0 +1,14 @@
+<app-settings-section [heading]="'settings.solves' | transloco" anchor="solves">
+  <a
+    class="settings-section__row solves-section__import"
+    [routerLink]="['/', language(), 'settings', 'import']"
+  >
+    <span class="solves-section__text">
+      <span class="settings-section__label">{{ 'import.title' | transloco }}</span>
+      <span class="solves-section__hint">{{ 'import.hint' | transloco }}</span>
+    </span>
+    <svg class="solves-section__chevron" aria-hidden="true" viewBox="0 0 16 16">
+      <path d="M6 3l5 5-5 5" />
+    </svg>
+  </a>
+</app-settings-section>

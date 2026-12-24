@@ -1,13 +1,11 @@
-name: ${PROJECT_NAME:?error}
-
 services:
   caddy:
+    command: ["caddy", "run", "--config", "/etc/caddy/proxy.dev.Caddyfile", "--adapter", "caddyfile"]
+    environment:
+      # Read by docker-gen-hosts, which maps this name to the container's IP in /etc/hosts.
+      DOMAIN_NAME: ${PROJECT_DOMAIN:?error}
     ports:
-      - "${HTTP_PORT:?error}:80"
-    volumes:
-      - ./caddy/proxy.dev.Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy_data:/data
-      - caddy_config:/config
+      - "127.0.0.1:${HTTP_PORT:?error}:80"
 
   api:
     build:
@@ -17,7 +15,7 @@ services:
     environment:
       APP_ENV: dev
       APP_DEBUG: 1
-      XDEBUG_MODE: ${XDEBUG_MODE:-debug}
+      XDEBUG_MODE: ${XDEBUG_MODE:-off}
       XDEBUG_CONFIG: >-
         client_host=host.docker.internal
         client_port=9003
@@ -38,6 +36,10 @@ services:
     environment:
       # The container user cannot write /usr/local, so pnpm lives in /tmp.
       PATH: /tmp/pnpm/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+      # A uid other than the image's node user (1001 on a CI runner) has no home: npm would write /.npm.
+      HOME: /tmp
+      # The dev server refuses a host it does not know: a second checkout has its own domain.
+      __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS: ${PROJECT_DOMAIN:?error}
       CHOKIDAR_USEPOLLING: "true"
       CI: "true"
       pnpm_config_frozen_lockfile: "false"
@@ -45,12 +47,7 @@ services:
       - ../apps/frontend:/app
     healthcheck:
       test: ["CMD-SHELL", "wget -q -O- http://127.0.0.1:4200 >/dev/null 2>&1 || exit 1"]
-      start_period: 180s
-      interval: 10s
+      start_period: 300s
+      interval: 5s
       timeout: 5s
       retries: 5
-
-  database:
-    # 5433: card-vault's dev stack takes 5432.
-    ports:
-      - "5433:5432"

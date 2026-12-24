@@ -8,8 +8,13 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="icon" type="image/x-icon" href="favicon.ico" sizes="48x48" />
+    <!-- Read by link previews, which run no script: the page adds its own description. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Rubik's Companion" />
+    <meta property="og:title" content="Rubik's Companion" />
+    <meta property="og:url" content="https://rubiks.home.tabularium.fr:8443/" />
     <script>
-      // Before Angular starts, so the first paint already has the right theme. Same key as ThemeService.
+      // Before Angular starts, so the first paint has the right theme. Same key as ThemeService.
       (function () {
         var choice = null;
         try {
@@ -22,7 +27,7 @@
       })();
     </script>
   </head>
-  <body>
+  <body class="app">
     <app-root></app-root>
   </body>
 </html>

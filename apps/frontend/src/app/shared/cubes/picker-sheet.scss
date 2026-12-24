@@ -1,0 +1,859 @@
+@use '../../../styles/interaction';
+@use '../../../styles/sheet';
+
+.picker-sheet {
+  width: 100%;
+  max-width: 32rem;
+  max-height: 92dvh;
+  overflow-y: auto;
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 26px 26px 0 0;
+  background: var(--color-surface);
+  color: var(--color-ink);
+
+  &::backdrop {
+    background: var(--color-scrim);
+    opacity: 0.7;
+  }
+
+  // Pinned to the top, not centred: its height changes with the cube, and it must not jump.
+  @media (min-width: 40rem) {
+    margin: 4dvh auto auto;
+    border-radius: 26px;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 20px 20px calc(24px + env(safe-area-inset-bottom));
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  &__head--tools {
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    font-stretch: 88%;
+  }
+
+  &__link {
+    min-height: 44px;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: var(--color-accent);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &--start {
+      align-self: flex-start;
+      padding: 0 14px;
+    }
+
+    @include interaction.hover-link;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__handle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 52px;
+    flex-shrink: 0;
+    color: var(--color-muted);
+    cursor: grab;
+    touch-action: none;
+  }
+
+  &__danger-zone {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  &__loss {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--color-dnf);
+    border-radius: 14px;
+  }
+
+  &__loss-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__danger-button {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    background: var(--color-surface-raised);
+    color: var(--color-dnf);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 650;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--color-dnf);
+      background: var(--color-dnf);
+      color: #fff;
+    }
+
+    @include interaction.hover;
+  }
+
+  // Still names the dialog for screen readers.
+  &__tool {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--color-ink);
+    cursor: pointer;
+
+    &--pressed {
+      background: var(--color-primary);
+      color: var(--color-on-primary);
+    }
+
+    @include interaction.hover;
+  }
+
+  &__close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--color-ground);
+    color: var(--color-ink);
+    cursor: pointer;
+
+    @include interaction.hover;
+
+    @include sheet.wide-only;
+  }
+
+  &__add {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 52px;
+    // Ends where the rows do, before their menu button and its gap.
+    margin-right: 48px;
+    padding: 0 14px;
+    border: 2px dashed var(--color-line);
+    border-radius: 14px;
+    background: transparent;
+    color: var(--color-muted);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--color-ink);
+      color: var(--color-ink);
+    }
+
+    @include interaction.hover;
+  }
+
+  &__add-icon {
+    flex-shrink: 0;
+  }
+
+  &__title--hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  &__title--editable {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  &__title-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__rename {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--color-muted);
+    cursor: pointer;
+
+    @include interaction.hover;
+  }
+
+  &__puzzle-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: -8px 0 0;
+    color: var(--color-muted);
+    font-size: 15px;
+  }
+
+  &__loss-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__loss-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    font-size: 15px;
+    font-weight: 620;
+  }
+
+  &__loss-icon,
+  &__stripes {
+    display: flex;
+    justify-content: center;
+    width: 26px;
+    flex-shrink: 0;
+    color: var(--color-muted);
+  }
+
+  &__stripes {
+    width: auto;
+    min-width: 26px;
+    gap: 3px;
+    height: 22px;
+  }
+
+  &__stripe {
+    width: 4px;
+    border-radius: 2px;
+  }
+
+  &__confirm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+  }
+
+  &__keep,
+  &__confirm-delete {
+    min-height: 48px;
+    border: 0;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 650;
+    cursor: pointer;
+
+    @include interaction.hover;
+  }
+
+  &__keep {
+    background: var(--color-ground);
+    color: inherit;
+  }
+
+  &__confirm-delete {
+    background: var(--color-dnf);
+    color: #fff;
+  }
+
+  &__subtitle {
+    margin: 0;
+    font-weight: 400;
+  }
+
+  &__fold {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-top: 1px solid var(--color-line);
+
+    &--open {
+      padding-bottom: 8px;
+    }
+
+    // Folded rows read as one list, so the body gap stays out from between them.
+    &--joined {
+      margin-top: -18px;
+    }
+  }
+
+  &__fold-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    @include interaction.hover;
+  }
+
+  &__fold-title {
+    flex: 1;
+    min-width: 0;
+    color: var(--color-muted);
+    font-size: 14px;
+  }
+
+  &__fold-preview {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+
+  // Six faces to a row: a megaminx's twelve take two, and the title keeps its line.
+  &__fold-faces {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 3px;
+    max-width: 87px;
+  }
+
+  &__fold-face {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 1px var(--color-line);
+  }
+
+  &__fold-chevron {
+    width: 10px;
+    height: 10px;
+    margin: 0 6px 4px;
+    border-right: 2px solid var(--color-muted);
+    border-bottom: 2px solid var(--color-muted);
+    transform: rotate(45deg);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform 150ms ease;
+    }
+
+    &--open {
+      margin-bottom: -4px;
+      transform: rotate(-135deg);
+    }
+  }
+
+  &__paint {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__canvas {
+    flex-shrink: 0;
+    width: 140px;
+    height: 140px;
+  }
+
+  &__canvas-body {
+    fill: var(--color-cube-body);
+  }
+
+  &__area {
+    cursor: pointer;
+    outline: none;
+
+    &:focus-visible {
+      stroke: var(--color-accent);
+      stroke-width: 1.2;
+    }
+  }
+
+  &__net {
+    display: grid;
+    flex-shrink: 0;
+    grid-template-columns: repeat(4, 34px);
+    grid-template-rows: repeat(3, 34px);
+    gap: 8px;
+    padding: 8px;
+    border-radius: 10px;
+    background: var(--color-cube-body);
+
+    // The same box as the cube's cross, so the palette beside it never moves.
+    &--list {
+      box-sizing: border-box;
+      width: 176px;
+      height: 134px;
+      grid-template-rows: none;
+      grid-auto-rows: 34px;
+      align-content: center;
+      justify-content: center;
+    }
+  }
+
+  &__face {
+    border: 0;
+    border-radius: 5px;
+    cursor: pointer;
+
+    // A ring in the cube's body colour, then a light one, reads on every sticker colour.
+    &--checked {
+      box-shadow:
+        0 0 0 2px var(--color-cube-body),
+        0 0 0 5px var(--color-on-cube);
+    }
+
+    &:focus-visible {
+      outline-offset: 7px;
+    }
+  }
+
+  &__brushes {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  &__swatches {
+    display: grid;
+    grid-template-columns: repeat(4, 32px);
+    gap: 6px;
+  }
+
+  &__swatch-button {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 1px var(--color-line-soft);
+    cursor: pointer;
+
+    &--checked {
+      box-shadow:
+        0 0 0 2px var(--color-surface),
+        0 0 0 4px var(--color-ink);
+    }
+  }
+
+  &__custom {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  &__colour-input {
+    width: 52px;
+    height: 44px;
+    flex-shrink: 0;
+    padding: 0;
+    border: 2px solid var(--color-line);
+    border-radius: 12px;
+    background: none;
+    cursor: pointer;
+  }
+
+  &__error {
+    margin: 0;
+    color: var(--color-dnf);
+    font-size: 13px;
+  }
+
+  &__more:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  &__divider {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-top: 1px solid var(--color-line-soft);
+  }
+
+  &__legend {
+    padding: 0 0 8px;
+    color: var(--color-muted);
+    font-size: 14px;
+
+    &--loss {
+      margin: 0;
+      font-weight: 400;
+    }
+  }
+
+  &__option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 52px;
+    padding: 0 14px;
+    border: 2px solid var(--picker-sheet-drag-border, var(--color-ground));
+    border-radius: 14px;
+    background: var(--color-surface);
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    &--pressed,
+    &--current {
+      border-color: var(--picker-sheet-drag-border, var(--color-ink));
+      background: var(--color-surface-raised);
+    }
+
+    @include interaction.hover;
+  }
+
+  &__session {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    // The drag preview is a CDK clone: an inherited property is the only way to reach its option.
+    &--preview {
+      --picker-sheet-drag-border: var(--color-accent);
+    }
+
+    &--placeholder {
+      opacity: 0.3;
+    }
+
+    &--sorting {
+      transition: transform 200ms ease;
+    }
+  }
+
+  &__option--grow {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 52px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--color-muted);
+    cursor: pointer;
+
+    @include interaction.hover;
+  }
+
+  &__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+
+  &__name {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 620;
+
+    &--grow {
+      flex: 1;
+    }
+
+    &--with-mark {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+  }
+
+  &__smart {
+    flex-shrink: 0;
+    width: 15px;
+    height: 15px;
+    color: var(--color-accent);
+  }
+
+  &__detail,
+  &__hint,
+  &__used {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__hint {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  &__check {
+    flex-shrink: 0;
+  }
+
+  &__swatch {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 1px var(--color-line-soft);
+
+    &--big {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+    }
+  }
+
+  &__segments {
+    display: grid;
+    grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    border-radius: 12px;
+    background: var(--color-ground);
+  }
+
+  &__segment {
+    min-height: 44px;
+    padding: 4px 6px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.2;
+    cursor: pointer;
+
+    &--pressed {
+      background: var(--color-surface);
+      font-weight: 650;
+    }
+
+    @include interaction.hover;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__input {
+    box-sizing: border-box;
+    min-height: 52px;
+    padding: 0 14px;
+    border: 2px solid var(--color-line);
+    border-radius: 14px;
+    background: var(--color-surface);
+    color: inherit;
+    font: inherit;
+    font-size: 17px;
+
+    &:focus {
+      border-color: var(--color-ink);
+      outline: none;
+    }
+  }
+
+  // After the base input, so its smaller size wins over the base one.
+  &__input--small {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    font-size: 15px;
+  }
+
+  &__input--title {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  // After the base input, so its border loses only to focus.
+  &__input--invalid {
+    border-color: var(--color-dnf);
+  }
+
+  &__colours,
+  &__puzzles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  &__colour,
+  &__puzzle {
+    border: 2px solid var(--color-ground);
+    border-radius: 12px;
+    background: var(--color-surface);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+
+    @include interaction.hover;
+  }
+
+  &__colour--checked,
+  &__puzzle--pressed {
+    border-color: var(--color-ink);
+    background: var(--color-surface-raised);
+    font-weight: 650;
+  }
+
+  &__colour {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 4px;
+  }
+
+  &__colour-name {
+    font-size: 12px;
+  }
+
+  &__used {
+    min-height: 13px;
+    font-size: 11px;
+    text-align: center;
+  }
+
+  &__puzzle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 6px;
+    font-size: 14px;
+  }
+
+  &__puzzle-icon {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+
+  &__puzzle-area {
+    fill: var(--sticker-white);
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--color-ground);
+  }
+
+  &__switch {
+    display: flex;
+    flex-shrink: 0;
+    width: 56px;
+    height: 34px;
+    padding: 3px;
+    border: 0;
+    border-radius: 17px;
+    background: var(--color-line);
+    cursor: pointer;
+
+    &--checked {
+      justify-content: flex-end;
+      background: var(--sticker-green);
+    }
+  }
+
+  &__knob {
+    width: 28px;
+    height: 28px;
+    border-radius: 14px;
+    background: #fff;
+  }
+
+  &__primary {
+    min-height: 54px;
+    border: 0;
+    border-radius: 16px;
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font: inherit;
+    font-size: 17px;
+    font-weight: 650;
+    cursor: pointer;
+
+    @include interaction.hover;
+  }
+}

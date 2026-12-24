@@ -1,4 +1,4 @@
-import { Drill, drillTime } from './drill';
+import { Drill, drillTime } from '../../core/drill';
 
 // Days before a case comes back, by box: see docs/architecture/spaced-repetition.md.
 export const BOX_DELAYS_DAYS = [0, 1, 3, 7, 21] as const;

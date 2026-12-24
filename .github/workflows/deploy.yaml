@@ -26,7 +26,7 @@ jobs:
     # The tag ruleset covers neither a manual run nor a re-run: only this account may start any run.
     if: contains(fromJSON('["Franck-dev-hub"]'), github.triggering_actor)
     runs-on: ubuntu-latest
-    concurrency: rubiks-prod
+    concurrency: rubiks-companion-prod
     env:
       REGISTRY: ${{ fromJSON(needs.versions.outputs.env).DOCKER_REGISTRY }}
       VERSION: ${{ inputs.version || github.ref_name }}
@@ -45,6 +45,10 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+
+      - name: Check the texts have no placeholder left
+        if: github.event_name == 'push'
+        run: .github/scripts/legal-placeholders.sh error
 
       - name: Find the source image
         id: source

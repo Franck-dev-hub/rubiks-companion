@@ -19,6 +19,8 @@ The FrankenPHP container embeds its own Caddy on port 8000.
 
 `/health` is not routed: the deploy agent probes it inside the api container.
 
+A route of this app goes in `docker/caddy/routes.d/project.caddy`.
+
 ## Prod
 
 Caddy speaks HTTP only, on `127.0.0.1:${HTTP_PORT}`.\

@@ -1,26 +1,12 @@
-# Front proxy (Caddy) - development entry point, HTTP only
-# Routes /api/* to the FrankenPHP API, everything else to the Angular frontend.
+# Dev entry point: the same routes, the Angular dev server for the rest, and the dev tools.
+{
+	admin off
+	# The isolation of proxy.routes.caddy goes before every route and the basic auth.
+	order error before redir
+}
+
 :80 {
-	encode zstd gzip
-
-	handle /api {
-		reverse_proxy api:8000
-	}
-
-	handle /api/* {
-		reverse_proxy api:8000
-	}
-
-	handle /bundles/* {
-		reverse_proxy api:8000
-	}
-
-	handle {
-		reverse_proxy frontend:4200
-	}
-
-	header {
-		X-Content-Type-Options nosniff
-		X-Frame-Options DENY
-	}
+	import proxy.routes.caddy
+	import dev.d/*.caddy
+	reverse_proxy frontend:4200
 }

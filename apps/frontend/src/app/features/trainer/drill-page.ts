@@ -9,7 +9,8 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { formatCentiseconds } from '../solves/solve-time';
+import { AppLinkPipe } from '../../core/i18n/app-link.pipe';
+import { formatCentiseconds } from '../../shared/solves/solve-time';
 import { ALGORITHM_SETS, AlgorithmSet, TrainerCase } from './algorithm-sets';
 import { CasePicture } from './case-picture';
 import { DrillsService, NewDrill, SETUP_GENERATOR } from './drills.service';
@@ -25,7 +26,7 @@ interface Item {
 
 @Component({
   selector: 'app-drill-page',
-  imports: [RouterLink, TranslocoPipe, CasePicture],
+  imports: [AppLinkPipe, RouterLink, TranslocoPipe, CasePicture],
   templateUrl: './drill-page.html',
   styleUrl: './drill-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

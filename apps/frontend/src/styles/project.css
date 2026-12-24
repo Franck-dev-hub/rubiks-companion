@@ -1,0 +1,137 @@
+/* This app's edition: its accent in both themes and its own roles. The base never rewrites this file. */
+:root {
+  --accent: #2361d1;
+  /* The titles of this app keep the full width of Archivo, those of the base included. */
+  --display-stretch: 100%;
+
+  /* The pages of this app read these names: each is a role of the base. */
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-line-soft: var(--line-soft);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-hover: var(--hover);
+  --color-primary: var(--action);
+  --color-on-primary: var(--on-action);
+  --color-plus-two: var(--warning);
+  --color-dnf: var(--danger);
+  --color-best: var(--success);
+  --color-holding: var(--danger);
+  --color-armed: var(--success);
+  --color-inspecting: var(--warning);
+
+  /* Behind a puzzle drawing: white stickers must not melt into it. */
+  --color-preview: #d9dee4;
+  --color-line: #c9cfd6;
+  --color-accent-hover: #1b4fae;
+  --color-cube-body: #1b2230;
+  --color-cube-ring: transparent;
+  --color-on-cube: #fff;
+  --color-scrim: #8e96a1;
+  --color-ao5: #0e7490;
+  --color-ao12: #6d28d9;
+  --sticker-white: #fff;
+  --sticker-yellow: #f2c230;
+  --sticker-red: #d0343b;
+  --sticker-orange: #f07a1a;
+  --sticker-blue: #2361d1;
+  --sticker-green: #16a05a;
+  --sticker-pink: #e86ba8;
+  --sticker-purple: #7a4fd0;
+  --sticker-cream: #e8d0a0;
+  --sticker-sky: #4aa8f0;
+  --sticker-lime: #8cd32a;
+  --sticker-grey: #8a929c;
+  /* A trainer case: stickers that do not matter at its step. */
+  --sticker-off: #aeb6c2;
+  --sticker-ignored: #dde1e6;
+
+  /* What the menus take from the height of a phone. The side menu of a wide screen takes none. */
+  --nav-height: calc(var(--tab-bar-height) + 1px);
+  --top-height: max(56px, calc(45px + env(safe-area-inset-top)));
+  /* The top bar already clears the notch: focus mode, which hides it, gives the inset back. */
+  --page-inset: 0px;
+}
+
+@media (min-width: 56rem) {
+  :root {
+    --nav-height: 0px;
+    --top-height: 0px;
+  }
+}
+
+:root[data-theme='dark'] {
+  /* Lighter than the light accent, so text in it keeps 4.5:1 on the dark ground. */
+  --accent: #6898f0;
+
+  --color-preview: #1f2631;
+  --color-line: #3a4452;
+  --color-accent-hover: #8aaff4;
+  --color-cube-body: #0d1117;
+  --color-cube-ring: #3a4452;
+  --color-on-cube: #fff;
+  --color-scrim: #05070a;
+  --color-ao5: #5ccfe6;
+  --color-ao12: #b9a2ff;
+  --sticker-white: #f2f4f7;
+  --sticker-yellow: #ebc33f;
+  --sticker-red: #e0484e;
+  --sticker-orange: #e0802c;
+  --sticker-blue: #6898f0;
+  --sticker-green: #24a862;
+  --sticker-pink: #ef7fb6;
+  --sticker-purple: #9472e3;
+  --sticker-cream: #ddc797;
+  --sticker-sky: #5fb3f2;
+  --sticker-lime: #97d63c;
+  --sticker-grey: #98a0aa;
+  --sticker-off: #4f5a69;
+  --sticker-ignored: #2c3542;
+}
+
+/* The side menu is too narrow for the name of this app at full width. */
+.app-nav {
+  --display-stretch: 80%;
+}
+
+:where(button, input, select) {
+  font: inherit;
+  color: inherit;
+}
+
+/* The stats panel changes height between its steps: its pictures are cropped below the top, never stretched, so its text stays still while rows slide into view. */
+::view-transition-old(stats-panel),
+::view-transition-new(stats-panel) {
+  height: 100%;
+  object-fit: none;
+  object-position: top;
+}
+
+/* The timer above it slides with its centre, rather than fading from one place to the other. */
+::view-transition-old(timer-pad),
+::view-transition-new(timer-pad) {
+  height: 100%;
+  object-fit: none;
+}
+
+::view-transition-old(timer-pad) {
+  animation: none;
+  opacity: 0;
+}
+
+::view-transition-new(timer-pad) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}
