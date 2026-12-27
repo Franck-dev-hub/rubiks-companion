@@ -1,0 +1,154 @@
+import { Injectable, computed, effect, inject, signal, untracked } from '@angular/core';
+import { CubesService } from '../../../shared/cubes/cubes.service';
+import { SolveScramble } from '../../../shared/solves/solve';
+import { Layer, movePadOf, onLayer, withMove, withoutLastMove } from '../move-pad';
+import { SCRAMBLE_CHECKER, ScrambleCheck } from '../../../shared/scramble/scramble-check';
+import { ScrambleService } from '../scramble.service';
+import { TimerSettingsService } from '../../../core/timer-settings.service';
+
+export type TypedState = 'empty' | 'checking' | 'valid' | 'invalid';
+
+// The scramble of the next solve: generated, or typed and checked.
+@Injectable()
+export class ScrambleState {
+  private readonly cubes = inject(CubesService);
+  private readonly settings = inject(TimerSettingsService);
+  private readonly scrambles = inject(ScrambleService);
+  private readonly checkScramble = inject(SCRAMBLE_CHECKER);
+
+  private readonly generated = signal<string | null>(null);
+  readonly scramble = this.generated.asReadonly();
+  private readonly failed = signal(false);
+  readonly scrambleFailed = this.failed.asReadonly();
+  private scrambleRequest = 0;
+  private readonly typed = signal('');
+  readonly typedScramble = this.typed.asReadonly();
+  readonly movePad = computed(() => {
+    const puzzle = this.cubes.event()?.puzzle;
+
+    return puzzle === undefined ? null : movePadOf(puzzle);
+  });
+  readonly layer = signal<Layer>('outer');
+  // The check of the text in the field, null while it runs.
+  private readonly typedCheck = signal<{ text: string; result: ScrambleCheck | null } | null>(null);
+  readonly typedState = computed<TypedState>(() => {
+    const check = this.typedCheck();
+    if (this.typedScramble().trim() === '' || check === null) {
+      return 'empty';
+    }
+    if (check.result === null) {
+      return 'checking';
+    }
+
+    return check.result.valid ? 'valid' : 'invalid';
+  });
+  // The scramble shown, drawn on its puzzle. The clock has no net.
+  readonly previewed = computed(() => {
+    const puzzle = this.cubes.event()?.puzzle;
+    const scramble = this.scramble();
+
+    return puzzle === undefined || puzzle === 'clock' || scramble === null
+      ? null
+      : { puzzle, scramble };
+  });
+
+  constructor() {
+    // A first scramble once the session is known, a new one each time its event or the mode changes.
+    effect(() => {
+      if (this.cubes.event() !== null && this.settings.scrambles() === 'generated') {
+        untracked(() => void this.nextScramble());
+      }
+    });
+
+    // A typed scramble is checked again on a newly picked session: its pad may lack wide moves.
+    effect(() => {
+      if (this.cubes.event() !== null) {
+        untracked(() => {
+          this.layer.set('outer');
+          void this.checkTyped();
+        });
+      }
+    });
+  }
+
+  setTyped(text: string): void {
+    this.typed.set(text);
+    void this.checkTyped();
+  }
+
+  addMove(move: string): void {
+    this.setTyped(withMove(this.typedScramble(), onLayer(move, this.layer())));
+  }
+
+  removeLastMove(): void {
+    this.setTyped(withoutLastMove(this.typedScramble()));
+  }
+
+  clearTyped(): void {
+    this.setTyped('');
+  }
+
+  startAfresh(): void {
+    void this.nextScramble();
+    this.typed.set('');
+    this.typedCheck.set(null);
+  }
+
+  scrambleOfSolve(): SolveScramble | null {
+    switch (this.settings.scrambles()) {
+      case 'generated': {
+        const moves = this.scramble();
+
+        return moves === null ? null : { moves, source: 'generated' };
+      }
+      case 'typed': {
+        const result = this.typedCheck()?.result;
+
+        return result?.valid === true ? { moves: result.moves, source: 'typed' } : null;
+      }
+      case 'none':
+        return null;
+    }
+  }
+
+  async nextScramble(): Promise<void> {
+    const request = ++this.scrambleRequest;
+    this.generated.set(null);
+    this.failed.set(false);
+    if (this.settings.scrambles() !== 'generated') {
+      return;
+    }
+
+    try {
+      const event = this.cubes.event();
+      if (event !== null) {
+        const scramble = await this.scrambles.next(event.id);
+        // A slow scramble of an event left meanwhile must not replace the new one.
+        if (request === this.scrambleRequest) {
+          this.generated.set(scramble);
+        }
+      }
+    } catch {
+      if (request === this.scrambleRequest) {
+        this.failed.set(true);
+      }
+    }
+  }
+
+  // Only the latest text counts: a slower check of an older text is dropped.
+  private async checkTyped(): Promise<void> {
+    const text = this.typedScramble().trim();
+    const puzzle = this.cubes.event()?.puzzle;
+    if (text === '' || puzzle === undefined) {
+      this.typedCheck.set(null);
+
+      return;
+    }
+
+    this.typedCheck.set({ text, result: null });
+    const result = await this.checkScramble(puzzle, text);
+    if (this.typedCheck()?.text === text) {
+      this.typedCheck.set({ text, result });
+    }
+  }
+}

@@ -1,0 +1,122 @@
+@use '../../../../styles/interaction';
+
+:host {
+  display: contents;
+}
+
+.latest-solves {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 52px;
+    padding: 0 4px;
+    border-top: 1px solid var(--color-line-soft);
+  }
+
+  &__number {
+    width: 34px;
+    color: var(--color-muted);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__solve-time {
+    flex: 1;
+    font-size: 19px;
+    font-weight: 680;
+    font-stretch: 80%;
+    font-variant-numeric: tabular-nums;
+
+    &--plus-two {
+      color: var(--color-plus-two);
+    }
+
+    &--dnf {
+      color: var(--color-dnf);
+    }
+
+    // A record keeps its +2 mark, but the record is the news.
+    &--best {
+      color: var(--color-best);
+    }
+
+    &--ao5 {
+      color: var(--color-ao5);
+    }
+
+    &--ao12 {
+      color: var(--color-ao12);
+    }
+  }
+
+  // Beside its time: the gap before the buttons moves after the badge.
+  &__solve-time:has(+ &__badges) {
+    flex: 0 1 auto;
+  }
+
+  &__badges {
+    flex: 0 1 auto;
+    margin-right: auto;
+  }
+
+  &__penalty {
+    min-width: 50px;
+    height: 40px;
+    border: 2px solid var(--color-ground);
+    border-radius: 10px;
+    background: var(--color-ground);
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+
+    &--pressed {
+      border-color: var(--color-ink);
+    }
+
+    @include interaction.hover;
+  }
+
+  &__more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 40px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--color-muted);
+    cursor: pointer;
+
+    @include interaction.hover;
+  }
+
+  @media (min-width: 56rem) {
+    // Folded, only the latest times stay: the rest leaves the tab order too.
+    &--collapsed &__number,
+    &--collapsed &__penalty,
+    &--collapsed &__more,
+    &--collapsed &__badges {
+      display: none;
+    }
+
+    &--collapsed &__row {
+      min-height: 34px;
+      padding: 0;
+    }
+
+    &--collapsed &__solve-time {
+      font-size: 15px;
+      text-align: center;
+    }
+  }
+}

@@ -1,0 +1,56 @@
+<ol
+  class="latest-solves"
+  [class.latest-solves--collapsed]="collapsed()"
+  [attr.aria-label]="'timer.latestSolves' | transloco"
+>
+  @for (each of numbered(); track each.solve.id) {
+    <li class="latest-solves__row">
+      <span class="latest-solves__number">{{ each.number }}</span>
+      <span
+        class="latest-solves__solve-time"
+        [class.latest-solves__solve-time--plus-two]="each.solve.penalty === '+2'"
+        [class.latest-solves__solve-time--dnf]="each.solve.penalty === 'DNF'"
+        [class.latest-solves__solve-time--best]="solves.topRecord(each.solve.id) === 'pb'"
+        [class.latest-solves__solve-time--ao5]="solves.topRecord(each.solve.id) === 'ao5'"
+        [class.latest-solves__solve-time--ao12]="solves.topRecord(each.solve.id) === 'ao12'"
+        >{{ formatSolve(each.solve) }}</span
+      >
+      @if (solves.records().has(each.solve.id)) {
+        <app-record-badges class="latest-solves__badges" [solveId]="each.solve.id" />
+      }
+      <button
+        type="button"
+        class="latest-solves__penalty"
+        [class.latest-solves__penalty--pressed]="each.solve.penalty === '+2'"
+        [attr.aria-pressed]="each.solve.penalty === '+2'"
+        [attr.aria-label]="'timer.plusTwoFor' | transloco: { number: each.number }"
+        (click)="togglePenalty(each.solve, '+2')"
+      >
+        {{ 'timer.plusTwo' | transloco }}
+      </button>
+      <button
+        type="button"
+        class="latest-solves__penalty"
+        [class.latest-solves__penalty--pressed]="each.solve.penalty === 'DNF'"
+        [attr.aria-pressed]="each.solve.penalty === 'DNF'"
+        [attr.aria-label]="'timer.dnfFor' | transloco: { number: each.number }"
+        (click)="togglePenalty(each.solve, 'DNF')"
+      >
+        {{ 'timer.dnf' | transloco }}
+      </button>
+      <button
+        type="button"
+        class="latest-solves__more"
+        aria-haspopup="dialog"
+        [attr.aria-label]="'timer.solveOptions' | transloco: { number: each.number }"
+        (click)="openSolve.emit(each)"
+      >
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+          <circle cx="4" cy="10" r="1.8" />
+          <circle cx="10" cy="10" r="1.8" />
+          <circle cx="16" cy="10" r="1.8" />
+        </svg>
+      </button>
+    </li>
+  }
+</ol>
