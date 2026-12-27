@@ -1,0 +1,59 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.shell__main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--space-4) var(--space-6);
+}
+
+/* The pages of this app set their own width and margins, at the sizes they were drawn for. */
+.shell__main--flush {
+  max-width: none;
+  padding: 0;
+  font-size: 1rem;
+  line-height: normal;
+}
+
+/* The timer fills the screen: room under it for the banner of legal texts would make it scroll. */
+.shell__main--flush::after {
+  display: none;
+}
+
+/* A bare page, such as the landing, lays itself out from edge to edge. */
+.shell__main--bare {
+  max-width: none;
+  padding: 0;
+}
+
+@media (min-width: 56rem) {
+  .shell {
+    flex-direction: row;
+  }
+
+  .shell__main {
+    min-width: 0;
+    padding: 0 var(--space-8) var(--space-8);
+  }
+
+  .shell__main--bare,
+  .shell__main--flush {
+    padding: 0;
+  }
+}
+
+/* Focus mode, on phones: the timer keeps the screen for itself. */
+.shell--focus {
+  --nav-height: 0px;
+  --top-height: 0px;
+  --page-inset: env(safe-area-inset-top);
+}
+
+.shell--focus > :is(.top-bar, .app-nav) {
+  display: none;
+}

@@ -1,6 +1,7 @@
-import { CUBE_SOLVER, CubeSolver } from '../cube/cube-pattern';
-import { SOLVED_FACELETS, turn } from '../cube/facelets';
-import { SmartCubeService } from '../cube/smart-cube.service';
+/* eslint-disable max-lines */
+import { CUBE_SOLVER, CubeSolver } from '../../shared/cube/cube-pattern';
+import { SOLVED_FACELETS, turn } from '../../shared/cube/facelets';
+import { SmartCubeService } from '../../shared/cube/smart-cube.service';
 import 'fake-indexeddb/auto';
 import { FocusModeService } from '../../core/focus-mode.service';
 import { BreakpointObserver, BreakpointState } from '@angular/cdk/layout';
@@ -8,15 +9,12 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { BehaviorSubject, map } from 'rxjs';
 import { LOCAL_STORE, openLocalStore } from '../../core/local-store';
-import { CubesService } from '../cubes/cubes.service';
-import { SolvesService } from '../solves/solves.service';
+import { CubesService } from '../../shared/cubes/cubes.service';
+import { SolvesService } from '../../shared/solves/solves.service';
 import { SCRAMBLE_GENERATOR, ScrambleService } from './scramble.service';
 import { TimerPage } from './timer-page';
-import {
-  stubDialog,
-  translocoTesting,
-  translocoTestingProviders,
-} from '../../../testing/transloco-testing';
+import { stubDialog } from '../../../testing/dialog';
+import { translocoTesting, translocoTestingProviders } from '../../../testing/transloco-testing';
 
 function key(type: 'keydown' | 'keyup', timeStamp: number, code = 'Space'): KeyboardEvent {
   const event = new KeyboardEvent(type, {

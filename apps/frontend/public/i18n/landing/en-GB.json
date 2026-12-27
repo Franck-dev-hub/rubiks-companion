@@ -1,0 +1,86 @@
+{
+  "signUp": "Create an account",
+  "open": "Open the app",
+  "hero": {
+    "title": "Time your solves,",
+    "accent": "learn faster.",
+    "lead": "A timer, a trainer and your smart cube, in the browser."
+  },
+  "promises": {
+    "label": "Our commitments",
+    "free": {
+      "title": "Free",
+      "text": "No card, no adverts."
+    },
+    "local": {
+      "title": "Your times stay yours",
+      "text": "Your solves are kept in your browser."
+    },
+    "privacy": {
+      "title": "GDPR at heart",
+      "text": "Your account data: never sold, exportable, erasable."
+    }
+  },
+  "features": {
+    "title": "What Rubik's Companion does for you",
+    "timer": {
+      "title": "Timer",
+      "text": "Scrambles for every WCA puzzle, inspection and averages."
+    },
+    "trainer": {
+      "title": "Trainer",
+      "text": "OLL and PLL cases, reviewed at the right time."
+    },
+    "smartCube": {
+      "title": "Smart cube",
+      "text": "Your Bluetooth cube starts and stops the timer, in Chrome or Edge."
+    },
+    "import": {
+      "title": "csTimer import",
+      "text": "Your history comes with you."
+    }
+  },
+  "platforms": {
+    "title": "Get started",
+    "soon": "Coming soon",
+    "download": "Download for {system}",
+    "all": "All platforms",
+    "get": "Download",
+    "web": {
+      "title": "Web",
+      "action": "Open"
+    },
+    "linux": {
+      "title": "Linux"
+    },
+    "macos": {
+      "title": "macOS"
+    },
+    "windows": {
+      "title": "Windows"
+    },
+    "android": {
+      "title": "Android",
+      "action": "Google Play"
+    },
+    "formats": {
+      "exe": "Windows",
+      "appimage": "Linux (AppImage)",
+      "deb": "Debian (.deb)",
+      "rpm": "Fedora (.rpm)",
+      "pacman": "Arch (.pacman)",
+      "apk": "Android (APK)",
+      "dmg": "macOS"
+    },
+    "files": {
+      "appimage": "AppImage",
+      "deb": "Debian (.deb)",
+      "rpm": "Fedora (.rpm)",
+      "pacman": "Arch (.pacman)",
+      "dmg": "Disk image (.dmg)",
+      "exe": "Installer (.exe)",
+      "apk": "APK"
+    }
+  },
+  "footer": "Information"
+}

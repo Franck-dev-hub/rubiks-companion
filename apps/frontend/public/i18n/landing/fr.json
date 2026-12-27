@@ -1,0 +1,86 @@
+{
+  "signUp": "Créer un compte",
+  "open": "Ouvrir l'app",
+  "hero": {
+    "title": "Chronométrez vos résolutions,",
+    "accent": "progressez plus vite.",
+    "lead": "Un chrono, un entraîneur et votre cube connecté, dans le navigateur."
+  },
+  "promises": {
+    "label": "Nos engagements",
+    "free": {
+      "title": "Gratuit",
+      "text": "Sans carte bancaire, sans publicité."
+    },
+    "local": {
+      "title": "Vos temps restent chez vous",
+      "text": "Vos résolutions restent dans votre navigateur."
+    },
+    "privacy": {
+      "title": "Respect du RGPD",
+      "text": "Données de compte jamais revendues, exportables et supprimables."
+    }
+  },
+  "features": {
+    "title": "Ce que Rubik's Companion fait pour vous",
+    "timer": {
+      "title": "Chrono",
+      "text": "Des mélanges pour chaque puzzle WCA, inspection et moyennes."
+    },
+    "trainer": {
+      "title": "Entraîneur",
+      "text": "Les cas OLL et PLL, à revoir au bon moment."
+    },
+    "smartCube": {
+      "title": "Cube connecté",
+      "text": "Votre cube Bluetooth lance et arrête le chrono, dans Chrome ou Edge."
+    },
+    "import": {
+      "title": "Import csTimer",
+      "text": "Votre historique vous suit."
+    }
+  },
+  "platforms": {
+    "title": "Pour commencer",
+    "soon": "Bientôt disponible",
+    "download": "Télécharger pour {system}",
+    "all": "Toutes les plateformes",
+    "get": "Télécharger",
+    "web": {
+      "title": "Web",
+      "action": "Ouvrir"
+    },
+    "linux": {
+      "title": "Linux"
+    },
+    "macos": {
+      "title": "macOS"
+    },
+    "windows": {
+      "title": "Windows"
+    },
+    "android": {
+      "title": "Android",
+      "action": "Google Play"
+    },
+    "formats": {
+      "exe": "Windows",
+      "appimage": "Linux (AppImage)",
+      "deb": "Debian (.deb)",
+      "rpm": "Fedora (.rpm)",
+      "pacman": "Arch (.pacman)",
+      "apk": "Android (APK)",
+      "dmg": "macOS"
+    },
+    "files": {
+      "appimage": "AppImage",
+      "deb": "Debian (.deb)",
+      "rpm": "Fedora (.rpm)",
+      "pacman": "Arch (.pacman)",
+      "dmg": "Image disque (.dmg)",
+      "exe": "Installateur (.exe)",
+      "apk": "APK"
+    }
+  },
+  "footer": "Informations"
+}

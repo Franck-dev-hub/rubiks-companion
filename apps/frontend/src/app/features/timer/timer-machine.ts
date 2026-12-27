@@ -1,4 +1,4 @@
-import { Penalty } from '../solves/solve';
+import { Penalty } from '../../shared/solves/solve';
 
 // Hold time before a release starts the timer, so a short tap starts nothing.
 export const ARMING_DELAY_MS = 300;

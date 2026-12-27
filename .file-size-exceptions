@@ -1,0 +1,11 @@
+# One file per line, from the project root, with an optional line limit: apps/api/src/Big.php 400
+apps/frontend/src/app/features/timer/timer-page.html 556
+apps/frontend/src/app/features/timer/timer-page.scss 889
+apps/frontend/src/app/features/timer/timer-page.spec.ts 968
+apps/frontend/src/app/features/timer/timer-page.ts 791
+apps/frontend/src/app/features/trainer/trainer-page.scss 356
+apps/frontend/src/app/shared/cubes/picker-sheet.html 1044
+apps/frontend/src/app/shared/cubes/picker-sheet.scss 865
+apps/frontend/src/app/shared/cubes/picker-sheet.spec.ts 415
+apps/frontend/src/app/shared/cubes/picker-sheet.ts 558
+apps/frontend/src/app/shared/solves/history-list.scss 308

@@ -3,6 +3,8 @@ name: CI
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
+  # Build and Push to GHCR runs it on the rc tag, before any image is published.
+  workflow_call:
 
 permissions:
   contents: read
@@ -11,7 +13,7 @@ permissions:
 jobs:
   versions:
     name: Versions
-    if: github.event.pull_request.draft == false
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     uses: ./.github/workflows/versions.yml
 
   backend:
@@ -45,6 +47,9 @@ jobs:
       COMPOSER_ALLOW_SUPERUSER: 1
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Infection diffs against the base branch.
+          fetch-depth: 0
 
       # git refuses a workspace owned by another user.
       - name: Trust the workspace for git
@@ -52,6 +57,9 @@ jobs:
 
       - name: Install
         run: castor setup:backend
+
+      - name: Project checks
+        run: castor lint:project
 
       - name: Lint
         run: castor lint:backend
@@ -61,6 +69,11 @@ jobs:
 
       - name: Tests
         run: castor tests:backend
+
+      # A tag has no base branch to diff against.
+      - name: Mutation testing on changed lines
+        if: github.event_name == 'pull_request'
+        run: castor tests:backend:infection --diff-base=origin/${{ github.base_ref }}
 
   frontend:
     name: Frontend
@@ -90,10 +103,13 @@ jobs:
       - name: Tests
         run: castor tests:frontend
 
+  # On a tag, Build and Push to GHCR builds the same images right after.
   docker:
     name: Docker build (${{ matrix.name }})
     needs: versions
-    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    # Same architecture as the release images, so a PR validates what the server runs.
+    runs-on: ubuntu-24.04-arm
     strategy:
       fail-fast: false
       matrix:
@@ -120,3 +136,24 @@ jobs:
           cache-from: type=gha,scope=${{ matrix.name }}
           cache-to: type=gha,mode=max,scope=${{ matrix.name }}
 
+  e2e:
+    name: E2E (Playwright)
+    needs: versions
+    # On an rc tag only, so the publication waits for it. Only with the playwright option.
+    if: github.event_name != 'pull_request' && fromJSON(needs.versions.outputs.env).PLAYWRIGHT_VERSION
+    runs-on: ubuntu-latest
+    env:
+      # The suite drives the dev stack.
+      CASTOR_RUNTIME: host
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: castor-php/setup-castor@2a495b8c91f00be6768ad8a040ba8634c797d386 # v1.1.0
+        with:
+          version: v${{ fromJSON(needs.versions.outputs.env).CASTOR_VERSION }}
+
+      - name: Start the dev stack
+        run: castor setup
+
+      - name: Run E2E
+        run: castor tests:e2e

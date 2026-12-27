@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { AppLinkPipe } from '../../core/i18n/app-link.pipe';
 import { ALGORITHM_SETS, AlgorithmSet, METHODS, Method } from './algorithm-sets';
 import { CasePicture } from './case-picture';
 import { DrillsService } from './drills.service';
@@ -12,7 +13,7 @@ const STATES: readonly LearningState[] = ['known', 'learning', 'new'];
 
 @Component({
   selector: 'app-trainer-page',
-  imports: [RouterLink, TranslocoPipe, CasePicture, LearningMark],
+  imports: [AppLinkPipe, RouterLink, TranslocoPipe, CasePicture, LearningMark],
   templateUrl: './trainer-page.html',
   styleUrl: './trainer-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

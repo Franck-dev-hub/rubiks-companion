@@ -1,0 +1,99 @@
+{
+  "close": "Cerrar",
+  "dismiss": "Descartar el mensaje",
+  "nav": {
+    "expand": "Desplegar el menú",
+    "collapse": "Plegar el menú"
+  },
+  "settings": {
+    "title": "Ajustes",
+    "appearance": "Apariencia",
+    "language": "Idioma",
+    "theme": {
+      "label": "Tema",
+      "system": "Sistema",
+      "light": "Claro",
+      "dark": "Oscuro"
+    }
+  },
+  "field": {
+    "optional": "(opcional)",
+    "show": "Mostrar",
+    "hide": "Ocultar"
+  },
+  "account": {
+    "label": "Cuenta y ajustes",
+    "menu": "Menú",
+    "signOut": "Cerrar sesión",
+    "version": "Versión {version}"
+  },
+  "soon": {
+    "text": "Próximamente.",
+    "interested": "Me interesa",
+    "notInterested": "No me interesa",
+    "saidInterested": "Has dicho que «{feature}» te interesa.",
+    "saidNotInterested": "Has dicho que «{feature}» no te interesa.",
+    "undo": "Deshacer",
+    "failed": "No se pudo enviar. Inténtalo de nuevo."
+  },
+  "error": {
+    "home": "Volver al inicio",
+    "retry": "Reintentar",
+    "report": "Informar del error",
+    "reported": "Gracias, el error se ha comunicado.",
+    "backAt": "Vuelta prevista: {at}.",
+    "reportFailed": "No se pudo enviar. Inténtalo de nuevo.",
+    "400": "Solicitud no válida",
+    "403": "Acceso denegado",
+    "404": "Página no encontrada",
+    "500": "Error del servidor",
+    "503": "En mantenimiento"
+  },
+  "devRows": {
+    "styleguide": "Guía de estilo"
+  },
+  "about": {
+    "title": "Acerca de",
+    "home": "Inicio",
+    "groups": {
+      "help": "Ayuda",
+      "legal": "Información legal"
+    },
+    "pages": {
+      "faq": "Respuestas a las preguntas habituales",
+      "contact": "Cómo contactarnos",
+      "legal-notice": "Quién publica y aloja la aplicación",
+      "terms": "Las reglas de uso de la aplicación",
+      "privacy": "Qué datos se guardan y por qué",
+      "cookies": "Qué guarda tu navegador",
+      "accessibility": "Cómo puede usar la aplicación todo el mundo"
+    }
+  },
+  "native": {
+    "update": {
+      "ready": "La versión {version} está lista.",
+      "available": "La versión {version} está disponible.",
+      "later": "Más tarde",
+      "desktop": "Reiniciar",
+      "android": "Instalar",
+      "download": "Descargar"
+    },
+    "changelog": {
+      "title": "Novedades",
+      "version": "Versión {version}"
+    }
+  },
+  "placeholders": {
+    "lead": "Textos por completar antes de publicar:",
+    "fold": "Plegar el aviso",
+    "unfold": "Desplegar el aviso"
+  },
+  "skip": "Ir al contenido",
+  "header": {
+    "signIn": "Entrar",
+    "signUp": "Crear una cuenta",
+    "open": "Abrir la aplicación",
+    "light": "Cambiar al tema claro",
+    "dark": "Cambiar al tema oscuro"
+  }
+}

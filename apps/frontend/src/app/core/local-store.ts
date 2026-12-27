@@ -1,9 +1,9 @@
 import { InjectionToken } from '@angular/core';
 import { DBSchema, IDBPDatabase, IDBPTransaction, StoreNames, openDB } from 'idb';
 import { v7 as uuidv7 } from 'uuid';
-import { Cube, Session } from '../features/cubes/cube';
-import { Solve } from '../features/solves/solve';
-import { Drill } from '../features/trainer/drill';
+import { Cube, Session } from '../shared/cubes/cube';
+import { Solve } from '../shared/solves/solve';
+import { Drill } from './drill';
 
 const DATABASE_NAME = 'rubiks-companion';
 // Bump on each schema change, with its upgrade step in openLocalStore.

@@ -8,3 +8,15 @@ allowBuilds:
   msgpackr-extract: true
   # Installed from GitHub, so built on install: pinned to the commit reviewed.
   smartcube-web-bluetooth@https://codeload.github.com/poliva/smartcube-web-bluetooth/tar.gz/2077416d6c828ec926dee424cf1bbfe4c0f25a47: true
+
+minimumReleaseAgeExclude:
+  - glob@15.0.9
+  - minimatch@11.0.19
+
+# transloco-keys-manager, a lint-time tool, pins versions with known advisories: drop once it updates.
+overrides:
+  glob: ^15.0.9
+  css-what: ^8.1.0
+  domutils: ^4.1.2
+  minimatch: ^11.0.19
+  parse5: ^8.1.1

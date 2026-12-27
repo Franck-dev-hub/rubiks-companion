@@ -6,7 +6,7 @@
   gap: 14px;
   max-width: 40rem;
   margin: 0 auto;
-  padding: calc(env(safe-area-inset-top) + 16px) 16px 16px;
+  padding: calc(var(--page-inset) + 16px) 16px 16px;
   box-sizing: border-box;
 
   &__back {

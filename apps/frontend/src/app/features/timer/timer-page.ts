@@ -1,3 +1,4 @@
+/* eslint-disable max-lines */
 import {
   ChangeDetectorRef,
   Component,
@@ -16,33 +17,38 @@ import { BreakpointObserver } from '@angular/cdk/layout';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { map } from 'rxjs';
-import { CubeNet } from '../cube/cube-net';
-import { isSolved } from '../cube/facelets';
-import { ScrambleGuide } from '../cube/scramble-guide';
-import { CubeView } from '../cube/cube-view';
+import { CubeNet } from '../../shared/cube/cube-net';
+import { isSolved } from '../../shared/cube/facelets';
+import { ScrambleGuide } from '../../shared/cube/scramble-guide';
+import { CubeView } from '../../shared/cube/cube-view';
 import { TimerOptions } from './timer-options';
-import { CubeSheet } from '../cube/cube-sheet';
-import { SmartCubeService } from '../cube/smart-cube.service';
-import { CubeIcon } from '../cubes/cube-icon';
-import { PickerSheet } from '../cubes/picker-sheet';
-import { HistoryList } from '../solves/history-list';
-import { NumberedSolve, SolveSheet } from '../solves/solve-sheet';
-import { UndoDeleteService } from '../solves/undo-delete.service';
+import { CubeSheet } from '../../shared/cube/cube-sheet';
+import { SmartCubeService } from '../../shared/cube/smart-cube.service';
+import { CubeIcon } from '../../shared/cubes/cube-icon';
+import { PickerSheet } from '../../shared/cubes/picker-sheet';
+import { HistoryList } from '../../shared/solves/history-list';
+import { NumberedSolve, SolveSheet } from '../../shared/solves/solve-sheet';
+import { UndoDeleteService } from '../../shared/solves/undo-delete.service';
 import { UndoToast } from '../../core/undo-toast';
 import { UndoService } from '../../core/undo.service';
-import { Penalty, Solve, SolveScramble } from '../solves/solve';
-import { formatCentiseconds, formatResult, formatSolve, resultOf } from '../solves/solve-time';
+import { Penalty, Solve, SolveScramble } from '../../shared/solves/solve';
+import {
+  formatCentiseconds,
+  formatResult,
+  formatSolve,
+  resultOf,
+} from '../../shared/solves/solve-time';
 import { FocusModeService } from '../../core/focus-mode.service';
-import { CubesService } from '../cubes/cubes.service';
-import { SolvesService } from '../solves/solves.service';
+import { CubesService } from '../../shared/cubes/cubes.service';
+import { SolvesService } from '../../shared/solves/solves.service';
 import { InspectionView, inspectionView } from './inspection-view';
 import { Layer, movePadOf, onLayer, withMove, withoutLastMove } from './move-pad';
-import { SCRAMBLE_CHECKER, ScrambleCheck } from './scramble-check';
+import { SCRAMBLE_CHECKER, ScrambleCheck } from '../../shared/scramble/scramble-check';
 import { ScramblePreview } from './scramble-preview';
 import { ScrambleService } from './scramble.service';
-import { TimerSettingsService } from './timer-settings.service';
+import { TimerSettingsService } from '../../core/timer-settings.service';
 import { INITIAL_TIMER_STATE, TimerEvent, TimerState, isArmed, transition } from './timer-machine';
-import { RecordBadges } from '../solves/record-badges';
+import { RecordBadges } from '../../shared/solves/record-badges';
 
 const SOLVES_PAGE = 50;
 const PANEL_COLLAPSED_KEY = 'rubiks-companion.solves-panel-collapsed';
@@ -401,7 +407,8 @@ export class TimerPage implements OnDestroy {
       this.previewOpen() ||
       this.cubeView().isOpen() ||
       this.timerOptions().isOpen() ||
-      this.shortcutsDialog().nativeElement.hasAttribute('open')
+      this.shortcutsDialog().nativeElement.hasAttribute('open') ||
+      document.querySelector('.account-panel[open]') !== null
     );
   }
 

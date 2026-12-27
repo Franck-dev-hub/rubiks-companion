@@ -8,7 +8,8 @@ related:
 
 # Theme
 
-Colours are CSS custom properties in `src/styles/tokens.scss`, one set per theme.\
+Colours are the CSS custom properties of the base, one set per theme.\
+`src/styles/project.css` adds those of this app: the stickers, the penalties and the `--color-*` names its components read.\
 Components use only the tokens, never a hex value.
 
 The theme follows the system (`prefers-color-scheme`) unless the user picks light or dark, kept on the device.\

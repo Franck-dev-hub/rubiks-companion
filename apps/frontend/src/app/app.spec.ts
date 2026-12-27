@@ -1,85 +1,77 @@
+import { BreakpointObserver } from '@angular/cdk/layout';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { of } from 'rxjs';
+import en from '../../public/i18n/en-GB.json';
+import uiEn from '../../public/i18n/ui/en-GB.json';
 import { translocoTesting, translocoTestingProviders } from '../testing/transloco-testing';
 import { App } from './app';
+import { AccountService } from './core/account/account.service';
 
 describe('App', () => {
-  it('puts the timer in the middle of three tabs', () => {
+  function open(wide: boolean, admitted = true) {
     TestBed.configureTestingModule({
-      imports: [App, ...translocoTesting()],
-      providers: [provideRouter([]), ...translocoTestingProviders],
-    });
-    const fixture = TestBed.createComponent(App);
-    fixture.detectChanges();
-    const tabs = [
-      ...(fixture.nativeElement as HTMLElement).querySelectorAll('a.app__tab:not(.app__settings)'),
-    ];
-
-    expect(tabs.map((tab) => tab.textContent?.trim())).toEqual(['Training', 'Timer', 'Stats']);
-  });
-
-  it('folds the sidebar to its icons from the logo, and remembers it', () => {
-    localStorage.clear();
-    TestBed.configureTestingModule({
-      imports: [App, ...translocoTesting()],
-      providers: [provideRouter([]), ...translocoTestingProviders],
+      imports: [App, ...translocoTesting({ 'en-GB': en, 'ui/en-GB': uiEn })],
+      providers: [
+        provideRouter([]),
+        { provide: BreakpointObserver, useValue: { observe: () => of({ matches: wide }) } },
+        {
+          provide: AccountService,
+          useValue: { account: () => null, admitted: () => admitted },
+        },
+        ...translocoTestingProviders,
+      ],
     });
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     const element = fixture.nativeElement as HTMLElement;
-    (element.querySelector('.app__brand') as HTMLButtonElement).click();
-    fixture.detectChanges();
 
-    expect(element.querySelector('.app--collapsed')).not.toBeNull();
-    expect(element.querySelector('.app__brand')?.getAttribute('aria-label')).toBe(
-      'Expand the menu',
+    return { fixture, element };
+  }
+
+  const tabs = (element: HTMLElement) =>
+    [...element.querySelectorAll('a.app-nav__item')].map((tab) => tab.textContent?.trim());
+
+  beforeEach(() => {
+    localStorage.clear();
+    // jsdom has none, and the menu and the banner of the base watch their size.
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        observe = vi.fn();
+        disconnect = vi.fn();
+      },
     );
-    expect(localStorage.getItem('rubiks-companion.sidebar-collapsed')).toBe('true');
   });
 
-  describe('version', () => {
-    async function open(
-      collapsed: boolean,
-      answer = async () => Response.json({ version: 'v0.1.2' }),
-    ) {
-      localStorage.setItem('rubiks-companion.sidebar-collapsed', String(collapsed));
-      vi.stubGlobal('fetch', vi.fn(answer));
-      TestBed.configureTestingModule({
-        imports: [App, ...translocoTesting()],
-        providers: [provideRouter([]), ...translocoTestingProviders],
-      });
-      const fixture = TestBed.createComponent(App);
-      await new Promise((resolve) => setTimeout(resolve));
-      fixture.detectChanges();
-      const nav = (fixture.nativeElement as HTMLElement).querySelector('.app__nav') as HTMLElement;
+  afterEach(() => vi.unstubAllGlobals());
 
-      return { nav, version: nav.querySelector('.app__version') };
-    }
+  it('puts the timer in the middle of three tabs', () => {
+    expect(tabs(open(false).element)).toEqual(['Training', 'Timer', 'Stats']);
+  });
 
-    afterEach(() => {
-      vi.unstubAllGlobals();
-      localStorage.clear();
-    });
+  it('leads with the timer in the side menu', () => {
+    expect(tabs(open(true).element)).toEqual(['Timer', 'Training', 'Stats']);
+  });
 
-    it('closes the menu, after the settings, in full', async () => {
-      const { nav, version } = await open(false);
+  it('folds the side menu to its icons from the logo, and remembers it', () => {
+    const { fixture, element } = open(true);
+    const brand = element.querySelector('.app-nav__brand') as HTMLButtonElement;
+    brand.click();
+    fixture.detectChanges();
 
-      expect(nav.lastElementChild).toBe(version);
-      expect(version?.previousElementSibling?.classList).toContain('app__settings');
-      expect(version?.textContent?.trim()).toBe('v0.1.2');
-      expect(version?.closest('a, button')).toBeNull();
-    });
+    expect(element.querySelector('.app-nav--collapsed')).not.toBeNull();
+    expect(brand.getAttribute('aria-expanded')).toBe('false');
+    expect(localStorage.getItem('rubiks-companion.nav-collapsed')).toBe('1');
+  });
 
-    it('keeps the major version alone in the folded menu', async () => {
-      const { version } = await open(true);
+  it('keeps a side menu folded before the base', () => {
+    localStorage.setItem('rubiks-companion.sidebar-collapsed', 'true');
 
-      expect(version?.textContent?.trim()).toBe('v0');
-    });
+    expect(open(true).element.querySelector('.app-nav--collapsed')).not.toBeNull();
+  });
 
-    it('shows dev when no version is served', async () => {
-      const { version } = await open(false, async () => new Response('', { status: 404 }));
-
-      expect(version?.textContent?.trim()).toBe('dev');
-    });
+  it('hides the menus from a visitor', () => {
+    expect(open(true, false).element.querySelector('app-nav')).toBeNull();
   });
 });

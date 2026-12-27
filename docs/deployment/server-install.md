@@ -13,9 +13,9 @@ related:
 1. Clone the repository into `~/Server/rubiks-companion`.
 2. Create `.env.prod.local` there, with real values for `APP_SECRET` and `POSTGRES_PASSWORD`, and `HTTP_PORT` if 8090 is taken.\
    The deploy refuses to run while a secret is still `change-me`.
-3. In the server's nginx, add `rubiks.home.card-vault.fr`, proxied to `http://host.docker.internal:<HTTP_PORT>`.\
+3. In the server's nginx, add `rubiks.home.tabularium.fr`, proxied to `http://host.docker.internal:<HTTP_PORT>`.\
    nginx runs in a container, where `127.0.0.1` is the container itself.\
-   The wildcard DNS `*.home.card-vault.fr` and the nginx certificate already cover this name.
+   The wildcard DNS `*.home.tabularium.fr` and the nginx certificate already cover this name.
 4. Write the Telegram bot token and chat id in `~/.config/rubiks-companion-deploy/env`, readable by you only (`chmod 600`):
 
    ```

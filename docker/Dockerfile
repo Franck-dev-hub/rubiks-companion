@@ -8,7 +8,7 @@ ARG PHP_EXTENSION_INSTALLER_VERSION
 ARG CASTOR_VERSION
 ARG PNPM_VERSION
 ARG PHP_EXTENSIONS="intl opcache apcu pdo_pgsql sodium"
-ARG USER=rubiks
+ARG USER=app
 ARG USER_ID=1000
 ARG GROUP_ID=1000
 
@@ -24,9 +24,7 @@ ARG CASTOR_VERSION
 
 ADD https://github.com/jolicode/castor/releases/download/v${CASTOR_VERSION}/castor.linux-amd64.phar /castor
 
-# ---------------------------------------------------------------------------
 # FrankenPHP base (web server with embedded Caddy for the Symfony/API Platform app)
-# ---------------------------------------------------------------------------
 FROM dunglas/frankenphp:${FRANKENPHP_VERSION}-php${PHP_VERSION} AS frankenphp_base
 
 ARG PHP_EXTENSIONS
@@ -44,15 +42,12 @@ COPY --from=composer /usr/bin/composer /usr/bin/composer
 
 COPY --link docker/php/php.ini $PHP_INI_DIR/conf.d/default.ini
 
-# Let the non-root user bind privileged ports (80/443) and own the caddy dirs
-RUN setcap CAP_NET_BIND_SERVICE=+eip /usr/local/bin/frankenphp \
-    && chown -R ${USER_ID}:${GROUP_ID} /data/caddy /config/caddy
+# The non-root user owns the Caddy folders of the embedded server.
+RUN chown -R ${USER_ID}:${GROUP_ID} /data/caddy /config/caddy
 
 HEALTHCHECK --start-period=15s CMD curl -f http://localhost:2019/metrics || exit 1
 
-# ---------------------------------------------------------------------------
 # PHP CLI base (CI, release builder)
-# ---------------------------------------------------------------------------
 FROM php:${PHP_VERSION}-cli AS php_base
 
 ARG PHP_EXTENSIONS
@@ -71,9 +66,7 @@ COPY --from=composer /usr/bin/composer /usr/bin/composer
 
 COPY --link docker/php/php.ini $PHP_INI_DIR/conf.d/default.ini
 
-# ---------------------------------------------------------------------------
 # Dev image: FrankenPHP + xdebug + node (frontend assets tooling)
-# ---------------------------------------------------------------------------
 FROM frankenphp_base AS frankenphp_dev
 
 ARG PNPM_VERSION
@@ -110,16 +103,13 @@ COPY --link docker/php/php.dev.ini $PHP_INI_DIR/conf.d/dev.ini
 USER ${USER}
 WORKDIR /home/${USER}/sources/api
 
-# ---------------------------------------------------------------------------
 # CI image: PHP CLI + pcov for PHPUnit coverage
-# ---------------------------------------------------------------------------
 FROM php_base AS php_ci
 
 ARG USER
 ARG USER_ID
 ARG GROUP_ID
 
-# git for patches applier
 # hadolint ignore=DL3008
 RUN <<-EOF
     apt-get update
@@ -136,10 +126,7 @@ RUN mkdir -p /home/${USER}/.composer && chown ${USER_ID}:${GROUP_ID} /home/${USE
 USER ${USER}
 WORKDIR /home/${USER}/sources/api
 
-# ---------------------------------------------------------------------------
 # App builder: installs Composer deps (no-dev)
-# Lock-file-first pattern: deps layers are cached when locks are unchanged.
-# ---------------------------------------------------------------------------
 FROM php_base AS app_builder
 
 ARG USER
@@ -150,7 +137,6 @@ ARG RELEASE_APP_ENV=prod
 ENV APP_ENV=$RELEASE_APP_ENV
 ENV APP_DEBUG=0
 
-# Build-only dependencies: git (for composer patches) and unzip
 # hadolint ignore=DL3008
 RUN apt-get update \
     && apt-get install -y --no-install-recommends git unzip \
@@ -159,11 +145,10 @@ RUN apt-get update \
 USER ${USER}
 WORKDIR /home/${USER}/sources/api
 
-# 1. Composer: copy lock files first, install deps (cached if unchanged)
+# Lock files first: the dependency layer stays cached while they do not change.
 COPY apps/api/composer.json apps/api/composer.lock* ./
 RUN composer install --no-ansi --no-progress --no-interaction --no-scripts --no-dev --no-autoloader
 
-# 2. Copy full source, finalize autoloader
 # Root-owned by default, then assets:install cannot create public/bundles.
 COPY --chown=${USER_ID}:${GROUP_ID} apps/api ./
 
@@ -175,13 +160,13 @@ EOF
 
 RUN composer run-script --no-interaction post-install-cmd
 
-# Strip vendor dev files to reduce image size (only safe patterns)
+# Twig comes with an option: without it the folder is missing, and the copy below would fail.
+RUN mkdir -p templates
+
 RUN find vendor -type d -name ".git" -exec rm -rf {} + 2>/dev/null || true \
     && find vendor -type f \( -name "*.md" -o -name "CHANGELOG*" -o -name "README*" -o -name ".gitignore" -o -name ".gitattributes" -o -name "phpunit.xml*" -o -name "phpstan*" -o -name ".php-cs-fixer*" \) -delete 2>/dev/null || true
 
-# ---------------------------------------------------------------------------
 # App sources: cherry-pick only runtime files from the builder
-# ---------------------------------------------------------------------------
 FROM scratch AS app_sources
 
 ARG USER
@@ -190,9 +175,9 @@ ARG GROUP_ID
 
 COPY --from=app_builder --chown=${USER_ID}:${GROUP_ID} /home/${USER}/sources/api/bin /sources/bin
 COPY --from=app_builder --chown=${USER_ID}:${GROUP_ID} /home/${USER}/sources/api/config /sources/config
-COPY --from=app_builder --chown=${USER_ID}:${GROUP_ID} /home/${USER}/sources/api/migrations /sources/migrations
 COPY --from=app_builder --chown=${USER_ID}:${GROUP_ID} /home/${USER}/sources/api/public /sources/public
 COPY --from=app_builder --chown=${USER_ID}:${GROUP_ID} /home/${USER}/sources/api/src /sources/src
+COPY --from=app_builder --chown=${USER_ID}:${GROUP_ID} /home/${USER}/sources/api/templates /sources/templates
 COPY --from=app_builder --chown=${USER_ID}:${GROUP_ID} /home/${USER}/sources/api/vendor /sources/vendor
 COPY --from=app_builder --chown=${USER_ID}:${GROUP_ID} /home/${USER}/sources/api/composer.json /sources/composer.json
 COPY --from=app_builder --chown=${USER_ID}:${GROUP_ID} /home/${USER}/sources/api/composer.lock /sources/composer.lock
@@ -200,9 +185,7 @@ COPY --from=app_builder --chown=${USER_ID}:${GROUP_ID} /home/${USER}/sources/api
 
 COPY --chmod=755 docker/share/docker-entrypoint-share.sh /share/docker-entrypoint-share.sh
 
-# ---------------------------------------------------------------------------
 # FrankenPHP release image (api)
-# ---------------------------------------------------------------------------
 FROM frankenphp_base AS frankenphp_release
 
 ARG USER
@@ -232,7 +215,6 @@ RUN sed -i "s/__USER__/${USER}/" "$PHP_INI_DIR/conf.d/prod.ini"
 COPY --link docker/caddy/api.Caddyfile /etc/frankenphp/Caddyfile
 COPY --link --chmod=755 docker/frankenphp/docker-entrypoint.sh /usr/local/bin/docker-entrypoint
 
-# Security hardening: strip setuid/setgid bits
 RUN find / -perm /6000 -type f -exec chmod a-s {} + 2>/dev/null || true
 
 WORKDIR /home/${USER}/sources/api

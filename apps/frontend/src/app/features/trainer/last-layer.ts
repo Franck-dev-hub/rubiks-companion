@@ -1,5 +1,5 @@
-import { CubeFace } from '../cubes/cube';
-import { scrambleNet } from '../timer/scramble-net';
+import { CubeFace } from '../../shared/cubes/cube';
+import { scrambleNet } from '../../shared/scramble/scramble-net';
 
 // The last layer seen from above, front at the bottom: back and front read left to right, left and right back to front.
 export interface LastLayer {

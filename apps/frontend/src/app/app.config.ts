@@ -1,12 +1,15 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter, withComponentInputBinding } from '@angular/router';
+import { ApplicationConfig } from '@angular/core';
 import { routes } from './app.routes';
-import { provideI18n } from './core/transloco';
+import { provideCore } from './core/core.providers';
+import { PROJECT_SETTINGS } from './core/settings/project-settings';
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideBrowserGlobalErrorListeners(),
-    provideRouter(routes, withComponentInputBinding()),
-    provideI18n(),
+    provideCore(routes),
+    {
+      provide: PROJECT_SETTINGS,
+      useValue: () =>
+        import('./features/settings/solves-section').then((section) => section.SolvesSection),
+    },
   ],
 };

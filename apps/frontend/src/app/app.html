@@ -1,97 +1,20 @@
-<div class="app" [class.app--collapsed]="collapsed()" [class.app--focus]="focusMode.on()">
-  <div class="app__page"><router-outlet /></div>
-  <nav class="app__nav" [attr.aria-label]="'nav.label' | transloco">
-    <button
-      class="app__brand"
-      type="button"
-      [attr.aria-expanded]="!collapsed()"
-      [attr.aria-label]="(collapsed() ? 'nav.expand' : 'nav.collapse') | transloco"
-      [attr.title]="(collapsed() ? 'nav.expand' : 'nav.collapse') | transloco"
-      (click)="toggleSidebar()"
-    >
-      <svg class="app__logo" aria-hidden="true" viewBox="4.75 4 54.5 54.5" width="28" height="28">
-        <rect x="27" y="4" width="10" height="7" rx="2" fill="currentColor" />
-        <clipPath id="app-logo-dial"><circle cx="32" cy="36" r="19" /></clipPath>
-        <circle cx="32" cy="36" r="22.5" fill="currentColor" />
-        <g clip-path="url(#app-logo-dial)">
-          <rect x="13.0" y="17.0" width="12.2" height="12.2" fill="#f2c230" />
-          <rect x="25.7" y="17.0" width="12.2" height="12.2" fill="#16a05a" />
-          <rect x="38.4" y="17.0" width="12.2" height="12.2" fill="#f07a1a" />
-          <rect x="13.0" y="29.7" width="12.2" height="12.2" fill="#d0343b" />
-          <rect x="25.7" y="29.7" width="12.2" height="12.2" fill="#2361d1" />
-          <rect x="38.4" y="29.7" width="12.2" height="12.2" fill="#f2c230" />
-          <rect x="13.0" y="42.4" width="12.2" height="12.2" fill="#16a05a" />
-          <rect x="25.7" y="42.4" width="12.2" height="12.2" fill="#f07a1a" />
-          <rect x="38.4" y="42.4" width="12.2" height="12.2" fill="#d0343b" />
-        </g>
-      </svg>
-      <span class="app__label">Rubik's Companion</span>
-    </button>
-    @for (tab of tabs; track tab.path) {
-      <a
-        class="app__tab app__tab--{{ tab.icon }}"
-        [routerLink]="tab.path"
-        routerLinkActive="app__tab--active"
-        ariaCurrentWhenActive="page"
-        [routerLinkActiveOptions]="{ exact: tab.exact }"
-        [attr.title]="collapsed() ? (tab.label | transloco) : null"
-      >
-        <svg
-          class="app__icon"
-          aria-hidden="true"
-          viewBox="0 0 22 22"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          @switch (tab.icon) {
-            @case ('trainer') {
-              <rect x="3" y="3" width="7" height="7" rx="1.5" />
-              <rect x="12" y="3" width="7" height="7" rx="1.5" />
-              <rect x="3" y="12" width="7" height="7" rx="1.5" />
-              <path d="M13 15.5l2 2 3.5-4" />
-            }
-            @case ('timer') {
-              <circle cx="11" cy="12.5" r="7" />
-              <path d="M11 12.5V9" />
-              <path d="M9 2.5h4" />
-            }
-            @default {
-              <path d="M3 18h16" />
-              <path d="M5 14l4-5 4 3 5-7" />
-            }
-          }
-        </svg>
-        <span class="app__label">{{ tab.label | transloco }}</span>
-      </a>
-    }
-    <a
-      class="app__tab app__settings"
-      routerLink="/settings"
-      routerLinkActive="app__tab--active"
-      ariaCurrentWhenActive="page"
-      [attr.title]="collapsed() ? ('settings.title' | transloco) : null"
-    >
-      <svg
-        class="app__icon"
-        aria-hidden="true"
-        viewBox="0 0 22 22"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-      >
-        <path d="M4 6h8" />
-        <path d="M16 6h2" />
-        <circle cx="14" cy="6" r="2" />
-        <path d="M4 16h2" />
-        <path d="M10 16h8" />
-        <circle cx="8" cy="16" r="2" />
-      </svg>
-      <span class="app__label">{{ 'settings.title' | transloco }}</span>
-    </a>
-    <p class="app__version">{{ collapsed() ? appVersion.major() : appVersion.version() }}</p>
-  </nav>
-</div>
+<!-- No menus on a bare page, such as maintenance. -->
+@if (menus()) {
+  <app-top-bar [name]="'app.name' | transloco" [home]="home()" (account)="panel.open()" />
+}
+<main class="shell__main" [class.shell__main--bare]="bare()" [class.shell__main--flush]="flush()">
+  <router-outlet />
+</main>
+@if (menus()) {
+  <app-nav
+    [name]="'app.name' | transloco"
+    [label]="'app.nav' | transloco"
+    [items]="pages()"
+    (account)="panel.open()"
+  />
+}
+<!-- The tab labels of app.pages.ts, for the key check. -->
+<!-- t(app.pages.timer, app.pages.trainer, app.pages.stats) -->
+<app-account-panel #panel [name]="'app.name' | transloco" />
+<app-toast-outlet />
+<app-native-notices />

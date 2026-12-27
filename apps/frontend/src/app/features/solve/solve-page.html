@@ -1,0 +1,31 @@
+<div class="solve-page">
+  <a class="solve-page__back" [routerLink]="'/timer' | appLink">
+    <svg class="solve-page__back-icon" aria-hidden="true" viewBox="0 0 16 16">
+      <path d="M10 3L5 8l5 5" />
+    </svg>
+    {{ 'app.pages.timer' | transloco }}
+  </a>
+  <h1 class="solve-page__title">{{ 'smartCube.solve' | transloco }}</h1>
+
+  @if (cube.status() === 'connected') {
+    <app-cube-stage [colours]="cubes.cube()?.colours ?? null" />
+
+    <div class="solve-page__moves" aria-live="polite">
+      @if (guide.path(); as path) {
+        @if (path.length === 0) {
+          <p class="solve-page__solved">{{ 'smartCube.solved' | transloco }}</p>
+        } @else {
+          <ol class="solve-page__list" [attr.aria-label]="'smartCube.movesLeft' | transloco">
+            @for (move of path; track $index) {
+              <li class="solve-page__move" [class.solve-page__move--next]="$first">{{ move }}</li>
+            }
+          </ol>
+        }
+      } @else {
+        <p class="solve-page__working">{{ 'smartCube.working' | transloco }}</p>
+      }
+    </div>
+  } @else {
+    <p class="solve-page__working">{{ 'smartCube.notConnected' | transloco }}</p>
+  }
+</div>

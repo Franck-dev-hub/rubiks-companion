@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { formatCentiseconds } from '../solves/solve-time';
+import { AppLinkPipe } from '../../core/i18n/app-link.pipe';
+import { formatCentiseconds } from '../../shared/solves/solve-time';
 import { ALGORITHM_SETS } from './algorithm-sets';
 import { CasePicture } from './case-picture';
 import { DrillsService } from './drills.service';
@@ -10,7 +11,7 @@ import { ProgressFilter, caseLabel, matchesFilter } from './library';
 
 @Component({
   selector: 'app-set-page',
-  imports: [RouterLink, TranslocoPipe, CasePicture, LearningMark],
+  imports: [AppLinkPipe, RouterLink, TranslocoPipe, CasePicture, LearningMark],
   templateUrl: './set-page.html',
   styleUrl: './set-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

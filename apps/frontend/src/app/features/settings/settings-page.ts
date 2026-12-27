@@ -1,36 +1,46 @@
-import { Component, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { TranslocoPipe } from '@jsverse/transloco';
-import { AppVersionService } from '../../core/app-version.service';
-import { LANGUAGES, Language, LanguageService } from '../../core/language.service';
-import { ThemeChoice, ThemeService } from '../../core/theme.service';
-import { CsTimerImport } from '../import/cstimer-import';
-
-// Each language named in itself, so a reader lost in another language finds theirs.
-const LANGUAGE_NAMES: Record<Language, string> = {
-  'en-GB': 'English (UK)',
-  fr: 'Français',
-  es: 'Español',
-  it: 'Italiano',
-};
+import { NgComponentOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, Type, inject, signal } from '@angular/core';
+import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
+import { AccountService } from '../../core/account/account.service';
+import { LanguageService } from '../../core/i18n/language.service';
+import { LANGUAGES, Language, nativeName } from '../../core/i18n/languages';
+import { PROJECT_SETTINGS } from '../../core/settings/project-settings';
+import { ThemeChoice, ThemeService } from '../../core/theme/theme.service';
+import { SegmentOption, Segments } from '../../shared/ui/segments/segments';
+import { SettingsSection } from '../../shared/ui/settings-section/settings-section';
 
 @Component({
   selector: 'app-settings-page',
-  imports: [TranslocoPipe, RouterLink, CsTimerImport],
+  imports: [NgComponentOutlet, TranslocoPipe, Segments, SettingsSection],
+  providers: [provideTranslocoScope('ui')],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './settings-page.html',
-  styleUrl: './settings-page.scss',
+  styleUrl: './settings-page.css',
 })
 export class SettingsPage {
-  protected readonly theme = inject(ThemeService);
   protected readonly language = inject(LanguageService);
-  protected readonly appVersion = inject(AppVersionService);
+  protected readonly theme = inject(ThemeService);
+  protected readonly account = inject(AccountService);
+  protected readonly projectSection = signal<Type<unknown> | null>(null);
+  protected readonly section = signal<Type<unknown> | null>(null);
 
-  protected readonly themes: { value: ThemeChoice; label: string }[] = [
-    { value: 'system', label: 'settings.themeSystem' },
-    { value: 'light', label: 'settings.themeLight' },
-    { value: 'dark', label: 'settings.themeDark' },
-  ];
-  protected readonly languages = LANGUAGES.map((value) => ({ value, name: LANGUAGE_NAMES[value] }));
+  // Each language in its own words, so a lost reader still finds theirs.
+  protected readonly languages: readonly SegmentOption[] = LANGUAGES.map((code) => ({
+    value: code,
+    label: nativeName(code),
+  }));
 
-  protected readonly step = signal<'settings' | 'import'>('settings');
+  constructor() {
+    const projectSettings = inject(PROJECT_SETTINGS, { optional: true });
+    void projectSettings?.().then((section) => this.projectSection.set(section));
+    void this.account.settingsSection?.().then((section) => this.section.set(section));
+  }
+
+  protected switchLanguage(code: string): void {
+    void this.language.switchTo(code as Language);
+  }
+
+  protected switchTheme(choice: string): void {
+    this.theme.choice.set(choice as ThemeChoice);
+  }
 }

@@ -1,0 +1,29 @@
+<div class="styleguide">
+  <header class="styleguide__header">
+    <div>
+      <h1 class="styleguide__title">{{ 'styleguide.title' | transloco }}</h1>
+      <p class="styleguide__lead">{{ 'styleguide.lead' | transloco }}</p>
+    </div>
+    <app-segments
+      class="styleguide__theme"
+      [label]="'styleguide.theme.label' | transloco"
+      [options]="[
+        { value: 'system', label: 'styleguide.theme.system' | transloco },
+        { value: 'light', label: 'styleguide.theme.light' | transloco },
+        { value: 'dark', label: 'styleguide.theme.dark' | transloco },
+      ]"
+      [value]="theme.choice()"
+      (valueChange)="pick($event)"
+    />
+  </header>
+  <app-colours-block />
+  <app-type-block />
+  <app-spacing-block />
+  <app-buttons-block />
+  <app-fields-block />
+  <app-cards-block />
+  <app-sections-block />
+  <app-avatars-block />
+  <app-dialog-block />
+  <app-toasts-block />
+</div>
