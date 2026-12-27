@@ -4,9 +4,12 @@
     "nav": "Menú principal",
     "pages": {
       "timer": "Cronómetro",
+      "path": "Ruta",
       "trainer": "Entrenador",
+      "cubes": "Mis cubos",
       "stats": "Estadísticas"
-    }
+    },
+    "soon": "Próximamente"
   },
   "timer": {
     "settings": "Opciones del cronómetro",
@@ -142,7 +145,6 @@
   },
   "picker": {
     "open": "Cambiar de cubo o de sesión",
-    "title": "Resolver con",
     "close": "Cerrar",
     "cube": "Cubo",
     "smartCube": "Cubo inteligente",
@@ -150,7 +152,6 @@
     "event": "Prueba",
     "sessions": "Sesiones de este cubo",
     "newSession": "Nueva sesión",
-    "start": "Empezar",
     "back": "Volver",
     "on": "En {cube}, {event}",
     "name": "Nombre",
@@ -190,7 +191,14 @@
     "rename": "Renombrar",
     "dangerZone": "Zona de peligro",
     "delete": "Eliminar",
-    "deleteSessionWhat": "{count, plural, =0 {No contiene ninguna resolución.} one {Su resolución se va con ella.} other {Sus # resoluciones se van con ella.}}"
+    "deleteSessionWhat": "{count, plural, =0 {No contiene ninguna resolución.} one {Su resolución se va con ella.} other {Sus # resoluciones se van con ella.}}",
+    "manage": "Gestionar mis cubos",
+    "session": "Sesión",
+    "ask": {
+      "cube": "¿Qué cubo?",
+      "event": "¿Qué prueba?",
+      "session": "¿Qué sesión?"
+    }
   },
   "faces": {
     "U": "Cara superior",
@@ -240,9 +248,15 @@
     "help": "Mostrar estos atajos",
     "close": "Cerrar"
   },
+  "cubes": {
+    "title": "Mis cubos",
+    "done": "Listo"
+  },
+  "path": {
+    "title": "Ruta"
+  },
   "stats": {
-    "title": "Estadísticas",
-    "soonTitle": "Próximamente"
+    "title": "Estadísticas"
   },
   "trainer": {
     "title": "Entrenador",

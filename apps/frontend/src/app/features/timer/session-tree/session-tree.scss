@@ -1,0 +1,179 @@
+@use '../../../../styles/interaction';
+@use '../../../../styles/option';
+@use '../../../../styles/sheet';
+
+.session-tree {
+  width: 100%;
+  max-width: 32rem;
+  max-height: 92dvh;
+  overflow-y: auto;
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 26px 26px 0 0;
+  background: var(--color-surface);
+  color: var(--color-ink);
+
+  &::backdrop {
+    background: var(--color-scrim);
+    opacity: 0.7;
+  }
+
+  @media (min-width: 40rem) {
+    margin: 4dvh auto auto;
+    border-radius: 26px;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 14px calc(14px + env(safe-area-inset-bottom));
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    padding-left: 6px;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    font-stretch: 88%;
+  }
+
+  &__close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--color-ground);
+    cursor: pointer;
+
+    @include interaction.hover;
+
+    @include sheet.wide-only;
+  }
+
+  // One height for the three levels, so the sheet never jumps under the thumb.
+  &__levels {
+    display: flex;
+    height: min(18rem, 50dvh);
+  }
+
+  &__level {
+    flex: 0 0 0;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 18px;
+    background: var(--color-ground);
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        flex-grow 260ms ease,
+        flex-basis 260ms ease;
+    }
+
+    &--open {
+      flex: 1 1 0;
+    }
+
+    &--folded {
+      flex-basis: 56px;
+      margin-right: 6px;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 100%;
+    // As wide as the narrowest open level of a phone: the text does not rewrap while it unfolds.
+    min-width: 12rem;
+    padding: 8px;
+    box-sizing: border-box;
+    overflow-y: auto;
+  }
+
+  &__option {
+    @include option.option;
+
+    flex: none;
+    gap: 10px;
+    padding: 4px 10px;
+
+    &--current {
+      @include option.current;
+    }
+  }
+
+  &__text {
+    @include option.text;
+  }
+
+  &__name {
+    @include option.name;
+  }
+
+  &__detail {
+    @include option.detail;
+  }
+
+  &__swatch {
+    @include option.swatch;
+  }
+
+  &__glyph {
+    width: 20px;
+    height: 20px;
+  }
+
+  &__fold {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 56px;
+    height: 100%;
+    padding: 14px 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+
+    @include interaction.hover;
+  }
+
+  &__fold-cube {
+    --cube-icon-size: 34px;
+  }
+
+  &__fold-name {
+    max-height: 100%;
+    overflow: hidden;
+    font-size: 15px;
+    font-weight: 650;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+  }
+
+  &__manage {
+    align-self: center;
+    align-content: center;
+    min-height: 44px;
+    color: var(--color-accent);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+
+    @include interaction.hover-link;
+  }
+}

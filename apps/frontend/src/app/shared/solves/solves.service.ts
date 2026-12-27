@@ -20,6 +20,7 @@ export class SolvesService {
   private readonly now = inject(NOW);
   private readonly cubes = inject(CubesService);
   private readonly allSolves = signal<Solve[]>([]);
+  private loading: Promise<void> | null = null;
 
   readonly solves = computed(() => {
     const sessionId = this.cubes.session()?.id;
@@ -74,14 +75,19 @@ export class SolvesService {
   });
   readonly averageOf12 = computed(() => averageOf(12, this.solves()));
 
-  async load(): Promise<void> {
+  // One load for every page that asks, so two at once never create the first cube twice.
+  load(): Promise<void> {
+    return (this.loading ??= this.loadAll().finally(() => (this.loading = null)));
+  }
+
+  private async loadAll(): Promise<void> {
     await this.cubes.load();
     this.allSolves.set(await (await this.store).all('solves'));
   }
 
   // Recorded in the session selected when the solve ends.
   async add(newSolve: NewSolve): Promise<Solve | null> {
-    const session = await this.cubes.sessionToRecord();
+    const session = this.cubes.session();
     if (session === null) {
       return null;
     }

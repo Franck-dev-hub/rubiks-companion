@@ -46,12 +46,12 @@ describe('App', () => {
 
   afterEach(() => vi.unstubAllGlobals());
 
-  it('puts the timer in the middle of three tabs', () => {
-    expect(tabs(open(false).element)).toEqual(['Training', 'Timer', 'Stats']);
+  it('puts the timer in the middle of five tabs', () => {
+    expect(tabs(open(false).element)).toEqual(['Path', 'Training', 'Timer', 'My cubes', 'Stats']);
   });
 
   it('leads with the timer in the side menu', () => {
-    expect(tabs(open(true).element)).toEqual(['Timer', 'Training', 'Stats']);
+    expect(tabs(open(true).element)).toEqual(['Timer', 'Path', 'Training', 'My cubes', 'Stats']);
   });
 
   it('folds the side menu to its icons from the logo, and remembers it', () => {

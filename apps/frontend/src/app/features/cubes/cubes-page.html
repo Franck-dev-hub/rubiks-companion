@@ -1,0 +1,235 @@
+<div class="cubes-page">
+  <header class="cubes-page__header">
+    <h1 class="cubes-page__title">{{ 'cubes.title' | transloco }}</h1>
+    @if (canArrange()) {
+      <button type="button" class="cubes-page__arrange" (click)="arranging.set(!arranging())">
+        {{ (arranging() ? 'cubes.done' : 'picker.reorder') | transloco }}
+      </button>
+    }
+  </header>
+
+  @if (cubes.cube(); as selected) {
+    <div class="cubes-page__card">
+      <fieldset class="cubes-page__group">
+        <legend class="cubes-page__legend">{{ 'picker.cube' | transloco }}</legend>
+        <div
+          class="cubes-page__list"
+          cdkDropList
+          cdkDropListLockAxis="y"
+          [cdkDropListDisabled]="!arranging()"
+          (cdkDropListDropped)="dropCube($event)"
+        >
+          @for (
+            cube of cubes.cubes();
+            track cube.id;
+            let index = $index, first = $first, last = $last
+          ) {
+            @let name = cube.name ?? ('puzzles.' + cube.puzzle | transloco);
+            <div
+              class="cubes-page__row"
+              cdkDrag
+              cdkDragPreviewContainer="parent"
+              cdkDragPreviewClass="cubes-page__row--preview"
+              cdkDragBoundary=".cubes-page__list"
+              [class.cubes-page__row--sorting]="dragging()"
+              (cdkDragStarted)="onDragStarted($event)"
+              (cdkDragEnded)="dragging.set(false)"
+              [cdkDragDisabled]="!arranging()"
+            >
+              @if (arranging()) {
+                <span class="cubes-page__handle" cdkDragHandle>
+                  <app-icon class="cubes-page__glyph" [icon]="icons.handle" />
+                </span>
+              }
+              <button
+                type="button"
+                class="cubes-page__option"
+                [class.cubes-page__option--current]="cube.id === selected.id"
+                [attr.aria-pressed]="cube.id === selected.id"
+                (click)="cubes.selectCube(cube.id)"
+              >
+                <app-cube-icon [cube]="cube" />
+                <span class="cubes-page__text">
+                  <span class="cubes-page__name">
+                    {{ name }}
+                    @if (cube.smart) {
+                      <app-icon
+                        class="cubes-page__smart"
+                        role="img"
+                        [attr.aria-label]="'picker.smartCube' | transloco"
+                        [icon]="icons.smart"
+                      />
+                    }
+                  </span>
+                  <span class="cubes-page__detail">{{ 'puzzles.' + cube.puzzle | transloco }}</span>
+                </span>
+                @if (cube.id === selected.id && !arranging()) {
+                  <app-icon class="cubes-page__glyph" [icon]="icons.check" />
+                }
+              </button>
+              @if (arranging()) {
+                <button
+                  type="button"
+                  class="cubes-page__more"
+                  [disabled]="first"
+                  [attr.aria-label]="'picker.moveUp' | transloco"
+                  (click)="moveCube(index, index - 1)"
+                >
+                  <app-icon class="cubes-page__glyph" [icon]="icons.up" />
+                </button>
+                <button
+                  type="button"
+                  class="cubes-page__more"
+                  [disabled]="last"
+                  [attr.aria-label]="'picker.moveDown' | transloco"
+                  (click)="moveCube(index, index + 1)"
+                >
+                  <app-icon class="cubes-page__glyph" [icon]="icons.down" />
+                </button>
+              } @else {
+                <button
+                  type="button"
+                  class="cubes-page__more"
+                  [attr.aria-label]="'picker.cubeOptions' | transloco: { name }"
+                  (click)="editCube(cube)"
+                >
+                  <app-icon class="cubes-page__glyph" [icon]="icons.options" />
+                </button>
+              }
+            </div>
+          }
+        </div>
+        @if (!arranging()) {
+          <button type="button" class="cubes-page__add" (click)="addCube()">
+            <app-icon class="cubes-page__glyph" [icon]="icons.add" />
+            {{ 'picker.addCube' | transloco }}
+          </button>
+        }
+      </fieldset>
+
+      @if (cubes.event(); as current) {
+        <hr class="cubes-page__divider" />
+        <fieldset class="cubes-page__group">
+          <legend class="cubes-page__legend">{{ 'picker.event' | transloco }}</legend>
+          <div class="cubes-page__segments">
+            @for (event of events(); track event.id) {
+              <button
+                type="button"
+                class="cubes-page__segment"
+                [class.cubes-page__segment--pressed]="event.id === current.id"
+                [attr.aria-pressed]="event.id === current.id"
+                (click)="cubes.selectEvent(selected.id, event.id)"
+              >
+                <app-event-icon class="cubes-page__event-icon" [kind]="event.kind" />
+                {{ 'events.' + event.kind | transloco }}
+              </button>
+            }
+          </div>
+          @if (!current.official) {
+            <p class="cubes-page__detail">{{ 'picker.unofficial' | transloco }}</p>
+          }
+        </fieldset>
+
+        <hr class="cubes-page__divider" />
+        <fieldset class="cubes-page__group">
+          <legend class="cubes-page__legend">{{ 'picker.sessions' | transloco }}</legend>
+          <div
+            class="cubes-page__list"
+            cdkDropList
+            cdkDropListLockAxis="y"
+            [cdkDropListDisabled]="!arranging()"
+            (cdkDropListDropped)="dropSession($event)"
+          >
+            @for (
+              entry of sessions();
+              track entry.session.id;
+              let index = $index, first = $first, last = $last
+            ) {
+              @let session = entry.session.name ?? ('sessions.default' | transloco);
+              <div
+                class="cubes-page__row"
+                cdkDrag
+                cdkDragPreviewContainer="parent"
+                cdkDragPreviewClass="cubes-page__row--preview"
+                cdkDragBoundary=".cubes-page__list"
+                [class.cubes-page__row--sorting]="dragging()"
+                (cdkDragStarted)="onDragStarted($event)"
+                (cdkDragEnded)="dragging.set(false)"
+                [cdkDragDisabled]="!arranging()"
+              >
+                @if (arranging()) {
+                  <span class="cubes-page__handle" cdkDragHandle>
+                    <app-icon class="cubes-page__glyph" [icon]="icons.handle" />
+                  </span>
+                }
+                <button
+                  type="button"
+                  class="cubes-page__option"
+                  [class.cubes-page__option--current]="entry.current"
+                  [attr.aria-current]="entry.current ? 'true' : null"
+                  (click)="cubes.select(entry.session.id)"
+                >
+                  <span
+                    class="cubes-page__swatch"
+                    [style.background]="'var(--sticker-' + entry.session.colour + ')'"
+                  ></span>
+                  <span class="cubes-page__text cubes-page__name">{{ session }}</span>
+                  @if (!arranging()) {
+                    <span class="cubes-page__detail">{{
+                      'timer.solveCount' | transloco: { count: entry.count }
+                    }}</span>
+                  }
+                </button>
+                @if (arranging()) {
+                  <button
+                    type="button"
+                    class="cubes-page__more"
+                    [disabled]="first"
+                    [attr.aria-label]="'picker.moveUp' | transloco"
+                    (click)="moveSession(index, index - 1)"
+                  >
+                    <app-icon class="cubes-page__glyph" [icon]="icons.up" />
+                  </button>
+                  <button
+                    type="button"
+                    class="cubes-page__more"
+                    [disabled]="last"
+                    [attr.aria-label]="'picker.moveDown' | transloco"
+                    (click)="moveSession(index, index + 1)"
+                  >
+                    <app-icon class="cubes-page__glyph" [icon]="icons.down" />
+                  </button>
+                } @else {
+                  <button
+                    type="button"
+                    class="cubes-page__more"
+                    [attr.aria-label]="'picker.sessionOptions' | transloco: { name: session }"
+                    (click)="editSession(entry.session)"
+                  >
+                    <app-icon class="cubes-page__glyph" [icon]="icons.options" />
+                  </button>
+                }
+              </div>
+            }
+          </div>
+          @if (!arranging()) {
+            <button
+              type="button"
+              class="cubes-page__add"
+              (click)="addSession(selected, current.id)"
+            >
+              <app-icon class="cubes-page__glyph" [icon]="icons.add" />
+              {{ 'picker.newSession' | transloco }}
+            </button>
+          }
+        </fieldset>
+      }
+    </div>
+  }
+
+  <a class="cubes-page__import" [routerLink]="'/settings/import' | appLink">{{
+    'import.title' | transloco
+  }}</a>
+  <app-undo-toast class="cubes-page__toast" />
+</div>
+<app-options-sheet />

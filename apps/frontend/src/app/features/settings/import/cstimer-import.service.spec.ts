@@ -72,6 +72,9 @@ describe('CsTimerImportService', () => {
 
     await importer.run([{ session: BLUE, event: '333oh', cubeId, sessionId: null }]);
 
-    expect(cubes.sessionsOf(cubeId, '333oh').map((session) => session.name)).toEqual(['Blue cube']);
+    expect(cubes.sessionsOf(cubeId, '333oh').map((session) => session.name)).toEqual([
+      null,
+      'Blue cube',
+    ]);
   });
 });

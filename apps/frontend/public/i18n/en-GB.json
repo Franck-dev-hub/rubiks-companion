@@ -4,9 +4,12 @@
     "nav": "Main menu",
     "pages": {
       "timer": "Timer",
+      "path": "Path",
       "trainer": "Training",
+      "cubes": "My cubes",
       "stats": "Stats"
-    }
+    },
+    "soon": "Coming soon"
   },
   "timer": {
     "settings": "Timer options",
@@ -142,7 +145,6 @@
   },
   "picker": {
     "open": "Change cube or session",
-    "title": "Solve with",
     "close": "Close",
     "cube": "Cube",
     "smartCube": "Smart cube",
@@ -150,7 +152,6 @@
     "event": "Event",
     "sessions": "Sessions on this cube",
     "newSession": "New session",
-    "start": "Start solving",
     "back": "Back",
     "on": "On {cube}, {event}",
     "name": "Name",
@@ -190,7 +191,14 @@
     "rename": "Rename",
     "dangerZone": "Danger zone",
     "delete": "Delete",
-    "deleteSessionWhat": "{count, plural, =0 {It holds no solve.} one {Its solve goes with it.} other {Its # solves go with it.}}"
+    "deleteSessionWhat": "{count, plural, =0 {It holds no solve.} one {Its solve goes with it.} other {Its # solves go with it.}}",
+    "manage": "Manage my cubes",
+    "session": "Session",
+    "ask": {
+      "cube": "Which cube?",
+      "event": "Which event?",
+      "session": "Which session?"
+    }
   },
   "faces": {
     "U": "Up face",
@@ -240,9 +248,15 @@
     "help": "Show these shortcuts",
     "close": "Close"
   },
+  "cubes": {
+    "title": "My cubes",
+    "done": "Done"
+  },
+  "path": {
+    "title": "Path"
+  },
   "stats": {
-    "title": "Stats",
-    "soonTitle": "Coming soon"
+    "title": "Stats"
   },
   "trainer": {
     "title": "Training",

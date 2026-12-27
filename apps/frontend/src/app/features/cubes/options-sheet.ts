@@ -1,19 +1,19 @@
 /* eslint-disable max-lines */
-import {
-  CdkDrag,
-  CdkDragDrop,
-  CdkDragHandle,
-  CdkDragStart,
-  CdkDropList,
-} from '@angular/cdk/drag-drop';
 import { Component, ElementRef, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { SheetHandle } from '../../core/sheet-handle';
 import { NOW } from '../../core/clock';
 import { UndoService } from '../../core/undo.service';
-import { UndoToast } from '../../core/undo-toast';
-import { SolvesService } from '../solves/solves.service';
-import { Cube, CubeFace, Face, FaceColours, STICKER_COLOURS, Session, StickerColour } from './cube';
+import { SolvesService } from '../../shared/solves/solves.service';
+import {
+  Cube,
+  CubeFace,
+  Face,
+  FaceColours,
+  STICKER_COLOURS,
+  Session,
+  StickerColour,
+} from '../../shared/cubes/cube';
 import {
   PALETTE,
   STICKER_HEX,
@@ -23,36 +23,29 @@ import {
   parseColour,
   standardColours,
   faceFill,
-} from './colour';
-import { fitsShape, regionsOf } from './puzzle-shape';
-import { digitIndex, faceForKey, gridMove, iconColumns } from './keyboard';
-import { CubeIcon } from './cube-icon';
-import { CubesService } from './cubes.service';
-import { EventId, PUZZLES, Puzzle, WcaEvent, eventById, eventsOf, mainEventOf } from './events';
+} from '../../shared/cubes/colour';
+import { fitsShape, regionsOf } from '../../shared/cubes/puzzle-shape';
+import { digitIndex, faceForKey, gridMove, iconColumns } from '../../shared/cubes/keyboard';
+import { CubeIcon } from '../../shared/cubes/cube-icon';
+import { CubesService } from '../../shared/cubes/cubes.service';
+import { EventId, PUZZLES, Puzzle, eventById } from '../../shared/cubes/events';
 
 export const NAME_MAX_LENGTH = 40;
 
-// Picks the cube, event and session the timer records into, and creates sessions and cubes.
+// The options of a cube or a session, and the forms that create them.
 @Component({
-  selector: 'app-picker-sheet',
-  imports: [SheetHandle, TranslocoPipe, CubeIcon, UndoToast, CdkDropList, CdkDrag, CdkDragHandle],
-  templateUrl: './picker-sheet.html',
-  styleUrl: './picker-sheet.scss',
+  selector: 'app-options-sheet',
+  imports: [SheetHandle, TranslocoPipe, CubeIcon],
+  templateUrl: './options-sheet.html',
+  styleUrl: './options-sheet.scss',
 })
-export class PickerSheet {
+export class OptionsSheet {
   protected readonly cubes = inject(CubesService);
   protected readonly solves = inject(SolvesService);
   private readonly undo = inject(UndoService);
   private readonly now = inject(NOW);
   private readonly transloco = inject(TranslocoService);
-
-  protected readonly step = signal<'pick' | 'new-session' | 'add-cube' | 'session' | 'cube'>(
-    'pick',
-  );
-  // The list whose order is being changed, with arrows in place of the options.
-  protected readonly arranging = signal(false);
-  // A row is being dragged, so the others slide out of its way.
-  protected readonly dragging = signal(false);
+  protected readonly step = signal<'new-session' | 'add-cube' | 'session' | 'cube'>('cube');
   protected readonly cubeId = signal<string | null>(null);
   protected readonly eventId = signal<EventId | null>(null);
   // The session whose options are open.
@@ -145,22 +138,6 @@ export class PickerSheet {
   protected readonly cube = computed(
     () => this.cubes.cubes().find((cube) => cube.id === this.cubeId()) ?? null,
   );
-  protected readonly events = computed<WcaEvent[]>(() => {
-    const cube = this.cube();
-
-    return cube === null ? [] : eventsOf(cube.puzzle);
-  });
-  protected readonly sessions = computed(() => {
-    const cubeId = this.cubeId();
-    const eventId = this.eventId();
-    if (cubeId === null || eventId === null) {
-      return [];
-    }
-
-    return this.cubes
-      .sessionsOf(cubeId, eventId)
-      .map((session) => ({ session, count: this.solves.counts().get(session.id) ?? 0 }));
-  });
   // The other sessions of the cube that already wear a colour, so a new one can tell itself apart.
   protected readonly colourUsers = computed(() => {
     const users = new Map<StickerColour, string | null>();
@@ -194,88 +171,43 @@ export class PickerSheet {
     };
   });
   // The app always keeps a cube to record into.
-  protected readonly canArrange = computed(
-    () => this.cubes.cubes().length > 1 || this.sessions().length > 1,
-  );
   protected readonly canDeleteCube = computed(() => this.cubes.cubes().length > 1);
 
-  open(): void {
-    const session = this.cubes.session();
-    this.cubeId.set(session?.cubeId ?? null);
-    this.eventId.set(session?.event ?? null);
-    this.step.set('pick');
-    this.arranging.set(false);
+  openCube(cube: Cube): void {
+    this.showCube(cube);
     this.dialog().nativeElement.showModal();
   }
 
-  isOpen(): boolean {
-    return this.dialog().nativeElement.hasAttribute('open');
+  openSession(session: Session): void {
+    this.editing.set(session);
+    this.name.set(session.name ?? '');
+    this.renaming.set(false);
+    this.step.set('session');
+    this.dialog().nativeElement.showModal();
+  }
+
+  openNewSession(cube: Cube, event: EventId): void {
+    this.cubeId.set(cube.id);
+    this.eventId.set(event);
+    this.name.set('');
+    this.colour.set(this.cubes.freeColour(cube.id));
+    this.step.set('new-session');
+    this.dialog().nativeElement.showModal();
+  }
+
+  openAddCube(): void {
+    this.name.set('');
+    this.puzzle.set('333');
+    this.smart.set(false);
+    this.step.set('add-cube');
+    this.dialog().nativeElement.showModal();
   }
 
   protected close(): void {
     this.dialog().nativeElement.close();
   }
 
-  // A cube opens on the event of its first session, else its main event.
-  // The session last used on the cube loads at once, so one tap is enough.
-  protected pickCube(cube: Cube): void {
-    const last = this.cubes.lastSessionOf(cube.id);
-    this.cubeId.set(cube.id);
-    this.pickEvent(last?.event ?? mainEventOf(cube.puzzle));
-  }
-
-  protected pickEvent(event: EventId): void {
-    const cubeId = this.cubeId();
-    this.eventId.set(event);
-    const last = cubeId === null ? null : this.cubes.lastSessionOf(cubeId, event);
-    if (last !== null) {
-      this.cubes.select(last.id);
-    }
-  }
-
-  // Every solve is already in memory: a session loads at once, and the sheet stays to switch again.
-  protected pickSession(session: Session): void {
-    this.cubes.select(session.id);
-  }
-
-  // An event without a session gets a default one, so starting always has somewhere to record.
-  protected async start(): Promise<void> {
-    const cubeId = this.cubeId();
-    const eventId = this.eventId();
-    if (cubeId !== null && eventId !== null) {
-      const session = await this.cubes.addSession(cubeId, eventId, null, this.freeColour());
-      this.cubes.select(session.id);
-    }
-    this.close();
-  }
-
-  protected async moveCube(from: number, to: number): Promise<void> {
-    await this.cubes.reorderCubes(from, to);
-  }
-
-  protected async moveSession(from: number, to: number): Promise<void> {
-    const cubeId = this.cubeId();
-    const eventId = this.eventId();
-    if (cubeId !== null && eventId !== null) {
-      await this.cubes.reorderSessions(cubeId, eventId, from, to);
-    }
-  }
-
-  // The CDK clones the row for the placeholder before this event, so the clone takes its class by hand.
-  protected onDragStarted(event: CdkDragStart): void {
-    event.source.getPlaceholderElement().classList.add('picker-sheet__session--placeholder');
-    this.dragging.set(true);
-  }
-
-  protected async dropCube(drop: CdkDragDrop<unknown>): Promise<void> {
-    await this.moveCube(drop.previousIndex, drop.currentIndex);
-  }
-
-  protected async dropSession(drop: CdkDragDrop<unknown>): Promise<void> {
-    await this.moveSession(drop.previousIndex, drop.currentIndex);
-  }
-
-  protected showCube(cube: Cube): void {
+  private showCube(cube: Cube): void {
     this.editingCube.set(cube);
     this.confirmingDelete.set(false);
     this.faceColours.set(cube.colours);
@@ -304,7 +236,7 @@ export class PickerSheet {
         icon: this.iconSquares(),
       });
     }
-    this.step.set('pick');
+    this.close();
   }
 
   // Its sessions and solves go with it, at the same time, so undo brings back exactly those.
@@ -325,12 +257,7 @@ export class PickerSheet {
         await this.solves.restoreCube(cube.id, at);
       },
     });
-    if (this.cubeId() === cube.id) {
-      const session = this.cubes.session();
-      this.cubeId.set(session?.cubeId ?? null);
-      this.eventId.set(session?.event ?? null);
-    }
-    this.step.set('pick');
+    this.close();
   }
 
   protected pickFace(face: Face): void {
@@ -429,7 +356,7 @@ export class PickerSheet {
     if (index !== null) {
       event.preventDefault();
       this.focusedArea.set(index);
-      focusItem(event, '.picker-sheet__area', index);
+      focusItem(event, '.options-sheet__area', index);
     }
   }
 
@@ -441,19 +368,12 @@ export class PickerSheet {
     this.iconSquares.set(squares);
   }
 
-  protected showSession(session: Session): void {
-    this.editing.set(session);
-    this.name.set(session.name ?? '');
-    this.renaming.set(false);
-    this.step.set('session');
-  }
-
   protected async renameSession(): Promise<void> {
     const editing = this.editing();
     if (editing !== null) {
       await this.cubes.renameSession(editing.id, this.cleanName());
     }
-    this.step.set('pick');
+    this.close();
   }
 
   // Its solves go with it, at the same time, so undo brings back exactly those.
@@ -465,22 +385,19 @@ export class PickerSheet {
 
     const at = this.now();
     await this.solves.removeSession(editing.id, at);
-    await this.cubes.removeSession(editing.id, at);
+    const replacement = await this.cubes.removeSession(editing.id, at);
     this.undo.offer({
       message: editing.name === null ? 'undo.defaultSessionDeleted' : 'undo.sessionDeleted',
       params: { name: editing.name },
       undo: async () => {
         await this.cubes.restoreSession(editing.id);
         await this.solves.restoreSession(editing.id, at);
+        if (replacement !== null && !this.solves.counts().has(replacement.id)) {
+          await this.cubes.removeSession(replacement.id, this.now());
+        }
       },
     });
-    this.step.set('pick');
-  }
-
-  protected showNewSession(): void {
-    this.name.set('');
-    this.colour.set(this.freeColour());
-    this.step.set('new-session');
+    this.close();
   }
 
   protected async createSession(): Promise<void> {
@@ -492,21 +409,12 @@ export class PickerSheet {
 
     const session = await this.cubes.addSession(cubeId, eventId, this.cleanName(), this.colour());
     this.cubes.select(session.id);
-    this.step.set('pick');
+    this.close();
   }
 
-  protected showAddCube(): void {
-    this.name.set('');
-    this.puzzle.set('333');
-    this.smart.set(false);
-    this.step.set('add-cube');
-  }
-
-  // Back on the list with the new cube and its first session picked, ready to start.
   protected async addCube(): Promise<void> {
-    const cube = await this.cubes.addCube(this.cleanName(), this.puzzle(), this.smart());
-    this.pickCube(cube);
-    this.step.set('pick');
+    await this.cubes.addCube(this.cleanName(), this.puzzle(), this.smart());
+    this.close();
   }
 
   protected onName(event: Event): void {
@@ -516,12 +424,6 @@ export class PickerSheet {
   protected eventName(event: EventId): string {
     return `events.${eventById(event).kind}`;
   }
-
-  protected readonly unofficial = computed(() => {
-    const eventId = this.eventId();
-
-    return eventId !== null && !eventById(eventId).official;
-  });
 
   protected eventLabel(): string {
     const eventId = this.eventId();
@@ -540,10 +442,6 @@ export class PickerSheet {
     const name = this.name().trim().slice(0, NAME_MAX_LENGTH);
 
     return name === '' ? null : name;
-  }
-
-  private freeColour(): StickerColour {
-    return this.colours.find((colour) => !this.colourUsers().has(colour)) ?? 'blue';
   }
 }
 

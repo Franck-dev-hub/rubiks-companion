@@ -1,0 +1,79 @@
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { LucideIcon } from '@lucide/angular';
+import { Icon } from '../ui/icon/icon';
+
+// Holds the place of a page that is not built yet, so the phone menu keeps its odd number of icons.
+@Component({
+  selector: 'app-soon-page',
+  imports: [Icon, TranslocoPipe],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <section class="soon-page">
+      <h1 class="soon-page__title">{{ title() }}</h1>
+      <div class="soon-page__soon">
+        <span class="soon-page__icon">
+          <app-icon class="soon-page__icon-image" [icon]="icon()" />
+        </span>
+        <p class="soon-page__heading">{{ 'app.soon' | transloco }}</p>
+      </div>
+    </section>
+  `,
+  styles: `
+    .soon-page {
+      display: flex;
+      flex-direction: column;
+      max-width: 40rem;
+      min-height: calc(
+        100dvh - var(--top-height) - var(--nav-height) - env(safe-area-inset-bottom)
+      );
+      margin: 0 auto;
+      padding: calc(var(--page-inset) + 24px) 20px 24px;
+      box-sizing: border-box;
+    }
+
+    .soon-page__title {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 740;
+      font-stretch: 85%;
+    }
+
+    .soon-page__soon {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .soon-page__icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 72px;
+      height: 72px;
+      border-radius: 22px;
+      background: var(--color-surface);
+      color: var(--color-muted);
+    }
+
+    .soon-page__icon-image {
+      width: 36px;
+      height: 36px;
+    }
+
+    .soon-page__heading {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+    }
+  `,
+})
+export class SoonPage {
+  readonly title = input.required<string>();
+  readonly icon = input.required<LucideIcon>();
+}

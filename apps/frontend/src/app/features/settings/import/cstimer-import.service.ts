@@ -69,14 +69,12 @@ export class CsTimerImportService {
     return { imported, duplicates: solves.length - imported, unreadable };
   }
 
+  // A new cube takes the solves in the default session of the event.
   private async newSession(plan: ImportPlan, cubeId: string): Promise<string> {
-    // A new cube already has its default session, on its main event.
-    const fresh = plan.cubeId === null ? this.cubes.sessionsOf(cubeId, plan.event)[0] : undefined;
-    if (fresh !== undefined) {
-      return fresh.id;
+    if (plan.cubeId === null) {
+      return this.cubes.sessionsOf(cubeId, plan.event)[0].id;
     }
-    const name = plan.cubeId === null ? null : plan.session.name;
 
-    return (await this.cubes.addSession(cubeId, plan.event, name, 'blue')).id;
+    return (await this.cubes.addSession(cubeId, plan.event, plan.session.name, 'blue')).id;
   }
 }

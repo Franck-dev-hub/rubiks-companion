@@ -50,12 +50,12 @@ export class App {
   protected readonly flush = flushRoute();
   protected readonly menus = computed(() => !this.bare() && this.account.admitted());
   protected readonly home = computed(() => ['/', this.language.language(), APP_PAGES[0].path]);
-  // The timer leads in the side menu. It sits in the middle of the three tabs of a phone, under the thumb.
+  // The timer leads in the side menu. It sits in the middle of the five tabs of a phone, under the thumb.
   protected readonly pages = computed<readonly NavItem[]>(() => {
-    const [timer, trainer, stats] = APP_PAGES;
+    const [timer, path, trainer, cubes, stats] = APP_PAGES;
     const labels = this.labels() as Record<string, string>;
 
-    return (this.wide() ? [timer, trainer, stats] : [trainer, timer, stats]).map((page) => ({
+    return (this.wide() ? APP_PAGES : [path, trainer, timer, cubes, stats]).map((page) => ({
       link: ['/', this.language.language(), page.path],
       label: labels[page.key] ?? page.key,
       icon: page.icon,
