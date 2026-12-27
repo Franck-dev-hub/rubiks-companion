@@ -1,5 +1,5 @@
 import { Type } from '@angular/core';
-import { LucideChartLine, LucideGrid2x2Check, LucideIcon, LucideTimer } from '@lucide/angular';
+import { LucideChartLine, LucideIcon, LucideTarget, LucideTimer } from '@lucide/angular';
 
 export interface AppPage {
   /** The path under /:lang/. The key names its label. */
@@ -20,7 +20,7 @@ export const APP_PAGES: readonly AppPage[] = [
   {
     path: 'trainer',
     key: 'trainer',
-    icon: LucideGrid2x2Check,
+    icon: LucideTarget,
     load: () => import('./features/trainer/trainer-page').then((page) => page.TrainerPage),
   },
   {
