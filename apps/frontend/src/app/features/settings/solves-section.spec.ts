@@ -4,6 +4,9 @@ import { translocoTesting, translocoTestingProviders } from '../../../testing/tr
 import { SolvesSection } from './solves-section';
 
 describe('SolvesSection', () => {
+  // The language is kept there: another test may have left its own.
+  beforeEach(() => localStorage.clear());
+
   it('links to the csTimer import', () => {
     TestBed.configureTestingModule({
       imports: [SolvesSection, ...translocoTesting()],
