@@ -1,7 +1,8 @@
 import 'fake-indexeddb/auto';
 import { TestBed } from '@angular/core/testing';
 import { NOW } from '../../core/clock';
-import { LOCAL_STORE, openLocalStore } from '../../core/local-store';
+import { LOCAL_STORE, LocalStore, openLocalStore } from '../../core/local-store';
+import { Cube } from './cube';
 import { CubesService } from './cubes.service';
 
 describe('CubesService', () => {
@@ -34,6 +35,40 @@ describe('CubesService', () => {
       expect.objectContaining({ puzzle: '333', name: null, colours: null, icon: null }),
     ]);
     expect(service.event()?.id).toBe('333');
+  });
+
+  it('keeps its session when the app closes during the first load', async () => {
+    const store = await openLocalStore(databaseName);
+    const selections: (string | null)[] = [];
+    // The browser may run the effects between any two reads or writes.
+    const flush = async <T>(work: Promise<T>): Promise<T> => {
+      const result = await work;
+      TestBed.tick();
+      selections.push(localStorage.getItem('rubiks-companion.session'));
+
+      return result;
+    };
+    TestBed.configureTestingModule({
+      providers: [
+        {
+          provide: LOCAL_STORE,
+          useValue: Promise.resolve({
+            all: (name: 'cubes') => flush(store.all(name)),
+            put: (name: 'cubes', value: Cube) => flush(store.put(name, value)),
+          } as unknown as LocalStore),
+        },
+        { provide: NOW, useValue: () => 1_000 },
+      ],
+    });
+    const service = TestBed.inject(CubesService);
+
+    await service.load();
+    TestBed.tick();
+    await service.load();
+
+    const [cube] = service.cubes();
+    expect(selections).not.toContain(cube.id);
+    expect(service.session()?.cubeId).toBe(cube.id);
   });
 
   it('selects the main session of a new cube', async () => {

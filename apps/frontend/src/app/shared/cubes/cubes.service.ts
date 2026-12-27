@@ -66,13 +66,15 @@ export class CubesService {
 
   async load(): Promise<void> {
     const store = await this.store;
-    this.allCubes.set(withOrder(await store.all('cubes')));
-    this.allSessions.set(withOrder(await store.all('sessions')));
+    // Set together: a cube seen without its session would be remembered as the selection.
+    const [cubes, sessions] = await Promise.all([store.all('cubes'), store.all('sessions')]);
+    this.allCubes.set(withOrder(cubes));
+    this.allSessions.set(withOrder(sessions));
 
     if (this.cubes().length === 0) {
       const { cube, session } = defaultCubeAndSession(this.now());
-      await this.saveCube(cube);
       await this.saveSession(session);
+      await this.saveCube(cube);
     }
   }
 
