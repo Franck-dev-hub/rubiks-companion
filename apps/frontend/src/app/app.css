@@ -57,3 +57,7 @@
 .shell--focus > :is(.top-bar, .app-nav) {
   display: none;
 }
+
+.shell--focus app-placeholder-banner {
+  display: none;
+}

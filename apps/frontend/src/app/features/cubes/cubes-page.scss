@@ -1,0 +1,255 @@
+@use '../../../styles/interaction';
+@use '../../../styles/option';
+
+.cubes-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: calc(var(--page-inset) + 24px) 16px 16px;
+  box-sizing: border-box;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+  }
+
+  &__title {
+    margin: 0 4px;
+    font-size: 30px;
+    font-weight: 740;
+    font-stretch: 85%;
+  }
+
+  &__arrange {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--color-surface);
+    font-size: 15px;
+    font-weight: 620;
+    cursor: pointer;
+
+    @include interaction.hover-ring;
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 18px 16px;
+    border-radius: 26px;
+    background: var(--color-surface);
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  &__legend {
+    padding: 0 0 8px;
+    color: var(--color-muted);
+    font-size: 14px;
+  }
+
+  &__divider {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-top: 1px solid var(--color-line-soft);
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    // The drag preview is a CDK clone: an inherited property is the only way to reach its option.
+    &--preview {
+      --option-border: var(--color-accent);
+    }
+
+    &--placeholder {
+      opacity: 0.3;
+    }
+
+    &--sorting {
+      transition: transform 200ms ease;
+    }
+  }
+
+  &__handle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 52px;
+    color: var(--color-muted);
+    cursor: grab;
+    touch-action: none;
+  }
+
+  &__option {
+    @include option.option;
+
+    &--current {
+      @include option.current;
+    }
+  }
+
+  &__text {
+    @include option.text;
+  }
+
+  &__name {
+    @include option.name;
+  }
+
+  &__detail {
+    @include option.detail;
+  }
+
+  &__swatch {
+    @include option.swatch;
+  }
+
+  &__glyph {
+    width: 20px;
+    height: 20px;
+  }
+
+  &__smart {
+    width: 15px;
+    height: 15px;
+    vertical-align: -2px;
+    color: var(--color-accent);
+  }
+
+  &__more {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 52px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--color-muted);
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    @include interaction.hover;
+  }
+
+  &__add {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 52px;
+    // Ends where the rows do, before their menu button and its gap.
+    margin-right: 48px;
+    padding: 0 14px;
+    border: 2px dashed var(--color-line);
+    border-radius: 14px;
+    background: transparent;
+    color: var(--color-muted);
+    font-size: 16px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--color-ink);
+      color: var(--color-ink);
+    }
+  }
+
+  &__segments {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    border-radius: 12px;
+    background: var(--color-ground);
+  }
+
+  // A phone has no room for the icon beside the longest name.
+  &__segment {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 56px;
+    padding: 6px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    font-size: 14px;
+    line-height: 1.2;
+    cursor: pointer;
+
+    @media (min-width: 40rem) {
+      flex-direction: row;
+      gap: 8px;
+      min-height: 44px;
+    }
+
+    &--pressed {
+      background: var(--color-surface);
+      font-weight: 650;
+    }
+
+    @include interaction.hover;
+  }
+
+  &__event-icon {
+    --event-icon-size: 20px;
+  }
+
+  &__import {
+    align-self: center;
+    align-content: center;
+    min-height: 44px;
+    color: var(--color-accent);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+
+    @include interaction.hover-link;
+  }
+
+  &__toast {
+    position: fixed;
+    right: 12px;
+    bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + 12px);
+    left: 12px;
+    z-index: 3;
+    max-width: 32rem;
+    margin: 0 auto;
+  }
+}

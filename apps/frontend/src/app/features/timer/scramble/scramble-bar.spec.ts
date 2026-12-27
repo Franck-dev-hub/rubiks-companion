@@ -35,7 +35,7 @@ describe('ScrambleBar', () => {
       (element.querySelector('.scramble-bar__preview') as HTMLButtonElement).click();
       fixture.detectChanges();
       await vi.waitFor(
-        () => expect(element.querySelector('.timer-page__preview-dialog svg')).not.toBeNull(),
+        () => expect(element.querySelector('.preview-sheet svg')).not.toBeNull(),
         10_000,
       );
       key('keydown', 1_000);

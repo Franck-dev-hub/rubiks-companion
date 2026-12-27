@@ -35,3 +35,41 @@ test('folds the panel of solves, and keeps it folded', async ({ page, isMobile }
   await page.locator('.stats-panel__toggle').click();
   await expect(folded).toHaveCount(0);
 });
+
+test('gives the whole screen to the time on a phone on its side', async ({ page }) => {
+  await signIn(page);
+  await page.setViewportSize({ width: 932, height: 430 });
+  await page.goto('/fr/timer');
+  const menu = page.locator('.app-nav');
+  const panel = page.locator('.stats-panel');
+  await expect(page.locator('.timer-pad__time')).toBeInViewport({ ratio: 1 });
+  await expect(menu).toBeHidden();
+  await expect(panel).toBeHidden();
+
+  await page.setViewportSize({ width: 430, height: 932 });
+  await expect(menu).toBeVisible();
+  await expect(panel).toBeVisible();
+
+  await page.goto('/fr/cubes');
+  await page.setViewportSize({ width: 932, height: 430 });
+  await expect(page).toHaveURL(/\/fr\/timer$/);
+  await expect(page.locator('.timer-pad__time')).toBeInViewport({ ratio: 1 });
+  await page.setViewportSize({ width: 430, height: 932 });
+  await expect(page).toHaveURL(/\/fr\/cubes$/);
+});
+
+test('shows the scramble in 3D, and fits it on a phone on its side', async ({ page }) => {
+  await signIn(page);
+  await page.goto('/fr/timer');
+  await page.setViewportSize({ width: 760, height: 360 });
+  await page.locator('.scramble-bar__preview').click();
+  const sheet = page.locator('.preview-sheet');
+  await expect(sheet).toBeInViewport({ ratio: 1 });
+  await expect(sheet.locator('.scramble-preview__image')).toBeInViewport({ ratio: 1 });
+  expect(await sheet.evaluate((it) => it.scrollHeight <= it.clientHeight)).toBe(true);
+
+  await sheet.getByRole('button', { name: '3D' }).click();
+  await expect(sheet.locator('.cube-model__sticker')).toHaveCount(54);
+  await sheet.getByRole('button', { name: 'Fermer' }).click();
+  await expect(sheet).toBeHidden();
+});

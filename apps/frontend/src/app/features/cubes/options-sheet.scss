@@ -1,7 +1,6 @@
 @use '../../../styles/interaction';
-@use '../../../styles/sheet';
 
-.picker-sheet {
+.options-sheet {
   width: 100%;
   max-width: 32rem;
   max-height: 92dvh;
@@ -38,11 +37,6 @@
     gap: 12px;
   }
 
-  &__head--tools {
-    justify-content: flex-end;
-    gap: 8px;
-  }
-
   &__title {
     margin: 0;
     font-size: 24px;
@@ -67,24 +61,6 @@
     }
 
     @include interaction.hover-link;
-  }
-
-  &__list {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  &__handle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 52px;
-    flex-shrink: 0;
-    color: var(--color-muted);
-    cursor: grab;
-    touch-action: none;
   }
 
   &__danger-zone {
@@ -129,83 +105,6 @@
     }
 
     @include interaction.hover;
-  }
-
-  // Still names the dialog for screen readers.
-  &__tool {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border: 0;
-    border-radius: 12px;
-    background: transparent;
-    color: var(--color-ink);
-    cursor: pointer;
-
-    &--pressed {
-      background: var(--color-primary);
-      color: var(--color-on-primary);
-    }
-
-    @include interaction.hover;
-  }
-
-  &__close {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border: 0;
-    border-radius: 12px;
-    background: var(--color-ground);
-    color: var(--color-ink);
-    cursor: pointer;
-
-    @include interaction.hover;
-
-    @include sheet.wide-only;
-  }
-
-  &__add {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    min-height: 52px;
-    // Ends where the rows do, before their menu button and its gap.
-    margin-right: 48px;
-    padding: 0 14px;
-    border: 2px dashed var(--color-line);
-    border-radius: 14px;
-    background: transparent;
-    color: var(--color-muted);
-    font: inherit;
-    font-size: 16px;
-    font-weight: 600;
-    text-align: left;
-    cursor: pointer;
-
-    &:hover {
-      border-color: var(--color-ink);
-      color: var(--color-ink);
-    }
-
-    @include interaction.hover;
-  }
-
-  &__add-icon {
-    flex-shrink: 0;
-  }
-
-  &__title--hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
   }
 
   &__title--editable {
@@ -314,11 +213,6 @@
   &__confirm-delete {
     background: var(--color-dnf);
     color: #fff;
-  }
-
-  &__subtitle {
-    margin: 0;
-    font-weight: 400;
   }
 
   &__fold {
@@ -517,11 +411,6 @@
     font-size: 13px;
   }
 
-  &__more:disabled {
-    opacity: 0.3;
-    cursor: default;
-  }
-
   &__group {
     display: flex;
     flex-direction: column;
@@ -530,13 +419,6 @@
     margin: 0;
     padding: 0;
     border: 0;
-  }
-
-  &__divider {
-    width: 100%;
-    margin: 0;
-    border: 0;
-    border-top: 1px solid var(--color-line-soft);
   }
 
   &__legend {
@@ -550,68 +432,6 @@
     }
   }
 
-  &__option {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    min-height: 52px;
-    padding: 0 14px;
-    border: 2px solid var(--picker-sheet-drag-border, var(--color-ground));
-    border-radius: 14px;
-    background: var(--color-surface);
-    color: inherit;
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-
-    &--pressed,
-    &--current {
-      border-color: var(--picker-sheet-drag-border, var(--color-ink));
-      background: var(--color-surface-raised);
-    }
-
-    @include interaction.hover;
-  }
-
-  &__session {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-
-    // The drag preview is a CDK clone: an inherited property is the only way to reach its option.
-    &--preview {
-      --picker-sheet-drag-border: var(--color-accent);
-    }
-
-    &--placeholder {
-      opacity: 0.3;
-    }
-
-    &--sorting {
-      transition: transform 200ms ease;
-    }
-  }
-
-  &__option--grow {
-    flex: 1;
-    min-width: 0;
-  }
-
-  &__more {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 52px;
-    border: 0;
-    border-radius: 12px;
-    background: transparent;
-    color: var(--color-muted);
-    cursor: pointer;
-
-    @include interaction.hover;
-  }
-
   &__text {
     display: flex;
     flex: 1;
@@ -623,23 +443,6 @@
     margin: 0;
     font-size: 16px;
     font-weight: 620;
-
-    &--grow {
-      flex: 1;
-    }
-
-    &--with-mark {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-  }
-
-  &__smart {
-    flex-shrink: 0;
-    width: 15px;
-    height: 15px;
-    color: var(--color-accent);
   }
 
   &__detail,
@@ -656,10 +459,6 @@
     line-height: 1.45;
   }
 
-  &__check {
-    flex-shrink: 0;
-  }
-
   &__swatch {
     width: 22px;
     height: 22px;
@@ -672,35 +471,6 @@
       height: 28px;
       border-radius: 7px;
     }
-  }
-
-  &__segments {
-    display: grid;
-    grid-template-columns: repeat(var(--count), minmax(0, 1fr));
-    gap: 4px;
-    padding: 4px;
-    border-radius: 12px;
-    background: var(--color-ground);
-  }
-
-  &__segment {
-    min-height: 44px;
-    padding: 4px 6px;
-    border: 0;
-    border-radius: 9px;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    font-size: 14px;
-    line-height: 1.2;
-    cursor: pointer;
-
-    &--pressed {
-      background: var(--color-surface);
-      font-weight: 650;
-    }
-
-    @include interaction.hover;
   }
 
   &__field {

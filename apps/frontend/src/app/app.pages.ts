@@ -1,10 +1,17 @@
 import { Type } from '@angular/core';
-import { LucideChartLine, LucideIcon, LucideTarget, LucideTimer } from '@lucide/angular';
+import {
+  LucideBox,
+  LucideChartLine,
+  LucideIcon,
+  LucideRoute,
+  LucideTarget,
+  LucideTimer,
+} from '@lucide/angular';
 
 export interface AppPage {
   /** The path under /:lang/. The key names its label. */
   readonly path: string;
-  readonly key: 'timer' | 'trainer' | 'stats';
+  readonly key: 'timer' | 'path' | 'trainer' | 'cubes' | 'stats';
   readonly icon: LucideIcon;
   readonly load: () => Promise<Type<unknown>>;
 }
@@ -18,10 +25,22 @@ export const APP_PAGES: readonly AppPage[] = [
     load: () => import('./features/timer/timer-page').then((page) => page.TimerPage),
   },
   {
+    path: 'path',
+    key: 'path',
+    icon: LucideRoute,
+    load: () => import('./features/path/path-page').then((page) => page.PathPage),
+  },
+  {
     path: 'trainer',
     key: 'trainer',
     icon: LucideTarget,
     load: () => import('./features/trainer/trainer-page').then((page) => page.TrainerPage),
+  },
+  {
+    path: 'cubes',
+    key: 'cubes',
+    icon: LucideBox,
+    load: () => import('./features/cubes/cubes-page').then((page) => page.CubesPage),
   },
   {
     path: 'stats',

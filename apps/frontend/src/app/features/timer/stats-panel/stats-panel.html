@@ -1,6 +1,19 @@
 @if (dragSpace(); as space) {
   <div class="stats-panel__space" aria-hidden="true" [style.height.px]="space"></div>
 }
+@if (wide()) {
+  <button
+    type="button"
+    class="stats-panel__toggle"
+    [class.stats-panel__toggle--focused]="focused()"
+    [attr.aria-expanded]="!panelCollapsed()"
+    [attr.aria-label]="(panelCollapsed() ? 'timer.expandPanel' : 'timer.collapsePanel') | transloco"
+    [attr.title]="(panelCollapsed() ? 'timer.expandPanel' : 'timer.collapsePanel') | transloco"
+    (click)="togglePanel()"
+  >
+    <span class="stats-panel__toggle-bar"></span>
+  </button>
+}
 <section
   #panel
   class="stats-panel"
@@ -13,36 +26,9 @@
   [class.stats-panel--focus]="!wide() && statsLevel() === 'focus'"
 >
   <app-undo-toast class="stats-panel__toast" />
-  <div class="stats-panel__head">
-    <button
-      type="button"
-      class="stats-panel__toggle"
-      [attr.aria-expanded]="!panelCollapsed()"
-      [attr.aria-label]="
-        (panelCollapsed() ? 'timer.expandPanel' : 'timer.collapsePanel') | transloco
-      "
-      [attr.title]="(panelCollapsed() ? 'timer.expandPanel' : 'timer.collapsePanel') | transloco"
-      (click)="togglePanel()"
-    >
-      <svg
-        class="stats-panel__chevron"
-        aria-hidden="true"
-        width="22"
-        height="22"
-        viewBox="0 0 22 22"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      >
-        <path d="M9 6l5 5-5 5" />
-      </svg>
-    </button>
-    <h2 class="stats-panel__title">
-      {{ 'timer.solveCount' | transloco: { count: solves.solves().length } }}
-    </h2>
-  </div>
+  <h2 class="stats-panel__title">
+    {{ 'timer.solveCount' | transloco: { count: solves.solves().length } }}
+  </h2>
   @if (!wide()) {
     <button
       type="button"

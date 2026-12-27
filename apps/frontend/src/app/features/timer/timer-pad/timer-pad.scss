@@ -1,3 +1,5 @@
+@use '../../../../styles/landscape';
+
 :host {
   display: contents;
 }
@@ -152,11 +154,29 @@
     color: var(--color-muted);
     font-size: 15px;
     text-align: center;
+
+    @include landscape.phone {
+      max-width: none;
+    }
   }
 
   @media (min-width: 56rem) {
     &__time {
       font-size: clamp(9rem, 14vw, 14rem);
+    }
+  }
+
+  @include landscape.phone {
+    min-height: 12rem;
+    gap: 8px;
+
+    &__time,
+    &--focused &__time {
+      font-size: min(52dvh, 26vw);
+    }
+
+    &__countdown {
+      bottom: calc(12px + env(safe-area-inset-bottom));
     }
   }
 }

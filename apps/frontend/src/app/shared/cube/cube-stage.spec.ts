@@ -64,6 +64,6 @@ describe('CubeStage', () => {
     expect(element.querySelector('.cube-stage__tools')?.textContent).toContain('Recentre');
     click('Gyroscope');
     expect(element.querySelector('.cube-stage__tools')?.textContent).not.toContain('Recentre');
-    expect(element.querySelector('.cube-stage__model--by-hand')).not.toBeNull();
+    expect(element.querySelector('app-cube-turntable')).not.toBeNull();
   });
 });

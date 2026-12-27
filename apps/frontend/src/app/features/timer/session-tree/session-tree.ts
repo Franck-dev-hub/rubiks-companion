@@ -1,0 +1,120 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  Injector,
+  afterNextRender,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { LucideCheck, LucideX } from '@lucide/angular';
+import { AppLinkPipe } from '../../../core/i18n/app-link.pipe';
+import { SheetHandle } from '../../../core/sheet-handle';
+import { CubeIcon } from '../../../shared/cubes/cube-icon';
+import { CubesService } from '../../../shared/cubes/cubes.service';
+import { EventIcon } from '../../../shared/cubes/event-icon';
+import { EventId, eventsOf } from '../../../shared/cubes/events';
+import { SolvesService } from '../../../shared/solves/solves.service';
+import { Icon } from '../../../shared/ui/icon/icon';
+
+export type TreeLevel = 'cube' | 'event' | 'session';
+
+const LEVELS: readonly TreeLevel[] = ['cube', 'event', 'session'];
+
+// Picks the cube, then its event, then the session: each level folds to the side once chosen.
+// Every tap is recorded at once, so closing at any level keeps a session to time into.
+@Component({
+  selector: 'app-session-tree',
+  imports: [AppLinkPipe, CubeIcon, EventIcon, Icon, RouterLink, SheetHandle, TranslocoPipe],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  templateUrl: './session-tree.html',
+  styleUrl: './session-tree.scss',
+})
+export class SessionTree {
+  protected readonly cubes = inject(CubesService);
+  private readonly solves = inject(SolvesService);
+  private readonly injector = inject(Injector);
+  private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
+
+  protected readonly icons = { check: LucideCheck, close: LucideX };
+  protected readonly level = signal<TreeLevel>('cube');
+  protected readonly events = computed(() => {
+    const cube = this.cubes.cube();
+
+    return cube === null
+      ? []
+      : eventsOf(cube.puzzle).map((event) => ({
+          ...event,
+          sessions: this.cubes.sessionsOf(cube.id, event.id).length,
+        }));
+  });
+  protected readonly sessions = computed(() => {
+    const current = this.cubes.session();
+    const counts = this.solves.counts();
+
+    return current === null
+      ? []
+      : this.cubes
+          .sessionsOf(current.cubeId, current.event)
+          .map((session) => ({ session, count: counts.get(session.id) ?? 0 }));
+  });
+
+  open(level: TreeLevel): void {
+    this.show(level);
+    this.dialog().nativeElement.showModal();
+  }
+
+  isOpen(): boolean {
+    return this.dialog().nativeElement.hasAttribute('open');
+  }
+
+  // Before the open level: folded to the side. After it: not shown yet.
+  protected folded(level: TreeLevel): boolean {
+    return LEVELS.indexOf(level) < LEVELS.indexOf(this.level());
+  }
+
+  protected show(level: TreeLevel): void {
+    this.level.set(level);
+    // The tapped button is gone with its level: the keyboard goes on from the choice in the next one.
+    afterNextRender(
+      () =>
+        this.dialog()
+          .nativeElement.querySelector<HTMLElement>('.session-tree__option[aria-pressed="true"]')
+          ?.focus(),
+      { injector: this.injector },
+    );
+  }
+
+  protected pickCube(id: string): void {
+    this.cubes.selectCube(id);
+    this.show('event');
+  }
+
+  protected pickEvent(id: EventId): void {
+    const cube = this.cubes.cube();
+    if (cube !== null) {
+      this.cubes.selectEvent(cube.id, id);
+      this.show('session');
+    }
+  }
+
+  protected pickSession(id: string): void {
+    this.cubes.select(id);
+    this.close();
+  }
+
+  protected close(): void {
+    this.dialog().nativeElement.close();
+  }
+
+  // A tap on the backdrop lands on the dialog itself, not on its content.
+  protected onDialogClick(event: MouseEvent): void {
+    if (event.target === this.dialog().nativeElement) {
+      this.close();
+    }
+  }
+}

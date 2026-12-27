@@ -1,0 +1,50 @@
+import { expect, test } from '@playwright/test';
+import { signIn } from './sign-in';
+
+test('adds a cube from the cubes page, then picks its event and session in the timer', async ({
+  page,
+}) => {
+  await signIn(page);
+  await page.goto('/fr/timer');
+  await page.getByRole('link', { name: 'Mes cubes' }).click();
+  await expect(page).toHaveURL(/\/fr\/cubes$/);
+
+  await page.getByRole('button', { name: 'Ajouter un cube' }).click();
+  const sheet = page.getByRole('dialog');
+  await sheet.getByRole('button', { name: '4x4x4' }).click();
+  await sheet.locator('.options-sheet__primary').click();
+  await expect(sheet).toBeHidden();
+  await expect(page.locator('.cubes-page__option[aria-pressed="true"]')).toContainText('4x4x4');
+
+  await page.getByRole('link', { name: 'Chrono' }).click();
+  const path = page.locator('.session-path__part');
+  await expect(path.first()).toContainText('4x4x4');
+
+  await path.first().click();
+  await sheet.getByRole('button', { name: '3x3x3' }).click();
+  await sheet.getByRole('button', { name: 'À une main' }).click();
+  await sheet.getByRole('button', { name: 'Défaut' }).click();
+  await expect(sheet).toBeHidden();
+  await expect(path.nth(0)).toContainText('3x3x3');
+  await expect(path.nth(1)).toContainText('À une main');
+});
+
+test('hides the longest name of the path first when room runs out', async ({ page }) => {
+  await page.setViewportSize({ width: 956, height: 760 });
+  await signIn(page);
+  await page.goto('/fr/cubes');
+  await page.getByRole('button', { name: 'Ajouter un cube' }).click();
+  const sheet = page.getByRole('dialog');
+  await sheet.getByRole('textbox').fill('GAN 12 Maglev UV tout neuf');
+  await sheet.locator('.options-sheet__primary').click();
+  await expect(sheet).toBeHidden();
+
+  await page.goto('/fr/timer');
+  const names = page.locator('.session-path__name');
+  await expect(names.nth(0)).toHaveClass(/--hidden/);
+  await expect(names.nth(1)).toHaveText('Défaut');
+  await expect(names.nth(1)).not.toHaveClass(/--hidden/);
+
+  await page.setViewportSize({ width: 1600, height: 760 });
+  await expect(names.nth(0)).not.toHaveClass(/--hidden/);
+});

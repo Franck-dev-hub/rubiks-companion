@@ -1,7 +1,12 @@
 import 'fake-indexeddb/auto';
 import { TestBed } from '@angular/core/testing';
 import { NOW } from '../../core/clock';
-import { LOCAL_STORE, LocalStore, openLocalStore } from '../../core/local-store';
+import {
+  LOCAL_STORE,
+  LocalStore,
+  defaultCubeAndSession,
+  openLocalStore,
+} from '../../core/local-store';
 import { Cube } from './cube';
 import { CubesService } from './cubes.service';
 
@@ -90,6 +95,40 @@ describe('CubesService', () => {
     const reloaded = await createService();
 
     expect(reloaded.session()?.id).toBe(oneHanded.id);
-    expect(reloaded.sessionsOf(cube.id, '333oh')).toHaveLength(1);
+    expect(reloaded.sessionsOf(cube.id, '333oh').map((each) => each.name)).toEqual([null, 'OH']);
+  });
+
+  it('gives a new cube a default session on each event, each in its colour', async () => {
+    const service = await createService();
+
+    const cube = await service.addCube('MoYu RS3M', '333', false);
+
+    expect(
+      service
+        .sessions()
+        .filter((session) => session.cubeId === cube.id)
+        .map(({ event, name, colour }) => [event, name, colour]),
+    ).toEqual([
+      ['333', null, 'blue'],
+      ['333oh', null, 'yellow'],
+      ['333bf', null, 'green'],
+    ]);
+  });
+
+  it('completes a cube of an older version, and keeps the session in hand', async () => {
+    const store = await openLocalStore(databaseName);
+    const { cube, session } = defaultCubeAndSession(500);
+    await store.put('cubes', cube);
+    await store.put('sessions', { ...session, name: 'CFOP' });
+    localStorage.setItem('rubiks-companion.session', session.id);
+
+    const service = await createService();
+
+    expect(service.session()?.id).toBe(session.id);
+    expect(service.sessions().map(({ event, name }) => [event, name])).toEqual([
+      ['333', 'CFOP'],
+      ['333oh', null],
+      ['333bf', null],
+    ]);
   });
 });

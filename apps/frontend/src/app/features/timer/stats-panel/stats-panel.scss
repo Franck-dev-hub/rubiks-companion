@@ -1,3 +1,4 @@
+@use '../../../../styles/landscape';
 @use '../../../../styles/interaction';
 @use '../../../../styles/sheet';
 
@@ -20,24 +21,49 @@
     visibility: hidden;
   }
 
+  // Stands outside the panel, along its edge, over the empty margin of the timer.
   &__toggle {
+    position: sticky;
+    top: calc(50dvh - 32px);
+    z-index: 1;
     display: flex;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 24px;
+    height: 64px;
+    margin-left: -24px;
+    padding: 0;
     border: 0;
-    border-radius: 12px;
     background: transparent;
-    color: var(--color-muted);
     cursor: pointer;
 
-    @include interaction.hover;
+    &--focused {
+      visibility: hidden;
+    }
+  }
+
+  &__toggle-bar {
+    width: 4px;
+    height: 40px;
+    border-radius: 2px;
+    background: var(--color-muted);
+    opacity: 0.45;
+    transition:
+      height 200ms ease,
+      opacity 200ms ease,
+      background-color 200ms ease;
+  }
+
+  &__toggle:hover &__toggle-bar,
+  &__toggle:focus-visible &__toggle-bar {
+    height: 56px;
+    background: var(--color-accent);
+    opacity: 1;
   }
 
   // The desktop column only: a phone has the history sheet.
-  &__head {
+  &__title {
     display: none;
   }
 
@@ -159,12 +185,12 @@
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
-    width: 400px;
+    // Leaves the timer's own bar enough room on a small desktop.
+    --panel-width: clamp(300px, 31vw, 400px);
+    width: var(--panel-width);
     height: 100dvh;
     overflow: hidden;
-    transition:
-      width 200ms ease,
-      padding 200ms ease;
+    transition: width 200ms ease;
     padding: 24px 20px;
     border-left: 1px solid var(--color-line-soft);
     border-radius: 0;
@@ -178,43 +204,59 @@
       overflow-y: auto;
     }
 
-    &__head {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 44px;
-    }
-
-    &__chevron {
-      transition: transform 200ms ease;
-    }
-
     &__title {
+      display: block;
+      flex-shrink: 0;
       margin: 0;
       overflow: hidden;
       font-size: 18px;
       font-weight: 700;
       font-stretch: 88%;
+      line-height: 44px;
       white-space: nowrap;
+    }
+
+    // The content keeps its open width, for the moving edge to cover or uncover.
+    &__title,
+    &__stats,
+    &__empty {
+      flex-shrink: 0;
+      box-sizing: border-box;
+      width: calc(var(--panel-width) - 41px);
+      overflow: hidden;
+      transition:
+        max-height 200ms ease,
+        margin 200ms ease,
+        opacity 200ms ease,
+        visibility 200ms;
+    }
+
+    &__title {
+      max-height: 44px;
+    }
+
+    &__stats,
+    &__empty {
+      max-height: 5rem;
+    }
+
+    &__solves {
+      box-sizing: border-box;
+      width: calc(var(--panel-width) - 33px);
     }
 
     &--collapsed {
       width: 96px;
-      padding-inline: 12px;
     }
 
+    // Closed up, never removed: the times under them slide to the top instead of jumping.
     &--collapsed &__title,
     &--collapsed &__stats,
     &--collapsed &__empty {
-      display: none;
-    }
-
-    &--collapsed &__head {
-      justify-content: center;
-    }
-
-    &--collapsed &__chevron {
-      transform: rotate(180deg);
+      max-height: 0;
+      margin-bottom: -10px;
+      opacity: 0;
+      visibility: hidden;
     }
 
     &__stat {
@@ -233,7 +275,14 @@
       right: 20px;
       bottom: 20px;
       left: auto;
-      width: 360px;
+      width: calc(var(--panel-width) - 40px);
     }
+  }
+}
+
+@include landscape.phone {
+  .stats-panel,
+  .stats-panel__toggle {
+    display: none;
   }
 }

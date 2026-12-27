@@ -1,0 +1,60 @@
+<!-- The keyboard closes it with Escape, natively: the backdrop tap is only a pointer shortcut. -->
+<!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+<dialog
+  #dialog
+  class="preview-sheet"
+  [attr.aria-label]="'timer.preview' | transloco"
+  (click)="onDialogClick($event)"
+  (close)="isOpen.set(false)"
+>
+  @if (isOpen() && scramble.previewed(); as shown) {
+    <div class="preview-sheet__body">
+      <div class="preview-sheet__tools">
+        @if (solid()) {
+          <div
+            class="preview-sheet__segments"
+            role="group"
+            [attr.aria-label]="'settings.smartCube.view' | transloco"
+          >
+            @for (view of views; track view) {
+              <button
+                type="button"
+                class="preview-sheet__segment"
+                [class.preview-sheet__segment--pressed]="settings.cubeView() === view"
+                [attr.aria-pressed]="settings.cubeView() === view"
+                (click)="settings.cubeView.set(view)"
+              >
+                {{
+                  (view === 'flat' ? 'settings.smartCube.flat' : 'settings.smartCube.threeD')
+                    | transloco
+                }}
+              </button>
+            }
+          </div>
+        }
+        <button
+          type="button"
+          class="preview-sheet__close"
+          [attr.aria-label]="'picker.close' | transloco"
+          (click)="close()"
+        >
+          <app-icon class="preview-sheet__glyph" [icon]="icons.close" />
+        </button>
+      </div>
+      <div class="preview-sheet__stage">
+        @if (solid() && settings.cubeView() === '3d') {
+          @if (facelets.value(); as cube) {
+            <app-cube-turntable [facelets]="cube" [colours]="colours()" />
+          }
+        } @else {
+          <app-scramble-preview
+            class="preview-sheet__net"
+            [puzzle]="shown.puzzle"
+            [scramble]="shown.scramble"
+            [colours]="colours()"
+          />
+        }
+      </div>
+    </div>
+  }
+</dialog>

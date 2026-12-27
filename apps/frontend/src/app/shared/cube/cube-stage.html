@@ -1,16 +1,15 @@
 <div class="cube-stage">
   @if (settings.cubeView() === '3d') {
-    <app-cube-model
-      class="cube-stage__model"
-      [class.cube-stage__model--by-hand]="!following()"
-      [facelets]="cube.facelets()"
-      [colours]="colours()"
-      [rotation]="rotation()"
-      (pointerdown)="onDragStart($event)"
-      (pointermove)="onDrag($event)"
-      (pointerup)="onDragEnd()"
-      (pointercancel)="onDragEnd()"
-    />
+    @if (orientation(); as rotation) {
+      <app-cube-model
+        class="cube-stage__model"
+        [facelets]="cube.facelets()"
+        [colours]="colours()"
+        [rotation]="rotation"
+      />
+    } @else {
+      <app-cube-turntable [facelets]="cube.facelets()" [colours]="colours()" />
+    }
     @if (cube.orientation() !== null) {
       <div class="cube-stage__tools">
         @if (gyroOn()) {

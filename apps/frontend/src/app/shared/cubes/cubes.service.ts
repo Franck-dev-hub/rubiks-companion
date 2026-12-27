@@ -3,8 +3,9 @@ import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { v7 as uuidv7 } from 'uuid';
 import { NOW } from '../../core/clock';
 import { LOCAL_STORE, defaultCubeAndSession } from '../../core/local-store';
-import { Cube, Session, StickerColour } from './cube';
-import { EventId, Puzzle, eventById, mainEventOf } from './events';
+import { Cube, STICKER_COLOURS, Session, StickerColour } from './cube';
+import { EventId, Puzzle, eventById, eventsOf, mainEventOf } from './events';
+import { alive, fresh, nextOrder, withOrder } from './listed';
 
 const SELECTION_KEY = 'rubiks-companion.session';
 const LAST_USED_KEY = 'rubiks-companion.last-sessions';
@@ -27,37 +28,30 @@ export class CubesService {
   readonly cubes = computed(() => alive(this.allCubes()));
   readonly sessions = computed(() => alive(this.allSessions()));
 
-  // The selection is a session, or a cube left without one; else the first session left.
+  // Null only before the first load. An older version could store the id of a cube left without a session.
   readonly session = computed(() => {
     const id = this.selectedId();
     const sessions = this.sessions();
-    const selected = sessions.find((session) => session.id === id);
-    if (selected !== undefined || this.cubes().some((cube) => cube.id === id)) {
-      return selected ?? null;
-    }
 
-    return sessions[0] ?? null;
+    return (
+      sessions.find((session) => session.id === id) ??
+      sessions.find((session) => session.cubeId === id) ??
+      sessions[0] ??
+      null
+    );
   });
-  readonly cube = computed(() => {
-    const cubes = this.cubes();
-    const id = this.session()?.cubeId ?? this.selectedId();
-
-    return cubes.find((cube) => cube.id === id) ?? cubes[0] ?? null;
-  });
-  // A cube without a session times its main event.
+  readonly cube = computed(
+    () => this.cubes().find((cube) => cube.id === this.session()?.cubeId) ?? null,
+  );
   readonly event = computed(() => {
     const session = this.session();
-    const cube = this.cube();
-    if (session !== null) {
-      return eventById(session.event);
-    }
 
-    return cube === null ? null : eventById(mainEventOf(cube.puzzle));
+    return session === null ? null : eventById(session.event);
   });
 
   constructor() {
     effect(() => {
-      const id = this.session()?.id ?? this.cube()?.id;
+      const id = this.session()?.id;
       if (id !== undefined) {
         localStorage.setItem(SELECTION_KEY, id);
       }
@@ -76,6 +70,9 @@ export class CubesService {
       await this.saveSession(session);
       await this.saveCube(cube);
     }
+    for (const cube of this.cubes()) {
+      await this.addDefaultSessions(cube);
+    }
   }
 
   select(sessionId: string): void {
@@ -88,17 +85,19 @@ export class CubesService {
     }
   }
 
-  // A cube left without a session gets a default one on its first solve.
-  async sessionToRecord(): Promise<Session | null> {
-    const cube = this.cube();
-    if (this.session() !== null || cube === null) {
-      return this.session();
+  // A cube comes back on the session last used on it, so one tap is enough.
+  selectCube(cubeId: string): void {
+    this.selectLast(this.lastSessionOf(cubeId));
+  }
+
+  selectEvent(cubeId: string, event: EventId): void {
+    this.selectLast(this.lastSessionOf(cubeId, event));
+  }
+
+  private selectLast(session: Session | null): void {
+    if (session !== null) {
+      this.select(session.id);
     }
-
-    const session = await this.addSession(cube.id, mainEventOf(cube.puzzle), null, 'blue');
-    this.select(session.id);
-
-    return session;
   }
 
   // The session last used on the cube, or on one of its events, else the first one listed.
@@ -117,7 +116,7 @@ export class CubesService {
     );
   }
 
-  // A new cube comes with a default session on its main event, and becomes the selected one
+  // A new cube comes with a default session on each event, and becomes the selected one
   // unless added by an import, which leaves the cube in hand selected.
   async addCube(name: string | null, puzzle: Puzzle, smart: boolean, pick = true): Promise<Cube> {
     const now = this.now();
@@ -132,12 +131,30 @@ export class CubesService {
       ...fresh(now),
     };
     await this.saveCube(cube);
-    const session = await this.addSession(cube.id, mainEventOf(puzzle), null, 'blue');
+    await this.addDefaultSessions(cube);
     if (pick) {
-      this.select(session.id);
+      this.select(this.sessionsOf(cube.id, mainEventOf(puzzle))[0].id);
     }
 
     return cube;
+  }
+
+  // Every event of a cube keeps a session, so the timer has only to pick one.
+  private async addDefaultSessions(cube: Cube): Promise<void> {
+    for (const { id } of eventsOf(cube.puzzle)) {
+      if (this.sessionsOf(cube.id, id).length === 0) {
+        await this.addSession(cube.id, id, null, this.freeColour(cube.id));
+      }
+    }
+  }
+
+  // The first colour no session of the cube wears, so each stands out in the charts.
+  freeColour(cubeId: string): StickerColour {
+    const used = this.sessions()
+      .filter((session) => session.cubeId === cubeId)
+      .map((session) => session.colour);
+
+    return STICKER_COLOURS.find((colour) => !used.includes(colour)) ?? 'blue';
   }
 
   async addSession(
@@ -174,7 +191,7 @@ export class CubesService {
   async removeCube(id: string, at: number): Promise<void> {
     await this.saveCube({ ...this.findCube(id), deletedAt: at, updatedAt: this.now() });
     const live = this.sessions().filter((session) => session.cubeId === id);
-    await Promise.all(live.map((session) => this.removeSession(session.id, at)));
+    await Promise.all(live.map((session) => this.updateSession(session.id, { deletedAt: at })));
   }
 
   async restoreCube(id: string, at: number): Promise<void> {
@@ -222,21 +239,27 @@ export class CubesService {
   }
 
   // Tombstoned at a given time, so its solves deleted with it share that time and come back together.
-  // The selection stays on the cube, even once its last session is gone.
-  async removeSession(id: string, at: number): Promise<void> {
-    const cubeId = this.session()?.id === id ? this.session()?.cubeId : undefined;
-    await this.updateSession(id, { deletedAt: at });
-    if (cubeId !== undefined) {
-      this.selectedId.set(this.lastSessionOf(cubeId)?.id ?? cubeId);
+  // The last session of an event leaves an empty default one in its place, returned for undo to take away.
+  async removeSession(id: string, at: number): Promise<Session | null> {
+    const removed = this.sessions().find((session) => session.id === id);
+    if (removed === undefined) {
+      return null;
     }
+
+    const { cubeId, event, colour } = removed;
+    const last = this.sessionsOf(cubeId, event).length === 1;
+    const replacement = last ? await this.addSession(cubeId, event, null, colour) : null;
+    const inUse = this.session()?.id === id;
+    await this.updateSession(id, { deletedAt: at });
+    if (inUse) {
+      this.selectedId.set(this.lastSessionOf(cubeId, event)?.id ?? null);
+    }
+
+    return replacement;
   }
 
   async restoreSession(id: string): Promise<void> {
     await this.updateSession(id, { deletedAt: null });
-    const restored = this.sessions().find((session) => session.id === id);
-    if (this.session() === null && this.cube()?.id === restored?.cubeId) {
-      this.select(id);
-    }
   }
 
   private async updateSession(id: string, changes: Partial<Session>): Promise<void> {
@@ -262,31 +285,4 @@ export class CubesService {
       session,
     ]);
   }
-}
-
-interface Listed {
-  deletedAt: number | null;
-  createdAt: number;
-  order: number;
-}
-
-function alive<T extends Listed>(records: T[]): T[] {
-  return records
-    .filter((record) => record.deletedAt === null)
-    .sort((a, b) => a.order - b.order || a.createdAt - b.createdAt);
-}
-
-// Records saved before the order existed keep their creation order.
-function withOrder<T extends Omit<Listed, 'order'> & { order?: number }>(
-  records: T[],
-): (T & Listed)[] {
-  return records.map((record) => ({ ...record, order: record.order ?? record.createdAt }));
-}
-
-function nextOrder(records: Listed[]): number {
-  return Math.max(0, ...records.map((record) => record.order)) + 1;
-}
-
-function fresh(now: number) {
-  return { createdAt: now, updatedAt: now, deletedAt: null };
 }

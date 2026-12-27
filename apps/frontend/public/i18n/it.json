@@ -4,9 +4,12 @@
     "nav": "Menu principale",
     "pages": {
       "timer": "Timer",
+      "path": "Percorso",
       "trainer": "Allenamento",
+      "cubes": "I miei cubi",
       "stats": "Statistiche"
-    }
+    },
+    "soon": "Prossimamente"
   },
   "timer": {
     "settings": "Opzioni del timer",
@@ -66,7 +69,7 @@
       "stopOnSolved": "Arresto automatico",
       "stopOnSolvedHint": "Il cronometro si ferma appena il cubo è risolto.",
       "view": "Vista del cubo",
-      "flat": "Piatta",
+      "flat": "2D",
       "threeD": "3D"
     }
   },
@@ -142,7 +145,6 @@
   },
   "picker": {
     "open": "Cambia cubo o sessione",
-    "title": "Risolvi con",
     "close": "Chiudi",
     "cube": "Cubo",
     "smartCube": "Cubo smart",
@@ -150,7 +152,6 @@
     "event": "Gara",
     "sessions": "Sessioni su questo cubo",
     "newSession": "Nuova sessione",
-    "start": "Inizia",
     "back": "Indietro",
     "on": "Su {cube}, {event}",
     "name": "Nome",
@@ -190,7 +191,14 @@
     "rename": "Rinomina",
     "dangerZone": "Zona pericolosa",
     "delete": "Elimina",
-    "deleteSessionWhat": "{count, plural, =0 {Non contiene risoluzioni.} one {La sua risoluzione va con lei.} other {Le sue # risoluzioni vanno con lei.}}"
+    "deleteSessionWhat": "{count, plural, =0 {Non contiene risoluzioni.} one {La sua risoluzione va con lei.} other {Le sue # risoluzioni vanno con lei.}}",
+    "manage": "Gestisci i miei cubi",
+    "session": "Sessione",
+    "ask": {
+      "cube": "Quale cubo?",
+      "event": "Quale prova?",
+      "session": "Quale sessione?"
+    }
   },
   "faces": {
     "U": "Faccia superiore",
@@ -240,9 +248,15 @@
     "help": "Mostra queste scorciatoie",
     "close": "Chiudi"
   },
+  "cubes": {
+    "title": "I miei cubi",
+    "done": "Fatto"
+  },
+  "path": {
+    "title": "Percorso"
+  },
   "stats": {
-    "title": "Statistiche",
-    "soonTitle": "Prossimamente"
+    "title": "Statistiche"
   },
   "trainer": {
     "title": "Allenamento",

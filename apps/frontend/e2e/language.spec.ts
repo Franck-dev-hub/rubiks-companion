@@ -18,7 +18,7 @@ test('switches the language from the settings without a reload', async ({ page }
 
 test('keeps the addresses without a language', async ({ page }) => {
   await signIn(page);
-  for (const path of ['/trainer', '/trainer/pll', '/trainer/pll/drill?caseId=pll/t', '/stats']) {
+  for (const path of ['/path', '/trainer', '/trainer/pll', '/trainer/pll/drill?caseId=pll/t', '/stats']) {
     await page.goto(path);
     await expect(page).toHaveURL((url) => decodeURIComponent(url.pathname + url.search) === `/fr${path}`);
   }

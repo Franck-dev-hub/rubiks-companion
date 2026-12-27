@@ -1,4 +1,12 @@
-import { ChangeDetectorRef, Component, ElementRef, inject, signal, viewChild } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  DestroyRef,
+  ElementRef,
+  effect,
+  inject,
+  viewChild,
+} from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { CubeNet } from '../../shared/cube/cube-net';
 import { ScrambleGuide } from '../../shared/cube/scramble-guide';
@@ -6,8 +14,6 @@ import { CubeView } from '../../shared/cube/cube-view';
 import { TimerOptions } from './timer-options';
 import { CubeSheet } from '../../shared/cube/cube-sheet';
 import { SmartCubeService } from '../../shared/cube/smart-cube.service';
-import { CubeIcon } from '../../shared/cubes/cube-icon';
-import { PickerSheet } from '../../shared/cubes/picker-sheet';
 import { NumberedSolve, SolveSheet } from '../../shared/solves/solve-sheet';
 import { UndoDeleteService } from '../../shared/solves/undo-delete.service';
 import { Solve } from '../../shared/solves/solve';
@@ -17,7 +23,9 @@ import { SolvesService } from '../../shared/solves/solves.service';
 import { CubeStart } from './cube-start.service';
 import { ScrambleBar } from './scramble/scramble-bar';
 import { ScrambleState } from './scramble/scramble-state.service';
-import { ScramblePreview } from './scramble-preview';
+import { SessionPath } from './session-path/session-path';
+import { SessionTree, TreeLevel } from './session-tree/session-tree';
+import { PreviewSheet } from './preview-sheet/preview-sheet';
 import { StatsPanel } from './stats-panel/stats-panel';
 import { TimerClock } from './timer-clock.service';
 import { TimerInput } from './timer-input.service';
@@ -30,12 +38,12 @@ import { TimerSettingsService } from '../../core/timer-settings.service';
     CubeNet,
     TranslocoPipe,
     SolveSheet,
-    PickerSheet,
+    SessionPath,
+    SessionTree,
     CubeSheet,
     CubeView,
     TimerOptions,
-    CubeIcon,
-    ScramblePreview,
+    PreviewSheet,
     ScrambleBar,
     TimerPad,
     StatsPanel,
@@ -64,13 +72,11 @@ export class TimerPage {
 
   private readonly statsPanel = viewChild.required(StatsPanel);
   private readonly solveSheet = viewChild.required(SolveSheet);
-  private readonly pickerSheet = viewChild.required(PickerSheet);
+  private readonly sessionTree = viewChild.required(SessionTree);
   private readonly cubeSheet = viewChild.required(CubeSheet);
   private readonly cubeView = viewChild.required(CubeView);
   private readonly timerOptions = viewChild.required(TimerOptions);
-  private readonly previewDialog =
-    viewChild.required<ElementRef<HTMLDialogElement>>('previewDialog');
-  protected readonly previewOpen = signal(false);
+  private readonly previewSheet = viewChild.required(PreviewSheet);
   protected readonly shortcuts = [
     { keys: ['Space'], label: 'shortcuts.timer' },
     { keys: ['N'], label: 'shortcuts.newScramble' },
@@ -86,21 +92,27 @@ export class TimerPage {
 
   constructor() {
     void inject(SolvesService).load();
+    this.focusMode.timing.set(true);
+    effect(() => this.focusMode.busy.set(this.clock.focused()));
+    inject(DestroyRef).onDestroy(() => {
+      this.focusMode.timing.set(false);
+      this.focusMode.busy.set(false);
+    });
     const sheetOpen = (): boolean => this.sheetOpen();
     inject(CubeStart).guardWith(sheetOpen);
     this.input.bind({
       sheetOpen,
       openShortcuts: () => this.openShortcuts(),
-      openPicker: () => this.openPicker(),
+      openPicker: () => this.openTree('cube'),
     });
   }
 
   private sheetOpen(): boolean {
     return (
       this.solveSheet().isOpen() ||
-      this.pickerSheet().isOpen() ||
+      this.sessionTree().isOpen() ||
       this.cubeSheet().isOpen() ||
-      this.previewOpen() ||
+      this.previewSheet().isOpen() ||
       this.cubeView().isOpen() ||
       this.timerOptions().isOpen() ||
       this.shortcutsDialog().nativeElement.hasAttribute('open') ||
@@ -128,8 +140,7 @@ export class TimerPage {
 
   protected openPreview(): void {
     this.clock.cancel();
-    this.previewOpen.set(true);
-    this.previewDialog().nativeElement.showModal();
+    this.previewSheet().open();
   }
 
   protected openShortcuts(): void {
@@ -147,9 +158,9 @@ export class TimerPage {
     this.solveSheet().open(numbered);
   }
 
-  protected openPicker(): void {
+  protected openTree(level: TreeLevel): void {
     this.clock.cancel();
-    this.pickerSheet().open();
+    this.sessionTree().open(level);
   }
 
   protected moveSolves(solves: Solve[]): void {
