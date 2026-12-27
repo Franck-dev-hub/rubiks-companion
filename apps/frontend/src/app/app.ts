@@ -17,6 +17,7 @@ import { bareRoute } from './core/shell/bare-route';
 import { LanguageService } from './core/i18n/language.service';
 import { ThemeService } from './core/theme/theme.service';
 import { flushRoute } from './flush-route';
+import { LandscapeTimer } from './landscape-timer.service';
 import { AccountPanel } from './shared/ui/account-panel/account-panel';
 import { AppNav, NAV_COLLAPSED_KEY, NavItem } from './shared/ui/app-nav/app-nav';
 import { NativeNotices } from './shared/ui/native-notices/native-notices';
@@ -65,6 +66,7 @@ export class App {
   constructor() {
     // Created at start, so the theme follows the system while no page shows the setting.
     inject(ThemeService);
+    inject(LandscapeTimer);
     // The side menu stored its folding under another key before the base.
     const folded = localStorage.getItem(OLD_COLLAPSED_KEY);
     if (folded !== null && localStorage.getItem(NAV_COLLAPSED_KEY) === null) {

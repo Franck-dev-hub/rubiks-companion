@@ -35,3 +35,25 @@ test('folds the panel of solves, and keeps it folded', async ({ page, isMobile }
   await page.locator('.stats-panel__toggle').click();
   await expect(folded).toHaveCount(0);
 });
+
+test('gives the whole screen to the time on a phone on its side', async ({ page }) => {
+  await signIn(page);
+  await page.setViewportSize({ width: 932, height: 430 });
+  await page.goto('/fr/timer');
+  const menu = page.locator('.app-nav');
+  const panel = page.locator('.stats-panel');
+  await expect(page.locator('.timer-pad__time')).toBeInViewport({ ratio: 1 });
+  await expect(menu).toBeHidden();
+  await expect(panel).toBeHidden();
+
+  await page.setViewportSize({ width: 430, height: 932 });
+  await expect(menu).toBeVisible();
+  await expect(panel).toBeVisible();
+
+  await page.goto('/fr/cubes');
+  await page.setViewportSize({ width: 932, height: 430 });
+  await expect(page).toHaveURL(/\/fr\/timer$/);
+  await expect(page.locator('.timer-pad__time')).toBeInViewport({ ratio: 1 });
+  await page.setViewportSize({ width: 430, height: 932 });
+  await expect(page).toHaveURL(/\/fr\/cubes$/);
+});

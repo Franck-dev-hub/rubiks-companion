@@ -1,0 +1,6 @@
+// A phone on its side: too low for the menu, the panel and the time together.
+@mixin phone {
+  @media (orientation: landscape) and (max-height: 30rem) {
+    @content;
+  }
+}

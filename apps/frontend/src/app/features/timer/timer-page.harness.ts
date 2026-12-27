@@ -5,6 +5,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { BehaviorSubject, map } from 'rxjs';
 import { expect, vi } from 'vitest';
+import { PHONE_LANDSCAPE } from '../../core/focus-mode.service';
 import { LOCAL_STORE, openLocalStore } from '../../core/local-store';
 import { translocoTesting, translocoTestingProviders } from '../../../testing/transloco-testing';
 import { CubesService } from '../../shared/cubes/cubes.service';
@@ -18,12 +19,14 @@ export class TimerPageHarness {
   element!: HTMLElement;
   // A phone unless a test says otherwise: jsdom's window is desktop wide.
   readonly wide = new BehaviorSubject(false);
+  readonly landscape = new BehaviorSubject(false);
 
   async create(
     generator: (event: string) => Promise<string> = async () => "R U R' U'",
     waitForScramble = true,
   ): Promise<void> {
     this.wide.next(false);
+    this.landscape.next(false);
     TestBed.configureTestingModule({
       imports: [TimerPage, ...translocoTesting()],
       providers: [
@@ -37,8 +40,10 @@ export class TimerPageHarness {
         {
           provide: BreakpointObserver,
           useValue: {
-            observe: () =>
-              this.wide.pipe(map((matches): BreakpointState => ({ matches, breakpoints: {} }))),
+            observe: (query: string) =>
+              (query === PHONE_LANDSCAPE ? this.landscape : this.wide).pipe(
+                map((matches): BreakpointState => ({ matches, breakpoints: {} })),
+              ),
           },
         },
       ],

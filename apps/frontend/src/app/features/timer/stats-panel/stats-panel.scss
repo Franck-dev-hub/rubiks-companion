@@ -1,3 +1,4 @@
+@use '../../../../styles/landscape';
 @use '../../../../styles/interaction';
 @use '../../../../styles/sheet';
 
@@ -276,5 +277,12 @@
       left: auto;
       width: calc(var(--panel-width) - 40px);
     }
+  }
+}
+
+@include landscape.phone {
+  .stats-panel,
+  .stats-panel__toggle {
+    display: none;
   }
 }

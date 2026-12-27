@@ -1,4 +1,13 @@
-import { ChangeDetectorRef, Component, ElementRef, inject, signal, viewChild } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  DestroyRef,
+  ElementRef,
+  effect,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { CubeNet } from '../../shared/cube/cube-net';
 import { ScrambleGuide } from '../../shared/cube/scramble-guide';
@@ -86,6 +95,12 @@ export class TimerPage {
 
   constructor() {
     void inject(SolvesService).load();
+    this.focusMode.timing.set(true);
+    effect(() => this.focusMode.busy.set(this.clock.focused()));
+    inject(DestroyRef).onDestroy(() => {
+      this.focusMode.timing.set(false);
+      this.focusMode.busy.set(false);
+    });
     const sheetOpen = (): boolean => this.sheetOpen();
     inject(CubeStart).guardWith(sheetOpen);
     this.input.bind({

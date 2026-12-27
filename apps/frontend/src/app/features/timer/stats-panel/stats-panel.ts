@@ -109,7 +109,7 @@ export class StatsPanel {
       onCleanup(() => observer.disconnect());
     });
 
-    effect(() => this.focusMode.on.set(!this.wide() && this.statsLevel() === 'focus'));
+    effect(() => this.focusMode.lowered.set(!this.wide() && this.statsLevel() === 'focus'));
 
     // Each step's height is noted whenever it shows, for the drags to come.
     const destroyRef = inject(DestroyRef);
@@ -125,7 +125,7 @@ export class StatsPanel {
       observer.observe(this.panel().nativeElement);
       destroyRef.onDestroy(() => observer.disconnect());
     });
-    destroyRef.onDestroy(() => this.focusMode.on.set(false));
+    destroyRef.onDestroy(() => this.focusMode.lowered.set(false));
   }
 
   // A move from the history ends its selection, as a delete does.

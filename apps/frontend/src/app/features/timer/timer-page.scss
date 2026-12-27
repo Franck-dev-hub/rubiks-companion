@@ -1,3 +1,4 @@
+@use '../../../styles/landscape';
 @use '../../../styles/interaction';
 
 .timer-page {
@@ -166,6 +167,27 @@
       flex-direction: column;
       min-width: 0;
       padding: 8px 24px 32px;
+    }
+  }
+
+  @include landscape.phone {
+    position: relative;
+    flex-direction: column;
+    max-width: none;
+    padding-right: env(safe-area-inset-right);
+    padding-left: env(safe-area-inset-left);
+
+    &__body {
+      padding: 0;
+    }
+
+    // Over the empty side of the time, which takes the whole height.
+    &__live {
+      position: absolute;
+      right: calc(20px + env(safe-area-inset-right));
+      bottom: 16px;
+      z-index: 1;
+      margin: 0;
     }
   }
 }
