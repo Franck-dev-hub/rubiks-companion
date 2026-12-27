@@ -7,6 +7,7 @@
   },
   "settings": {
     "title": "Ajustes",
+    "sections": "Secciones de los ajustes",
     "appearance": "Apariencia",
     "language": "Idioma",
     "theme": {
@@ -58,15 +59,6 @@
     "groups": {
       "help": "Ayuda",
       "legal": "Información legal"
-    },
-    "pages": {
-      "faq": "Respuestas a las preguntas habituales",
-      "contact": "Cómo contactarnos",
-      "legal-notice": "Quién publica y aloja la aplicación",
-      "terms": "Las reglas de uso de la aplicación",
-      "privacy": "Qué datos se guardan y por qué",
-      "cookies": "Qué guarda tu navegador",
-      "accessibility": "Cómo puede usar la aplicación todo el mundo"
     }
   },
   "native": {
