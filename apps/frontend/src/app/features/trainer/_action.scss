@@ -1,0 +1,50 @@
+@use '../../../styles/interaction';
+
+// The two buttons of the trainer: the next step, and the way round it.
+@mixin base {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 680;
+  text-decoration: none;
+  cursor: pointer;
+
+  @include interaction.hover;
+}
+
+@mixin primary {
+  @include base;
+
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+
+  @include interaction.hover-accent;
+}
+
+@mixin secondary {
+  @include base;
+
+  background: var(--color-surface);
+  color: inherit;
+}
+
+// A key that does the same as the button, for screens with a keyboard.
+@mixin key {
+  display: none;
+  padding: 1px 8px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+
+  @media (hover: hover) and (pointer: fine) {
+    display: inline-block;
+  }
+}

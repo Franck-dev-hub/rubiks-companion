@@ -1,0 +1,33 @@
+@use '../../../styles/interaction';
+
+.state-choice {
+  display: flex;
+  gap: 6px;
+
+  &__option {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 6px;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    background: var(--state-choice-ground, var(--color-ground));
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+
+    @include interaction.hover;
+
+    &--on {
+      border-color: var(--color-accent);
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+}

@@ -1,0 +1,56 @@
+<section class="session-plan">
+  <div class="session-plan__head">
+    <h2 class="session-plan__title">
+      {{ 'trainer.session.title' | transloco }}
+      @if (filter() !== 'all') {
+        <span class="session-plan__filter">{{ 'trainer.filter.' + filter() | transloco }}</span>
+      }
+    </h2>
+    <ul class="session-plan__counts">
+      @for (each of counts(); track each.key) {
+        @let label = 'trainer.session.' + each.key | transloco: { count: each.count };
+        <li class="session-plan__count" [title]="label">
+          @if (each.icon) {
+            <app-icon
+              class="session-plan__icon"
+              [class.session-plan__icon--due]="each.key === 'due'"
+              [icon]="each.icon"
+            />
+          } @else {
+            <app-learning-mark class="session-plan__mark" state="new" />
+          }
+          <span aria-hidden="true">{{ each.count }}</span>
+          <span class="visually-hidden">{{ label }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+  @if (takesNew()) {
+    <div class="session-plan__choice">
+      <span id="new-cases">{{ 'trainer.session.newCases' | transloco }}</span>
+      <div class="session-plan__sizes" role="group" aria-labelledby="new-cases">
+        @for (choice of choices; track choice) {
+          <button
+            class="session-plan__size"
+            type="button"
+            [class.session-plan__size--on]="session.newCasesOf(set(), filter()) === choice"
+            [attr.aria-pressed]="session.newCasesOf(set(), filter()) === choice"
+            [disabled]="choice === 0 && session.needsNewCases(set(), filter())"
+            (click)="session.newCases.set(choice)"
+          >
+            {{ choice ?? ('trainer.session.all' | transloco) }}
+          </button>
+        }
+      </div>
+    </div>
+  }
+  <a
+    class="session-plan__start"
+    [routerLink]="['/trainer' | appLink, set().id, 'drill']"
+    [queryParams]="filter() === 'all' ? null : { filter: filter() }"
+  >
+    {{ 'trainer.session.start' | transloco }}
+  </a>
+</section>
+<!-- Keys built at run time, for the key check. -->
+<!-- t(trainer.session.due, trainer.session.new, trainer.session.free) -->

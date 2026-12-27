@@ -13,12 +13,12 @@ const FACES: Record<string, { normal: Vector; right: Vector; down: Vector }> = {
 };
 const FACE_ORDER = 'URFDLB';
 
-interface Sticker {
+export interface Sticker {
   position: Vector;
   normal: Vector;
 }
 
-const STICKERS: Sticker[] = [...FACE_ORDER].flatMap((face) => {
+export const STICKERS: readonly Sticker[] = [...FACE_ORDER].flatMap((face) => {
   const { normal, right, down } = FACES[face];
 
   return Array.from({ length: 9 }, (_, index) => {

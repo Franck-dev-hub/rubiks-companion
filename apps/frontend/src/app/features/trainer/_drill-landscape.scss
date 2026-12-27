@@ -1,0 +1,59 @@
+@use '../../../styles/landscape';
+
+// The result in two columns, and the time as tall as the screen allows.
+@mixin layout {
+  @include landscape.phone {
+    gap: 4px;
+    padding-block: 4px 12px;
+
+    &__pad {
+      gap: 4px;
+    }
+
+    &__time {
+      font-size: min(22vw, 34dvh);
+      line-height: 1.05;
+    }
+
+    &__result {
+      display: grid;
+      flex: 1;
+      grid-template:
+        'picture times' auto 'name outcome' auto 'algorithm actions' auto / minmax(0, 2fr)
+        minmax(0, 3fr);
+      align-content: center;
+      align-items: center;
+      gap: 10px 28px;
+      max-width: none;
+    }
+
+    &__picture {
+      grid-area: picture;
+      justify-self: center;
+      width: 120px;
+    }
+
+    &__result &__heading {
+      grid-area: name;
+      font-size: 24px;
+    }
+
+    &__algorithm {
+      grid-area: algorithm;
+      font-size: 16px;
+    }
+
+    &__times {
+      grid-area: times;
+    }
+
+    &__outcome {
+      grid-area: outcome;
+      justify-self: center;
+    }
+
+    &__actions {
+      grid-area: actions;
+    }
+  }
+}

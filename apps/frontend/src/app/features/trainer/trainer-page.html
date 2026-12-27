@@ -1,51 +1,9 @@
 <div class="trainer">
   <header class="trainer__header">
     <h1 class="trainer__title">{{ 'trainer.title' | transloco }}</h1>
-    <label class="trainer__search">
-      <svg class="trainer__search-icon" aria-hidden="true" viewBox="0 0 20 20">
-        <circle cx="9" cy="9" r="6" />
-        <path d="M13.5 13.5L17 17" />
-      </svg>
-      <input
-        class="trainer__search-input"
-        type="search"
-        [attr.aria-label]="'trainer.search' | transloco"
-        [placeholder]="'trainer.search' | transloco"
-        [value]="query()"
-        (input)="search($event)"
-      />
-    </label>
+    <app-trainer-path />
+    <app-trainer-search class="trainer__search" />
   </header>
-
-  <div class="trainer__filters" role="group" [attr.aria-label]="'trainer.puzzles' | transloco">
-    <span class="trainer__chip trainer__chip--on trainer__chip--static">
-      3x3
-      <span class="trainer__chip-count">{{ cards().length }}</span>
-    </span>
-  </div>
-  <div class="trainer__filters" role="group" [attr.aria-label]="'trainer.methods' | transloco">
-    <button
-      class="trainer__chip"
-      type="button"
-      [class.trainer__chip--on]="method() === null"
-      [attr.aria-pressed]="method() === null"
-      (click)="method.set(null)"
-    >
-      {{ 'trainer.allMethods' | transloco }}
-    </button>
-    @for (each of methods; track each.method) {
-      <button
-        class="trainer__chip"
-        type="button"
-        [class.trainer__chip--on]="method() === each.method"
-        [attr.aria-pressed]="method() === each.method"
-        (click)="method.set(each.method)"
-      >
-        {{ 'trainer.method.' + each.method | transloco }}
-        <span class="trainer__chip-count">{{ each.count }}</span>
-      </button>
-    }
-  </div>
 
   <div class="trainer__main">
     <section class="trainer__due" [attr.aria-label]="'trainer.dueTitle' | transloco">
@@ -60,47 +18,7 @@
       }
     </section>
 
-    @if (foundCases().length > 0) {
-      <h2 class="trainer__heading">
-        {{ 'trainer.cases' | transloco: { count: foundCases().length } }}
-      </h2>
-      <ul class="trainer__list">
-        @for (found of foundCases(); track found.trainerCase.id) {
-          <li>
-            <a class="trainer__case" [routerLink]="['/trainer' | appLink, found.sets[0].id]">
-              <span class="trainer__case-picture">
-                <app-case-picture
-                  [algorithm]="found.trainerCase.algorithms[0]"
-                  [picture]="found.sets[0].picture"
-                  [edgesOnly]="!!found.trainerCase.edgesOnly"
-                  [label]="caseLabel(found.trainerCase)"
-                />
-              </span>
-              <span class="trainer__case-name">{{ caseLabel(found.trainerCase) }}</span>
-              <span class="trainer__meta">
-                @for (set of found.sets; track set.id) {
-                  <span>{{ 'trainer.sets.' + set.id + '.name' | transloco }}</span>
-                }
-              </span>
-            </a>
-          </li>
-        }
-      </ul>
-    }
-
-    <div class="trainer__progress" role="group" [attr.aria-label]="'trainer.filters' | transloco">
-      @for (each of filters; track each) {
-        <button
-          class="trainer__segment"
-          type="button"
-          [class.trainer__segment--on]="filter() === each"
-          [attr.aria-pressed]="filter() === each"
-          (click)="filter.set(each)"
-        >
-          {{ 'trainer.filter.' + each | transloco }}
-        </button>
-      }
-    </div>
+    <app-progress-filter [(value)]="filter" />
 
     <h2 class="trainer__heading">
       {{ 'trainer.setCount' | transloco: { count: shownCards().length } }}
@@ -111,33 +29,36 @@
     <ul class="trainer__list">
       @for (card of shownCards(); track card.set.id) {
         <li>
-          <a class="trainer__card" [routerLink]="['/trainer' | appLink, card.set.id]">
+          <a
+            class="trainer__card"
+            [class]="card.whole && 'trainer__card--' + card.whole"
+            [routerLink]="['/trainer' | appLink, card.set.id]"
+          >
             <span class="trainer__card-top">
               <span class="trainer__card-picture">
                 <app-case-picture
-                  [algorithm]="card.set.cases[0].algorithms[0]"
-                  [picture]="card.set.picture"
+                  [trainerCase]="card.set.cases[0]"
+                  [set]="card.set"
                   [label]="'trainer.sets.' + card.set.id + '.name' | transloco"
                 />
               </span>
               <span class="trainer__card-text">
-                <span class="trainer__card-name">
-                  {{ 'trainer.sets.' + card.set.id + '.name' | transloco }}
+                <app-level-name
+                  class="trainer__card-name"
+                  [name]="'trainer.sets.' + card.set.id + '.name' | transloco"
+                  [level]="card.set.level"
+                />
+                <span class="trainer__meta">{{
+                  'trainer.sets.' + card.set.id + '.description' | transloco
+                }}</span>
+                <span class="trainer__meta trainer__meta--count">
+                  {{ 'trainer.caseCount' | transloco: { count: card.set.cases.length } }}
                   @if (card.due > 0) {
                     <span class="trainer__badge">{{
                       'trainer.dueBadge' | transloco: { count: card.due }
                     }}</span>
                   }
                 </span>
-                <span class="trainer__level trainer__level--{{ card.set.level }}">{{
-                  'trainer.level.' + card.set.level | transloco
-                }}</span>
-                <span class="trainer__meta">{{
-                  'trainer.sets.' + card.set.id + '.description' | transloco
-                }}</span>
-                <span class="trainer__meta">{{
-                  'trainer.caseCount' | transloco: { count: card.set.cases.length }
-                }}</span>
               </span>
             </span>
             <span class="trainer__bar" aria-hidden="true">
@@ -166,11 +87,17 @@
 </div>
 <!-- Keys built at run time, for the key check. -->
 <!--
-  t(trainer.filter.all, trainer.filter.due, trainer.filter.learning, trainer.filter.new,
-  trainer.state.known, trainer.state.learning, trainer.state.new, trainer.stateName.known,
-  trainer.stateName.learning, trainer.stateName.new, trainer.sets.oll-2look.name,
+  t(trainer.filter.all, trainer.filter.known, trainer.filter.due, trainer.filter.learning,
+  trainer.filter.new, trainer.state.known, trainer.state.learning, trainer.state.new,
+  trainer.stateName.known, trainer.stateName.learning, trainer.stateName.new,
+  trainer.sets.lbl-first-layer.name, trainer.sets.lbl-first-layer.description,
+  trainer.sets.lbl-second-layer.name, trainer.sets.lbl-second-layer.description,
+  trainer.sets.lbl-last-layer.name, trainer.sets.lbl-last-layer.description,
+  trainer.sets.f2l.name, trainer.sets.f2l.description, trainer.sets.oll-2look.name,
+  trainer.sets.cross.name, trainer.sets.cross.description,
   trainer.sets.oll-2look.description, trainer.sets.pll-2look.name,
-  trainer.sets.pll-2look.description, trainer.sets.pll.name, trainer.sets.pll.description,
-  trainer.level.beginner, trainer.level.intermediate, trainer.level.advanced,
-  trainer.level.expert, trainer.method.cfop, trainer.method.zz, trainer.method.roux)
+  trainer.sets.pll-2look.description, trainer.sets.oll.name, trainer.sets.oll.description,
+  trainer.sets.pll.name, trainer.sets.pll.description, trainer.level.beginner,
+  trainer.level.intermediate, trainer.level.advanced, trainer.level.expert, trainer.method.lbl,
+  trainer.method.cfop-4look, trainer.method.cfop, trainer.method.zz, trainer.method.roux)
 -->

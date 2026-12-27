@@ -1,0 +1,128 @@
+<section class="case-hint">
+  <span class="case-hint__picture">
+    <app-case-picture
+      [trainerCase]="trainerCase()"
+      [set]="set()"
+      [label]="caseLabel(trainerCase())"
+    />
+  </span>
+  @if (editing()) {
+    <form class="case-hint__form" (submit)="$event.preventDefault(); save(field.value)">
+      <textarea
+        #field
+        class="case-hint__field"
+        rows="3"
+        maxlength="300"
+        [attr.aria-label]="'trainer.hint.title' | transloco"
+        [placeholder]="'trainer.hint.placeholder' | transloco"
+        [value]="note() ?? ''"
+        (keydown.escape)="$event.stopPropagation(); close()"
+      ></textarea>
+      <span class="case-hint__actions">
+        <button class="case-hint__action" type="button" (click)="close()">
+          {{ 'trainer.hint.cancel' | transloco }}
+        </button>
+        <button class="case-hint__action case-hint__action--main" type="submit">
+          {{ 'trainer.hint.save' | transloco }}
+        </button>
+      </span>
+    </form>
+  } @else {
+    <div class="case-hint__text">
+      <h2 class="case-hint__title">
+        {{ (set().id === 'cross' ? 'trainer.cross.advice' : 'trainer.hint.title') | transloco }}
+      </h2>
+      @if (note(); as note) {
+        <p class="case-hint__line">{{ note }}</p>
+      } @else {
+        @if (permutation(); as look) {
+          @for (side of look.bars; track side) {
+            <p class="case-hint__line">{{ 'trainer.hint.bar.' + side | transloco }}</p>
+          }
+          @for (side of look.headlights; track side) {
+            <p class="case-hint__line">{{ 'trainer.hint.headlights.' + side | transloco }}</p>
+          }
+          @for (side of look.blocks; track side) {
+            <p class="case-hint__line">{{ 'trainer.hint.block.' + side | transloco }}</p>
+          }
+          @if (look.bars.length + look.headlights.length + look.blocks.length === 0) {
+            <p class="case-hint__line">{{ 'trainer.hint.nothing' | transloco }}</p>
+          }
+        }
+        @if (orientation(); as look) {
+          @if (look.edges !== 'cross') {
+            <p class="case-hint__line">{{ 'trainer.hint.edges.' + look.edges | transloco }}</p>
+            @if (look.corners !== null) {
+              <p class="case-hint__line">
+                {{ 'trainer.hint.cornersUp' | transloco: { count: look.corners } }}
+              </p>
+            }
+          } @else {
+            <p class="case-hint__line">
+              {{ 'trainer.hint.corners' | transloco: { count: look.corners } }}
+            </p>
+          }
+        }
+        @if (slot(); as look) {
+          <p class="case-hint__line">
+            {{
+              'trainer.hint.corner.' + look.corner.place | transloco: { white: look.corner.white }
+            }}
+          </p>
+          <p class="case-hint__line">
+            @if (look.edge.place === 'slot') {
+              {{ 'trainer.hint.edge.slot' | transloco: { flipped: '' + look.edge.flipped } }}
+            } @else {
+              {{ 'trainer.hint.edge.top' | transloco: look.edge }}
+            }
+          </p>
+        }
+        @if (trainerCase().translated) {
+          <p class="case-hint__line">
+            {{ 'trainer.lbl.' + trainerCase().name + '.hint' | transloco }}
+          </p>
+        }
+      }
+    </div>
+    <button
+      #pencilButton
+      class="case-hint__edit"
+      type="button"
+      [attr.aria-label]="'trainer.hint.edit' | transloco"
+      [title]="'trainer.hint.edit' | transloco"
+      (click)="edit()"
+    >
+      <app-icon class="case-hint__edit-icon" [icon]="pencil" />
+    </button>
+  }
+</section>
+<!-- Keys built at run time, for the key check. -->
+<!--
+  t(trainer.hint.bar.left, trainer.hint.bar.front, trainer.hint.bar.right, trainer.hint.bar.back,
+  trainer.hint.headlights.left, trainer.hint.headlights.front, trainer.hint.headlights.right,
+  trainer.hint.headlights.back, trainer.hint.block.left, trainer.hint.block.front,
+  trainer.hint.block.right, trainer.hint.block.back, trainer.hint.edges.dot,
+  trainer.hint.edges.line, trainer.hint.edges.angle, trainer.hint.corner.top,
+  trainer.hint.corner.slot)
+-->
+<!--
+  t(trainer.lbl.corner-front.name, trainer.lbl.corner-front.hint, trainer.lbl.corner-right.name,
+  trainer.lbl.corner-right.hint, trainer.lbl.corner-up.name, trainer.lbl.corner-up.hint,
+  trainer.lbl.corner-turned-right.name, trainer.lbl.corner-turned-right.hint,
+  trainer.lbl.corner-turned-front.name, trainer.lbl.corner-turned-front.hint,
+  trainer.lbl.edge-right.name, trainer.lbl.edge-right.hint, trainer.lbl.edge-left.name,
+  trainer.lbl.edge-left.hint, trainer.lbl.edge-flipped.name, trainer.lbl.edge-flipped.hint,
+  trainer.lbl.edges-adjacent.name, trainer.lbl.edges-adjacent.hint,
+  trainer.lbl.edges-opposite.name, trainer.lbl.edges-opposite.hint, trainer.lbl.corners-a.name,
+  trainer.lbl.corners-a.hint, trainer.lbl.corners-b.name, trainer.lbl.corners-b.hint,
+  trainer.lbl.corners-swap.name, trainer.lbl.corners-swap.hint, trainer.lbl.twist-two.name,
+  trainer.lbl.twist-two.hint, trainer.lbl.twist-opposite.name, trainer.lbl.twist-opposite.hint,
+  trainer.lbl.twist-three.name, trainer.lbl.twist-three.hint,
+  trainer.lbl.cross-1.name, trainer.lbl.cross-1.hint,
+  trainer.lbl.cross-2.name, trainer.lbl.cross-2.hint,
+  trainer.lbl.cross-3.name, trainer.lbl.cross-3.hint,
+  trainer.lbl.cross-4.name, trainer.lbl.cross-4.hint,
+  trainer.lbl.cross-5.name, trainer.lbl.cross-5.hint,
+  trainer.lbl.cross-6.name, trainer.lbl.cross-6.hint,
+  trainer.lbl.cross-7.name, trainer.lbl.cross-7.hint)
+-->

@@ -1,45 +1,64 @@
 <div class="set-page">
-  <a class="set-page__back" [routerLink]="'/trainer' | appLink">
-    <svg class="set-page__back-icon" aria-hidden="true" viewBox="0 0 16 16">
-      <path d="M10 3L5 8l5 5" />
-    </svg>
-    {{ 'trainer.title' | transloco }}
-  </a>
+  <header class="set-page__header">
+    <app-trainer-path [set]="algorithmSet()" [back]="[]" />
+    @if (algorithmSet(); as algorithmSet) {
+      <div class="set-page__heading">
+        <h1 class="set-page__title">
+          {{ 'trainer.sets.' + algorithmSet.id + '.name' | transloco }}
+        </h1>
+        <app-set-level [level]="algorithmSet.level" />
+      </div>
+    }
+  </header>
   @if (algorithmSet(); as algorithmSet) {
-    <h1 class="set-page__title">{{ 'trainer.sets.' + algorithmSet.id + '.name' | transloco }}</h1>
-    <div class="set-page__filters" role="group" [attr.aria-label]="'trainer.filters' | transloco">
-      @for (each of filters; track each) {
-        <button
-          class="set-page__filter"
-          type="button"
-          [class.set-page__filter--on]="filter() === each"
-          [attr.aria-pressed]="filter() === each"
-          (click)="filter.set(each)"
-        >
-          {{ 'trainer.filter.' + each | transloco }}
-        </button>
-      }
+    <div class="set-page__bar">
+      <app-progress-filter class="set-page__filters" [(value)]="filter" />
+      @let edit = (editing() ? 'trainer.states.done' : 'trainer.states.edit') | transloco;
+      <button
+        class="set-page__tool set-page__tool--edit"
+        type="button"
+        [attr.aria-label]="edit"
+        [title]="edit"
+        (click)="editCases(!editing())"
+      >
+        <app-icon class="set-page__icon" [icon]="editing() ? icons.check : icons.edit" />
+        <span class="set-page__tool-name">{{ edit }}</span>
+      </button>
     </div>
 
     <ul class="set-page__grid">
       @for (tile of tiles(); track tile.trainerCase.id) {
         <li>
-          <a
-            class="set-page__tile"
-            [routerLink]="['/trainer' | appLink, algorithmSet.id, 'drill']"
-            [queryParams]="{ caseId: tile.trainerCase.id }"
-            [attr.aria-label]="
-              'trainer.practice' | transloco: { name: caseLabel(tile.trainerCase) }
-            "
-          >
+          @if (editing()) {
+            <button
+              class="set-page__tile"
+              type="button"
+              [class.set-page__tile--chosen]="chosen().has(tile.trainerCase.id)"
+              [attr.aria-pressed]="chosen().has(tile.trainerCase.id)"
+              (click)="toggle(tile.trainerCase.id)"
+            >
+              @if (chosen().has(tile.trainerCase.id)) {
+                <app-icon class="set-page__check" [icon]="icons.check" />
+              }
+              <ng-container [ngTemplateOutlet]="content" />
+            </button>
+          } @else {
+            <a
+              class="set-page__tile"
+              [routerLink]="['/trainer' | appLink, algorithmSet.id, 'case']"
+              [queryParams]="{ caseId: tile.trainerCase.id }"
+            >
+              <ng-container [ngTemplateOutlet]="content" />
+            </a>
+          }
+          <ng-template #content>
             <app-case-picture
-              [algorithm]="tile.trainerCase.algorithms[0]"
-              [picture]="algorithmSet.picture"
-              [edgesOnly]="!!tile.trainerCase.edgesOnly"
+              [trainerCase]="tile.trainerCase"
+              [set]="algorithmSet"
               [label]="caseLabel(tile.trainerCase)"
             />
             <span class="set-page__name">
-              {{ tile.trainerCase.name }}
+              {{ shortName(tile.trainerCase) }}
               @if (tile.progress.due) {
                 <span class="set-page__due">{{ 'trainer.filter.due' | transloco }}</span>
               }
@@ -49,24 +68,35 @@
               <span class="set-page__state">{{
                 'trainer.stateName.' + tile.progress.state | transloco
               }}</span>
-              {{ time(tile.progress.averageMs) }}
+              @if (tile.progress.averageMs; as average) {
+                {{ time(average) }}
+              }
             </span>
-          </a>
+          </ng-template>
         </li>
       }
     </ul>
-
-    <a class="set-page__drill" [routerLink]="['/trainer' | appLink, algorithmSet.id, 'drill']">
-      {{
-        'trainer.drill'
-          | transloco: { name: ('trainer.sets.' + algorithmSet.id + '.name' | transloco) }
-      }}
-      @if (dueCount() > 0) {
-        <span class="set-page__drill-due">{{
-          'trainer.dueFirst' | transloco: { count: dueCount() }
-        }}</span>
-      }
-    </a>
+    @if (tiles().length === 0) {
+      <p class="set-page__empty">{{ 'trainer.noMatch' | transloco }}</p>
+    }
+    @if (editing()) {
+      <div class="set-page__mark">
+        <div class="set-page__mark-head">
+          <p class="set-page__selected" aria-live="polite">
+            {{ 'trainer.states.selected' | transloco: { count: selected().length } }}
+          </p>
+          <button class="set-page__tool" type="button" (click)="toggleAll()">
+            {{
+              (selected().length === tiles().length ? 'trainer.states.none' : 'trainer.states.all')
+                | transloco
+            }}
+          </button>
+        </div>
+        <app-state-choice [disabled]="selected().length === 0" (chosen)="mark($event)" />
+      </div>
+    } @else if (tiles().length > 0) {
+      <app-session-plan class="set-page__session" [set]="algorithmSet" [filter]="filter()" />
+    }
   } @else {
     <p>{{ 'trainer.noMatch' | transloco }}</p>
   }

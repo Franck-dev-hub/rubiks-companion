@@ -1,6 +1,14 @@
 <div class="drill">
   <header class="drill__bar">
-    <a class="drill__back" [routerLink]="'/trainer' | appLink">{{ 'trainer.title' | transloco }}</a>
+    <a
+      class="drill__back"
+      [routerLink]="[quitLink()[0] | appLink, ...quitLink().slice(1)]"
+      [queryParams]="quitParams()"
+    >
+      <app-icon class="drill__icon" [icon]="icons.quit" />
+      {{ 'trainer.quit' | transloco }}
+      <kbd class="drill__key">{{ 'trainer.keys.escape' | transloco }}</kbd>
+    </a>
     <span class="drill__title">{{ title() | transloco }}</span>
     @if (caseId() !== undefined) {
       <span class="drill__progress">{{
@@ -15,27 +23,41 @@
     @case ('done') {
       <section class="drill__done">
         <h1 class="drill__heading">{{ 'trainer.done' | transloco: { count: position() } }}</h1>
-        <a class="drill__primary" [routerLink]="'/trainer' | appLink">{{
+        <a class="drill__primary drill__primary--card" [routerLink]="'/trainer' | appLink">{{
           'trainer.backToSets' | transloco
         }}</a>
       </section>
+    }
+    @case ('card') {
+      @if (item(); as item) {
+        <app-case-card class="drill__card" [trainerCase]="item.trainerCase" [set]="item.set">
+          <button class="drill__primary drill__primary--card" type="button" (click)="train()">
+            {{ 'trainer.train' | transloco }}
+            <kbd class="drill__key">{{ 'trainer.keys.space' | transloco }}</kbd>
+          </button>
+        </app-case-card>
+      }
     }
     @case ('result') {
       @if (item(); as item) {
         <section class="drill__result">
           <span class="drill__picture">
             <app-case-picture
-              [algorithm]="item.trainerCase.algorithms[0]"
-              [picture]="item.set.picture"
-              [edgesOnly]="!!item.trainerCase.edgesOnly"
+              [trainerCase]="drilled() ?? item.trainerCase"
+              [set]="item.set"
               [label]="caseLabel(item.trainerCase)"
             />
           </span>
           <h1 class="drill__heading">{{ caseLabel(item.trainerCase) }}</h1>
-          <p class="drill__algorithm">{{ item.trainerCase.algorithms[0] }}</p>
+          @if (isCross()) {
+            <p class="drill__hint">{{ 'trainer.cross.solution' | transloco }}</p>
+          }
+          <p class="drill__algorithm">{{ (drilled() ?? item.trainerCase).algorithms[0] }}</p>
           <dl class="drill__times">
             <div class="drill__figure">
-              <dt class="drill__figure-name">{{ 'trainer.recognition' | transloco }}</dt>
+              <dt class="drill__figure-name">
+                {{ (isCross() ? 'trainer.cross.planning' : 'trainer.recognition') | transloco }}
+              </dt>
               <dd class="drill__figure-value">{{ time(recognitionMs()) }}</dd>
             </div>
             <div class="drill__figure">
@@ -44,25 +66,31 @@
             </div>
             <div class="drill__figure">
               <dt class="drill__figure-name">{{ 'trainer.total' | transloco }}</dt>
-              <dd class="drill__figure-value">{{ time(elapsed()) }}</dd>
-            </div>
-            <div class="drill__figure">
-              <dt class="drill__figure-name">{{ 'trainer.target' | transloco }}</dt>
-              <dd class="drill__figure-value">{{ time(target()) }}</dd>
+              <dd class="drill__figure-value" [class.drill__figure-value--under]="underTarget()">
+                {{ time(elapsed()) }}
+              </dd>
+              @if (target(); as target) {
+                <dd class="drill__figure-target">
+                  {{ 'trainer.targetTime' | transloco: { time: time(target) } }}
+                </dd>
+              }
             </div>
           </dl>
           @if (outcome(); as outcome) {
             <p class="drill__outcome">
-              {{ 'trainer.box' | transloco: { box: outcome.box } }}
+              <app-icon class="drill__icon" [icon]="icons.calendar" />
+              <span class="visually-hidden">{{ 'trainer.nextReview' | transloco }}</span>
               {{ 'trainer.backIn' | transloco: { days: backIn(outcome) } }}
             </p>
           }
           <div class="drill__actions">
             <button class="drill__secondary" type="button" (click)="finish(true)">
-              {{ 'trainer.wrongCase' | transloco }}
+              {{ 'trainer.failed' | transloco }}
+              <kbd class="drill__key">R</kbd>
             </button>
             <button class="drill__primary" type="button" (click)="finish(false)">
               {{ 'trainer.nextCase' | transloco }}
+              <kbd class="drill__key">{{ 'trainer.keys.space' | transloco }}</kbd>
             </button>
           </div>
         </section>
@@ -77,25 +105,37 @@
         @if (phase() === 'loading') {
           <p class="drill__hint">{{ 'trainer.setupLoading' | transloco }}</p>
         } @else {
-          <p class="drill__label">{{ 'trainer.setup' | transloco }}</p>
+          <p class="drill__label">
+            {{ (isCross() ? 'trainer.cross.setup' : 'trainer.setup') | transloco }}
+          </p>
           <p class="drill__setup">{{ setup() }}</p>
           <p class="drill__time">{{ time(elapsed()) }}</p>
           <ol class="drill__steps">
             <li class="drill__step" [class.drill__step--on]="phase() === 'recognising'">
-              1. {{ 'trainer.recognise' | transloco }}
+              1. {{ (isCross() ? 'trainer.cross.plan' : 'trainer.recognise') | transloco }}
             </li>
             <li class="drill__step" [class.drill__step--on]="phase() === 'executing'">
               2. {{ 'trainer.execute' | transloco }}
             </li>
           </ol>
-          <p class="drill__hint">{{ 'trainer.tapHint.' + phase() | transloco }}</p>
+          <p class="drill__hint">
+            {{ (isCross() ? 'trainer.cross.tapHint.' : 'trainer.tapHint.') + phase() | transloco }}
+          </p>
         }
       </div>
+      @if (phase() === 'ready') {
+        <button class="drill__show-card" type="button" (click)="showCard()">
+          <app-icon class="drill__icon" [icon]="icons.card" />
+          {{ 'trainer.showCard' | transloco }}
+          <kbd class="drill__key">F</kbd>
+        </button>
+      }
     }
   }
 </div>
 <!-- Keys built at run time, for the key check. -->
 <!--
   t(trainer.tapHint.ready, trainer.tapHint.recognising, trainer.tapHint.executing,
-  trainer.review)
+  trainer.cross.tapHint.ready, trainer.cross.tapHint.recognising,
+  trainer.cross.tapHint.executing, trainer.review)
 -->

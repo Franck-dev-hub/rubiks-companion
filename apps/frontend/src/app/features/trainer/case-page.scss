@@ -1,0 +1,102 @@
+@use '../../../styles/interaction';
+@use '../../../styles/page';
+@use './action';
+
+.case-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  @include page.page;
+  @include page.full-height;
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    // Above the cube, which takes the pointer all around it.
+    position: relative;
+    z-index: 1;
+  }
+
+  &__back,
+  &__turn {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    border-radius: 12px;
+    text-decoration: none;
+
+    @include interaction.hover;
+  }
+
+  &__back {
+    gap: 4px;
+    margin-left: -8px;
+    padding: 0 12px 0 8px;
+    color: var(--color-accent);
+    font-weight: 620;
+  }
+
+  &__turn {
+    justify-content: center;
+    width: 44px;
+    color: inherit;
+  }
+
+  &__icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  &__pager {
+    display: flex;
+    align-items: center;
+  }
+
+  &__place {
+    min-width: 4rem;
+    color: var(--color-muted);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  &__times {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    gap: 8px 28px;
+    margin: 0;
+
+    // A line of their own on a phone.
+    @media (max-width: 39.99rem) {
+      flex-basis: 100%;
+      order: -1;
+      justify-content: space-between;
+      padding: 0 6px;
+    }
+  }
+
+  &__figure-name {
+    color: var(--color-muted);
+    font-size: 12px;
+    font-stretch: 85%;
+  }
+
+  &__figure-value {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__drill {
+    margin-left: auto;
+
+    @include action.primary;
+
+    @media (max-width: 39.99rem) {
+      flex: 1;
+    }
+  }
+}

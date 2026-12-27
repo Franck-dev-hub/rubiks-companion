@@ -1,0 +1,125 @@
+import { expect, test } from '@playwright/test';
+import { signIn } from './sign-in';
+
+test.beforeEach(async ({ page }) => signIn(page));
+
+test('learns a case, then drills it with the keyboard alone', async ({ page }) => {
+  await page.goto('/fr/trainer/pll');
+  await page.locator('.set-page__tile').first().click();
+  await expect(page).toHaveURL(/\/fr\/trainer\/pll\/case\?caseId=/);
+  await page.locator('.algorithm-player__control--main').click();
+  await expect(page.locator('app-turning-cube')).toBeVisible();
+
+  await page.locator('.case-page__drill').press('Enter');
+  await expect(page.locator('.drill__setup')).toBeVisible({ timeout: 20_000 });
+  for (let press = 0; press < 3; press += 1) {
+    await page.keyboard.press('Space');
+  }
+  await expect(page.locator('.drill__result')).toBeVisible();
+  await page.keyboard.press('Space');
+  await expect(page.locator('.drill__setup')).toBeVisible({ timeout: 20_000 });
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.case-page__times')).toBeVisible();
+});
+
+test('fits a drill and its result on a phone on its side', async ({ page }) => {
+  await page.setViewportSize({ width: 780, height: 360 });
+  await page.goto('/fr/trainer/pll/drill?caseId=pll/t');
+  await expect(page.locator('.drill__setup')).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator('.app-nav')).toBeHidden();
+  await expect(page.locator('.drill__time')).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('.drill__show-card')).toBeInViewport({ ratio: 1 });
+  for (let press = 0; press < 3; press += 1) {
+    await page.keyboard.press('Space');
+  }
+  await expect(page.locator('.drill__actions')).toBeInViewport({ ratio: 1 });
+  await expect(page.locator('.drill__picture')).toBeInViewport({ ratio: 1 });
+});
+
+test('goes from the trainer to a set through the path, and marks a case as known', async ({
+  page,
+}) => {
+  await page.goto('/fr/trainer');
+  await page.locator('.trainer-path__part').nth(1).press('Enter');
+  await page.locator('.trainer-tree__option', { hasText: 'CFOP en 2 temps' }).press('Enter');
+  await page.getByRole('button', { name: 'PLL Avancé' }).press('Enter');
+  await expect(page).toHaveURL(/\/fr\/trainer\/pll$/);
+
+  await page.locator('.set-page__tool--edit').press('Enter');
+  await page.locator('button.set-page__tile').first().press('Enter');
+  await expect(page.locator('.set-page__tile--chosen')).toHaveCount(1);
+  await page.locator('.state-choice__option').first().press('Enter');
+  await expect(page.locator('.set-page__mark')).toBeHidden();
+  await page.locator('.progress-filter__option').nth(1).press('Enter');
+  await expect(page.locator('.set-page__tile')).toHaveCount(1);
+  await page.reload();
+  await page.locator('.progress-filter__option').nth(1).press('Enter');
+  await expect(page.locator('.set-page__tile')).toHaveCount(1);
+});
+
+test('finds a case from the keyboard, in the list under the field', async ({ page }) => {
+  await page.goto('/fr/trainer');
+  await page.locator('.trainer-search__input').fill('F2L 12');
+  await expect(page.locator('.trainer-search__result')).toHaveCount(1);
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/\/fr\/trainer\/f2l\/case\?caseId=f2l%2F12$/);
+  await expect(page.locator('app-slot-picture')).toBeVisible();
+});
+
+test('turns the cube by quarter turns, and brings it back', async ({ page }) => {
+  // A phone turns it by hand: the arrows have no room there.
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/fr/trainer/pll/case?caseId=pll/t');
+  const body = page.locator('.turning-cube__body');
+  const start = await body.getAttribute('style');
+  await page.locator('.cube-arrows__arrow--right').click();
+  await expect(body).not.toHaveAttribute('style', start!);
+  await page.locator('.algorithm-player__control').first().click();
+  await expect(body).toHaveAttribute('style', start!);
+});
+
+test('turns the cube by hand even when the page is selected', async ({ page }) => {
+  await page.goto('/fr/trainer/pll/case?caseId=pll/t');
+  const body = page.locator('.turning-cube__body');
+  const start = await body.getAttribute('style');
+  await page.keyboard.press('ControlOrMeta+a');
+  const box = (await page.locator('.cube-turntable__stage').boundingBox())!;
+  const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 20, y, { steps: 4 });
+  const early = await body.getAttribute('style');
+  await page.mouse.move(x + 80, y, { steps: 8 });
+  await expect(body).not.toHaveAttribute('style', early!);
+  expect(early).not.toBe(start);
+  await page.mouse.up();
+});
+
+test('drills a cross, new each time, then shows a shortest solution', async ({ page }) => {
+  await page.goto('/fr/trainer/cross/drill?caseId=cross/3');
+  await expect(page.locator('.drill__setup')).toHaveText(/\w/, { timeout: 20_000 });
+  for (let press = 0; press < 3; press += 1) {
+    await page.keyboard.press('Space');
+  }
+  await expect(page.locator('.drill__algorithm')).toHaveText(/^\s*\S+ \S+ \S+\s*$/);
+});
+
+test('folds the state of a case until asked, then folds it back', async ({ page }) => {
+  await page.goto('/fr/trainer/pll/case?caseId=pll/t');
+  const known = page.locator('.state-fold .state-choice__option').first();
+  await expect(known).toBeHidden();
+  await page.locator('.state-fold__head').press('Enter');
+  await known.press('Enter');
+  await expect(known).toBeHidden();
+  await expect(page.locator('.state-fold__head')).toContainText('Connu');
+});
+
+test('keeps the session at hand while the cases scroll', async ({ page }) => {
+  await signIn(page);
+  await page.goto('/fr/trainer/oll');
+  const start = page.locator('.session-plan__start');
+  await expect(start).toBeInViewport({ ratio: 1 });
+  await page.locator('.set-page__tile').nth(30).scrollIntoViewIfNeeded();
+  await expect(start).toBeInViewport({ ratio: 1 });
+});

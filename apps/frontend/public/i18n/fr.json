@@ -5,7 +5,7 @@
     "pages": {
       "timer": "Chrono",
       "path": "Parcours",
-      "trainer": "Entraîneur",
+      "trainer": "Entraînement",
       "cubes": "Mes cubes",
       "stats": "Stats"
     },
@@ -259,34 +259,55 @@
     "title": "Stats"
   },
   "trainer": {
-    "title": "Entraîneur",
-    "search": "Chercher un jeu ou un cas",
+    "title": "Entraînement",
+    "search": "Chercher une série ou un cas",
     "filters": "Filtres",
     "filter": {
       "all": "Tous",
+      "known": "Connus",
       "due": "À revoir",
-      "learning": "En apprentissage",
-      "new": "Pas commencé"
+      "learning": "En cours",
+      "new": "Nouveaux"
     },
     "dueTitle": "À revoir aujourd'hui",
     "dueToday": "{count, plural, one {cas à revoir aujourd'hui} other {cas à revoir aujourd'hui}}",
     "startReview": "Commencer",
     "cases": "{count, plural, one {# cas} other {# cas}}",
-    "setCount": "{count, plural, one {# jeu} other {# jeux}}",
-    "noMatch": "Aucun jeu ni cas ne correspond.",
+    "setCount": "{count, plural, one {# série} other {# séries}}",
+    "noMatch": "Aucune série ni cas ne correspond.",
     "dueBadge": "{count} à revoir",
     "caseCount": "{count, plural, one {# cas} other {# cas}}",
     "state": {
       "known": "{count, plural, one {# connu} other {# connus}}",
-      "learning": "{count, plural, one {# en apprentissage} other {# en apprentissage}}",
+      "learning": "{count, plural, one {# en cours} other {# en cours}}",
       "new": "{count, plural, one {# nouveau} other {# nouveaux}}"
     },
     "stateName": {
       "known": "Connu",
-      "learning": "En apprentissage",
+      "learning": "En cours",
       "new": "Nouveau"
     },
     "sets": {
+      "cross": {
+        "name": "Croix",
+        "description": "Les quatre arêtes blanches, en peu de mouvements"
+      },
+      "lbl-first-layer": {
+        "name": "Première couche",
+        "description": "Placer les coins blancs sous la croix"
+      },
+      "lbl-second-layer": {
+        "name": "Deuxième couche",
+        "description": "Placer les quatre arêtes du milieu"
+      },
+      "lbl-last-layer": {
+        "name": "Dernière couche",
+        "description": "Croix, arêtes, coins placés, coins tournés"
+      },
+      "f2l": {
+        "name": "F2L",
+        "description": "Un coin et son arête en une seule fois"
+      },
       "oll-2look": {
         "name": "OLL en 2 temps",
         "description": "Orienter la dernière couche en deux étapes"
@@ -295,23 +316,22 @@
         "name": "PLL en 2 temps",
         "description": "Permuter la dernière couche en deux étapes"
       },
+      "oll": {
+        "name": "OLL",
+        "description": "Orienter la dernière couche en une étape"
+      },
       "pll": {
         "name": "PLL",
         "description": "Permuter la dernière couche en une étape"
       }
     },
-    "drill": "S'entraîner : {name}",
-    "dueFirst": "{count} à revoir d'abord",
     "review": "Révision",
     "done": "{count, plural, one {# cas travaillé} other {# cas travaillés}}",
-    "backToSets": "Retour aux jeux",
+    "backToSets": "Retour à l'entraînement",
     "recognition": "Reconnaissance",
     "execution": "Exécution",
     "total": "Total",
-    "target": "Cible",
-    "box": "Boîte {box} sur 4.",
-    "backIn": "{days, plural, =0 {Revient aujourd'hui.} one {Revient demain.} other {Revient dans # jours.}}",
-    "wrongCase": "Mauvais cas",
+    "backIn": "{days, plural, =0 {Aujourd'hui} one {Demain} other {Dans # jours}}",
     "nextCase": "Cas suivant",
     "setupLoading": "Recherche de la mise en place…",
     "setup": "Mettez le cube dans le cas",
@@ -322,10 +342,7 @@
       "recognising": "Touchez quand vous reconnaissez le cas",
       "executing": "Touchez quand il est résolu"
     },
-    "practice": "S'entraîner sur {name}",
     "drillCount": "{count, plural, one {# essai} other {# essais}}",
-    "puzzles": "Puzzles",
-    "methods": "Méthodes",
     "allMethods": "Toutes les méthodes",
     "level": {
       "beginner": "Débutant",
@@ -334,9 +351,213 @@
       "expert": "Expert"
     },
     "method": {
-      "cfop": "CFOP",
+      "lbl": "Couche par couche (LBL)",
+      "cfop-4look": "CFOP en 4 temps",
+      "cfop": "CFOP en 2 temps",
       "zz": "ZZ",
       "roux": "Roux"
+    },
+    "failed": "Raté",
+    "quit": "Quitter",
+    "train": "M'entraîner",
+    "average": "Moyenne",
+    "targetTime": "cible {time}",
+    "nextReview": "Prochaine révision :",
+    "showCard": "Revoir la fiche",
+    "otherCases": "Autres cas",
+    "previousCase": "Cas précédent : {name}",
+    "followingCase": "Cas suivant : {name}",
+    "keys": {
+      "space": "Espace",
+      "escape": "Échap"
+    },
+    "session": {
+      "title": "Séance du jour",
+      "due": "{count} à revoir",
+      "new": "{count, plural, one {# nouveau} other {# nouveaux}}",
+      "free": "{count} en révision libre",
+      "newCases": "Nouveaux cas",
+      "all": "Tous",
+      "start": "Commencer"
+    },
+    "player": {
+      "restart": "Revenir au début",
+      "back": "Mouvement précédent",
+      "play": "Voir l'algorithme",
+      "pause": "Pause",
+      "forward": "Mouvement suivant"
+    },
+    "hint": {
+      "title": "Le reconnaître",
+      "edit": "Modifier la description",
+      "placeholder": "Vos mots pour le reconnaître. Laissez vide pour retrouver le texte de départ.",
+      "cancel": "Annuler",
+      "save": "Enregistrer",
+      "nothing": "Aucun bloc ni phares",
+      "corners": "{count, plural, =0 {Croix jaune, aucun coin jaune en haut} one {Croix jaune, un coin jaune en haut} other {Croix jaune, # coins jaunes en haut}}",
+      "edges": {
+        "dot": "Aucune arête jaune en haut",
+        "line": "Deux arêtes jaunes en ligne",
+        "angle": "Deux arêtes jaunes en angle"
+      },
+      "bar": {
+        "left": "Barre de trois à gauche",
+        "front": "Barre de trois devant",
+        "right": "Barre de trois à droite",
+        "back": "Barre de trois derrière"
+      },
+      "headlights": {
+        "left": "Phares à gauche",
+        "front": "Phares devant",
+        "right": "Phares à droite",
+        "back": "Phares derrière"
+      },
+      "block": {
+        "left": "Bloc de deux à gauche",
+        "front": "Bloc de deux devant",
+        "right": "Bloc de deux à droite",
+        "back": "Bloc de deux derrière"
+      },
+      "cornersUp": "{count, plural, =0 {Aucun coin jaune en haut} one {Un coin jaune en haut} other {# coins jaunes en haut}}",
+      "corner": {
+        "top": "Coin en haut, blanc {white, select, up {au-dessus} right {à droite} other {devant}}",
+        "slot": "{white, select, down {Coin à sa place} right {Coin en bas, blanc à droite} other {Coin en bas, blanc devant}}"
+      },
+      "edge": {
+        "top": "Arête en haut, {place, select, front {devant} right {à droite} back {derrière} other {à gauche}}, {up, select, green {vert} other {orange}} au-dessus",
+        "slot": "{flipped, select, true {Arête à sa place, mais à l''envers} other {Arête à sa place}}"
+      }
+    },
+    "path": {
+      "open": "Changer de méthode ou de série",
+      "back": "Retour",
+      "puzzle": "Quel puzzle ?",
+      "method": "Quelle méthode ?",
+      "set": "Quelle série ?",
+      "methods": "Méthodes",
+      "sets": "Séries",
+      "allSets": "Toutes les séries",
+      "pin": "Épingler {name}"
+    },
+    "states": {
+      "edit": "Marquer",
+      "done": "Terminé",
+      "all": "Tout sélectionner",
+      "none": "Tout désélectionner",
+      "selected": "{count, plural, =0 {Touchez les cas à modifier} one {# cas sélectionné} other {# cas sélectionnés}}",
+      "mark": "Marquer comme",
+      "changed": "{count, plural, one {# cas modifié} other {# cas modifiés}}",
+      "undo": "Annuler",
+      "change": "Changer"
+    },
+    "results": "{count, plural, =0 {Aucun résultat} one {# résultat} other {# résultats}}",
+    "lbl": {
+      "corner-front": {
+        "name": "Coin, blanc devant",
+        "hint": "Le coin attend au-dessus de sa place, son blanc est face à vous."
+      },
+      "corner-right": {
+        "name": "Coin, blanc à droite",
+        "hint": "Le coin attend au-dessus de sa place, son blanc regarde à droite."
+      },
+      "corner-up": {
+        "name": "Coin, blanc au-dessus",
+        "hint": "Le coin attend au-dessus de sa place, son blanc regarde en haut."
+      },
+      "corner-turned-right": {
+        "name": "Coin en bas, blanc à droite",
+        "hint": "Le coin est à sa place, mais son blanc regarde à droite."
+      },
+      "corner-turned-front": {
+        "name": "Coin en bas, blanc devant",
+        "hint": "Le coin est à sa place, mais son blanc est face à vous."
+      },
+      "edge-right": {
+        "name": "Arête vers la droite",
+        "hint": "L'arête est en haut devant, sa couleur de face va avec le centre : elle descend à droite."
+      },
+      "edge-left": {
+        "name": "Arête vers la gauche",
+        "hint": "L'arête est en haut à droite, sa couleur de côté va avec ce centre : elle descend à gauche."
+      },
+      "edge-flipped": {
+        "name": "Arête à l'envers",
+        "hint": "L'arête est à sa place, avec ses deux couleurs inversées."
+      },
+      "edges-adjacent": {
+        "name": "Deux arêtes voisines",
+        "hint": "Deux arêtes côte à côte vont avec leur centre : les deux autres s'échangent."
+      },
+      "edges-opposite": {
+        "name": "Deux arêtes opposées",
+        "hint": "Deux arêtes face à face vont avec leur centre : les deux autres s'échangent."
+      },
+      "corners-a": {
+        "name": "Trois coins, dans un sens",
+        "hint": "Un coin est à sa place : les trois autres tournent entre eux."
+      },
+      "corners-b": {
+        "name": "Trois coins, dans l'autre sens",
+        "hint": "Un coin est à sa place : les trois autres tournent entre eux, dans l'autre sens."
+      },
+      "corners-swap": {
+        "name": "Quatre coins",
+        "hint": "Aucun coin n'est à sa place : ils s'échangent deux par deux."
+      },
+      "twist-two": {
+        "name": "Tourner deux coins voisins",
+        "hint": "Deux coins voisins ont leur jaune sur le côté. Même suite pour chacun, en ne tournant que le haut entre les deux."
+      },
+      "twist-opposite": {
+        "name": "Tourner deux coins opposés",
+        "hint": "Deux coins en diagonale ont leur jaune sur le côté. Même suite pour chacun, en ne tournant que le haut entre les deux."
+      },
+      "twist-three": {
+        "name": "Tourner trois coins",
+        "hint": "Un seul coin est jaune au-dessus. Même suite pour les trois autres, en ne tournant que le haut."
+      },
+      "cross-1": {
+        "name": "Croix en 1 mouvement",
+        "hint": "Une seule face à tourner. Trouvez l'arête blanche qui n'est pas en bas."
+      },
+      "cross-2": {
+        "name": "Croix en 2 mouvements",
+        "hint": "Suivez des yeux chaque arête jusqu'à sa place avant de tourner."
+      },
+      "cross-3": {
+        "name": "Croix en 3 mouvements",
+        "hint": "Placez les arêtes les unes par rapport aux autres : tourner le bas à la fin les remet toutes en face."
+      },
+      "cross-4": {
+        "name": "Croix en 4 mouvements",
+        "hint": "Préparez toute la croix avant le premier mouvement, puis faites-la sans vous arrêter."
+      },
+      "cross-5": {
+        "name": "Croix en 5 mouvements",
+        "hint": "Cherchez le mouvement qui avance deux arêtes à la fois."
+      },
+      "cross-6": {
+        "name": "Croix en 6 mouvements",
+        "hint": "Faites-la les yeux fermés : vous verrez ce que votre plan a oublié."
+      },
+      "cross-7": {
+        "name": "Croix en 7 mouvements",
+        "hint": "Presque toutes les croix se font en 7 mouvements ou moins. Visez 8, puis cherchez le mouvement de trop."
+      }
+    },
+    "cross": {
+      "setup": "Mélangez le cube, jaune en haut et vert devant",
+      "plan": "Préparer",
+      "planning": "Préparation",
+      "solution": "Une solution parmi les plus courtes",
+      "advice": "Conseil",
+      "example": "Autre exemple",
+      "tapHint": {
+        "ready": "Une fois le cube mélangé, touchez l'écran ou appuyez sur Espace pour lancer",
+        "recognising": "Touchez quand votre plan est prêt",
+        "executing": "Touchez quand la croix est faite"
+      },
+      "moves": "{count} mouv."
     }
   },
   "smartCube": {
@@ -383,5 +604,11 @@
   },
   "sheet": {
     "close": "Fermer"
+  },
+  "cubeView": {
+    "left": "Tourner le cube vers la gauche",
+    "right": "Tourner le cube vers la droite",
+    "up": "Tourner le cube vers le haut",
+    "down": "Tourner le cube vers le bas"
   }
 }

@@ -1,6 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, effect, input, signal } from '@angular/core';
 import { CubeFace } from '../../shared/cubes/cube';
+import { AlgorithmSet, TrainerCase, lookOf } from './algorithm-sets';
+import { FACE_FILLS, IGNORED } from './case-fills';
 import { LastLayer, caseOf } from './last-layer';
+import { SlotPicture } from './slot-picture';
 
 interface Tile {
   x: number;
@@ -10,36 +13,31 @@ interface Tile {
   fill: string;
 }
 
-// Yellow on top and green in front: how CFOP solvers hold the cube for the last layer.
-const FACE_FILLS: Record<CubeFace, string> = {
-  U: 'var(--sticker-yellow)',
-  D: 'var(--sticker-white)',
-  F: 'var(--sticker-green)',
-  B: 'var(--sticker-blue)',
-  R: 'var(--sticker-orange)',
-  L: 'var(--sticker-red)',
-};
 const OFF = 'var(--sticker-off)';
-const IGNORED = 'var(--sticker-ignored)';
 const CELL = 9;
 
 @Component({
   selector: 'app-case-picture',
+  imports: [SlotPicture],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <svg class="case-picture" viewBox="0 0 36 36" role="img" [attr.aria-label]="label()">
-      <rect width="36" height="36" rx="4" fill="var(--color-cube-body)" />
-      @for (tile of tiles(); track $index) {
-        <rect
-          [attr.x]="tile.x"
-          [attr.y]="tile.y"
-          [attr.width]="tile.width"
-          [attr.height]="tile.height"
-          rx="1"
-          [style.fill]="tile.fill"
-        />
-      }
-    </svg>
+    @if (fromAbove()) {
+      <svg class="case-picture" viewBox="0 0 36 36" role="img" [attr.aria-label]="label()">
+        <rect width="36" height="36" rx="4" fill="var(--color-cube-body)" />
+        @for (tile of tiles(); track $index) {
+          <rect
+            [attr.x]="tile.x"
+            [attr.y]="tile.y"
+            [attr.width]="tile.width"
+            [attr.height]="tile.height"
+            rx="1"
+            [style.fill]="tile.fill"
+          />
+        }
+      </svg>
+    } @else {
+      <app-slot-picture [algorithm]="algorithm()" [look]="look()" [label]="label()" />
+    }
   `,
   styles: `
     .case-picture {
@@ -50,11 +48,15 @@ const CELL = 9;
   `,
 })
 export class CasePicture {
-  readonly algorithm = input.required<string>();
-  readonly picture = input<'permutation' | 'orientation'>('permutation');
-  readonly edgesOnly = input(false);
+  readonly trainerCase = input.required<TrainerCase>();
+  readonly set = input.required<AlgorithmSet>();
   readonly label = input.required<string>();
 
+  protected readonly algorithm = computed(() => this.trainerCase().algorithms[0]);
+  protected readonly look = computed(() => lookOf(this.set(), this.trainerCase()));
+  protected readonly fromAbove = computed(
+    () => this.look() === 'permutation' || this.look() === 'orientation',
+  );
   private readonly layer = signal<LastLayer | null>(null);
 
   protected readonly tiles = computed(() => {
@@ -63,10 +65,10 @@ export class CasePicture {
       return [];
     }
     const fill = (face: CubeFace, corner: boolean): string => {
-      if (corner && this.edgesOnly()) {
+      if (corner && this.trainerCase().edgesOnly) {
         return IGNORED;
       }
-      if (this.picture() === 'orientation') {
+      if (this.look() === 'orientation') {
         return face === 'U' ? FACE_FILLS.U : OFF;
       }
 
@@ -99,6 +101,9 @@ export class CasePicture {
 
   constructor() {
     effect(() => {
+      if (!this.fromAbove()) {
+        return;
+      }
       const algorithm = this.algorithm();
       void caseOf(algorithm).then((layer) => {
         if (algorithm === this.algorithm()) {

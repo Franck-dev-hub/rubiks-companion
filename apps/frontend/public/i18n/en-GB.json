@@ -264,9 +264,10 @@
     "filters": "Filters",
     "filter": {
       "all": "All",
+      "known": "Known",
       "due": "Due",
       "learning": "Learning",
-      "new": "Not started"
+      "new": "New"
     },
     "dueTitle": "Due today",
     "dueToday": "{count, plural, one {case due today} other {cases due today}}",
@@ -287,6 +288,26 @@
       "new": "New"
     },
     "sets": {
+      "cross": {
+        "name": "Cross",
+        "description": "The four white edges, in few moves"
+      },
+      "lbl-first-layer": {
+        "name": "First layer",
+        "description": "Place the white corners under the cross"
+      },
+      "lbl-second-layer": {
+        "name": "Second layer",
+        "description": "Place the four edges of the middle"
+      },
+      "lbl-last-layer": {
+        "name": "Last layer",
+        "description": "Cross, edges, corners placed, corners turned"
+      },
+      "f2l": {
+        "name": "F2L",
+        "description": "A corner and its edge in one go"
+      },
       "oll-2look": {
         "name": "2-look OLL",
         "description": "Orient the last layer in two steps"
@@ -295,23 +316,22 @@
         "name": "2-look PLL",
         "description": "Permute the last layer in two steps"
       },
+      "oll": {
+        "name": "OLL",
+        "description": "Orient the last layer in one step"
+      },
       "pll": {
         "name": "PLL",
         "description": "Permute the last layer in one step"
       }
     },
-    "drill": "Drill {name}",
-    "dueFirst": "{count} due first",
     "review": "Review",
     "done": "{count, plural, one {# case drilled} other {# cases drilled}}",
     "backToSets": "Back to the sets",
     "recognition": "Recognition",
     "execution": "Execution",
     "total": "Total",
-    "target": "Target",
-    "box": "Box {box} of 4.",
-    "backIn": "{days, plural, =0 {Back today.} one {Back tomorrow.} other {Back in # days.}}",
-    "wrongCase": "Wrong case",
+    "backIn": "{days, plural, =0 {Today} one {Tomorrow} other {In # days}}",
     "nextCase": "Next case",
     "setupLoading": "Finding a setup…",
     "setup": "Set up the case",
@@ -322,10 +342,7 @@
       "recognising": "Tap when you know the case",
       "executing": "Tap when it is solved"
     },
-    "practice": "Practise {name}",
     "drillCount": "{count, plural, one {# drill} other {# drills}}",
-    "puzzles": "Puzzles",
-    "methods": "Methods",
     "allMethods": "All methods",
     "level": {
       "beginner": "Beginner",
@@ -334,9 +351,213 @@
       "expert": "Expert"
     },
     "method": {
-      "cfop": "CFOP",
+      "lbl": "Layer by layer (LBL)",
+      "cfop-4look": "CFOP, last layer in 4 steps",
+      "cfop": "CFOP, last layer in 2 steps",
       "zz": "ZZ",
       "roux": "Roux"
+    },
+    "failed": "Failed",
+    "quit": "Quit",
+    "train": "Train",
+    "average": "Average",
+    "targetTime": "target {time}",
+    "nextReview": "Next review:",
+    "showCard": "Show the case",
+    "otherCases": "Other cases",
+    "previousCase": "Previous case: {name}",
+    "followingCase": "Next case: {name}",
+    "keys": {
+      "space": "Space",
+      "escape": "Esc"
+    },
+    "session": {
+      "title": "Today's session",
+      "due": "{count} due",
+      "new": "{count} new",
+      "free": "{count} in free practice",
+      "newCases": "New cases",
+      "all": "All",
+      "start": "Start"
+    },
+    "player": {
+      "restart": "Back to the start",
+      "back": "Previous move",
+      "play": "Play the algorithm",
+      "pause": "Pause",
+      "forward": "Next move"
+    },
+    "hint": {
+      "title": "How to recognise it",
+      "edit": "Edit the description",
+      "placeholder": "Your own words to recognise it. Leave empty to bring the first text back.",
+      "cancel": "Cancel",
+      "save": "Save",
+      "nothing": "No block and no headlights",
+      "corners": "{count, plural, =0 {Yellow cross, no yellow corner on top} one {Yellow cross, one yellow corner on top} other {Yellow cross, # yellow corners on top}}",
+      "edges": {
+        "dot": "No yellow edge on top",
+        "line": "Two yellow edges in a line",
+        "angle": "Two yellow edges at an angle"
+      },
+      "bar": {
+        "left": "Bar of three on the left",
+        "front": "Bar of three in front",
+        "right": "Bar of three on the right",
+        "back": "Bar of three at the back"
+      },
+      "headlights": {
+        "left": "Headlights on the left",
+        "front": "Headlights in front",
+        "right": "Headlights on the right",
+        "back": "Headlights at the back"
+      },
+      "block": {
+        "left": "Block of two on the left",
+        "front": "Block of two in front",
+        "right": "Block of two on the right",
+        "back": "Block of two at the back"
+      },
+      "cornersUp": "{count, plural, =0 {No yellow corner on top} one {One yellow corner on top} other {# yellow corners on top}}",
+      "corner": {
+        "top": "Corner on top, white {white, select, up {facing up} right {on the right} other {in front}}",
+        "slot": "{white, select, down {Corner in place} right {Corner at the bottom, white on the right} other {Corner at the bottom, white in front}}"
+      },
+      "edge": {
+        "top": "Edge on top, {place, select, front {in front} right {on the right} back {at the back} other {on the left}}, {up, select, green {green} other {orange}} facing up",
+        "slot": "{flipped, select, true {Edge in place, but flipped} other {Edge in place}}"
+      }
+    },
+    "path": {
+      "open": "Change method or set",
+      "back": "Back",
+      "puzzle": "Which puzzle?",
+      "method": "Which method?",
+      "set": "Which set?",
+      "methods": "Methods",
+      "sets": "Sets",
+      "allSets": "All sets",
+      "pin": "Pin {name}"
+    },
+    "states": {
+      "edit": "Mark",
+      "done": "Done",
+      "all": "Select all",
+      "none": "Clear selection",
+      "selected": "{count, plural, =0 {Tap the cases to change} one {# case selected} other {# cases selected}}",
+      "mark": "Mark as",
+      "changed": "{count, plural, one {# case changed} other {# cases changed}}",
+      "undo": "Undo",
+      "change": "Change"
+    },
+    "results": "{count, plural, =0 {No result} one {# result} other {# results}}",
+    "lbl": {
+      "corner-front": {
+        "name": "Corner, white in front",
+        "hint": "The corner waits above its place and its white sticker faces you."
+      },
+      "corner-right": {
+        "name": "Corner, white on the right",
+        "hint": "The corner waits above its place and its white sticker looks to the right."
+      },
+      "corner-up": {
+        "name": "Corner, white on top",
+        "hint": "The corner waits above its place and its white sticker looks up."
+      },
+      "corner-turned-right": {
+        "name": "Corner at the bottom, white on the right",
+        "hint": "The corner is in its place, but its white sticker looks to the right."
+      },
+      "corner-turned-front": {
+        "name": "Corner at the bottom, white in front",
+        "hint": "The corner is in its place, but its white sticker faces you."
+      },
+      "edge-right": {
+        "name": "Edge going right",
+        "hint": "The edge is on top in front, its front colour matches the centre: it goes down to the right."
+      },
+      "edge-left": {
+        "name": "Edge going left",
+        "hint": "The edge is on top on the right, its outer colour matches that centre: it goes down to the left."
+      },
+      "edge-flipped": {
+        "name": "Edge flipped",
+        "hint": "The edge is in its place, with its two colours swapped."
+      },
+      "edges-adjacent": {
+        "name": "Two neighbouring edges",
+        "hint": "Two edges side by side match their centres: the other two trade places."
+      },
+      "edges-opposite": {
+        "name": "Two opposite edges",
+        "hint": "Two facing edges match their centres: the other two trade places."
+      },
+      "corners-a": {
+        "name": "Three corners, one way",
+        "hint": "One corner is in its place: the other three move round."
+      },
+      "corners-b": {
+        "name": "Three corners, the other way",
+        "hint": "One corner is in its place: the other three move round the other way."
+      },
+      "corners-swap": {
+        "name": "Four corners",
+        "hint": "No corner is in its place: they trade two by two."
+      },
+      "twist-two": {
+        "name": "Turn two neighbours",
+        "hint": "Two corners side by side have their yellow on the side. Same moves for each, turning only the top in between."
+      },
+      "twist-opposite": {
+        "name": "Turn two in a diagonal",
+        "hint": "Two facing corners have their yellow on the side. Same moves for each, turning only the top in between."
+      },
+      "twist-three": {
+        "name": "Turn three corners",
+        "hint": "One corner is yellow on top. Same moves for the other three, turning only the top in between."
+      },
+      "cross-1": {
+        "name": "Cross in 1 move",
+        "hint": "Only one face to turn. Find the white edge that is not at the bottom."
+      },
+      "cross-2": {
+        "name": "Cross in 2 moves",
+        "hint": "Follow each edge to its place with your eyes before you turn."
+      },
+      "cross-3": {
+        "name": "Cross in 3 moves",
+        "hint": "Place the edges relative to each other: turning the bottom at the end lines them all up."
+      },
+      "cross-4": {
+        "name": "Cross in 4 moves",
+        "hint": "Plan the whole cross before the first move, then do it without a pause."
+      },
+      "cross-5": {
+        "name": "Cross in 5 moves",
+        "hint": "Look for the move that brings two edges closer at once."
+      },
+      "cross-6": {
+        "name": "Cross in 6 moves",
+        "hint": "Do it with your eyes closed: you will see what your plan forgot."
+      },
+      "cross-7": {
+        "name": "Cross in 7 moves",
+        "hint": "Almost every cross takes 7 moves or fewer. Aim for 8, then look for the move too many."
+      }
+    },
+    "cross": {
+      "setup": "Scramble the cube, yellow on top and green in front",
+      "plan": "Plan",
+      "planning": "Planning",
+      "solution": "One of the shortest solutions",
+      "advice": "Advice",
+      "example": "Another example",
+      "tapHint": {
+        "ready": "Once the cube is scrambled, tap the screen or press Space to start",
+        "recognising": "Tap when your plan is ready",
+        "executing": "Tap when the cross is done"
+      },
+      "moves": "{count, plural, one {# move} other {# moves}}"
     }
   },
   "smartCube": {
@@ -383,5 +604,11 @@
   },
   "sheet": {
     "close": "Close"
+  },
+  "cubeView": {
+    "left": "Turn the cube to the left",
+    "right": "Turn the cube to the right",
+    "up": "Turn the cube up",
+    "down": "Turn the cube down"
   }
 }

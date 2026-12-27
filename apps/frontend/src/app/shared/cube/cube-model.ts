@@ -4,7 +4,7 @@ import { faceFill } from '../cubes/colour';
 import { Quaternion, cssMatrix } from './quaternion';
 
 // Each face turned out from the centre so its stickers read in Kociemba's order, seen from outside.
-const FACES = [
+export const FACES = [
   { face: 'U', place: 'rotateX(90deg)' },
   { face: 'R', place: 'rotateY(90deg)' },
   { face: 'F', place: '' },

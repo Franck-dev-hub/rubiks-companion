@@ -49,6 +49,15 @@
   /* A trainer case: stickers that do not matter at its step. */
   --sticker-off: #aeb6c2;
   --sticker-ignored: #dde1e6;
+  /* Beside white stickers, which it must not pass for. */
+  --sticker-later: #7f8996;
+
+  /* How far a case is learnt. Its mark keeps a shape of its own too. */
+  --state-known: var(--success);
+  --state-learning: var(--color-plus-two);
+  --state-new: var(--color-accent);
+  --state-due: var(--danger);
+  --state-due-soft: var(--danger-soft);
 
   /* What the menus take from the height of a phone. The side menu of a wide screen takes none. */
   --nav-height: calc(var(--tab-bar-height) + 1px);
@@ -91,6 +100,7 @@
   --sticker-grey: #98a0aa;
   --sticker-off: #4f5a69;
   --sticker-ignored: #2c3542;
+  --sticker-later: #2c3542;
 }
 
 /* The side menu is too narrow for the name of this app at full width. */

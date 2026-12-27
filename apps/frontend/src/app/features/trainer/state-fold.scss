@@ -1,0 +1,63 @@
+@use '../../../styles/interaction';
+
+.state-fold {
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 12px;
+    background: var(--color-ground);
+    font-size: 15px;
+    font-weight: 650;
+    list-style: none;
+    cursor: pointer;
+
+    @include interaction.hover;
+
+    // Safari draws its own arrow.
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  &__action {
+    margin-left: 6px;
+    color: var(--color-muted);
+    font-size: 14px;
+    font-weight: 500;
+
+    // Read aloud all the same: the action beside it needs the room.
+    @media (max-width: 39.99rem), (orientation: landscape) and (max-height: 30rem) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  &__icon {
+    width: 18px;
+    height: 18px;
+    color: var(--color-muted);
+  }
+
+  &:not([open]) &__icon {
+    rotate: 180deg;
+  }
+
+  // Above the bar that holds it, at the bar's width: the bar keeps its height.
+  &__choice {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 0;
+    width: min(24rem, 100%);
+    padding: 6px;
+    box-sizing: border-box;
+    border-radius: 18px;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-overlay);
+  }
+}

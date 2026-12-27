@@ -264,9 +264,10 @@
     "filters": "Filtri",
     "filter": {
       "all": "Tutti",
+      "known": "Imparati",
       "due": "Da ripassare",
       "learning": "In studio",
-      "new": "Non iniziati"
+      "new": "Nuovi"
     },
     "dueTitle": "Da ripassare oggi",
     "dueToday": "{count, plural, one {caso da ripassare oggi} other {casi da ripassare oggi}}",
@@ -287,6 +288,26 @@
       "new": "Nuovo"
     },
     "sets": {
+      "cross": {
+        "name": "Croce",
+        "description": "I quattro spigoli bianchi, in poche mosse"
+      },
+      "lbl-first-layer": {
+        "name": "Primo strato",
+        "description": "Mettere gli angoli bianchi sotto la croce"
+      },
+      "lbl-second-layer": {
+        "name": "Secondo strato",
+        "description": "Mettere i quattro spigoli centrali"
+      },
+      "lbl-last-layer": {
+        "name": "Ultimo strato",
+        "description": "Croce, spigoli, angoli a posto, angoli girati"
+      },
+      "f2l": {
+        "name": "F2L",
+        "description": "Un angolo e il suo spigolo in una volta sola"
+      },
       "oll-2look": {
         "name": "OLL in 2 fasi",
         "description": "Orientare l'ultimo strato in due fasi"
@@ -295,23 +316,22 @@
         "name": "PLL in 2 fasi",
         "description": "Permutare l'ultimo strato in due fasi"
       },
+      "oll": {
+        "name": "OLL",
+        "description": "Orientare l'ultimo strato in un passo"
+      },
       "pll": {
         "name": "PLL",
         "description": "Permutare l'ultimo strato in una fase"
       }
     },
-    "drill": "Allenati: {name}",
-    "dueFirst": "prima {count} da ripassare",
     "review": "Ripasso",
     "done": "{count, plural, one {# caso allenato} other {# casi allenati}}",
     "backToSets": "Torna ai set",
     "recognition": "Riconoscimento",
     "execution": "Esecuzione",
     "total": "Totale",
-    "target": "Obiettivo",
-    "box": "Scatola {box} di 4.",
-    "backIn": "{days, plural, =0 {Torna oggi.} one {Torna domani.} other {Torna tra # giorni.}}",
-    "wrongCase": "Caso sbagliato",
+    "backIn": "{days, plural, =0 {Oggi} one {Domani} other {Tra # giorni}}",
     "nextCase": "Caso successivo",
     "setupLoading": "Ricerca della preparazione…",
     "setup": "Prepara il caso",
@@ -322,10 +342,7 @@
       "recognising": "Tocca quando riconosci il caso",
       "executing": "Tocca quando è risolto"
     },
-    "practice": "Allenati su {name}",
     "drillCount": "{count, plural, one {# prova} other {# prove}}",
-    "puzzles": "Puzzle",
-    "methods": "Metodi",
     "allMethods": "Tutti i metodi",
     "level": {
       "beginner": "Principiante",
@@ -334,9 +351,213 @@
       "expert": "Esperto"
     },
     "method": {
-      "cfop": "CFOP",
+      "lbl": "Strato per strato (LBL)",
+      "cfop-4look": "CFOP in 4 passi",
+      "cfop": "CFOP in 2 passi",
       "zz": "ZZ",
       "roux": "Roux"
+    },
+    "failed": "Sbagliato",
+    "quit": "Esci",
+    "train": "Allenati",
+    "average": "Media",
+    "targetTime": "obiettivo {time}",
+    "nextReview": "Prossimo ripasso:",
+    "showCard": "Rivedi la scheda",
+    "otherCases": "Altri casi",
+    "previousCase": "Caso precedente: {name}",
+    "followingCase": "Caso successivo: {name}",
+    "keys": {
+      "space": "Spazio",
+      "escape": "Esc"
+    },
+    "session": {
+      "title": "Sessione di oggi",
+      "due": "{count} da ripassare",
+      "new": "{count, plural, one {# nuovo} other {# nuovi}}",
+      "free": "{count} in pratica libera",
+      "newCases": "Nuovi casi",
+      "all": "Tutti",
+      "start": "Inizia"
+    },
+    "player": {
+      "restart": "Torna all'inizio",
+      "back": "Mossa precedente",
+      "play": "Guarda l'algoritmo",
+      "pause": "Pausa",
+      "forward": "Mossa successiva"
+    },
+    "hint": {
+      "title": "Come riconoscerlo",
+      "edit": "Modifica la descrizione",
+      "placeholder": "Le tue parole per riconoscerlo. Lascia vuoto per ritrovare il testo iniziale.",
+      "cancel": "Annulla",
+      "save": "Salva",
+      "nothing": "Nessun blocco né fari",
+      "corners": "{count, plural, =0 {Croce gialla, nessun angolo giallo in alto} one {Croce gialla, un angolo giallo in alto} other {Croce gialla, # angoli gialli in alto}}",
+      "edges": {
+        "dot": "Nessuno spigolo giallo in alto",
+        "line": "Due spigoli gialli in linea",
+        "angle": "Due spigoli gialli ad angolo"
+      },
+      "bar": {
+        "left": "Barra di tre a sinistra",
+        "front": "Barra di tre davanti",
+        "right": "Barra di tre a destra",
+        "back": "Barra di tre dietro"
+      },
+      "headlights": {
+        "left": "Fari a sinistra",
+        "front": "Fari davanti",
+        "right": "Fari a destra",
+        "back": "Fari dietro"
+      },
+      "block": {
+        "left": "Blocco di due a sinistra",
+        "front": "Blocco di due davanti",
+        "right": "Blocco di due a destra",
+        "back": "Blocco di due dietro"
+      },
+      "cornersUp": "{count, plural, =0 {Nessun angolo giallo in alto} one {Un angolo giallo in alto} other {# angoli gialli in alto}}",
+      "corner": {
+        "top": "Angolo in alto, bianco {white, select, up {verso l''alto} right {a destra} other {davanti}}",
+        "slot": "{white, select, down {Angolo a posto} right {Angolo in basso, bianco a destra} other {Angolo in basso, bianco davanti}}"
+      },
+      "edge": {
+        "top": "Spigolo in alto, {place, select, front {davanti} right {a destra} back {dietro} other {a sinistra}}, {up, select, green {verde} other {arancione}} verso l''alto",
+        "slot": "{flipped, select, true {Spigolo a posto, ma capovolto} other {Spigolo a posto}}"
+      }
+    },
+    "path": {
+      "open": "Cambia metodo o set",
+      "back": "Indietro",
+      "puzzle": "Quale puzzle?",
+      "method": "Quale metodo?",
+      "set": "Quale set?",
+      "methods": "Metodi",
+      "sets": "Set",
+      "allSets": "Tutti i set",
+      "pin": "Fissa {name}"
+    },
+    "states": {
+      "edit": "Segna",
+      "done": "Fatto",
+      "all": "Seleziona tutto",
+      "none": "Deseleziona tutto",
+      "selected": "{count, plural, =0 {Tocca i casi da modificare} one {# caso selezionato} other {# casi selezionati}}",
+      "mark": "Segna come",
+      "changed": "{count, plural, one {# caso modificato} other {# casi modificati}}",
+      "undo": "Annulla",
+      "change": "Cambia"
+    },
+    "results": "{count, plural, =0 {Nessun risultato} one {# risultato} other {# risultati}}",
+    "lbl": {
+      "corner-front": {
+        "name": "Angolo, bianco davanti",
+        "hint": "L'angolo aspetta sopra il suo posto e il bianco è rivolto verso di voi."
+      },
+      "corner-right": {
+        "name": "Angolo, bianco a destra",
+        "hint": "L'angolo aspetta sopra il suo posto e il bianco guarda a destra."
+      },
+      "corner-up": {
+        "name": "Angolo, bianco in alto",
+        "hint": "L'angolo aspetta sopra il suo posto e il bianco guarda in alto."
+      },
+      "corner-turned-right": {
+        "name": "Angolo in basso, bianco a destra",
+        "hint": "L'angolo è al suo posto, ma il bianco guarda a destra."
+      },
+      "corner-turned-front": {
+        "name": "Angolo in basso, bianco davanti",
+        "hint": "L'angolo è al suo posto, ma il bianco è rivolto verso di voi."
+      },
+      "edge-right": {
+        "name": "Spigolo verso destra",
+        "hint": "Lo spigolo è in alto davanti e il suo colore frontale va con il centro: scende a destra."
+      },
+      "edge-left": {
+        "name": "Spigolo verso sinistra",
+        "hint": "Lo spigolo è in alto a destra e il suo colore laterale va con quel centro: scende a sinistra."
+      },
+      "edge-flipped": {
+        "name": "Spigolo capovolto",
+        "hint": "Lo spigolo è al suo posto, con i due colori invertiti."
+      },
+      "edges-adjacent": {
+        "name": "Due spigoli vicini",
+        "hint": "Due spigoli affiancati vanno con il loro centro: gli altri due si scambiano."
+      },
+      "edges-opposite": {
+        "name": "Due spigoli opposti",
+        "hint": "Due spigoli di fronte vanno con il loro centro: gli altri due si scambiano."
+      },
+      "corners-a": {
+        "name": "Tre angoli, in un senso",
+        "hint": "Un angolo è al suo posto: gli altri tre girano tra loro."
+      },
+      "corners-b": {
+        "name": "Tre angoli, nell'altro senso",
+        "hint": "Un angolo è al suo posto: gli altri tre girano tra loro nell'altro senso."
+      },
+      "corners-swap": {
+        "name": "Quattro angoli",
+        "hint": "Nessun angolo è al suo posto: si scambiano a due a due."
+      },
+      "twist-two": {
+        "name": "Girare due angoli vicini",
+        "hint": "Due angoli vicini hanno il giallo di lato. La stessa serie per ciascuno, girando solo lo strato in alto."
+      },
+      "twist-opposite": {
+        "name": "Girare due angoli opposti",
+        "hint": "Due angoli in diagonale hanno il giallo di lato. La stessa serie per ciascuno, girando solo lo strato in alto."
+      },
+      "twist-three": {
+        "name": "Girare tre angoli",
+        "hint": "Un solo angolo è giallo in alto. La stessa serie per gli altri tre, girando solo lo strato in alto."
+      },
+      "cross-1": {
+        "name": "Croce in 1 mossa",
+        "hint": "C'è una sola faccia da girare. Trova lo spigolo bianco che non è in basso."
+      },
+      "cross-2": {
+        "name": "Croce in 2 mosse",
+        "hint": "Segui con gli occhi ogni spigolo fino al suo posto prima di girare."
+      },
+      "cross-3": {
+        "name": "Croce in 3 mosse",
+        "hint": "Metti gli spigoli in ordine tra loro: girare la base alla fine li allinea tutti."
+      },
+      "cross-4": {
+        "name": "Croce in 4 mosse",
+        "hint": "Pianifica tutta la croce prima della prima mossa, poi falla senza fermarti."
+      },
+      "cross-5": {
+        "name": "Croce in 5 mosse",
+        "hint": "Cerca la mossa che avvicina due spigoli insieme."
+      },
+      "cross-6": {
+        "name": "Croce in 6 mosse",
+        "hint": "Falla a occhi chiusi: vedrai che cosa ha dimenticato il tuo piano."
+      },
+      "cross-7": {
+        "name": "Croce in 7 mosse",
+        "hint": "Quasi tutte le croci si fanno in 7 mosse o meno. Punta a 8, poi cerca la mossa di troppo."
+      }
+    },
+    "cross": {
+      "setup": "Mescola il cubo, giallo sopra e verde davanti",
+      "plan": "Pianificare",
+      "planning": "Pianificazione",
+      "solution": "Una delle soluzioni più corte",
+      "advice": "Consiglio",
+      "example": "Altro esempio",
+      "tapHint": {
+        "ready": "Con il cubo mescolato, tocca lo schermo o premi Spazio per iniziare",
+        "recognising": "Tocca quando il piano è pronto",
+        "executing": "Tocca quando la croce è fatta"
+      },
+      "moves": "{count, plural, one {# mossa} other {# mosse}}"
     }
   },
   "smartCube": {
@@ -383,5 +604,11 @@
   },
   "sheet": {
     "close": "Chiudi"
+  },
+  "cubeView": {
+    "left": "Girare il cubo a sinistra",
+    "right": "Girare il cubo a destra",
+    "up": "Girare il cubo verso l'alto",
+    "down": "Girare il cubo verso il basso"
   }
 }

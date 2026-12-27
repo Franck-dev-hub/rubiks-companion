@@ -44,3 +44,21 @@ export function cssMatrix({ x, y, z, w }: Quaternion): string {
 
 // A three-quarter view, with the top, front and right faces in sight.
 export const THREE_QUARTER = multiply(aboutAxis('x', 0.5), aboutAxis('y', -0.65));
+
+// Part of the way from one to the other, at a steady speed and by the shorter side.
+export function between(from: Quaternion, to: Quaternion, part: number): Quaternion {
+  const dot = from.x * to.x + from.y * to.y + from.z * to.z + from.w * to.w;
+  const angle = Math.acos(Math.min(1, Math.abs(dot)));
+  if (angle < 1e-4) {
+    return to;
+  }
+  const a = Math.sin((1 - part) * angle) / Math.sin(angle);
+  const b = (Math.sin(part * angle) / Math.sin(angle)) * Math.sign(dot || 1);
+
+  return {
+    x: a * from.x + b * to.x,
+    y: a * from.y + b * to.y,
+    z: a * from.z + b * to.z,
+    w: a * from.w + b * to.w,
+  };
+}

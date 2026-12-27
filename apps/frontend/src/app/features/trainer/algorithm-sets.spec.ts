@@ -19,7 +19,13 @@ function cases(set: AlgorithmSetId): Record<string, string> {
   return Object.fromEntries(algorithmSet(set).cases.map((each) => [each.name, each.algorithms[0]]));
 }
 
-const allAlgorithms = ALGORITHM_SETS.flatMap((set) =>
+const lastLayerSets = ALGORITHM_SETS.filter(
+  (set) => !['cross', 'f2l', 'lbl-first-layer', 'lbl-second-layer'].includes(set.id),
+);
+const slotCases = ALGORITHM_SETS.filter(
+  (set) => set.id !== 'cross' && !lastLayerSets.includes(set),
+).flatMap((set) => set.cases);
+const allAlgorithms = lastLayerSets.flatMap((set) =>
   set.cases.flatMap((each) => each.algorithms.map((algorithm) => ({ name: each.name, algorithm }))),
 );
 
@@ -42,12 +48,40 @@ describe('algorithm sets', () => {
     expect(state['CORNERS'].orientation.slice(4)).toEqual([0, 0, 0, 0]);
   });
 
+  it.each(slotCases)('open one place of the first two layers at most: $id', ({ algorithms }) => {
+    const { EDGES, CORNERS } = caseState(algorithms[0]).patternData;
+
+    for (const slot of [4, 5, 6, 7, 9, 10, 11]) {
+      expect([EDGES.pieces[slot], EDGES.orientation[slot]]).toEqual([slot, 0]);
+    }
+    for (const slot of [5, 6, 7]) {
+      expect([CORNERS.pieces[slot], CORNERS.orientation[slot]]).toEqual([slot, 0]);
+    }
+  });
+
   it('solve an alternative algorithm to the case of the first, up to a U turn', () => {
     for (const each of ALGORITHM_SETS.flatMap((set) => set.cases)) {
       for (const alternative of each.algorithms.slice(1)) {
         expect(sameUpToU(alternative, each.algorithms[0]), `${each.id}: ${alternative}`).toBe(true);
       }
     }
+  });
+});
+
+describe('OLL', () => {
+  it('holds the 57 cases, none the same up to a U turn', () => {
+    const turned = (algorithm: string): string =>
+      ['', 'U', 'U2', "U'"]
+        .map((after) => {
+          const { EDGES, CORNERS } = caseState(algorithm).applyAlg(after).patternData;
+
+          return [...EDGES.orientation.slice(0, 4), ...CORNERS.orientation.slice(0, 4)].join('');
+        })
+        .sort()[0];
+    const shapes = Object.values(cases('oll')).map(turned);
+
+    expect(new Set(shapes).size).toBe(57);
+    expect(shapes).not.toContain('00000000');
   });
 });
 

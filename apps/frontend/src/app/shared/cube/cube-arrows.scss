@@ -1,0 +1,50 @@
+@use '../../../styles/interaction';
+
+.cube-arrows {
+  &__arrow {
+    position: absolute;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--color-muted);
+    cursor: pointer;
+
+    @include interaction.hover;
+
+    &--left,
+    &--right {
+      top: calc(50% - 22px);
+    }
+
+    &--left {
+      left: -8px;
+    }
+
+    &--right {
+      right: -8px;
+    }
+
+    &--up,
+    &--down {
+      left: calc(50% - 22px);
+    }
+
+    &--up {
+      top: 0;
+    }
+
+    &--down {
+      bottom: 0;
+    }
+  }
+
+  &__icon {
+    width: 20px;
+    height: 20px;
+  }
+}

@@ -1,0 +1,68 @@
+@use '../../../styles/interaction';
+
+:host {
+  display: block;
+  container-type: inline-size;
+}
+
+.progress-filter {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--color-surface);
+
+  &__option {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    font-size: 14px;
+    font-stretch: 90%;
+    font-weight: 620;
+    white-space: nowrap;
+    cursor: pointer;
+
+    &--on {
+      background: var(--color-ground);
+    }
+
+    @include interaction.hover;
+  }
+
+  // Where five names are too tight, only the chosen filter shows its own.
+  &__option:not(&__option--on) &__name {
+    @container (width < 35rem) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+
+    &--due {
+      color: var(--state-due);
+    }
+  }
+
+  // The height of the icons beside it.
+  &__mark {
+    display: grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+  }
+}

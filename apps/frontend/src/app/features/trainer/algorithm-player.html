@@ -1,0 +1,65 @@
+<div class="algorithm-player">
+  <div class="algorithm-player__cube">
+    @if (shown(); as facelets) {
+      <app-cube-turntable
+        #turntable
+        [facelets]="facelets"
+        [colours]="colours"
+        [layered]="true"
+        [turn]="turn()"
+        [angle]="angle()"
+      />
+      <app-cube-arrows class="algorithm-player__arrows" [turntable]="turntable" />
+    }
+  </div>
+  <div class="algorithm-player__controls">
+    <button
+      class="algorithm-player__control"
+      type="button"
+      [attr.aria-label]="'trainer.player.restart' | transloco"
+      (click)="restart()"
+    >
+      <app-icon class="algorithm-player__icon" [icon]="icons.restart" />
+    </button>
+    <button
+      class="algorithm-player__control"
+      type="button"
+      [attr.aria-label]="'trainer.player.back' | transloco"
+      (click)="back()"
+    >
+      <app-icon class="algorithm-player__icon" [icon]="icons.back" />
+    </button>
+    <button
+      class="algorithm-player__control algorithm-player__control--main"
+      type="button"
+      [attr.aria-label]="(playing() ? 'trainer.player.pause' : 'trainer.player.play') | transloco"
+      (click)="toggle()"
+    >
+      <app-icon class="algorithm-player__icon" [icon]="playing() ? icons.pause : icons.play" />
+    </button>
+    <button
+      class="algorithm-player__control"
+      type="button"
+      [attr.aria-label]="'trainer.player.forward' | transloco"
+      (click)="forward()"
+    >
+      <app-icon class="algorithm-player__icon" [icon]="icons.forward" />
+    </button>
+  </div>
+  <ol class="algorithm-player__moves">
+    @for (move of moves(); track $index) {
+      <li>
+        <button
+          class="algorithm-player__move"
+          type="button"
+          [class.algorithm-player__move--done]="$index + 1 < step()"
+          [class.algorithm-player__move--on]="$index + 1 === step()"
+          [attr.aria-current]="$index + 1 === step() ? 'step' : null"
+          (click)="goTo($index + 1)"
+        >
+          {{ move }}
+        </button>
+      </li>
+    }
+  </ol>
+</div>

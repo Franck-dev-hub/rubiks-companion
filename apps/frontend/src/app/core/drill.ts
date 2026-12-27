@@ -1,4 +1,13 @@
-export type AlgorithmSetId = 'oll-2look' | 'pll-2look' | 'pll';
+export type AlgorithmSetId =
+  | 'cross'
+  | 'lbl-first-layer'
+  | 'lbl-second-layer'
+  | 'lbl-last-layer'
+  | 'f2l'
+  | 'oll-2look'
+  | 'pll-2look'
+  | 'oll'
+  | 'pll';
 
 // Same sync shape as a solve, so stage 5 sends drills the same way.
 export interface Drill {

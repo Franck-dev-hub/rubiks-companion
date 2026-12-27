@@ -1,0 +1,92 @@
+@use '../../../styles/interaction';
+@use '../../../styles/tree';
+
+.trainer-path {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+
+  &__back {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: var(--color-surface);
+    color: inherit;
+
+    @include interaction.hover;
+  }
+
+  &__glyph {
+    width: 20px;
+    height: 20px;
+  }
+
+  &__parts {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    padding: 2px;
+    border-radius: 14px;
+    background: var(--color-surface);
+  }
+
+  &__part {
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    cursor: pointer;
+
+    @include interaction.hover;
+
+    // The last part says the most: it is the last to be cut, and the puzzle never is.
+    &:first-child {
+      flex-shrink: 0;
+    }
+
+    &:nth-of-type(2) {
+      flex-shrink: 4;
+    }
+  }
+
+  &__name {
+    display: block;
+    overflow: hidden;
+    font-size: 15px;
+    font-weight: 650;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__arrow {
+    color: var(--color-muted);
+  }
+}
+
+.trainer-tree {
+  @include tree.tree;
+
+  &__picture {
+    flex-shrink: 0;
+    width: 48px;
+  }
+
+  &__line {
+    display: flex;
+    flex: none;
+    align-items: stretch;
+    gap: 2px;
+
+    // The choice takes the width the star leaves.
+    > .trainer-tree__option {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+}

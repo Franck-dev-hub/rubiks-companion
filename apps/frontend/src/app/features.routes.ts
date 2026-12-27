@@ -28,6 +28,12 @@ export const FEATURE_ROUTES: Routes = [
     data: flush,
   },
   {
+    path: 'trainer/:set/case',
+    canMatch: [signedIn],
+    loadComponent: () => import('./features/trainer/case-page').then((page) => page.CasePage),
+    data: flush,
+  },
+  {
     path: 'trainer/:set/drill',
     canMatch: [signedIn],
     loadComponent: () => import('./features/trainer/drill-page').then((page) => page.DrillPage),

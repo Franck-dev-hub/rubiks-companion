@@ -1,91 +1,89 @@
 import { AlgorithmSetId } from '../../core/drill';
+import { CROSS } from './algorithms/cross';
+import { F2L } from './algorithms/f2l';
+import { FIRST_LAYER_CORNERS, LAST_LAYER, SECOND_LAYER_EDGES } from './algorithms/lbl';
+import { CORNER_CASES, OLL, YELLOW_CROSS } from './algorithms/oll';
+import { PLL } from './algorithms/pll';
+import { CaseLook, TrainerCase } from './trainer-case';
+
+export type { TrainerCase } from './trainer-case';
 
 // Written for this app and checked by cubing.js: see docs/architecture/algorithm-sets.md.
 
 // The methods of the 3x3x3, in the order a learner usually meets them.
-export const METHODS = ['cfop', 'zz', 'roux'] as const;
+// 'cfop' is the full one, with a last layer in two looks: the choice of a user is stored under this name.
+export const METHODS = ['lbl', 'cfop-4look', 'cfop', 'zz', 'roux'] as const;
 export type Method = (typeof METHODS)[number];
 
-// From a first solve to the sets top speedcubers use.
-export type Level = 'beginner' | 'intermediate' | 'advanced' | 'expert';
+// A method is as hard as the sets it ends with.
+export const METHOD_LEVEL: Record<Method, Level> = {
+  lbl: 'beginner',
+  'cfop-4look': 'intermediate',
+  cfop: 'advanced',
+  zz: 'advanced',
+  roux: 'advanced',
+};
 
-export interface TrainerCase {
-  // Stored with each drill: never rename one, and a case shared by two sets keeps one id.
-  id: string;
-  // Cubers use the English name in every language.
-  name: string;
-  // The first one is taught.
-  algorithms: string[];
-  // The edge step of 2-look OLL ignores the corners, so its picture greys them.
-  edgesOnly?: boolean;
-}
+// From a first solve to the sets top speedcubers use.
+export const LEVELS = ['beginner', 'intermediate', 'advanced', 'expert'] as const;
+export type Level = (typeof LEVELS)[number];
 
 export interface AlgorithmSet {
   id: AlgorithmSetId;
   // A set can serve several methods: ZZ ends with the same PLL as CFOP.
   methods: Method[];
   level: Level;
-  // A PLL picture needs each sticker's colour, an OLL one only which stickers face up.
-  picture: 'permutation' | 'orientation';
+  picture: CaseLook;
   cases: TrainerCase[];
 }
 
-const PLL: TrainerCase[] = [
-  { id: 'pll/aa', name: 'Aa', algorithms: ["x R' U R' D2 R U' R' D2 R2 x'"] },
-  { id: 'pll/ab', name: 'Ab', algorithms: ["x R2 D2 R U R' D2 R U' R x'"] },
-  { id: 'pll/e', name: 'E', algorithms: ["x' R U' R' D R U R' D' R U R' D R U' R' D' x"] },
-  { id: 'pll/f', name: 'F', algorithms: ["R' U' F' R U R' U' R' F R2 U' R' U' R U R' U R"] },
-  { id: 'pll/ga', name: 'Ga', algorithms: ["R2 U R' U R' U' R U' R2 U' D R' U R D'"] },
-  { id: 'pll/gb', name: 'Gb', algorithms: ["R' U' R U D' R2 U R' U R U' R U' R2 D"] },
-  { id: 'pll/gc', name: 'Gc', algorithms: ["R2 U' R U' R U R' U R2 U D' R U' R' D"] },
-  { id: 'pll/gd', name: 'Gd', algorithms: ["R U R' U' D R2 U' R U' R' U R' U R2 D'"] },
-  { id: 'pll/h', name: 'H', algorithms: ['M2 U M2 U2 M2 U M2'] },
-  { id: 'pll/ja', name: 'Ja', algorithms: ["R' U L' U2 R U' R' U2 R L"] },
-  { id: 'pll/jb', name: 'Jb', algorithms: ["R U R' F' R U R' U' R' F R2 U' R'"] },
-  {
-    id: 'pll/na',
-    name: 'Na',
-    algorithms: ["R U R' U R U R' F' R U R' U' R' F R2 U' R' U2 R U' R'"],
-  },
-  { id: 'pll/nb', name: 'Nb', algorithms: ["R' U R U' R' F' U' F R U R' F R' F' R U' R"] },
-  { id: 'pll/ra', name: 'Ra', algorithms: ["R U' R' U' R U R D R' U' R D' R' U2 R'"] },
-  { id: 'pll/rb', name: 'Rb', algorithms: ["R2 F R U R U' R' F' R U2 R' U2 R"] },
-  { id: 'pll/t', name: 'T', algorithms: ["R U R' U' R' F R2 U' R' U' R U R' F'"] },
-  { id: 'pll/ua', name: 'Ua', algorithms: ["M2 U M U2 M' U M2"] },
-  { id: 'pll/ub', name: 'Ub', algorithms: ["M2 U' M U2 M' U' M2"] },
-  { id: 'pll/v', name: 'V', algorithms: ["R U' R U R' D R D' R U' D R2 U R2 D' R2"] },
-  { id: 'pll/y', name: 'Y', algorithms: ["F R U' R' U' R U R' F' R U R' U' R' F R F'"] },
-  { id: 'pll/z', name: 'Z', algorithms: ["M' U M2 U M2 U M' U2 M2 U'"] },
-];
-
 export const ALGORITHM_SETS: readonly AlgorithmSet[] = [
+  {
+    id: 'cross',
+    methods: ['lbl', 'cfop-4look', 'cfop'],
+    level: 'beginner',
+    picture: 'cross',
+    cases: CROSS,
+  },
+  {
+    id: 'lbl-first-layer',
+    methods: ['lbl'],
+    level: 'beginner',
+    picture: 'first-layer',
+    cases: FIRST_LAYER_CORNERS,
+  },
+  {
+    id: 'lbl-second-layer',
+    methods: ['lbl'],
+    level: 'beginner',
+    picture: 'two-layers',
+    cases: SECOND_LAYER_EDGES,
+  },
+  {
+    id: 'lbl-last-layer',
+    methods: ['lbl'],
+    level: 'beginner',
+    picture: 'permutation',
+    cases: LAST_LAYER,
+  },
+  {
+    id: 'f2l',
+    methods: ['cfop-4look', 'cfop'],
+    level: 'intermediate',
+    picture: 'two-layers',
+    cases: F2L,
+  },
   {
     id: 'oll-2look',
     // ZZ orients the edges first, so its last layer never needs the edge step.
-    methods: ['cfop'],
+    methods: ['cfop-4look'],
     level: 'intermediate',
     picture: 'orientation',
-    cases: [
-      { id: 'oll/line', name: 'Line', algorithms: ["F R U R' U' F'"], edgesOnly: true },
-      { id: 'oll/angle', name: 'Angle', algorithms: ["f R U R' U' f'"], edgesOnly: true },
-      {
-        id: 'oll/dot',
-        name: 'Dot',
-        algorithms: ["F R U R' U' F' f R U R' U' f'"],
-        edgesOnly: true,
-      },
-      { id: 'oll/sune', name: 'Sune', algorithms: ["R U R' U R U2 R'"] },
-      { id: 'oll/antisune', name: 'Antisune', algorithms: ["R U2 R' U' R U' R'"] },
-      { id: 'oll/h', name: 'H', algorithms: ["R U R' U R U' R' U R U2 R'"] },
-      { id: 'oll/pi', name: 'Pi', algorithms: ["R U2 R2 U' R2 U' R2 U2 R"] },
-      { id: 'oll/headlights', name: 'Headlights', algorithms: ["R2 D R' U2 R D' R' U2 R'"] },
-      { id: 'oll/chameleon', name: 'Chameleon', algorithms: ["r U R' U' r' F R F'"] },
-      { id: 'oll/bowtie', name: 'Bowtie', algorithms: ["F' r U R' U' r' F R"] },
-    ],
+    cases: [...YELLOW_CROSS, ...CORNER_CASES],
   },
   {
     id: 'pll-2look',
-    methods: ['cfop', 'zz'],
+    methods: ['cfop-4look', 'zz'],
     level: 'intermediate',
     picture: 'permutation',
     // Corners first, then edges: the order the two steps are learnt in.
@@ -93,9 +91,14 @@ export const ALGORITHM_SETS: readonly AlgorithmSet[] = [
       (id) => PLL.find((each) => each.id === id) as TrainerCase,
     ),
   },
+  { id: 'oll', methods: ['cfop'], level: 'advanced', picture: 'orientation', cases: OLL },
   { id: 'pll', methods: ['cfop', 'zz'], level: 'advanced', picture: 'permutation', cases: PLL },
 ];
 
 export function algorithmSet(id: AlgorithmSetId): AlgorithmSet {
   return ALGORITHM_SETS.find((set) => set.id === id) as AlgorithmSet;
+}
+
+export function lookOf(set: AlgorithmSet, trainerCase: TrainerCase): CaseLook {
+  return trainerCase.picture ?? set.picture;
 }

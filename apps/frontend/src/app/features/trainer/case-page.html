@@ -1,0 +1,67 @@
+<div class="case-page">
+  @if (shown(); as shown) {
+    <div class="case-page__bar">
+      <a class="case-page__back" [routerLink]="['/trainer' | appLink, shown.set.id]">
+        <app-icon class="case-page__icon" [icon]="previousIcon" />
+        {{ 'trainer.sets.' + shown.set.id + '.name' | transloco }}
+      </a>
+      <nav class="case-page__pager" [attr.aria-label]="'trainer.otherCases' | transloco">
+        <a
+          class="case-page__turn"
+          [routerLink]="[]"
+          [queryParams]="{ caseId: shown.previous.id }"
+          [replaceUrl]="true"
+          [attr.aria-label]="
+            'trainer.previousCase' | transloco: { name: caseLabel(shown.previous) }
+          "
+        >
+          <app-icon class="case-page__icon" [icon]="previousIcon" />
+        </a>
+        <span class="case-page__place">{{ shown.place }}</span>
+        <a
+          class="case-page__turn"
+          [routerLink]="[]"
+          [queryParams]="{ caseId: shown.next.id }"
+          [replaceUrl]="true"
+          [attr.aria-label]="'trainer.followingCase' | transloco: { name: caseLabel(shown.next) }"
+        >
+          <app-icon class="case-page__icon" [icon]="nextIcon" />
+        </a>
+      </nav>
+    </div>
+    <app-case-card [trainerCase]="shown.trainerCase" [set]="shown.set">
+      @if (times(); as times) {
+        <dl class="case-page__times">
+          <div class="case-page__figure">
+            <dt class="case-page__figure-name">
+              {{
+                (shown.set.id === 'cross' ? 'trainer.cross.planning' : 'trainer.recognition')
+                  | transloco
+              }}
+            </dt>
+            <dd class="case-page__figure-value">{{ time(times.recognitionMs) }}</dd>
+          </div>
+          <div class="case-page__figure">
+            <dt class="case-page__figure-name">{{ 'trainer.execution' | transloco }}</dt>
+            <dd class="case-page__figure-value">{{ time(times.executionMs) }}</dd>
+          </div>
+          <div class="case-page__figure">
+            <dt class="case-page__figure-name">{{ 'trainer.average' | transloco }}</dt>
+            <dd class="case-page__figure-value">
+              {{ time(times.recognitionMs + times.executionMs) }}
+            </dd>
+          </div>
+        </dl>
+      }
+      <a
+        class="case-page__drill"
+        [routerLink]="['/trainer' | appLink, shown.set.id, 'drill']"
+        [queryParams]="{ caseId: shown.trainerCase.id }"
+      >
+        {{ 'trainer.train' | transloco }}
+      </a>
+    </app-case-card>
+  } @else {
+    <p>{{ 'trainer.noMatch' | transloco }}</p>
+  }
+</div>

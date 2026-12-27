@@ -24,10 +24,17 @@
   background: var(--color-line);
 }
 
+// Where a sheet rises from the bottom, on a phone held upright.
+@mixin phone-only {
+  @media not (min-width: 40rem) {
+    @content;
+  }
+}
+
 // A sheet's own close button: phones close it with the handle instead.
 // Include it last in the rule: written before a display, Sass emits it first and it loses.
 @mixin wide-only {
-  @media not (min-width: 40rem) {
+  @include phone-only {
     display: none;
   }
 }

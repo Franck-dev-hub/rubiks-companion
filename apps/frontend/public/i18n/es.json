@@ -5,7 +5,7 @@
     "pages": {
       "timer": "Cronómetro",
       "path": "Ruta",
-      "trainer": "Entrenador",
+      "trainer": "Entrenamiento",
       "cubes": "Mis cubos",
       "stats": "Estadísticas"
     },
@@ -259,14 +259,15 @@
     "title": "Estadísticas"
   },
   "trainer": {
-    "title": "Entrenador",
+    "title": "Entrenamiento",
     "search": "Buscar conjuntos o casos",
     "filters": "Filtros",
     "filter": {
       "all": "Todos",
+      "known": "Sabidos",
       "due": "Pendientes",
       "learning": "Aprendiendo",
-      "new": "Sin empezar"
+      "new": "Nuevos"
     },
     "dueTitle": "Pendientes hoy",
     "dueToday": "{count, plural, one {caso pendiente hoy} other {casos pendientes hoy}}",
@@ -287,6 +288,26 @@
       "new": "Nuevo"
     },
     "sets": {
+      "cross": {
+        "name": "Cruz",
+        "description": "Las cuatro aristas blancas, en pocos movimientos"
+      },
+      "lbl-first-layer": {
+        "name": "Primera capa",
+        "description": "Colocar las esquinas blancas bajo la cruz"
+      },
+      "lbl-second-layer": {
+        "name": "Segunda capa",
+        "description": "Colocar las cuatro aristas del medio"
+      },
+      "lbl-last-layer": {
+        "name": "Última capa",
+        "description": "Cruz, aristas, esquinas colocadas, esquinas giradas"
+      },
+      "f2l": {
+        "name": "F2L",
+        "description": "Una esquina y su arista de una sola vez"
+      },
       "oll-2look": {
         "name": "OLL en 2 pasos",
         "description": "Orientar la última capa en dos pasos"
@@ -295,23 +316,22 @@
         "name": "PLL en 2 pasos",
         "description": "Permutar la última capa en dos pasos"
       },
+      "oll": {
+        "name": "OLL",
+        "description": "Orientar la última capa en un paso"
+      },
       "pll": {
         "name": "PLL",
         "description": "Permutar la última capa en un paso"
       }
     },
-    "drill": "Practicar {name}",
-    "dueFirst": "{count} pendientes primero",
     "review": "Repaso",
     "done": "{count, plural, one {# caso practicado} other {# casos practicados}}",
     "backToSets": "Volver a los conjuntos",
     "recognition": "Reconocimiento",
     "execution": "Ejecución",
     "total": "Total",
-    "target": "Objetivo",
-    "box": "Caja {box} de 4.",
-    "backIn": "{days, plural, =0 {Vuelve hoy.} one {Vuelve mañana.} other {Vuelve en # días.}}",
-    "wrongCase": "Caso equivocado",
+    "backIn": "{days, plural, =0 {Hoy} one {Mañana} other {En # días}}",
     "nextCase": "Siguiente caso",
     "setupLoading": "Buscando la preparación…",
     "setup": "Prepara el caso",
@@ -322,10 +342,7 @@
       "recognising": "Toca cuando reconozcas el caso",
       "executing": "Toca cuando esté resuelto"
     },
-    "practice": "Practicar {name}",
     "drillCount": "{count, plural, one {# intento} other {# intentos}}",
-    "puzzles": "Puzles",
-    "methods": "Métodos",
     "allMethods": "Todos los métodos",
     "level": {
       "beginner": "Principiante",
@@ -334,9 +351,213 @@
       "expert": "Experto"
     },
     "method": {
-      "cfop": "CFOP",
+      "lbl": "Capa por capa (LBL)",
+      "cfop-4look": "CFOP en 4 pasos",
+      "cfop": "CFOP en 2 pasos",
       "zz": "ZZ",
       "roux": "Roux"
+    },
+    "failed": "Fallado",
+    "quit": "Salir",
+    "train": "Entrenar",
+    "average": "Media",
+    "targetTime": "objetivo {time}",
+    "nextReview": "Próximo repaso:",
+    "showCard": "Ver la ficha",
+    "otherCases": "Otros casos",
+    "previousCase": "Caso anterior: {name}",
+    "followingCase": "Caso siguiente: {name}",
+    "keys": {
+      "space": "Espacio",
+      "escape": "Esc"
+    },
+    "session": {
+      "title": "Sesión de hoy",
+      "due": "{count, plural, one {# pendiente} other {# pendientes}}",
+      "new": "{count, plural, one {# nuevo} other {# nuevos}}",
+      "free": "{count} en práctica libre",
+      "newCases": "Casos nuevos",
+      "all": "Todos",
+      "start": "Empezar"
+    },
+    "player": {
+      "restart": "Volver al inicio",
+      "back": "Movimiento anterior",
+      "play": "Ver el algoritmo",
+      "pause": "Pausa",
+      "forward": "Movimiento siguiente"
+    },
+    "hint": {
+      "title": "Cómo reconocerlo",
+      "edit": "Editar la descripción",
+      "placeholder": "Tus palabras para reconocerlo. Déjalo vacío para recuperar el texto inicial.",
+      "cancel": "Cancelar",
+      "save": "Guardar",
+      "nothing": "Ni bloques ni faros",
+      "corners": "{count, plural, =0 {Cruz amarilla, ninguna esquina amarilla arriba} one {Cruz amarilla, una esquina amarilla arriba} other {Cruz amarilla, # esquinas amarillas arriba}}",
+      "edges": {
+        "dot": "Ninguna arista amarilla arriba",
+        "line": "Dos aristas amarillas en línea",
+        "angle": "Dos aristas amarillas en ángulo"
+      },
+      "bar": {
+        "left": "Barra de tres a la izquierda",
+        "front": "Barra de tres delante",
+        "right": "Barra de tres a la derecha",
+        "back": "Barra de tres detrás"
+      },
+      "headlights": {
+        "left": "Faros a la izquierda",
+        "front": "Faros delante",
+        "right": "Faros a la derecha",
+        "back": "Faros detrás"
+      },
+      "block": {
+        "left": "Bloque de dos a la izquierda",
+        "front": "Bloque de dos delante",
+        "right": "Bloque de dos a la derecha",
+        "back": "Bloque de dos detrás"
+      },
+      "cornersUp": "{count, plural, =0 {Ninguna esquina amarilla arriba} one {Una esquina amarilla arriba} other {# esquinas amarillas arriba}}",
+      "corner": {
+        "top": "Esquina arriba, blanco {white, select, up {hacia arriba} right {a la derecha} other {delante}}",
+        "slot": "{white, select, down {Esquina en su sitio} right {Esquina abajo, blanco a la derecha} other {Esquina abajo, blanco delante}}"
+      },
+      "edge": {
+        "top": "Arista arriba, {place, select, front {delante} right {a la derecha} back {detrás} other {a la izquierda}}, {up, select, green {verde} other {naranja}} hacia arriba",
+        "slot": "{flipped, select, true {Arista en su sitio, pero invertida} other {Arista en su sitio}}"
+      }
+    },
+    "path": {
+      "open": "Cambiar de método o de conjunto",
+      "back": "Volver",
+      "puzzle": "¿Qué puzle?",
+      "method": "¿Qué método?",
+      "set": "¿Qué conjunto?",
+      "methods": "Métodos",
+      "sets": "Conjuntos",
+      "allSets": "Todos los conjuntos",
+      "pin": "Fijar {name}"
+    },
+    "states": {
+      "edit": "Marcar",
+      "done": "Listo",
+      "all": "Seleccionar todo",
+      "none": "Quitar selección",
+      "selected": "{count, plural, =0 {Toca los casos que quieres cambiar} one {# caso seleccionado} other {# casos seleccionados}}",
+      "mark": "Marcar como",
+      "changed": "{count, plural, one {# caso cambiado} other {# casos cambiados}}",
+      "undo": "Deshacer",
+      "change": "Cambiar"
+    },
+    "results": "{count, plural, =0 {Ningún resultado} one {# resultado} other {# resultados}}",
+    "lbl": {
+      "corner-front": {
+        "name": "Esquina, blanco delante",
+        "hint": "La esquina espera sobre su sitio y su blanco mira hacia usted."
+      },
+      "corner-right": {
+        "name": "Esquina, blanco a la derecha",
+        "hint": "La esquina espera sobre su sitio y su blanco mira a la derecha."
+      },
+      "corner-up": {
+        "name": "Esquina, blanco arriba",
+        "hint": "La esquina espera sobre su sitio y su blanco mira hacia arriba."
+      },
+      "corner-turned-right": {
+        "name": "Esquina abajo, blanco a la derecha",
+        "hint": "La esquina está en su sitio, pero su blanco mira a la derecha."
+      },
+      "corner-turned-front": {
+        "name": "Esquina abajo, blanco delante",
+        "hint": "La esquina está en su sitio, pero su blanco mira hacia usted."
+      },
+      "edge-right": {
+        "name": "Arista hacia la derecha",
+        "hint": "La arista está arriba delante y su color frontal coincide con el centro: baja a la derecha."
+      },
+      "edge-left": {
+        "name": "Arista hacia la izquierda",
+        "hint": "La arista está arriba a la derecha y su color lateral coincide con ese centro: baja a la izquierda."
+      },
+      "edge-flipped": {
+        "name": "Arista invertida",
+        "hint": "La arista está en su sitio, con sus dos colores al revés."
+      },
+      "edges-adjacent": {
+        "name": "Dos aristas vecinas",
+        "hint": "Dos aristas contiguas coinciden con su centro: las otras dos se intercambian."
+      },
+      "edges-opposite": {
+        "name": "Dos aristas opuestas",
+        "hint": "Dos aristas enfrentadas coinciden con su centro: las otras dos se intercambian."
+      },
+      "corners-a": {
+        "name": "Tres esquinas, en un sentido",
+        "hint": "Una esquina está en su sitio: las otras tres giran entre sí."
+      },
+      "corners-b": {
+        "name": "Tres esquinas, en el otro sentido",
+        "hint": "Una esquina está en su sitio: las otras tres giran entre sí en el otro sentido."
+      },
+      "corners-swap": {
+        "name": "Cuatro esquinas",
+        "hint": "Ninguna esquina está en su sitio: se intercambian de dos en dos."
+      },
+      "twist-two": {
+        "name": "Girar dos esquinas vecinas",
+        "hint": "Dos esquinas vecinas tienen el amarillo en el lado. La misma serie para cada una, girando solo la capa de arriba."
+      },
+      "twist-opposite": {
+        "name": "Girar dos esquinas opuestas",
+        "hint": "Dos esquinas en diagonal tienen el amarillo en el lado. La misma serie para cada una, girando solo la capa de arriba."
+      },
+      "twist-three": {
+        "name": "Girar tres esquinas",
+        "hint": "Solo una esquina es amarilla arriba. La misma serie para las otras tres, girando solo la capa de arriba."
+      },
+      "cross-1": {
+        "name": "Cruz en 1 movimiento",
+        "hint": "Solo hay que girar una cara. Busca la arista blanca que no está abajo."
+      },
+      "cross-2": {
+        "name": "Cruz en 2 movimientos",
+        "hint": "Sigue con la vista cada arista hasta su sitio antes de girar."
+      },
+      "cross-3": {
+        "name": "Cruz en 3 movimientos",
+        "hint": "Coloca las aristas unas respecto a otras: girar la base al final las alinea todas."
+      },
+      "cross-4": {
+        "name": "Cruz en 4 movimientos",
+        "hint": "Planea toda la cruz antes del primer movimiento y hazla sin parar."
+      },
+      "cross-5": {
+        "name": "Cruz en 5 movimientos",
+        "hint": "Busca el movimiento que acerca dos aristas a la vez."
+      },
+      "cross-6": {
+        "name": "Cruz en 6 movimientos",
+        "hint": "Hazla con los ojos cerrados: verás lo que tu plan olvidó."
+      },
+      "cross-7": {
+        "name": "Cruz en 7 movimientos",
+        "hint": "Casi todas las cruces se hacen en 7 movimientos o menos. Apunta a 8 y busca el que sobra."
+      }
+    },
+    "cross": {
+      "setup": "Mezcla el cubo, amarillo arriba y verde delante",
+      "plan": "Planear",
+      "planning": "Planificación",
+      "solution": "Una de las soluciones más cortas",
+      "advice": "Consejo",
+      "example": "Otro ejemplo",
+      "tapHint": {
+        "ready": "Con el cubo mezclado, toca la pantalla o pulsa Espacio para empezar",
+        "recognising": "Toca cuando tengas tu plan",
+        "executing": "Toca cuando la cruz esté hecha"
+      },
+      "moves": "{count} mov."
     }
   },
   "smartCube": {
@@ -383,5 +604,11 @@
   },
   "sheet": {
     "close": "Cerrar"
+  },
+  "cubeView": {
+    "left": "Girar el cubo a la izquierda",
+    "right": "Girar el cubo a la derecha",
+    "up": "Girar el cubo hacia arriba",
+    "down": "Girar el cubo hacia abajo"
   }
 }

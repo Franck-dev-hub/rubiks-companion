@@ -1,0 +1,145 @@
+@use '../../../styles/interaction';
+@use './action';
+
+:host {
+  display: block;
+}
+
+// One line, or two on a phone: what to pick above, what it makes and the start below.
+.session-plan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  padding: 10px 12px;
+  border-radius: 18px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-overlay);
+
+  @media (max-width: 39.99rem) {
+    &__title {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    &__choice {
+      order: -1;
+      flex-basis: 100%;
+    }
+  }
+
+  &__head,
+  &__choice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  @media (min-width: 40rem) {
+    &__head {
+      margin-right: auto;
+      padding-left: 6px;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 720;
+  }
+
+  &__filter {
+    margin-left: 4px;
+    color: var(--color-muted);
+    font-size: 14px;
+    font-weight: 620;
+  }
+
+  &__counts {
+    display: flex;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__count {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 17px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__icon {
+    width: 18px;
+    height: 18px;
+    color: var(--color-muted);
+
+    &--due {
+      color: var(--state-due);
+    }
+  }
+
+  &__mark {
+    display: grid;
+  }
+
+  &__choice {
+    color: var(--color-muted);
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  &__sizes {
+    display: flex;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 12px;
+    background: var(--color-ground);
+  }
+
+  &__size {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--color-ink);
+    font-size: 15px;
+    font-weight: 680;
+    cursor: pointer;
+
+    @include interaction.hover;
+
+    &:disabled {
+      color: var(--color-muted);
+      cursor: not-allowed;
+      opacity: 0.45;
+    }
+
+    &--on {
+      background: var(--color-accent);
+      color: var(--color-on-accent);
+
+      @include interaction.hover-accent;
+    }
+  }
+
+  &__start {
+    flex: 1;
+
+    @include action.primary;
+
+    @media (min-width: 40rem) {
+      flex: none;
+      min-width: 8.5rem;
+    }
+  }
+}
