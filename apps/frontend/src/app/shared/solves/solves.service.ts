@@ -40,6 +40,16 @@ export class SolvesService {
 
     return counts;
   });
+  readonly bests = computed(() => {
+    const live = this.allSolves().filter((solve) => solve.deletedAt === null);
+
+    return new Map(
+      [...this.counts().keys()].map((id) => [
+        id,
+        bestSingle(live.filter((solve) => solve.sessionId === id)),
+      ]),
+    );
+  });
   readonly best = computed(() => bestSingle(this.solves()));
   readonly personalBests = computed(() => personalBests(this.solves()));
   // Each record a solve set when it was done, the most telling first.

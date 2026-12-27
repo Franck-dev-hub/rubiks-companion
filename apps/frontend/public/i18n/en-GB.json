@@ -198,7 +198,8 @@
       "cube": "Which cube?",
       "event": "Which event?",
       "session": "Which session?"
-    }
+    },
+    "best": "best {time}"
   },
   "faces": {
     "U": "Up face",
@@ -609,6 +610,7 @@
     "left": "Turn the cube to the left",
     "right": "Turn the cube to the right",
     "up": "Turn the cube up",
-    "down": "Turn the cube down"
+    "down": "Turn the cube down",
+    "reset": "Back to the first view"
   }
 }

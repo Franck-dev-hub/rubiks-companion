@@ -198,7 +198,8 @@
       "cube": "Quel cube ?",
       "event": "Quelle épreuve ?",
       "session": "Quelle session ?"
-    }
+    },
+    "best": "meilleur {time}"
   },
   "faces": {
     "U": "Face du haut",
@@ -609,6 +610,7 @@
     "left": "Tourner le cube vers la gauche",
     "right": "Tourner le cube vers la droite",
     "up": "Tourner le cube vers le haut",
-    "down": "Tourner le cube vers le bas"
+    "down": "Tourner le cube vers le bas",
+    "reset": "Remettre la vue de départ"
   }
 }
