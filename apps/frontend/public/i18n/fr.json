@@ -69,7 +69,7 @@
       "stopOnSolved": "Arrêt automatique",
       "stopOnSolvedHint": "Le chrono s'arrête dès que le cube est résolu.",
       "view": "Vue du cube",
-      "flat": "À plat",
+      "flat": "2D",
       "threeD": "3D"
     }
   },

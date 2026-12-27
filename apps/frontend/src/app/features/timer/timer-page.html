@@ -121,24 +121,7 @@
   />
 </div>
 
-<!-- Escape closes it natively: a tap anywhere is the pointer's way out. -->
-<!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
-<dialog
-  #previewDialog
-  class="timer-page__preview-dialog"
-  [attr.aria-label]="'timer.preview' | transloco"
-  (click)="previewDialog.close()"
-  (close)="previewOpen.set(false)"
->
-  @if (previewOpen() && scramble.previewed(); as shown) {
-    <app-scramble-preview
-      class="timer-page__preview-large"
-      [puzzle]="shown.puzzle"
-      [scramble]="shown.scramble"
-      [colours]="cubes.cube()?.colours ?? null"
-    />
-  }
-</dialog>
+<app-preview-sheet [colours]="cubes.cube()?.colours ?? null" />
 
 <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
 <dialog

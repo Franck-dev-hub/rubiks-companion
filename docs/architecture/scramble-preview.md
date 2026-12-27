@@ -11,7 +11,8 @@ related:
 
 The app recolours the flat net cubing.js ships for each puzzle, from the puzzle state of the scramble.\
 Each face takes the cube's own colours, or the theme's sticker colours when the user kept the standard ones.\
-A tap shows it large. The clock has none: its net shows hands, not faces.
+A tap shows it large, in 2D or, for a 3x3x3, in 3D: the choice is the one of the smart cube's view.\
+The clock has none: its net shows hands, not faces.
 
 How a sticker gets its colour, in `scramble-net.ts`:
 

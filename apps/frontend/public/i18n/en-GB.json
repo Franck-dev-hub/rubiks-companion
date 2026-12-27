@@ -69,7 +69,7 @@
       "stopOnSolved": "Stop on solved",
       "stopOnSolvedHint": "The timer stops as soon as the cube is solved.",
       "view": "Cube view",
-      "flat": "Flat",
+      "flat": "2D",
       "threeD": "3D"
     }
   },

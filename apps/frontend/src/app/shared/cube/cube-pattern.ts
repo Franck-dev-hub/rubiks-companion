@@ -28,6 +28,9 @@ const CORNER_SLOTS = [
   [35, 51, 17],
 ];
 
+// cubing.js's order of the centres, as faces.
+const CENTRES = 'ULFRBD';
+
 function orbit(facelets: string, slots: number[][]): { pieces: number[]; orientation: number[] } {
   const homes = slots.map((stickers) => stickers.map((index) => SOLVED_FACELETS[index]));
   const pieces: number[] = [];
@@ -61,6 +64,34 @@ export async function faceletPattern(facelets: string): Promise<KPattern> {
     EDGES: orbit(facelets, EDGE_SLOTS),
     CORNERS: orbit(facelets, CORNER_SLOTS),
   });
+}
+
+// The cube as the scramble leaves it, wide turns and rotations included: blindfolded scrambles have them.
+export async function scrambledFacelets(scramble: string): Promise<string> {
+  const [{ cube3x3x3 }, { Alg }] = await Promise.all([
+    import('cubing/puzzles'),
+    import('cubing/alg'),
+  ]);
+  const kpuzzle = await cube3x3x3.kpuzzle();
+  const { patternData } = kpuzzle.defaultPattern().applyAlg(Alg.fromString(scramble));
+  const facelets = [...SOLVED_FACELETS];
+  for (const [name, slots] of [
+    ['EDGES', EDGE_SLOTS],
+    ['CORNERS', CORNER_SLOTS],
+  ] as const) {
+    const { pieces, orientation } = patternData[name];
+    slots.forEach((stickers, slot) =>
+      stickers.forEach((index, side) => {
+        const home = slots[pieces[slot]];
+        facelets[index] = SOLVED_FACELETS[home[(side + orientation[slot]) % home.length]];
+      }),
+    );
+  }
+  patternData['CENTERS'].pieces.forEach((piece, slot) => {
+    facelets[SOLVED_FACELETS.indexOf(CENTRES[slot]) + 4] = CENTRES[piece];
+  });
+
+  return facelets.join('');
 }
 
 // The state whose solution is the way from the cube as it is to the cube as the scramble leaves it.

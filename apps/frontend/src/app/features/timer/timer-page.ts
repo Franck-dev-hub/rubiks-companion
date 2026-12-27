@@ -5,7 +5,6 @@ import {
   ElementRef,
   effect,
   inject,
-  signal,
   viewChild,
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
@@ -22,11 +21,11 @@ import { FocusModeService } from '../../core/focus-mode.service';
 import { CubesService } from '../../shared/cubes/cubes.service';
 import { SolvesService } from '../../shared/solves/solves.service';
 import { CubeStart } from './cube-start.service';
-import { ScramblePreview } from './scramble-preview';
 import { ScrambleBar } from './scramble/scramble-bar';
 import { ScrambleState } from './scramble/scramble-state.service';
 import { SessionPath } from './session-path/session-path';
 import { SessionTree, TreeLevel } from './session-tree/session-tree';
+import { PreviewSheet } from './preview-sheet/preview-sheet';
 import { StatsPanel } from './stats-panel/stats-panel';
 import { TimerClock } from './timer-clock.service';
 import { TimerInput } from './timer-input.service';
@@ -44,7 +43,7 @@ import { TimerSettingsService } from '../../core/timer-settings.service';
     CubeSheet,
     CubeView,
     TimerOptions,
-    ScramblePreview,
+    PreviewSheet,
     ScrambleBar,
     TimerPad,
     StatsPanel,
@@ -77,9 +76,7 @@ export class TimerPage {
   private readonly cubeSheet = viewChild.required(CubeSheet);
   private readonly cubeView = viewChild.required(CubeView);
   private readonly timerOptions = viewChild.required(TimerOptions);
-  private readonly previewDialog =
-    viewChild.required<ElementRef<HTMLDialogElement>>('previewDialog');
-  protected readonly previewOpen = signal(false);
+  private readonly previewSheet = viewChild.required(PreviewSheet);
   protected readonly shortcuts = [
     { keys: ['Space'], label: 'shortcuts.timer' },
     { keys: ['N'], label: 'shortcuts.newScramble' },
@@ -115,7 +112,7 @@ export class TimerPage {
       this.solveSheet().isOpen() ||
       this.sessionTree().isOpen() ||
       this.cubeSheet().isOpen() ||
-      this.previewOpen() ||
+      this.previewSheet().isOpen() ||
       this.cubeView().isOpen() ||
       this.timerOptions().isOpen() ||
       this.shortcutsDialog().nativeElement.hasAttribute('open') ||
@@ -143,8 +140,7 @@ export class TimerPage {
 
   protected openPreview(): void {
     this.clock.cancel();
-    this.previewOpen.set(true);
-    this.previewDialog().nativeElement.showModal();
+    this.previewSheet().open();
   }
 
   protected openShortcuts(): void {

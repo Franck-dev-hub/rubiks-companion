@@ -41,3 +41,6 @@ export function cssMatrix({ x, y, z, w }: Quaternion): string {
     .flatMap((column) => [at(0, column), at(1, column), at(2, column), 0])
     .join(', ')}, 0, 0, 0, 1)`;
 }
+
+// A three-quarter view, with the top, front and right faces in sight.
+export const THREE_QUARTER = multiply(aboutAxis('x', 0.5), aboutAxis('y', -0.65));

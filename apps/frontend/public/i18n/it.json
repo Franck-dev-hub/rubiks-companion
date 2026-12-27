@@ -69,7 +69,7 @@
       "stopOnSolved": "Arresto automatico",
       "stopOnSolvedHint": "Il cronometro si ferma appena il cubo è risolto.",
       "view": "Vista del cubo",
-      "flat": "Piatta",
+      "flat": "2D",
       "threeD": "3D"
     }
   },
