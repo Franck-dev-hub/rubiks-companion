@@ -1,0 +1,69 @@
+import { Component, computed, inject } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
+import { SolvesService } from '../../../shared/solves/solves.service';
+import {
+  formatCentiseconds,
+  formatResult,
+  formatSolve,
+  resultOf,
+} from '../../../shared/solves/solve-time';
+import { InspectionView, inspectionView } from '../inspection-view';
+import { TimerClock } from '../timer-clock.service';
+import { TimerInput } from '../timer-input.service';
+import { TimerState } from '../timer-machine';
+import { TimerSettingsService } from '../../../core/timer-settings.service';
+
+// The time, and the inspection countdown: held, tapped or clicked to drive the timer.
+@Component({
+  selector: 'app-timer-pad',
+  imports: [TranslocoPipe],
+  templateUrl: './timer-pad.html',
+  styleUrl: './timer-pad.scss',
+})
+export class TimerPad {
+  protected readonly clock = inject(TimerClock);
+  protected readonly input = inject(TimerInput);
+  protected readonly settings = inject(TimerSettingsService);
+  private readonly solves = inject(SolvesService);
+
+  protected readonly display = computed(() => this.displayOf(this.clock.state(), this.clock.now()));
+  protected readonly inspection = computed<InspectionView | null>(() => {
+    const state = this.clock.state();
+
+    return state.phase === 'inspecting'
+      ? inspectionView(this.clock.now() - state.inspectionStart, this.settings.countdown())
+      : null;
+  });
+
+  private displayOf(state: TimerState, now: number): string {
+    switch (state.phase) {
+      case 'idle':
+      case 'holding':
+        return formatCentiseconds(0);
+      case 'inspecting': {
+        const view = inspectionView(now - state.inspectionStart, this.settings.countdown());
+        if (view.stage === 'dnf') {
+          return 'DNF';
+        }
+        if (view.stage === 'plus-two') {
+          return '+2';
+        }
+
+        return view.secondsLeft === null ? '' : String(view.secondsLeft);
+      }
+      case 'running':
+        return formatCentiseconds(Math.floor(Math.max(0, now - state.startedAt) / 10));
+      case 'stopped': {
+        // Once stored, the solve may have got a penalty since the stop.
+        const latest = this.solves.solves()[0];
+        if (latest?.timeMs === state.timeMs) {
+          return formatSolve(latest);
+        }
+
+        return (
+          formatResult(resultOf(state.timeMs, state.penalty)) + (state.penalty === '+2' ? '+' : '')
+        );
+      }
+    }
+  }
+}

@@ -1,0 +1,124 @@
+@if (dragSpace(); as space) {
+  <div class="stats-panel__space" aria-hidden="true" [style.height.px]="space"></div>
+}
+<section
+  #panel
+  class="stats-panel"
+  [class.stats-panel--focused]="focused()"
+  [class.stats-panel--dragging]="drag() !== null"
+  [style.height.px]="drag()?.height"
+  [style.bottom.px]="drag()?.bottom"
+  [class.stats-panel--collapsed]="panelCollapsed()"
+  [class.stats-panel--full]="!wide() && statsLevel() === 'full'"
+  [class.stats-panel--focus]="!wide() && statsLevel() === 'focus'"
+>
+  <app-undo-toast class="stats-panel__toast" />
+  <div class="stats-panel__head">
+    <button
+      type="button"
+      class="stats-panel__toggle"
+      [attr.aria-expanded]="!panelCollapsed()"
+      [attr.aria-label]="
+        (panelCollapsed() ? 'timer.expandPanel' : 'timer.collapsePanel') | transloco
+      "
+      [attr.title]="(panelCollapsed() ? 'timer.expandPanel' : 'timer.collapsePanel') | transloco"
+      (click)="togglePanel()"
+    >
+      <svg
+        class="stats-panel__chevron"
+        aria-hidden="true"
+        width="22"
+        height="22"
+        viewBox="0 0 22 22"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M9 6l5 5-5 5" />
+      </svg>
+    </button>
+    <h2 class="stats-panel__title">
+      {{ 'timer.solveCount' | transloco: { count: solves.solves().length } }}
+    </h2>
+  </div>
+  @if (!wide()) {
+    <button
+      type="button"
+      class="stats-panel__handle"
+      [attr.aria-expanded]="statsLevel() !== 'folded'"
+      [attr.aria-label]="'timer.statsHandle' | transloco"
+      (pointerdown)="onGripDown($event)"
+      (pointermove)="onGripMove($event)"
+      (pointerup)="onGripUp()"
+      (pointercancel)="onGripUp()"
+      (click)="onHandleClick()"
+      (keydown)="onHandleKey($event)"
+    >
+      <span class="stats-panel__handle-bar"></span>
+    </button>
+  }
+  <!-- The stats extend the handle's grip: the handle itself is the control for keys and readers. -->
+  <dl
+    class="stats-panel__stats"
+    (pointerdown)="!wide() && onGripDown($event)"
+    (pointermove)="onGripMove($event)"
+    (pointerup)="onGripUp()"
+    (pointercancel)="onGripUp()"
+  >
+    <div class="stats-panel__stat">
+      <dt
+        class="stats-panel__stat-label"
+        [class.stats-panel__stat-label--ao5]="solves.rankingAverage().kind === 'ao5'"
+      >
+        {{ solves.rankingAverage().kind }}
+      </dt>
+      <dd
+        class="stats-panel__stat-value"
+        [class.stats-panel__stat-value--empty]="solves.rankingAverage().value === null"
+      >
+        {{ formatResult(solves.rankingAverage().value) }}
+      </dd>
+    </div>
+    <div class="stats-panel__stat">
+      <dt class="stats-panel__stat-label stats-panel__stat-label--ao12">ao12</dt>
+      <dd
+        class="stats-panel__stat-value"
+        [class.stats-panel__stat-value--empty]="solves.averageOf12() === null"
+      >
+        {{ formatResult(solves.averageOf12()) }}
+      </dd>
+    </div>
+    <div class="stats-panel__stat stats-panel__stat--best">
+      <dt class="stats-panel__stat-label stats-panel__stat-label--best">
+        {{ 'timer.best' | transloco }}
+      </dt>
+      <dd
+        class="stats-panel__stat-value"
+        [class.stats-panel__stat-value--empty]="solves.best() === null"
+      >
+        {{ formatResult(solves.best()) }}
+      </dd>
+    </div>
+  </dl>
+
+  @if (!wide() && statsLevel() === 'full') {
+    <app-history-list (openSolve)="openSolve.emit($event)" (moveSolves)="moveSolves.emit($event)" />
+  } @else {
+    @if (latestSolves().length > 0) {
+      <div class="stats-panel__solves">
+        <app-latest-solves
+          [numbered]="latestSolves()"
+          [collapsed]="panelCollapsed()"
+          (openSolve)="openSolve.emit($event)"
+        />
+        @if (latestSolves().length < solves.solves().length) {
+          <span #moreSentinel class="stats-panel__more-sentinel" aria-hidden="true"></span>
+        }
+      </div>
+    } @else {
+      <p class="stats-panel__empty">{{ 'timer.noSolves' | transloco }}</p>
+    }
+  }
+</section>

@@ -1,0 +1,111 @@
+@switch (settings.scrambles()) {
+  @case ('generated') {
+    <div class="scramble-bar__row">
+      <p
+        class="scramble-bar__scramble"
+        [class.scramble-bar__scramble--focused]="focused()"
+        aria-live="polite"
+      >
+        @if (scramble.scrambleFailed()) {
+          {{ 'timer.scrambleFailed' | transloco }}
+          <button type="button" class="scramble-bar__link" (click)="scramble.nextScramble()">
+            {{ 'timer.retry' | transloco }}
+          </button>
+        } @else if (guide.scrambled()) {
+          <span class="scramble-bar__scrambled">{{ 'smartCube.scrambled' | transloco }}</span>
+        } @else if (guidePath(); as path) {
+          {{ path }}
+        } @else {
+          {{ scramble.scramble() ?? ('timer.scrambleLoading' | transloco) }}
+        }
+      </p>
+      @if (scramble.previewed(); as shown) {
+        <button
+          type="button"
+          class="scramble-bar__preview"
+          aria-haspopup="dialog"
+          [attr.aria-label]="'timer.previewOpen' | transloco"
+          (click)="previewOpened.emit()"
+        >
+          <app-scramble-preview
+            class="scramble-bar__preview-image"
+            [puzzle]="shown.puzzle"
+            [scramble]="shown.scramble"
+            [colours]="cubes.cube()?.colours ?? null"
+          />
+        </button>
+      }
+    </div>
+  }
+  @case ('typed') {
+    <div class="scramble-bar__typed" [class.scramble-bar__typed--focused]="focused()">
+      <textarea
+        id="typed-field"
+        [attr.aria-label]="'timer.typedScramble' | transloco"
+        class="scramble-bar__typed-field"
+        [class.scramble-bar__typed-field--invalid]="scramble.typedState() === 'invalid'"
+        [attr.aria-invalid]="scramble.typedState() === 'invalid'"
+        aria-describedby="typed-error"
+        rows="2"
+        autocapitalize="characters"
+        spellcheck="false"
+        [placeholder]="'timer.typedPlaceholder' | transloco"
+        [value]="scramble.typedScramble()"
+        (input)="onTypedScramble($event)"
+      ></textarea>
+      <span id="typed-error" class="scramble-bar__typed-error" aria-live="polite">
+        @if (scramble.typedState() === 'invalid') {
+          {{ 'timer.typedInvalid' | transloco }}
+        }
+      </span>
+      @if (scramble.movePad(); as pad) {
+        <div
+          class="scramble-bar__moves"
+          role="group"
+          [attr.aria-label]="'timer.moves.title' | transloco"
+        >
+          @if (pad.layers.length > 0) {
+            <div
+              class="scramble-bar__layers"
+              role="group"
+              [attr.aria-label]="'timer.moves.layers' | transloco"
+            >
+              @for (option of pad.layers; track option) {
+                <button
+                  type="button"
+                  class="scramble-bar__layer"
+                  [class.scramble-bar__layer--pressed]="scramble.layer() === option"
+                  [attr.aria-pressed]="scramble.layer() === option"
+                  (click)="scramble.layer.set(option)"
+                >
+                  {{ onLayer('R', option) }}
+                </button>
+              }
+            </div>
+          }
+          <div class="scramble-bar__move-grid" [style.--columns]="pad.columns">
+            @for (row of pad.rows; track $index) {
+              @for (move of row; track move) {
+                <button type="button" class="scramble-bar__move" (click)="scramble.addMove(move)">
+                  {{ onLayer(move, scramble.layer()) }}
+                </button>
+              }
+            }
+          </div>
+          <div class="scramble-bar__move-tools">
+            <button
+              type="button"
+              class="scramble-bar__move-tool"
+              (click)="scramble.removeLastMove()"
+            >
+              {{ 'timer.moves.removeLast' | transloco }}
+            </button>
+            <button type="button" class="scramble-bar__move-tool" (click)="scramble.clearTyped()">
+              {{ 'timer.moves.clear' | transloco }}
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+}
