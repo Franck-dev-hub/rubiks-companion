@@ -48,9 +48,7 @@ interface LegalText {
     </article>`,
   styles: `
     .legal-page {
-      max-width: 48rem;
-      margin-inline: auto;
-      padding-top: var(--space-4);
+      padding-top: var(--page-top);
     }
 
     .legal-page__back {
@@ -90,6 +88,8 @@ interface LegalText {
     }
 
     .legal-page__text {
+      /* A line any longer is hard to follow. */
+      max-width: 48rem;
       margin: 0 0 var(--space-3);
       color: var(--ink-soft);
       /* An email or a URL may be wider than a phone. */

@@ -1,13 +1,12 @@
 @use '../../../styles/interaction';
+@use '../../../styles/page';
 
 .solve-page {
   display: flex;
   flex-direction: column;
   gap: 18px;
-  box-sizing: border-box;
-  max-width: 40rem;
-  margin: 0 auto;
-  padding: calc(var(--page-inset) + 16px) 16px 32px;
+
+  @include page.page;
 
   &__back {
     display: flex;

@@ -70,8 +70,23 @@
   --tab-bar-height: 4rem;
   --rail-width: 4.5rem;
   --sidebar-width: 14.5rem;
+  /* The frame of every page: its widest, its sides, the room above its title. */
   --content-max: 75rem;
+  --page-gutter: 1rem;
+  --page-top: 1rem;
   --duration: 200ms;
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --page-gutter: 1.5rem;
+  }
+}
+
+@media (min-width: 56rem) {
+  :root {
+    --page-gutter: 2.5rem;
+  }
 }
 
 :root[data-theme='dark'] {

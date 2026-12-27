@@ -23,17 +23,18 @@ import { Icon } from '../ui/icon/icon';
     .soon-page {
       display: flex;
       flex-direction: column;
-      max-width: 40rem;
+      width: 100%;
+      max-width: var(--content-max);
       min-height: calc(
         100dvh - var(--top-height) - var(--nav-height) - env(safe-area-inset-bottom)
       );
       margin: 0 auto;
-      padding: calc(var(--page-inset) + 24px) 20px 24px;
+      padding: calc(var(--page-inset) + var(--page-top)) var(--page-gutter) 16px;
       box-sizing: border-box;
     }
 
     .soon-page__title {
-      margin: 0;
+      margin: 0 4px;
       font-size: 30px;
       font-weight: 740;
       font-stretch: 85%;

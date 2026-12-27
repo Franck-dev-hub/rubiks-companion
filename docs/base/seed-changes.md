@@ -121,3 +121,8 @@ shows its key. Fill its placeholders before going live.
 - A copy of the settings page made to add a section can go: provide `PROJECT_SETTINGS` instead, see
   [design-system](design-system.md).
 - The name may hold an apostrophe: correct it in `.base.lock`, then update again.
+
+## Page frame
+
+In `apps/frontend/src/app/app.css`, `.shell__main` takes its sides from `var(--page-gutter)`: replace
+its `--space-4` and `--space-8` sides, and drop any width or side padding a page of the app sets.

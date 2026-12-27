@@ -84,8 +84,6 @@
     inset: calc(env(safe-area-inset-top) + 24px) 0
       calc(var(--nav-height) + env(safe-area-inset-bottom));
     z-index: 2;
-    max-width: 40rem;
-    margin: 0 auto;
     padding-bottom: 12px;
   }
 
@@ -98,8 +96,6 @@
     right: 0;
     left: 0;
     z-index: 2;
-    max-width: 40rem;
-    margin: 0 auto;
     overflow: hidden;
   }
 

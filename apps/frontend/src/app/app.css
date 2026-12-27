@@ -9,7 +9,7 @@
   width: 100%;
   max-width: var(--content-max);
   margin: 0 auto;
-  padding: 0 var(--space-4) var(--space-6);
+  padding: 0 var(--page-gutter) var(--space-6);
 }
 
 /* The pages of this app set their own width and margins, at the sizes they were drawn for. */
@@ -38,7 +38,7 @@
 
   .shell__main {
     min-width: 0;
-    padding: 0 var(--space-8) var(--space-8);
+    padding: 0 var(--page-gutter) var(--space-8);
   }
 
   .shell__main--bare,

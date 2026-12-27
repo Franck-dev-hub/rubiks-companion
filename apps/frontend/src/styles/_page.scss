@@ -1,0 +1,15 @@
+// The frame every page shares: the same edges, whatever the page holds.
+@mixin page {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: calc(var(--page-inset) + var(--page-top))
+    max(var(--page-gutter), env(safe-area-inset-right)) 16px
+    max(var(--page-gutter), env(safe-area-inset-left));
+  box-sizing: border-box;
+}
+
+// Down to the menu, so what sits last can reach the bottom of a phone.
+@mixin full-height {
+  min-height: calc(100dvh - var(--top-height) - var(--nav-height) - env(safe-area-inset-bottom));
+}

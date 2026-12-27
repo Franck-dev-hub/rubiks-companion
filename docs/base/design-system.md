@@ -8,6 +8,9 @@ description: "Role tokens in tokens.css, the edition in project.css, components 
 - `src/styles/tokens.css` (owned) names colours by role (`--ground`, `--surface`, `--ink`,
   `--line`, `--action`, `--accent`, status colours), with a value for each theme, plus spacing,
   radii, sizes and the type scale.
+- Every page shares one frame: `--content-max`, `--page-gutter` on its sides and `--page-top` above
+  its title. `.shell__main` applies the first two. A page never sets a width of its own: only a
+  long text is held to 48rem, from the same left edge.
 - Light and dark themes switch on `data-theme` of `<html>`, set before the first paint.
 - `src/styles/project.css` (yours) is this app's edition: `--accent` in both themes and the roles
   its subject needs.
