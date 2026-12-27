@@ -23,4 +23,5 @@ castor setup           # dev secrets, stack, dependencies, database
 
 The web app answers on `http://rubiks.localhost:8090`.\
 Chrome treats `*.localhost` as secure, so Web Bluetooth works there.\
-Change `HTTP_PORT` in `.env.local` when 8090 is taken.
+Set `HTTP_PORT=80` in `.env.local` to drop the port from the address, for one project at a time.\
+Change it to another port when 8090 is taken.
