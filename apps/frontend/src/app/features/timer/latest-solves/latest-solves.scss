@@ -21,6 +21,7 @@
   }
 
   &__number {
+    flex-shrink: 0;
     width: 34px;
     color: var(--color-muted);
     font-size: 13px;
@@ -101,22 +102,68 @@
   }
 
   @media (min-width: 56rem) {
-    // Folded, only the latest times stay: the rest leaves the tab order too.
+    &__row,
+    &__number,
+    &__solve-time,
+    &__badges,
+    &__penalty,
+    &__more {
+      transition:
+        width 200ms ease,
+        height 200ms ease,
+        min-height 200ms ease,
+        margin 200ms ease,
+        font-size 200ms ease,
+        opacity 200ms ease,
+        visibility 200ms;
+    }
+
+    // Folded, only the latest times show. Hidden, the rest leaves the tab order too, and moves smoothly.
     &--collapsed &__number,
     &--collapsed &__penalty,
     &--collapsed &__more,
     &--collapsed &__badges {
-      display: none;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    &--collapsed &__number {
+      width: 0;
+      margin-right: -8px;
+    }
+
+    &--collapsed &__penalty,
+    &--collapsed &__more {
+      height: 30px;
     }
 
     &--collapsed &__row {
       min-height: 34px;
-      padding: 0;
     }
 
     &--collapsed &__solve-time {
       font-size: 15px;
-      text-align: center;
+    }
+  }
+
+  // The column is at its narrowest: the badges get the room the buttons can spare.
+  @media (min-width: 56rem) and (max-width: 75rem) {
+    &__row {
+      gap: 6px;
+      padding: 0;
+    }
+
+    &:not(&--collapsed) &__number {
+      width: 22px;
+    }
+
+    &__penalty {
+      min-width: 42px;
+      padding: 0 4px;
+    }
+
+    &__more {
+      width: 32px;
     }
   }
 }
