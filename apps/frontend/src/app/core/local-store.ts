@@ -50,6 +50,19 @@ export class LocalStore {
     return (await this.database.getAll(store)) as Records[S][];
   }
 
+  // A real delete, with no tombstone: for data that was never the user's.
+  async deleteWhere<S extends keyof Records>(
+    store: S,
+    match: (value: Records[S]) => boolean,
+  ): Promise<void> {
+    const transaction = this.database.transaction(store, 'readwrite');
+    const values = (await transaction.store.getAll()) as Records[S][];
+    await Promise.all([
+      ...values.filter(match).map(({ id }) => transaction.store.delete(id)),
+      transaction.done,
+    ]);
+  }
+
   close(): void {
     this.database.close();
   }

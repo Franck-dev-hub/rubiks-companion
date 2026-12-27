@@ -612,5 +612,15 @@
     "up": "Turn the cube up",
     "down": "Turn the cube down",
     "reset": "Back to the first view"
+  },
+  "demo": {
+    "title": "Demo data",
+    "hint": "Fills this browser with a year of solves and training. Your own cubes do not change. Shown in dev and preprod only.",
+    "occasional": "Occasional",
+    "casual": "Casual",
+    "regular": "Regular",
+    "pro": "Pro",
+    "cube": "Demo {profile}",
+    "remove": "Remove the demo data"
   }
 }

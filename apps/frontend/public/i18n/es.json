@@ -612,5 +612,15 @@
     "up": "Girar el cubo hacia arriba",
     "down": "Girar el cubo hacia abajo",
     "reset": "Volver a la vista inicial"
+  },
+  "demo": {
+    "title": "Datos de demostración",
+    "hint": "Llena este navegador con un año de resoluciones y entrenamiento. Tus cubos no cambian. Visible solo en dev y preprod.",
+    "occasional": "Ocasional",
+    "casual": "Aficionado",
+    "regular": "Habitual",
+    "pro": "Pro",
+    "cube": "Demo {profile}",
+    "remove": "Quitar los datos de demostración"
   }
 }

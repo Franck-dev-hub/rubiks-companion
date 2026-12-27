@@ -18,3 +18,9 @@ castor backend:migrate-diff    # generate a migration from entity changes
 castor tests:e2e               # the Playwright tests, on the running dev stack
 castor reset                   # wipe the dev database and replay every migration
 ```
+
+## Demo data
+
+Solves, cubes and training live in the browser, so the database fixtures never fill them.\
+In dev and preprod, Settings, "Demo data" loads a year of history for one of four cubers, from occasional to pro, and removes it.\
+A release candidate shows it, a release never does.

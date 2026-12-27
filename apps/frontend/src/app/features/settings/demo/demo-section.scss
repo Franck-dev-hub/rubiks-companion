@@ -1,0 +1,42 @@
+@use '../../../../styles/interaction';
+
+.demo-section {
+  // A column that may wrap sizes the grid as if it had one button a line.
+  &__row {
+    flex-wrap: nowrap;
+  }
+
+  &__hint {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: var(--text-caption);
+  }
+
+  &__profiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: 8px;
+  }
+
+  &__profile {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--color-surface);
+    color: inherit;
+    font-weight: 620;
+    cursor: pointer;
+
+    @include interaction.hover;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    &--remove {
+      color: var(--color-accent);
+    }
+  }
+}

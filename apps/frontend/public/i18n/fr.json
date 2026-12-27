@@ -612,5 +612,15 @@
     "up": "Tourner le cube vers le haut",
     "down": "Tourner le cube vers le bas",
     "reset": "Remettre la vue de départ"
+  },
+  "demo": {
+    "title": "Données de démo",
+    "hint": "Remplit ce navigateur avec un an de résolutions et d'entraînement. Vos propres cubes ne changent pas. Visible en dev et en préprod seulement.",
+    "occasional": "Occasionnel",
+    "casual": "Amateur",
+    "regular": "Régulier",
+    "pro": "Pro",
+    "cube": "Démo {profile}",
+    "remove": "Retirer les données de démo"
   }
 }
