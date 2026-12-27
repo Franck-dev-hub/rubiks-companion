@@ -1,60 +1,23 @@
+@use '../../../styles/landscape';
 @use '../../../styles/interaction';
-@use '../../../styles/sheet';
 
 .timer-page {
   display: flex;
   flex-direction: column;
   max-width: 40rem;
-  min-height: calc(100dvh - var(--nav-height) - env(safe-area-inset-bottom));
+  min-height: calc(100dvh - var(--top-height) - var(--nav-height) - env(safe-area-inset-bottom));
   margin: 0 auto;
   box-sizing: border-box;
-  padding-top: env(safe-area-inset-top);
+  padding-top: var(--page-inset);
 
   // Focus mode keeps the scramble, its cube, the timer and the drawer's handle.
   &--focus-mode .timer-page__bar {
     display: none;
   }
 
-  &--focused {
-    // Full screen while timing, so a tap anywhere stops the timer.
-    .timer-page__pad {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      background: var(--color-ground);
-    }
-
-    .timer-page__time {
-      font-size: clamp(5rem, 40vw, 13rem);
-    }
-
-    .timer-page__bar,
-    .timer-page__scramble,
-    .timer-page__typed,
-    .timer-page__panel {
-      visibility: hidden;
-    }
-  }
-
-  &__panel-toggle {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border: 0;
-    border-radius: 12px;
-    background: transparent;
-    color: var(--color-muted);
-    cursor: pointer;
-
-    @include interaction.hover;
-  }
-
-  // The desktop column only: a phone has the history sheet.
-  &__panel-head {
-    display: none;
+  // Hidden behind the full-screen pad while timing, and from screen readers too.
+  &--focused .timer-page__bar {
+    visibility: hidden;
   }
 
   // A phone stacks everything: the body only groups what the desktop puts left of the solves.
@@ -65,74 +28,26 @@
   &__bar {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    gap: 8px;
     padding: 16px 16px 8px;
   }
 
-  // Pushes the buttons that follow to the end of the bar, whichever of them show.
-  &__picker,
-  &__brand {
-    margin-right: auto;
-  }
-
-  &__picker {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  &__path {
+    flex: 1;
     min-width: 0;
-    min-height: 48px;
-    padding: 4px 14px 4px 6px;
-    border: 0;
-    border-radius: 14px;
-    background: var(--color-surface);
-    color: inherit;
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-
-    @include interaction.hover-ring;
   }
 
-  &__cube-icon {
-    --cube-icon-size: 34px;
-  }
-
-  &__picked {
+  &__tools {
     display: flex;
-    flex-direction: column;
-    min-width: 0;
-    line-height: 1.2;
-  }
-
-  &__cube-name,
-  &__session-name {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  &__cube-name {
-    font-size: 15px;
-    font-weight: 650;
-  }
-
-  &__session-name {
-    color: var(--color-muted);
-    font-size: 13px;
-  }
-
-  &__brand {
-    font-size: 17px;
-    font-weight: 700;
-    font-stretch: 80%;
+    flex-shrink: 0;
+    gap: 8px;
   }
 
   &__icon-button {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 48px;
+    width: 44px;
     height: 48px;
     border: 0;
     border-radius: 14px;
@@ -145,24 +60,6 @@
     }
 
     @include interaction.hover-ring;
-  }
-
-  &__scramble-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
-    padding: 16px 20px 0;
-  }
-
-  &__preview {
-    flex-shrink: 0;
-    width: 104px;
-    height: 88px;
-    padding: 4px;
-    border: 0;
-    border-radius: 10px;
-    background: var(--color-preview);
-    cursor: zoom-in;
   }
 
   // Sits under the scramble drawing, to compare the cube in hand with the one asked.
@@ -179,526 +76,8 @@
     @include interaction.hover-ring;
   }
 
-  &__preview-image {
-    width: 100%;
-    height: 100%;
-  }
-
-  &__preview-dialog {
-    width: min(92vw, 720px);
-    max-width: none;
-    padding: 16px;
-    border: 0;
-    border-radius: 20px;
-    background: var(--color-preview);
-    cursor: zoom-out;
-
-    &::backdrop {
-      background: rgb(0 0 0 / 55%);
-    }
-  }
-
-  &__preview-large {
-    width: 100%;
-    aspect-ratio: 6 / 5;
-  }
-
-  &__scrambled {
-    color: var(--color-best);
-  }
-
-  &__scramble {
-    flex: 1;
-    margin: 0;
-    font-size: 19px;
-    font-weight: 500;
-    font-stretch: 92%;
-    line-height: 1.55;
-    word-spacing: 3px;
-  }
-
-  &__link {
-    min-height: 44px;
-    border: 0;
-    background: none;
-    color: var(--color-accent);
-    font-weight: 600;
-    cursor: pointer;
-
-    @include interaction.hover-link;
-  }
-
-  &__pad {
-    display: flex;
-    flex: 1;
-    view-transition-name: timer-pad;
-    flex-direction: column;
-    gap: 14px;
-    align-items: center;
-    justify-content: center;
-    min-height: 14rem;
-    // The browser must not scroll or zoom on a hold.
-    touch-action: none;
-    user-select: none;
-    cursor: pointer;
-  }
-
-  &__typed {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 16px 20px 0;
-  }
-
-  &__typed-field {
-    box-sizing: border-box;
-    width: 100%;
-    padding: 10px 14px;
-    border: 2px solid var(--color-line);
-    border-radius: 14px;
-    background: var(--color-surface);
-    color: inherit;
-    font: inherit;
-    font-size: 18px;
-    font-stretch: 92%;
-    line-height: 1.45;
-    word-spacing: 3px;
-    resize: none;
-
-    &:focus {
-      border-color: var(--color-ink);
-      outline: none;
-    }
-
-    &--invalid,
-    &--invalid:focus {
-      border-color: var(--color-dnf);
-    }
-  }
-
-  &__typed-error {
-    min-height: 18px;
-    color: var(--color-dnf);
-    font-size: 13px;
-  }
-
-  &__moves {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  &__layers {
-    display: flex;
-    gap: 6px;
-  }
-
-  &__layer {
-    min-width: 56px;
-    min-height: 36px;
-    border: 1px solid var(--color-line);
-    border-radius: 10px;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    font-size: 15px;
-    font-weight: 600;
-
-    &--pressed {
-      border-color: var(--color-ink);
-      background: var(--color-ink);
-      color: var(--color-ground);
-    }
-
-    @include interaction.hover;
-  }
-
-  &__move-grid {
-    display: grid;
-    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
-    gap: 6px;
-  }
-
-  &__move {
-    min-height: 44px;
-    border: 0;
-    border-radius: 10px;
-    background: var(--color-surface);
-    color: inherit;
-    font: inherit;
-    font-size: 17px;
-    font-stretch: 92%;
-    font-weight: 600;
-
-    @include interaction.hover;
-  }
-
-  &__move-tools {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-  }
-
-  &__move-tool {
-    min-height: 40px;
-    border: 1px solid var(--color-line);
-    border-radius: 10px;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    font-size: 15px;
-    font-weight: 500;
-
-    @include interaction.hover;
-  }
-
-  &__stage {
-    font-size: 15px;
-    font-weight: 620;
-
-    &--plus-two {
-      color: var(--color-plus-two);
-    }
-
-    &--dnf {
-      color: var(--color-dnf);
-    }
-  }
-
-  &__time--plus-two {
-    color: var(--color-plus-two);
-  }
-
-  &__time--dnf {
-    color: var(--color-dnf);
-  }
-
-  // As tall as the countdown digits, so nothing jumps when a call shows up.
-  &__call {
-    display: flex;
-    align-items: center;
-    min-height: clamp(5rem, 40vw, 13rem);
-    font-size: clamp(2.5rem, 14vw, 4rem);
-    font-weight: 760;
-    font-stretch: 66%;
-    line-height: 1;
-  }
-
-  // Pinned to the bottom of the full-screen pad, under the countdown.
-  &__countdown {
-    position: absolute;
-    right: 24px;
-    bottom: calc(56px + env(safe-area-inset-bottom));
-    left: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  &__countdown-track {
-    position: relative;
-    height: 10px;
-    overflow: hidden;
-    border-radius: 5px;
-    background: var(--color-surface);
-
-    // The +2 zone starts at 15 of the 17 seconds.
-    &::after {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 88.2%;
-      width: 2px;
-      background: var(--color-ground);
-      content: '';
-    }
-  }
-
-  &__countdown-fill {
-    display: block;
-    height: 100%;
-    border-radius: 5px;
-    background: var(--color-ink);
-
-    &--plus-two {
-      background: var(--color-plus-two);
-    }
-
-    &--dnf {
-      background: var(--color-dnf);
-    }
-  }
-
-  &__countdown-marks {
-    position: relative;
-    height: 16px;
-    color: var(--color-muted);
-    font-size: 12px;
-    font-variant-numeric: tabular-nums;
-  }
-
-  &__countdown-mark {
-    position: absolute;
-
-    &--plus-two {
-      color: var(--color-plus-two);
-      font-weight: 620;
-    }
-
-    &--dnf {
-      color: var(--color-dnf);
-      font-weight: 620;
-    }
-  }
-
-  &__time {
-    font-size: clamp(5rem, 33vw, 9rem);
-    font-weight: 760;
-    font-stretch: 66%;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.02em;
-    line-height: 1;
-
-    // Declared after the stage modifiers, so holding and armed win over them.
-    &--holding {
-      color: var(--color-holding);
-    }
-
-    &--armed {
-      color: var(--color-armed);
-    }
-  }
-
-  &__hint {
-    max-width: 20rem;
-    padding: 0 20px;
-    color: var(--color-muted);
-    font-size: 15px;
-    text-align: center;
-  }
-
-  &__panel {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 20px 20px calc(28px + env(safe-area-inset-bottom));
-    border-radius: 26px 26px 0 0;
-    background: var(--color-surface);
-    view-transition-name: stats-panel;
-  }
-
-  // Focus mode: only the handle stays, to pull the rest back.
-  &__panel--focus {
-    padding-bottom: calc(8px + env(safe-area-inset-bottom));
-  }
-
-  &__panel--focus &__stats,
-  &__panel--focus &__solves,
-  &__panel--focus &__empty {
-    display: none;
-  }
-
-  // Last step up: the same panel, stretched from the top of the screen to the tab bar.
-  &__panel--full {
-    position: fixed;
-    inset: calc(env(safe-area-inset-top) + 24px) 0
-      calc(var(--nav-height) + env(safe-area-inset-bottom));
-    z-index: 2;
-    max-width: 40rem;
-    margin: 0 auto;
-    padding-bottom: 12px;
-  }
-
-  // Under a finger: lifted above the page, its height and place set inline as it moves.
-  // After the full step, so it wins over its top.
-  &__panel--dragging {
-    position: fixed;
-    // The height set inline is the box measured on the grab, padding included.
-    box-sizing: border-box;
-    top: auto;
-    right: 0;
-    left: 0;
-    z-index: 2;
-    max-width: 40rem;
-    margin: 0 auto;
-    overflow: hidden;
-  }
-
-  &__panel-space {
-    flex-shrink: 0;
-  }
-
-  // Swiped up or down, or tapped.
-  &__handle {
-    @include sheet.handle;
-
-    width: auto;
-    margin: -20px -20px -12px;
-  }
-
-  &__handle-bar {
-    @include sheet.handle-bar;
-  }
-
-  &__stats {
-    display: grid;
-    touch-action: none;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    margin: 0 0 8px;
-  }
-
-  // Each stat wears the colour of its record badge, to tell them apart.
-  &__stat-label {
-    color: var(--color-muted);
-    font-size: 13px;
-
-    &--ao5 {
-      color: var(--color-ao5);
-    }
-
-    &--ao12 {
-      color: var(--color-ao12);
-    }
-
-    &--best {
-      color: var(--color-best);
-    }
-  }
-
-  &__stat-value {
-    margin: 0;
-    font-size: 30px;
-    font-weight: 700;
-    font-stretch: 75%;
-    font-variant-numeric: tabular-nums;
-  }
-
-  &__stat-value--empty {
-    color: var(--color-line);
-  }
-
-  &__empty {
-    margin: 0;
-    padding: 14px 16px;
-    border-radius: 14px;
-    background: var(--color-ground);
-    font-size: 15px;
-    line-height: 1.45;
-  }
-
-  &__latest {
-    display: flex;
-    flex-direction: column;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  &__row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 52px;
-    padding: 0 4px;
-    border-top: 1px solid var(--color-line-soft);
-  }
-
-  &__number {
-    width: 34px;
-    color: var(--color-muted);
-    font-size: 13px;
-    font-variant-numeric: tabular-nums;
-  }
-
-  &__solve-time {
-    flex: 1;
-    font-size: 19px;
-    font-weight: 680;
-    font-stretch: 80%;
-    font-variant-numeric: tabular-nums;
-
-    &--plus-two {
-      color: var(--color-plus-two);
-    }
-
-    &--dnf {
-      color: var(--color-dnf);
-    }
-
-    // A record keeps its +2 mark, but the record is the news.
-    &--best {
-      color: var(--color-best);
-    }
-
-    &--ao5 {
-      color: var(--color-ao5);
-    }
-
-    &--ao12 {
-      color: var(--color-ao12);
-    }
-  }
-
-  // Beside its time: the gap before the buttons moves after the badge.
-  &__solve-time:has(+ &__badges) {
-    flex: 0 1 auto;
-  }
-
-  &__badges {
-    flex: 0 1 auto;
-    margin-right: auto;
-  }
-
-  &__penalty {
-    min-width: 50px;
-    height: 40px;
-    border: 2px solid var(--color-ground);
-    border-radius: 10px;
-    background: var(--color-ground);
-    color: inherit;
-    font: inherit;
-    font-size: 14px;
-    font-weight: 650;
-    cursor: pointer;
-
-    &--pressed {
-      border-color: var(--color-ink);
-    }
-
-    @include interaction.hover;
-  }
-
-  &__more {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 40px;
-    border: 0;
-    border-radius: 10px;
-    background: transparent;
-    color: var(--color-muted);
-    cursor: pointer;
-
-    @include interaction.hover;
-  }
-
-  // Floats just above the panel, so no solve row is hidden while undo is offered.
-  // At the foot of the screen, above the drawer at any step and its selection bar.
-  &__toast {
-    position: fixed;
-    right: 12px;
-    bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + 12px);
-    left: 12px;
-    z-index: 3;
-    max-width: 32rem;
-    margin: 0 auto;
-  }
-
   &__shortcuts {
-    width: min(92vw, 26rem);
+    width: min(92vw, 28.5rem);
     padding: 20px;
     border: 0;
     border-radius: 20px;
@@ -770,113 +149,26 @@
       min-width: 0;
       padding: 8px 24px 32px;
     }
+  }
 
-    &__scramble {
-      font-size: 26px;
-    }
+  @include landscape.phone {
+    position: relative;
+    flex-direction: column;
+    max-width: none;
+    padding-right: env(safe-area-inset-right);
+    padding-left: env(safe-area-inset-left);
 
-    &__time {
-      font-size: clamp(9rem, 14vw, 14rem);
-    }
-
-    &__panel {
-      position: sticky;
-      top: 0;
-      flex-shrink: 0;
-      box-sizing: border-box;
-      display: flex;
-      flex-direction: column;
-      width: 400px;
-      height: 100dvh;
-      overflow: hidden;
-      transition:
-        width 200ms ease,
-        padding 200ms ease;
-      padding: 24px 20px;
-      border-left: 1px solid var(--color-line-soft);
-      border-radius: 0;
-    }
-
-    // The averages stay put, the solves scroll under them.
-    &__solves {
-      flex: 1;
-      min-height: 0;
-      margin-inline: -4px;
-      padding-inline: 4px;
-      overflow-y: auto;
-    }
-
-    &__panel-head {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 44px;
-    }
-
-    &__panel-chevron {
-      transition: transform 200ms ease;
-    }
-
-    &__panel-title {
-      margin: 0;
-      overflow: hidden;
-      font-size: 18px;
-      font-weight: 700;
-      font-stretch: 88%;
-      white-space: nowrap;
-    }
-
-    &__panel--collapsed {
-      width: 96px;
-      padding-inline: 12px;
-    }
-
-    // Folded, only the latest times stay: the rest leaves the tab order too.
-    &__panel--collapsed &__panel-title,
-    &__panel--collapsed &__stats,
-    &__panel--collapsed &__empty,
-    &__panel--collapsed &__number,
-    &__panel--collapsed &__penalty,
-    &__panel--collapsed &__more,
-    &__panel--collapsed &__badges {
-      display: none;
-    }
-
-    &__panel--collapsed &__panel-head {
-      justify-content: center;
-    }
-
-    &__panel--collapsed &__row {
-      min-height: 34px;
+    &__body {
       padding: 0;
     }
 
-    &__panel--collapsed &__solve-time {
-      font-size: 15px;
-      text-align: center;
-    }
-
-    &__panel--collapsed &__panel-chevron {
-      transform: rotate(180deg);
-    }
-
-    &__stat {
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: var(--color-ground);
-    }
-
-    &__stat-value {
-      font-size: 26px;
-    }
-
-    // The panel starts at the top of the screen: the toast floats at its foot instead.
-    &__toast {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      left: auto;
-      width: 360px;
+    // Over the empty side of the time, which takes the whole height.
+    &__live {
+      position: absolute;
+      right: calc(20px + env(safe-area-inset-right));
+      bottom: 16px;
+      z-index: 1;
+      margin: 0;
     }
   }
 }

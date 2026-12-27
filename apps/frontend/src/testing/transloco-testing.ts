@@ -1,16 +1,19 @@
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { provideTranslocoMessageformat } from '@jsverse/transloco-messageformat';
-import en from '../i18n/en-GB.json';
-import fr from '../i18n/fr.json';
+import en from '../../public/i18n/en-GB.json';
+import { DEFAULT_LANGUAGE } from '../app/core/i18n/languages';
 
-// Real translation files, loaded at once, so tests read the text a user sees.
-export function translocoTesting() {
+// The real default-language file, loaded at once, so tests read the text a user sees.
+// Keys are computed: written as literals, "fr" and "en-GB" would need different quoting for Prettier.
+export function translocoTesting(langs: Record<string, object> = { [DEFAULT_LANGUAGE]: en }) {
+  const languages = Object.keys(langs);
+
   return [
     TranslocoTestingModule.forRoot({
-      langs: { 'en-GB': en, fr },
+      langs,
       translocoConfig: {
-        availableLangs: ['en-GB', 'fr'],
-        defaultLang: 'en-GB',
+        availableLangs: languages,
+        defaultLang: languages[0],
         reRenderOnLangChange: true,
       },
       preloadLangs: true,
@@ -19,14 +22,3 @@ export function translocoTesting() {
 }
 
 export const translocoTestingProviders = [provideTranslocoMessageformat()];
-
-// jsdom has no modal dialog: enough of one for a sheet to open and close.
-export function stubDialog(): void {
-  HTMLDialogElement.prototype.showModal ??= function (this: HTMLDialogElement) {
-    this.setAttribute('open', '');
-  };
-  HTMLDialogElement.prototype.close ??= function (this: HTMLDialogElement) {
-    this.removeAttribute('open');
-    this.dispatchEvent(new Event('close'));
-  };
-}

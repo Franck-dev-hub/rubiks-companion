@@ -1,0 +1,182 @@
+@use '../../../../styles/landscape';
+
+:host {
+  display: contents;
+}
+
+.timer-pad {
+  display: flex;
+  flex: 1;
+  view-transition-name: timer-pad;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+  min-height: 14rem;
+  // The browser must not scroll or zoom on a hold.
+  touch-action: none;
+  user-select: none;
+  cursor: pointer;
+
+  // Full screen while timing, so a tap anywhere stops the timer.
+  &--focused {
+    position: fixed;
+    inset: 0;
+    // Above the menus and the banner of unfinished legal texts.
+    z-index: 10;
+    background: var(--color-ground);
+  }
+
+  &--focused &__time {
+    font-size: clamp(5rem, 40vw, 13rem);
+  }
+
+  &__stage {
+    font-size: 15px;
+    font-weight: 620;
+
+    &--plus-two {
+      color: var(--color-plus-two);
+    }
+
+    &--dnf {
+      color: var(--color-dnf);
+    }
+  }
+
+  &__time--plus-two {
+    color: var(--color-plus-two);
+  }
+
+  &__time--dnf {
+    color: var(--color-dnf);
+  }
+
+  // As tall as the countdown digits, so nothing jumps when a call shows up.
+  &__call {
+    display: flex;
+    align-items: center;
+    min-height: clamp(5rem, 40vw, 13rem);
+    font-size: clamp(2.5rem, 14vw, 4rem);
+    font-weight: 760;
+    font-stretch: 66%;
+    line-height: 1;
+  }
+
+  // Pinned to the bottom of the full-screen pad, under the countdown.
+  &__countdown {
+    position: absolute;
+    right: 24px;
+    bottom: calc(56px + env(safe-area-inset-bottom));
+    left: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__countdown-track {
+    position: relative;
+    height: 10px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: var(--color-surface);
+
+    // The +2 zone starts at 15 of the 17 seconds.
+    &::after {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 88.2%;
+      width: 2px;
+      background: var(--color-ground);
+      content: '';
+    }
+  }
+
+  &__countdown-fill {
+    display: block;
+    height: 100%;
+    border-radius: 5px;
+    background: var(--color-ink);
+
+    &--plus-two {
+      background: var(--color-plus-two);
+    }
+
+    &--dnf {
+      background: var(--color-dnf);
+    }
+  }
+
+  &__countdown-marks {
+    position: relative;
+    height: 16px;
+    color: var(--color-muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__countdown-mark {
+    position: absolute;
+
+    &--plus-two {
+      color: var(--color-plus-two);
+      font-weight: 620;
+    }
+
+    &--dnf {
+      color: var(--color-dnf);
+      font-weight: 620;
+    }
+  }
+
+  &__time {
+    font-size: clamp(5rem, 33vw, 9rem);
+    font-weight: 760;
+    font-stretch: 66%;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    line-height: 1;
+
+    // Declared after the stage modifiers, so holding and armed win over them.
+    &--holding {
+      color: var(--color-holding);
+    }
+
+    &--armed {
+      color: var(--color-armed);
+    }
+  }
+
+  &__hint {
+    max-width: 22.5rem;
+    padding: 0 20px;
+    color: var(--color-muted);
+    font-size: 15px;
+    text-align: center;
+
+    @include landscape.phone {
+      max-width: none;
+    }
+  }
+
+  @media (min-width: 56rem) {
+    &__time {
+      font-size: clamp(9rem, 14vw, 14rem);
+    }
+  }
+
+  @include landscape.phone {
+    min-height: 12rem;
+    gap: 8px;
+
+    &__time,
+    &--focused &__time {
+      font-size: min(52dvh, 26vw);
+    }
+
+    &__countdown {
+      bottom: calc(12px + env(safe-area-inset-bottom));
+    }
+  }
+}

@@ -113,3 +113,105 @@ describe('inspectionPenalty', () => {
     expect(inspectionPenalty(inspectionMs)).toBe(penalty);
   });
 });
+
+describe('smart cube timer', () => {
+  const inspect = (at: number): TimerEvent => ({ type: 'inspect', at });
+  const start = (at: number): TimerEvent => ({ type: 'start', at });
+  const expire = (at: number): TimerEvent => ({ type: 'expire', at });
+
+  it('starts on the first move without inspection, from idle or after a solve', () => {
+    expect(run([start(2_000)]).state).toEqual({
+      phase: 'running',
+      startedAt: 2_000,
+      penalty: 'none',
+    });
+    expect(run([press(0), release(500), press(3_000), release(3_100), start(5_000)]).state).toEqual(
+      { phase: 'running', startedAt: 5_000, penalty: 'none' },
+    );
+  });
+
+  it('starts while the space bar is held', () => {
+    expect(run([press(1_000), start(1_100)]).state).toEqual({
+      phase: 'running',
+      startedAt: 1_100,
+      penalty: 'none',
+    });
+  });
+
+  it('changes nothing while running', () => {
+    const { state } = run([press(0), release(500)]);
+
+    expect(transition(state, start(2_000), false).state).toBe(state);
+    expect(transition(state, inspect(2_000), true).state).toBe(state);
+    expect(transition(state, expire(30_000), true).state).toBe(state);
+  });
+
+  it('inspects only with the inspection on', () => {
+    expect(run([inspect(1_000)]).state).toEqual(INITIAL_TIMER_STATE);
+    expect(run([inspect(1_000)], true).state).toEqual({
+      phase: 'inspecting',
+      inspectionStart: 1_000,
+      awaitingRelease: false,
+      byCube: true,
+    });
+  });
+
+  it('inspects after a solve, but not during another inspection', () => {
+    const afterSolve = [press(0), release(200), press(1_000), release(1_500), press(5_000)];
+
+    expect(run([...afterSolve, release(5_100), inspect(8_000)], true).state).toMatchObject({
+      phase: 'inspecting',
+      inspectionStart: 8_000,
+    });
+    expect(run([press(0), inspect(1_000)], true).state).toEqual({
+      phase: 'inspecting',
+      inspectionStart: 0,
+      awaitingRelease: true,
+    });
+  });
+
+  it('needs an inspection first to start with the inspection on', () => {
+    expect(run([start(1_000)], true).state).toEqual(INITIAL_TIMER_STATE);
+  });
+
+  it.each([
+    [14_999, 'none'],
+    [15_000, '+2'],
+    [16_999, '+2'],
+    [17_000, 'DNF'],
+  ])('starts %i ms into the inspection with the penalty %s', (inspectionMs, penalty) => {
+    const result = run([inspect(1_000), start(1_000 + inspectionMs), press(20_000)], true);
+
+    expect(result.finished?.penalty).toBe(penalty);
+  });
+
+  it('starts from a hold during the inspection, which keeps its origin', () => {
+    const held = run([inspect(1_000), press(3_000)], true).state;
+
+    expect(held).toEqual({ phase: 'holding', since: 3_000, inspectionStart: 1_000, byCube: true });
+    expect(transition(held, start(3_100), true).state).toEqual({
+      phase: 'running',
+      startedAt: 3_100,
+      penalty: 'none',
+    });
+  });
+
+  it('ends an inspection started by the cube as a DNF at 17 seconds', () => {
+    const { state } = run([inspect(1_000)], true);
+
+    expect(transition(state, expire(17_999), true)).toEqual({ state, finished: null });
+    expect(transition(state, expire(18_000), true)).toEqual({
+      state: INITIAL_TIMER_STATE,
+      finished: { timeMs: 0, penalty: 'DNF' },
+    });
+    expect(
+      transition(run([inspect(1_000), press(10_000)], true).state, expire(18_000), true),
+    ).toEqual({ state: INITIAL_TIMER_STATE, finished: { timeMs: 0, penalty: 'DNF' } });
+  });
+
+  it('never ends an inspection started by hand', () => {
+    const { state } = run([press(0), release(200)], true);
+
+    expect(transition(state, expire(30_000), true).state).toBe(state);
+  });
+});

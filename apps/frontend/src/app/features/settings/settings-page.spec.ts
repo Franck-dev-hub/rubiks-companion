@@ -1,99 +1,43 @@
-import 'fake-indexeddb/auto';
+import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { TranslocoService } from '@jsverse/transloco';
-import { LanguageService } from '../../core/language.service';
 import { provideRouter } from '@angular/router';
 import { translocoTesting, translocoTestingProviders } from '../../../testing/transloco-testing';
+import { PROJECT_SETTINGS } from '../../core/settings/project-settings';
+import { SettingsSection } from '../../shared/ui/settings-section/settings-section';
 import { SettingsPage } from './settings-page';
 
+@Component({
+  selector: 'app-own-settings',
+  imports: [SettingsSection],
+  template: '<app-settings-section heading="Own section" anchor="own" />',
+})
+class OwnSettings {}
+
 describe('SettingsPage', () => {
-  function open() {
+  async function open(): Promise<HTMLElement> {
     TestBed.configureTestingModule({
-      imports: [SettingsPage, ...translocoTesting()],
-      providers: [provideRouter([]), ...translocoTestingProviders],
+      imports: [SettingsPage, ...translocoTesting({})],
+      providers: [
+        provideRouter([]),
+        { provide: PROJECT_SETTINGS, useValue: () => Promise.resolve(OwnSettings) },
+        ...translocoTestingProviders,
+      ],
     });
     const fixture = TestBed.createComponent(SettingsPage);
-    fixture.detectChanges();
-    const element = fixture.nativeElement as HTMLElement;
-    const button = (text: string) =>
-      [...element.querySelectorAll('button')].find(
-        (b) => b.textContent?.trim() === text,
-      ) as HTMLButtonElement;
-
-    return { fixture, element, button };
-  }
-
-  beforeEach(() => localStorage.clear());
-
-  it('opens the csTimer import, and goes back to the settings', () => {
-    const { fixture, element } = open();
-
-    (element.querySelector('.settings-page__link-row') as HTMLButtonElement).click();
-    fixture.detectChanges();
-    expect(element.querySelector('.cstimer-import__title')?.textContent?.trim()).toBe(
-      'Import from csTimer',
-    );
-
-    (element.querySelector('.cstimer-import__back') as HTMLButtonElement).click();
-    fixture.detectChanges();
-    expect(element.querySelector('.settings-page__title')?.textContent?.trim()).toBe('Settings');
-  });
-
-  it('switches the language and the text follows', async () => {
-    const { fixture, element, button } = open();
-
-    button('Français').click();
-    TestBed.tick();
     await fixture.whenStable();
     fixture.detectChanges();
 
-    expect(TestBed.inject(LanguageService).language()).toBe('fr');
-    expect(TestBed.inject(TranslocoService).getActiveLang()).toBe('fr');
-    expect(element.querySelector('h1')?.textContent).toBe('Réglages');
-    expect(document.documentElement.lang).toBe('fr');
+    return fixture.nativeElement as HTMLElement;
+  }
+
+  it("shows the app's own section", async () => {
+    expect((await open()).querySelector('.settings')?.textContent).toContain('Own section');
   });
 
-  it('switches to the dark theme', () => {
-    const { button } = open();
+  it('lists the sections in the order of the page, each linked to its own', async () => {
+    const links = [...(await open()).querySelectorAll('.settings-menu__link')];
 
-    button('Dark').click();
-    TestBed.tick();
-
-    expect(document.documentElement.dataset['theme']).toBe('dark');
-  });
-
-  it('shows the version last', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn(async () => Response.json({ version: 'v0.1.2' })),
-    );
-    const { fixture, element } = open();
-    await new Promise((resolve) => setTimeout(resolve));
-    fixture.detectChanges();
-    vi.unstubAllGlobals();
-    const row = element.querySelector('.settings-page__body')?.lastElementChild;
-
-    expect(row?.classList).toContain('settings-page__version');
-    expect(row?.querySelector('.settings-page__label')?.textContent?.trim()).toBe('Version');
-    expect(row?.querySelector('.settings-page__version-value')?.textContent?.trim()).toBe('v0.1.2');
-  });
-
-  it('shows dev without a deployed version', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn(async () => new Response('', { status: 404 })),
-    );
-    const { fixture, element } = open();
-    await new Promise((resolve) => setTimeout(resolve));
-    fixture.detectChanges();
-    vi.unstubAllGlobals();
-
-    expect(element.querySelector('.settings-page__version-value')?.textContent?.trim()).toBe('dev');
-  });
-
-  it('leads back to the timer', () => {
-    const { element } = open();
-
-    expect(element.querySelector('.settings-page__back')?.getAttribute('href')).toBe('/');
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(['/#appearance', '/#own']);
+    expect(links[1].textContent).toBe('Own section');
   });
 });

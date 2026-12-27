@@ -1,6 +1,6 @@
-import { checkScramble } from './scramble-check';
+import { checkScramble } from '../../shared/scramble/scramble-check';
 import { movePadOf, onLayer, withMove, withoutLastMove } from './move-pad';
-import { PUZZLES } from '../cubes/events';
+import { PUZZLES } from '../../shared/cubes/events';
 
 describe('move pad', () => {
   it('offers only moves the puzzle has, on every layer', async () => {

@@ -1,13 +1,18 @@
 import { Component, ElementRef, inject, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { AppLinkPipe } from '../../core/i18n/app-link.pipe';
 import { SheetHandle } from '../../core/sheet-handle';
-import { SCRAMBLE_MODES, ScrambleMode, TimerSettingsService } from './timer-settings.service';
+import {
+  SCRAMBLE_MODES,
+  ScrambleMode,
+  TimerSettingsService,
+} from '../../core/timer-settings.service';
 
 // The timer's own options, opened from the gear in its bar.
 @Component({
   selector: 'app-timer-options',
-  imports: [SheetHandle, RouterLink, TranslocoPipe],
+  imports: [AppLinkPipe, SheetHandle, RouterLink, TranslocoPipe],
   templateUrl: './timer-options.html',
   styleUrl: './timer-options.scss',
 })

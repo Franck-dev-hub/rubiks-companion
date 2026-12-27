@@ -1,7 +1,8 @@
+# Replaces the core file: resources must read the session, so they cannot be stateless.
 api_platform:
     title: Rubik's Companion API
     version: 1.0.0
     defaults:
-        stateless: true
+        stateless: false
         cache_headers:
-            vary: ['Content-Type', 'Authorization', 'Origin']
+            vary: ['Content-Type', 'Cookie', 'Origin']

@@ -63,7 +63,7 @@ Install it once an rc has pushed `:preprod`: before that, its agent logs one reg
 5. Check the decision of the agent, which changes nothing, then write the agent and load it:
 
    ```bash
-   DEPLOY_TARGET=preprod RUBIKS_DIR=~/Server/rubiks-companion-preprod DRY_RUN=1 bash docker/deploy/pull-deploy.sh
+   DEPLOY_TARGET=preprod DEPLOY_DIR=~/Server/rubiks-companion-preprod DRY_RUN=1 bash docker/deploy/pull-deploy.sh
    sed "s|__HOME__|$HOME|g" docker/deploy/rubiks-companion-preprod.deploy.plist \
      > ~/Library/LaunchAgents/rubiks-companion-preprod.deploy.plist
    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/rubiks-companion-preprod.deploy.plist

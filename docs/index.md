@@ -8,4 +8,5 @@ The words to use are in the [glossary](../CONTEXT.md).
 - [install/](install/index.md): Set up the dev stack. Open before installing the project.
 - [architecture/](architecture/index.md): How the system is built and why. Open before designing or changing code.
 - [deployment/](deployment/index.md): How a version reaches prod and how to run the server. Open before a release or a server change.
+- [base/](base/index.md): Generic notes of the base, rewritten by `castor base:update`. Open before changing the infrastructure, the shell or a shared component.
 - [contributing/](contributing/index.md): Commands and conventions for daily work, these docs included. Open before running checks or writing a doc.

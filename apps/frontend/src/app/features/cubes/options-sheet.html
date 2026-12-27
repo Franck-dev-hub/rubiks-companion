@@ -1,0 +1,653 @@
+<!-- The keyboard closes it with Escape, natively: the backdrop tap is only a pointer shortcut. -->
+<!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+<dialog
+  #dialog
+  class="options-sheet"
+  aria-labelledby="options-title"
+  (click)="onDialogClick($event)"
+>
+  <div class="options-sheet__body">
+    <app-sheet-handle />
+    @switch (step()) {
+      @case ('cube') {
+        @if (editingCube(); as cube) {
+          <div class="options-sheet__head">
+            <h2 id="options-title" class="options-sheet__title options-sheet__title--editable">
+              @if (renaming()) {
+                <input
+                  #nameInput
+                  class="options-sheet__input options-sheet__input--title"
+                  type="text"
+                  [attr.maxlength]="nameMaxLength"
+                  [attr.aria-label]="'picker.name' | transloco"
+                  [placeholder]="'puzzles.' + cube.puzzle | transloco"
+                  [value]="name()"
+                  (input)="onName($event)"
+                  (keydown.enter)="renaming.set(false)"
+                  (blur)="renaming.set(false)"
+                />
+              } @else {
+                <span class="options-sheet__title-text">{{
+                  name() || ('puzzles.' + cube.puzzle | transloco)
+                }}</span>
+                <button
+                  type="button"
+                  class="options-sheet__rename"
+                  [attr.aria-label]="'picker.rename' | transloco"
+                  (click)="renaming.set(true)"
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 18 18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M11.5 3.5l3 3L6 15H3v-3z" />
+                    <path d="M10 5l3 3" />
+                  </svg>
+                </button>
+              }
+            </h2>
+            <button type="button" class="options-sheet__link" (click)="close()">
+              {{ 'picker.back' | transloco }}
+            </button>
+          </div>
+          <p class="options-sheet__puzzle-line">
+            <svg class="options-sheet__puzzle-icon" viewBox="-3 -3 38 38" aria-hidden="true">
+              <rect
+                x="-3"
+                y="-3"
+                width="38"
+                height="38"
+                rx="7"
+                class="options-sheet__canvas-body"
+              />
+              @for (area of shapes[cube.puzzle]; track $index) {
+                <path class="options-sheet__puzzle-area" [attr.d]="area" />
+              }
+            </svg>
+            {{ 'puzzles.' + cube.puzzle | transloco }}
+          </p>
+          <div class="options-sheet__row">
+            <span class="options-sheet__text">
+              <span class="options-sheet__name" id="cube-smart-label">{{
+                'picker.smartCube' | transloco
+              }}</span>
+              <span class="options-sheet__detail">{{
+                (bluetooth ? 'picker.smartHint' : 'picker.smartUnsupported') | transloco
+              }}</span>
+            </span>
+            <button
+              type="button"
+              role="switch"
+              class="options-sheet__switch"
+              aria-labelledby="cube-smart-label"
+              [class.options-sheet__switch--checked]="smart()"
+              [attr.aria-checked]="smart()"
+              (click)="smart.set(!smart())"
+            >
+              <span class="options-sheet__knob"></span>
+            </button>
+          </div>
+          <details
+            #iconFold
+            class="options-sheet__fold"
+            [class.options-sheet__fold--open]="iconFoldOpen()"
+            [open]="iconFoldOpen()"
+            (toggle)="iconFoldOpen.set(iconFold.open)"
+          >
+            <summary class="options-sheet__fold-head">
+              <span class="options-sheet__fold-title">{{ 'picker.icon' | transloco }}</span>
+              <svg class="options-sheet__fold-preview" viewBox="-3 -3 38 38" aria-hidden="true">
+                <rect
+                  x="-3"
+                  y="-3"
+                  width="38"
+                  height="38"
+                  rx="7"
+                  class="options-sheet__canvas-body"
+                />
+                @for (area of areas(); track $index) {
+                  <path [attr.d]="area.path" [style.fill]="area.colour" />
+                }
+              </svg>
+              <span
+                class="options-sheet__fold-chevron"
+                [class.options-sheet__fold-chevron--open]="iconFoldOpen()"
+                aria-hidden="true"
+              ></span>
+            </summary>
+            <div class="options-sheet__paint">
+              <svg
+                class="options-sheet__canvas"
+                viewBox="-3 -3 38 38"
+                role="group"
+                [attr.aria-label]="'picker.icon' | transloco"
+              >
+                <rect
+                  x="-3"
+                  y="-3"
+                  width="38"
+                  height="38"
+                  rx="5"
+                  class="options-sheet__canvas-body"
+                />
+                @for (area of areas(); track $index) {
+                  <path
+                    class="options-sheet__area"
+                    role="button"
+                    [attr.tabindex]="$index === focusedArea() ? 0 : -1"
+                    [attr.d]="area.path"
+                    [style.fill]="area.colour"
+                    [attr.aria-label]="'picker.iconSquare' | transloco: { number: $index + 1 }"
+                    (focus)="focusedArea.set($index)"
+                    (keydown)="onAreaKey($event)"
+                    (click)="paint($index)"
+                    (keydown.enter)="paint($index)"
+                    (keydown.space)="$event.preventDefault(); paint($index)"
+                  />
+                }
+              </svg>
+              <div class="options-sheet__brushes">
+                <p class="options-sheet__detail">{{ 'picker.iconHint' | transloco }}</p>
+                <div
+                  class="options-sheet__swatches"
+                  role="radiogroup"
+                  [attr.aria-label]="'picker.brush' | transloco"
+                >
+                  @for (hex of brushes(); track hex) {
+                    <button
+                      type="button"
+                      role="radio"
+                      class="options-sheet__swatch-button"
+                      [style.background]="hex"
+                      [class.options-sheet__swatch-button--checked]="hex === brush()"
+                      [attr.aria-checked]="hex === brush()"
+                      (keydown)="onSwatchKey($event, 'brush')"
+                      [attr.tabindex]="$index === brushIndex() ? 0 : -1"
+                      [attr.aria-label]="hex"
+                      (click)="pickBrush(hex)"
+                    ></button>
+                  }
+                </div>
+              </div>
+            </div>
+            <div class="options-sheet__custom">
+              <input
+                type="color"
+                class="options-sheet__colour-input"
+                [value]="brush()"
+                [attr.aria-label]="'picker.customBrush' | transloco"
+                (input)="onBrushPicker($event)"
+              />
+              <input
+                type="text"
+                class="options-sheet__input options-sheet__input--small"
+                spellcheck="false"
+                autocapitalize="off"
+                [placeholder]="brush()"
+                [value]="brushText()"
+                [attr.aria-label]="'picker.customBrush' | transloco"
+                [class.options-sheet__input--invalid]="brushInvalid()"
+                [attr.aria-invalid]="brushInvalid()"
+                [attr.aria-describedby]="brushInvalid() ? 'brush-error' : null"
+                (input)="onBrushText($event)"
+              />
+            </div>
+            @if (brushInvalid()) {
+              <p id="brush-error" class="options-sheet__error">
+                {{ 'picker.colourInvalid' | transloco }}
+              </p>
+            }
+            @if (iconSquares() !== null) {
+              <button
+                type="button"
+                class="options-sheet__link options-sheet__link--start"
+                (click)="iconSquares.set(null)"
+              >
+                {{ 'picker.iconReset' | transloco }}
+              </button>
+            }
+          </details>
+
+          <details
+            #coloursFold
+            class="options-sheet__fold options-sheet__fold--joined"
+            [class.options-sheet__fold--open]="coloursFoldOpen()"
+            [open]="coloursFoldOpen()"
+            (toggle)="coloursFoldOpen.set(coloursFold.open)"
+          >
+            <summary class="options-sheet__fold-head">
+              <span class="options-sheet__fold-title">{{ 'picker.colours' | transloco }}</span>
+              <span class="options-sheet__fold-faces" aria-hidden="true">
+                @for (face of faces(); track face.key) {
+                  <span
+                    class="options-sheet__fold-face"
+                    [style.background]="faceColour(face.key)"
+                  ></span>
+                }
+              </span>
+              <span
+                class="options-sheet__fold-chevron"
+                [class.options-sheet__fold-chevron--open]="coloursFoldOpen()"
+                aria-hidden="true"
+              ></span>
+            </summary>
+            <div class="options-sheet__paint">
+              <div
+                class="options-sheet__net"
+                [class.options-sheet__net--list]="!cubeShaped()"
+                [style.grid-template-columns]="faceColumns()"
+                [class.options-sheet__net--wide]="faces().length > 6"
+                role="radiogroup"
+                [attr.aria-label]="'picker.face' | transloco"
+              >
+                @for (face of faces(); track face.key) {
+                  <button
+                    type="button"
+                    role="radio"
+                    class="options-sheet__face"
+                    [class.options-sheet__face--checked]="face.key === this.face()"
+                    [style.grid-area]="cubeShaped() ? netArea[face.key] : null"
+                    [style.background]="faceColour(face.key)"
+                    [attr.aria-checked]="face.key === this.face()"
+                    (keydown)="onFaceKey($event)"
+                    [attr.tabindex]="face.key === this.face() ? 0 : -1"
+                    [attr.aria-label]="face.label.key | transloco: face.label.params"
+                    (click)="pickFace(face.key)"
+                  ></button>
+                }
+              </div>
+              <div class="options-sheet__brushes">
+                <p class="options-sheet__name">
+                  {{ faceName().key | transloco: faceName().params }}
+                </p>
+                <div
+                  class="options-sheet__swatches"
+                  role="radiogroup"
+                  [attr.aria-label]="'picker.colourOf' | transloco"
+                >
+                  @for (colour of palette; track colour.hex) {
+                    <button
+                      type="button"
+                      role="radio"
+                      class="options-sheet__swatch-button"
+                      [style.background]="colour.hex"
+                      [class.options-sheet__swatch-button--checked]="colour.hex === faceHex()"
+                      [attr.aria-checked]="colour.hex === faceHex()"
+                      (keydown)="onSwatchKey($event, 'face')"
+                      [attr.tabindex]="$index === paletteIndex() ? 0 : -1"
+                      [attr.aria-label]="'colours.' + colour.name | transloco"
+                      (click)="setFaceColour(colour.hex)"
+                    ></button>
+                  }
+                </div>
+              </div>
+            </div>
+            <div class="options-sheet__custom">
+              <input
+                type="color"
+                class="options-sheet__colour-input"
+                [value]="faceHex()"
+                [attr.aria-label]="'picker.customColour' | transloco"
+                (input)="onColourPicker($event)"
+              />
+              <input
+                type="text"
+                class="options-sheet__input options-sheet__input--small"
+                spellcheck="false"
+                autocapitalize="off"
+                [placeholder]="faceHex()"
+                [value]="colourText()"
+                [attr.aria-label]="'picker.customColour' | transloco"
+                [class.options-sheet__input--invalid]="colourInvalid()"
+                [attr.aria-invalid]="colourInvalid()"
+                [attr.aria-describedby]="colourInvalid() ? 'colour-error' : null"
+                (input)="onColourText($event)"
+              />
+            </div>
+            @if (colourInvalid()) {
+              <p id="colour-error" class="options-sheet__error">
+                {{ 'picker.colourInvalid' | transloco }}
+              </p>
+            }
+            @if (faceColours() !== null) {
+              <button
+                type="button"
+                class="options-sheet__link options-sheet__link--start"
+                (click)="faceColours.set(null)"
+              >
+                {{ 'picker.coloursReset' | transloco }}
+              </button>
+            }
+          </details>
+
+          <button type="button" class="options-sheet__primary" (click)="saveCube()">
+            {{ 'picker.save' | transloco }}
+          </button>
+          @if (canDeleteCube()) {
+            <section
+              class="options-sheet__danger-zone"
+              [attr.aria-label]="'picker.dangerZone' | transloco"
+            >
+              <div class="options-sheet__loss">
+                <div class="options-sheet__loss-head">
+                  <span class="options-sheet__text">
+                    <span class="options-sheet__name">{{
+                      'picker.deleteCubeAction' | transloco
+                    }}</span>
+                    <span class="options-sheet__detail">{{ 'picker.deleteWhat' | transloco }}</span>
+                  </span>
+                  @if (!confirmingDelete()) {
+                    <button
+                      type="button"
+                      class="options-sheet__danger-button"
+                      (click)="confirmingDelete.set(true)"
+                    >
+                      {{ 'picker.delete' | transloco }}
+                    </button>
+                  }
+                </div>
+                <ul class="options-sheet__loss-list">
+                  <li class="options-sheet__loss-item">
+                    <app-cube-icon [cube]="cube" />
+                    {{ cube.name ?? ('puzzles.' + cube.puzzle | transloco) }}
+                  </li>
+                  <li class="options-sheet__loss-item">
+                    <span class="options-sheet__stripes" aria-hidden="true">
+                      @for (colour of cubeContents().colours; track $index) {
+                        <span
+                          class="options-sheet__stripe"
+                          [style.background]="'var(--sticker-' + colour + ')'"
+                        ></span>
+                      }
+                    </span>
+                    {{ 'picker.sessionCount' | transloco: { count: cubeContents().sessions } }}
+                  </li>
+                  <li class="options-sheet__loss-item">
+                    <span class="options-sheet__loss-icon"
+                      ><svg
+                        aria-hidden="true"
+                        width="22"
+                        height="22"
+                        viewBox="0 0 22 22"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                      >
+                        <circle cx="11" cy="12.5" r="7" />
+                        <path d="M11 12.5V9M9 2.5h4M16.5 6l1.5-1.5" /></svg
+                    ></span>
+                    {{ 'timer.solveCount' | transloco: { count: cubeContents().solves } }}
+                  </li>
+                </ul>
+                @if (confirmingDelete()) {
+                  <div
+                    class="options-sheet__confirm"
+                    role="group"
+                    [attr.aria-label]="'picker.confirmDelete' | transloco"
+                  >
+                    <button
+                      type="button"
+                      class="options-sheet__keep"
+                      (click)="confirmingDelete.set(false)"
+                    >
+                      {{ 'picker.keepCube' | transloco }}
+                    </button>
+                    <button
+                      type="button"
+                      class="options-sheet__confirm-delete"
+                      (click)="removeCube()"
+                    >
+                      {{ 'picker.confirmDelete' | transloco }}
+                    </button>
+                  </div>
+                }
+              </div>
+            </section>
+          }
+        }
+      }
+
+      @case ('session') {
+        @if (editing(); as session) {
+          <div class="options-sheet__head">
+            <h2 id="options-title" class="options-sheet__title options-sheet__title--editable">
+              @if (renaming()) {
+                <input
+                  #nameInput
+                  class="options-sheet__input options-sheet__input--title"
+                  type="text"
+                  [attr.maxlength]="nameMaxLength"
+                  [attr.aria-label]="'picker.name' | transloco"
+                  [placeholder]="'sessions.default' | transloco"
+                  [value]="name()"
+                  (input)="onName($event)"
+                  (keydown.enter)="renaming.set(false)"
+                  (blur)="renaming.set(false)"
+                />
+              } @else {
+                <span class="options-sheet__title-text">{{
+                  name() || ('sessions.default' | transloco)
+                }}</span>
+                <button
+                  type="button"
+                  class="options-sheet__rename"
+                  [attr.aria-label]="'picker.rename' | transloco"
+                  (click)="renaming.set(true)"
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 18 18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M11.5 3.5l3 3L6 15H3v-3z" />
+                    <path d="M10 5l3 3" />
+                  </svg>
+                </button>
+              }
+            </h2>
+            <button type="button" class="options-sheet__link" (click)="close()">
+              {{ 'picker.back' | transloco }}
+            </button>
+          </div>
+          <button type="button" class="options-sheet__primary" (click)="renameSession()">
+            {{ 'picker.save' | transloco }}
+          </button>
+          <section
+            class="options-sheet__danger-zone"
+            [attr.aria-label]="'picker.dangerZone' | transloco"
+          >
+            <div class="options-sheet__loss">
+              <div class="options-sheet__loss-head">
+                <span class="options-sheet__text">
+                  <span class="options-sheet__name">{{ 'picker.deleteSession' | transloco }}</span>
+                  <span class="options-sheet__detail">{{
+                    'picker.deleteSessionWhat'
+                      | transloco: { count: solves.counts().get(session.id) ?? 0 }
+                  }}</span>
+                </span>
+                <button
+                  type="button"
+                  class="options-sheet__danger-button"
+                  (click)="removeSession()"
+                >
+                  {{ 'picker.delete' | transloco }}
+                </button>
+              </div>
+            </div>
+          </section>
+        }
+      }
+
+      @case ('new-session') {
+        <div class="options-sheet__head">
+          <h2 id="options-title" class="options-sheet__title">
+            {{ 'picker.newSession' | transloco }}
+          </h2>
+          <button type="button" class="options-sheet__link" (click)="close()">
+            {{ 'picker.back' | transloco }}
+          </button>
+        </div>
+        @if (cube(); as cube) {
+          <p class="options-sheet__hint">
+            {{
+              'picker.on'
+                | transloco
+                  : {
+                      cube: cube.name ?? ('puzzles.' + cube.puzzle | transloco),
+                      event:
+                        (eventName(eventId() ?? '333') | transloco) +
+                        ' ' +
+                        (eventLabel() | transloco),
+                    }
+            }}
+          </p>
+        }
+        <label class="options-sheet__field">
+          <span class="options-sheet__legend">{{ 'picker.name' | transloco }}</span>
+          <input
+            class="options-sheet__input"
+            type="text"
+            [attr.maxlength]="nameMaxLength"
+            [placeholder]="'picker.sessionPlaceholder' | transloco"
+            [value]="name()"
+            (input)="onName($event)"
+          />
+        </label>
+        <fieldset class="options-sheet__group">
+          <legend class="options-sheet__legend">{{ 'picker.colour' | transloco }}</legend>
+          <div class="options-sheet__colours" role="radiogroup">
+            @for (option of colours; track option) {
+              <button
+                type="button"
+                role="radio"
+                class="options-sheet__colour"
+                [class.options-sheet__colour--checked]="option === colour()"
+                [attr.aria-checked]="option === colour()"
+                (click)="colour.set(option)"
+              >
+                <span
+                  class="options-sheet__swatch options-sheet__swatch--big"
+                  [style.background]="'var(--sticker-' + option + ')'"
+                ></span>
+                <span class="options-sheet__colour-name">{{
+                  'colours.' + option | transloco
+                }}</span>
+                <span class="options-sheet__used">
+                  @if (colourUsers().has(option)) {
+                    {{
+                      'picker.usedBy'
+                        | transloco
+                          : { name: colourUsers().get(option) ?? ('sessions.default' | transloco) }
+                    }}
+                  }
+                </span>
+              </button>
+            }
+          </div>
+        </fieldset>
+        <button type="button" class="options-sheet__primary" (click)="createSession()">
+          {{ 'picker.createSession' | transloco }}
+        </button>
+      }
+
+      @case ('add-cube') {
+        <div class="options-sheet__head">
+          <h2 id="options-title" class="options-sheet__title">
+            {{ 'picker.addCube' | transloco }}
+          </h2>
+          <button type="button" class="options-sheet__link" (click)="close()">
+            {{ 'picker.back' | transloco }}
+          </button>
+        </div>
+        <label class="options-sheet__field">
+          <span class="options-sheet__legend">{{ 'picker.name' | transloco }}</span>
+          <input
+            class="options-sheet__input"
+            type="text"
+            [attr.maxlength]="nameMaxLength"
+            [placeholder]="'puzzles.' + puzzle() | transloco"
+            [value]="name()"
+            (input)="onName($event)"
+          />
+        </label>
+        <fieldset class="options-sheet__group">
+          <legend class="options-sheet__legend">{{ 'picker.puzzle' | transloco }}</legend>
+          <div class="options-sheet__puzzles">
+            @for (option of puzzles; track option) {
+              <button
+                type="button"
+                class="options-sheet__puzzle"
+                [class.options-sheet__puzzle--pressed]="option === puzzle()"
+                [attr.aria-pressed]="option === puzzle()"
+                (click)="puzzle.set(option)"
+              >
+                <svg class="options-sheet__puzzle-icon" viewBox="-3 -3 38 38" aria-hidden="true">
+                  <rect
+                    x="-3"
+                    y="-3"
+                    width="38"
+                    height="38"
+                    rx="7"
+                    class="options-sheet__canvas-body"
+                  />
+                  @for (area of shapes[option]; track $index) {
+                    <path class="options-sheet__puzzle-area" [attr.d]="area" />
+                  }
+                </svg>
+                {{ 'puzzles.' + option | transloco }}
+              </button>
+            }
+          </div>
+        </fieldset>
+        <div class="options-sheet__row">
+          <span class="options-sheet__text">
+            <span class="options-sheet__name" id="smart-label">{{
+              'picker.smartCube' | transloco
+            }}</span>
+            <span class="options-sheet__detail">{{
+              (bluetooth ? 'picker.smartHint' : 'picker.smartUnsupported') | transloco
+            }}</span>
+          </span>
+          <button
+            type="button"
+            role="switch"
+            class="options-sheet__switch"
+            aria-labelledby="smart-label"
+            [class.options-sheet__switch--checked]="smart()"
+            [attr.aria-checked]="smart()"
+            (click)="smart.set(!smart())"
+          >
+            <span class="options-sheet__knob"></span>
+          </button>
+        </div>
+        <button type="button" class="options-sheet__primary" (click)="addCube()">
+          {{ 'picker.addCubeAction' | transloco }}
+        </button>
+      }
+    }
+  </div>
+</dialog>
+<!-- Keys built at run time, for the key check. -->
+<!--
+  t(puzzles.222, puzzles.333, puzzles.444, puzzles.555, puzzles.666, puzzles.777,
+  puzzles.pyram, puzzles.minx, puzzles.skewb, puzzles.sq1, puzzles.clock, events.standard,
+  events.oh, events.bf, colours.blue, colours.yellow, colours.green, colours.orange,
+  colours.red, colours.white, colours.pink, colours.purple, colours.cream, colours.sky,
+  colours.lime, colours.grey, faces.U, faces.L, faces.F, faces.R, faces.B, faces.D,
+  faces.numbered, faces.clockFront, faces.clockBack, undo.sessionDeleted,
+  undo.defaultSessionDeleted, undo.cubeDeleted)
+-->

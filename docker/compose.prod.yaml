@@ -1,15 +1,25 @@
-name: ${PROJECT_NAME:?error}
+# Prod images come from the registry by a required tag, and migrations run before the api starts.
+# Docker keeps a container's output without limit: 3 files of 50 MB each, then the oldest goes.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 50m
+    max-file: "3"
 
-# Production overrides: pull GHCR images by a required tag, run migrations on boot, then the stack.
 services:
   caddy:
-    # Loopback only: the nginx of the server is the way in, and card-vault owns 80 and 443.
+    logging: *logging
+    # Loopback only: the front proxy of the server terminates TLS and forwards here.
     ports:
       - "127.0.0.1:${HTTP_PORT:?error}:80"
+    environment:
+      # The server's own proxies, when private_ranges is too wide: see docs/base/deployment.md.
+      CADDY_TRUSTED_PROXIES: ${CADDY_TRUSTED_PROXIES:-private_ranges}
 
   api:
+    logging: *logging
     image: ${DOCKER_REGISTRY:?error}/api:${PROJECT_IMAGE_TAG:?error}
-    # Diun skips the images of this repository: the deploy script already follows their tags.
+    # Diun skips these images: the deploy script already follows their tags.
     labels:
       diun.enable: "false"
     build: !reset
@@ -20,6 +30,7 @@ services:
         condition: service_completed_successfully
 
   frontend:
+    logging: *logging
     image: ${DOCKER_REGISTRY:?error}/frontend:${PROJECT_IMAGE_TAG:?error}
     labels:
       diun.enable: "false"
@@ -27,7 +38,11 @@ services:
     environment:
       APP_VERSION: ${APP_VERSION:-dev}
 
+  database:
+    logging: *logging
+
   migrate:
+    logging: *logging
     image: ${DOCKER_REGISTRY:?error}/api:${PROJECT_IMAGE_TAG:?error}
     labels:
       diun.enable: "false"
@@ -36,6 +51,7 @@ services:
       APP_ENV: prod
       APP_DEBUG: 0
       APP_SECRET: ${APP_SECRET:?error}
+      DEFAULT_URI: ${DEFAULT_URI:?error}
       DATABASE_URL: postgresql://${POSTGRES_USER:?error}:${POSTGRES_PASSWORD:?error}@database:5432/${POSTGRES_DB:?error}?serverVersion=${POSTGRES_VERSION:?error}&charset=utf8
       CONTAINER_USER: ${PROJECT_NAME:?error}
     depends_on:

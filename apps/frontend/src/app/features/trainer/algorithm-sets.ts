@@ -1,5 +1,6 @@
+import { AlgorithmSetId } from '../../core/drill';
+
 // Written for this app and checked by cubing.js: see docs/architecture/algorithm-sets.md.
-export type AlgorithmSetId = 'oll-2look' | 'pll-2look' | 'pll';
 
 // The methods of the 3x3x3, in the order a learner usually meets them.
 export const METHODS = ['cfop', 'zz', 'roux'] as const;

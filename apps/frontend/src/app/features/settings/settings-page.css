@@ -1,0 +1,58 @@
+/* As narrow as the rows allow: a label far from its control reads as two unrelated things. */
+.settings {
+  width: 100%;
+  max-width: 40rem;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.settings__title {
+  margin: 0;
+  padding: var(--space-5) 0 0;
+  font-family: var(--display-family);
+  font-stretch: var(--display-stretch);
+  font-size: var(--text-display);
+  line-height: 2.25rem;
+  font-weight: 720;
+  letter-spacing: -0.01em;
+}
+
+/* Beside the sections, only where both keep a comfortable width. */
+.settings-menu {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  :host:has(.settings-menu) {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 40rem);
+    justify-content: center;
+    align-items: start;
+    gap: var(--space-6);
+  }
+
+  /* Its first link faces the first section, under the page's title. */
+  .settings-menu {
+    position: sticky;
+    top: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin-top: calc(var(--space-5) + 2.25rem + var(--space-4));
+  }
+
+  .settings-menu__link {
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-control);
+    color: var(--ink-soft);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .settings-menu__link:hover {
+    background: var(--surface);
+    color: var(--ink);
+  }
+}

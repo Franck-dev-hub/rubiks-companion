@@ -13,7 +13,7 @@ A failed secret check or dump leaves the repository and the stack as they were.
 
 | Task                        | Command                                                         |
 |-----------------------------|-----------------------------------------------------------------|
-| Read the log                | `tail ~/Library/Logs/rubiks-companion-deploy.log`               |
+| Read the log                | `tail ~/Library/Logs/rubiks-companion.deploy.log`               |
 | See the decision, no change | `DRY_RUN=1 bash docker/deploy/pull-deploy.sh`                   |
 | Test the Telegram messages  | `DEMO=1 bash docker/deploy/pull-deploy.sh`                      |
 | List the dumps              | `ls ~/Server/backups/rubiks-companion`                          |

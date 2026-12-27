@@ -49,6 +49,11 @@
       "description": "The CI proves a non-major update: GitHub merges it once the required checks pass.",
       "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest", "lockFileMaintenance"],
       "automerge": true
+    },
+    {
+      "description": "The Playwright package must match the runner image, so both move in one PR.",
+      "matchPackageNames": ["@playwright/test", "mcr.microsoft.com/playwright"],
+      "groupName": "Playwright"
     }
   ]
 }

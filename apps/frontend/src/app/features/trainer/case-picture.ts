@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, effect, input, signal } from '@angular/core';
-import { CubeFace } from '../cubes/cube';
+import { CubeFace } from '../../shared/cubes/cube';
 import { LastLayer, caseOf } from './last-layer';
 
 interface Tile {

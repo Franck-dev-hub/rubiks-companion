@@ -1,6 +1,6 @@
 <div class="drill">
   <header class="drill__bar">
-    <a class="drill__back" routerLink="/trainer">{{ 'trainer.title' | transloco }}</a>
+    <a class="drill__back" [routerLink]="'/trainer' | appLink">{{ 'trainer.title' | transloco }}</a>
     <span class="drill__title">{{ title() | transloco }}</span>
     @if (caseId() !== undefined) {
       <span class="drill__progress">{{
@@ -15,7 +15,9 @@
     @case ('done') {
       <section class="drill__done">
         <h1 class="drill__heading">{{ 'trainer.done' | transloco: { count: position() } }}</h1>
-        <a class="drill__primary" routerLink="/trainer">{{ 'trainer.backToSets' | transloco }}</a>
+        <a class="drill__primary" [routerLink]="'/trainer' | appLink">{{
+          'trainer.backToSets' | transloco
+        }}</a>
       </section>
     }
     @case ('result') {
@@ -92,3 +94,8 @@
     }
   }
 </div>
+<!-- Keys built at run time, for the key check. -->
+<!--
+  t(trainer.tapHint.ready, trainer.tapHint.recognising, trainer.tapHint.executing,
+  trainer.review)
+-->

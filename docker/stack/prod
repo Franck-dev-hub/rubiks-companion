@@ -1,0 +1,7 @@
+docker/compose.yaml
+docker/compose.prod.yaml
+docker/options/auth.yaml
+docker/options/back-office.prod.yaml
+docker/options/mailer.yaml
+docker/options/redis.yaml
+docker/compose.project.yaml

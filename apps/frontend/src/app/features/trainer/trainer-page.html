@@ -47,14 +47,14 @@
     }
   </div>
 
-  <main class="trainer__main">
+  <div class="trainer__main">
     <section class="trainer__due" [attr.aria-label]="'trainer.dueTitle' | transloco">
       <p class="trainer__due-text">
         <span class="trainer__due-count">{{ dueCount() }}</span>
         {{ 'trainer.dueToday' | transloco: { count: dueCount() } }}
       </p>
       @if (dueCount() > 0) {
-        <a class="trainer__start" routerLink="/trainer/due/drill">{{
+        <a class="trainer__start" [routerLink]="'/trainer/due/drill' | appLink">{{
           'trainer.startReview' | transloco
         }}</a>
       }
@@ -67,7 +67,7 @@
       <ul class="trainer__list">
         @for (found of foundCases(); track found.trainerCase.id) {
           <li>
-            <a class="trainer__case" [routerLink]="['/trainer', found.sets[0].id]">
+            <a class="trainer__case" [routerLink]="['/trainer' | appLink, found.sets[0].id]">
               <span class="trainer__case-picture">
                 <app-case-picture
                   [algorithm]="found.trainerCase.algorithms[0]"
@@ -111,7 +111,7 @@
     <ul class="trainer__list">
       @for (card of shownCards(); track card.set.id) {
         <li>
-          <a class="trainer__card" [routerLink]="['/trainer', card.set.id]">
+          <a class="trainer__card" [routerLink]="['/trainer' | appLink, card.set.id]">
             <span class="trainer__card-top">
               <span class="trainer__card-picture">
                 <app-case-picture
@@ -162,5 +162,15 @@
         </li>
       }
     </ul>
-  </main>
+  </div>
 </div>
+<!-- Keys built at run time, for the key check. -->
+<!--
+  t(trainer.filter.all, trainer.filter.due, trainer.filter.learning, trainer.filter.new,
+  trainer.state.known, trainer.state.learning, trainer.state.new, trainer.stateName.known,
+  trainer.stateName.learning, trainer.stateName.new, trainer.sets.oll-2look.name,
+  trainer.sets.oll-2look.description, trainer.sets.pll-2look.name,
+  trainer.sets.pll-2look.description, trainer.sets.pll.name, trainer.sets.pll.description,
+  trainer.level.beginner, trainer.level.intermediate, trainer.level.advanced,
+  trainer.level.expert, trainer.method.cfop, trainer.method.zz, trainer.method.roux)
+-->

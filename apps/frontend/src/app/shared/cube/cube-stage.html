@@ -1,0 +1,34 @@
+<div class="cube-stage">
+  @if (settings.cubeView() === '3d') {
+    @if (orientation(); as rotation) {
+      <app-cube-model
+        class="cube-stage__model"
+        [facelets]="cube.facelets()"
+        [colours]="colours()"
+        [rotation]="rotation"
+      />
+    } @else {
+      <app-cube-turntable [facelets]="cube.facelets()" [colours]="colours()" />
+    }
+    @if (cube.orientation() !== null) {
+      <div class="cube-stage__tools">
+        @if (gyroOn()) {
+          <button type="button" class="cube-stage__tool" (click)="cube.recentre()">
+            {{ 'smartCube.recentre' | transloco }}
+          </button>
+        }
+        <button
+          type="button"
+          class="cube-stage__tool"
+          [class.cube-stage__tool--on]="gyroOn()"
+          [attr.aria-pressed]="gyroOn()"
+          (click)="gyroOn.set(!gyroOn())"
+        >
+          {{ 'smartCube.gyroscope' | transloco }}
+        </button>
+      </div>
+    }
+  } @else {
+    <app-cube-net [facelets]="cube.facelets()" [colours]="colours()" />
+  }
+</div>

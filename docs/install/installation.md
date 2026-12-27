@@ -10,7 +10,7 @@ related:
 ## Prerequisites
 
 - Docker with Docker Compose
-- Castor >=1.7
+- Castor >=1.9
 - Git
 
 ## Steps
@@ -18,11 +18,10 @@ related:
 ```bash
 git clone https://github.com/Franck-dev-hub/rubiks-companion.git
 cd rubiks-companion
-castor setup:env       # .env.local with random dev secrets, and the pre-push hook
-castor docker:build    # build and start the dev stack, prints the URLs
-castor setup:backend   # install PHP dependencies
+castor setup           # dev secrets, stack, dependencies, database
 ```
 
 The web app answers on `http://rubiks.localhost:8090`.\
 Chrome treats `*.localhost` as secure, so Web Bluetooth works there.\
-Change `HTTP_PORT` in `.env.local` when 8090 is taken.
+Set `HTTP_PORT=80` in `.env.local` to drop the port from the address, for one project at a time.\
+Change it to another port when 8090 is taken.
