@@ -1,5 +1,5 @@
 {
-    "version": "7aa2385",
+    "version": "6046c3d",
     "answers": {
         "name": "Rubik's Companion",
         "slug": "rubiks-companion",
@@ -669,7 +669,7 @@
         "renovate.json"
     ],
     "hashes": {
-        ".castor/android.php": "678d23b35509b5835a7fdf3113a17b3002eba6009776489a5795e46dfba829e2",
+        ".castor/android.php": "3f69661f21798772bac6193b10fdddae9a7bd1501ed6d8e7ef8c0d27cca9aef6",
         ".castor/auth.php": "7f917351a9a78c0bcfe10711b084235b6fe006fb1025c723964df1c4a4c8599a",
         ".castor/backend.php": "303c2605c70ef70cb525d3d308ceae4b293e5ccc56a5050d9ce4912755a5ea5e",
         ".castor/base.php": "4e27a5a3990680413f65f13948f962284a195b3415a7a377c54f84b599563736",
@@ -921,7 +921,7 @@
         "apps/frontend/.gitignore": "c8fb8fb27d48ca6311f2d8536001d19d8f53463bc5926ba71e4a0a6d54979189",
         "apps/frontend/.prettierignore": "1e243416dcc27137cd6faa1336e3ea55a7772080b0e4ba6051771661609fd195",
         "apps/frontend/.prettierrc": "c4a7d3ea414327eb66be442b9b79fd856cb774c23236137589e2d350fa87f858",
-        "apps/frontend/e2e/base/accessibility.spec.ts": "7dddf791733a4b41467800317060da4ecbb632572d3d13b93da5a2979c9114bd",
+        "apps/frontend/e2e/base/accessibility.spec.ts": "db4b0c6344036e9e786b8272fcbc74aa9e24dc66b6c74dd373382f8699ada285",
         "apps/frontend/eslint.config.js": "21fd4cc3b2256102ba3a5494baf7ed51a8d12255f8b5734729ac45308cf0d8b3",
         "apps/frontend/playwright.config.ts": "cf7921ff47b27608c24cf3639d747acad08a803166ac50e656d041a18427ef60",
         "apps/frontend/public/i18n/auth/en-GB.json": "a5abb7a57a11658c691d8269bee05343092e74999f5c4f0badca242263b7936d",

@@ -41,10 +41,11 @@ async function publicPages(page: Page): Promise<string[]> {
   const sitemap = (await call(page, '/sitemap.xml')).text;
   const signIn = (await call(page, '/api/auth/me')).status === 404 ? [] : SIGN_IN;
 
-  return [
-    ...[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url).pathname),
-    ...signIn,
-  ];
+  const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url).pathname);
+  // One language: the others show the same pages, and all of them took minutes in the CI.
+  const language = paths[0].split('/')[1];
+
+  return [...paths.filter((path) => path.split('/')[1] === language), ...signIn];
 }
 
 async function open(page: Page, path: string): Promise<void> {
