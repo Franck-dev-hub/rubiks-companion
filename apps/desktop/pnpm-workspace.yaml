@@ -1,0 +1,8 @@
+packages:
+  - '.'
+
+# Electron downloads its binary in a postinstall script.
+# electron-winstaller serves Squirrel installers only: the Windows build is NSIS.
+allowBuilds:
+  electron: true
+  electron-winstaller: false

@@ -5,7 +5,7 @@ description: "Desktop and Android builds: what they embed, how to try and ship t
 
 # Native builds
 
-The desktop and Android builds embed the web app and call the prod API with a bearer token.\
+The desktop and Android builds embed the web app and call the site's API with a bearer token.\
 `apps/desktop/` (Electron) and `apps/android/` (Capacitor) are thin shells: screens and logic stay
 in `apps/frontend/`.
 
@@ -16,6 +16,7 @@ in `apps/frontend/`.
 | Install a debug APK on a phone or emulator | `castor android:dev`, the device seen by `adb devices` |
 | A signed APK and AAB | `castor android:build --app-version=1.2.0`, with the keystore variables set |
 | Write the notes of a release | `castor changelog:new 1.2.0`, then fill `public/changelog/1.2.0.json` |
+| Try on the preprod | the tag `vX.Y.Z-rc.N`: the workflows publish the builds to the preprod site |
 | Ship | the final tag `vX.Y.Z`: the workflows publish the builds to the prod site |
 
 ## Both
@@ -35,10 +36,12 @@ in `apps/frontend/`.
 - Most browsers hide the Linux distribution: Linux visitors pick the package from a menu.
   A browser that names it, such as Ubuntu's Firefox, gets its package straight away.
 - In dev, Caddy serves `apps/<desktop|android>/release/`: run a build to see the buttons.
-- In prod, a final tag pushes the image `downloads-desktop:prod` (and `downloads-android:prod`):
-  `pull-deploy.sh` copies its files into the site's `downloads` volume.
-  The preprod serves none: the builds only run on a final tag.
-- The macOS app is built by the prod server, a Mac, after it deploys a final tag: see
+- A tag pushes the images `downloads-desktop` and `downloads-android`, tagged `:prod` by a final tag
+  and `:preprod` by an rc: `pull-deploy.sh` copies their files into the site's `downloads` volume.
+- An rc is another app, "Rubik's Companion Preprod", with its own id: it calls the preprod, updates from
+  it, and installs beside the prod one.
+  It reaches the API without the preprod's basic auth: see `proxy.preprod.Caddyfile`.
+- The macOS app is built by the server, a Mac, after it deploys a tag: see
   [deployment](deployment.md).
   One universal `.dmg`, for Intel and Apple Silicon, served in `/downloads/macos/`.
 - A running app checks the site, downloads a newer version in the background, then offers to
@@ -71,7 +74,7 @@ in `apps/frontend/`.
 - `@capacitor/app` takes the back button through the history: without it, back closes the app.
 - `android/` is generated on every build from `capacitor.config.ts`: it is not committed.
 - `assets/icon-only.png` is the project's own, 1024 px: the build makes every icon size from it.
-- The version code follows the version name: 1.2.3 gives 10203.
+- The version code follows the version name: 1.2.3 gives 10203, 1.2.3-rc.4 gives 10203004.
 - `castor android:dev` maps the device's `localhost` to the host with `adb reverse`, in HTTP:
   only a debug build allows it. Run it again after replugging the phone.
 - A signed build makes two apps: the APK of the site, which updates itself and so asks for

@@ -1,0 +1,8 @@
+# The installers of "castor android:build": more specific than /downloads/*, so it wins.
+handle /downloads/android/* {
+	root * /srv/apps/android/release
+	uri strip_prefix /downloads/android
+	header Cache-Control no-cache
+	header Access-Control-Allow-Origin *
+	file_server
+}

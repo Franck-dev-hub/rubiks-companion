@@ -1,0 +1,130 @@
+name: Desktop builds
+
+# An rc tag builds the preprod's app, a final tag the prod's: each calls its own API.
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+      - "v[0-9]+.[0-9]+.[0-9]+-rc.[0-9]+"
+
+permissions:
+  contents: read
+
+jobs:
+  versions:
+    name: Versions
+    uses: ./.github/workflows/versions.yml
+
+  build:
+    name: Build for ${{ matrix.name }}
+    needs: versions
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux
+            runner: ubuntu-latest
+            target: --linux
+          # NSIS builds natively on Windows: Wine on Linux is slower and less faithful.
+          - name: Windows
+            runner: windows-latest
+            target: --win
+    env:
+      TAG: ${{ github.ref_name }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ fromJSON(needs.versions.outputs.env).NODEJS_VERSION }}
+
+      # rpmbuild for the rpm, bsdtar for the pacman package.
+      - name: Install the Linux packagers
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y rpm libarchive-tools
+
+      # Node 25 and later ship without corepack.
+      - name: Install pnpm
+        run: npm install -g pnpm@${{ fromJSON(needs.versions.outputs.env).PNPM_VERSION }}
+
+      - name: Build the web app
+        working-directory: apps/frontend
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+          cp -r dist/frontend/browser ../desktop/web
+
+      - name: Build the installers
+        working-directory: apps/desktop
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+          node package.mjs "${TAG#v}" ${{ matrix.target }}
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: desktop-${{ matrix.name }}
+          path: |
+            apps/desktop/release/*.AppImage
+            apps/desktop/release/*.deb
+            apps/desktop/release/*.rpm
+            apps/desktop/release/*.pacman
+            apps/desktop/release/*.exe
+            apps/desktop/release/*.blockmap
+            apps/desktop/release/latest*.yml
+          if-no-files-found: error
+
+  publish:
+    name: Attach to the release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: desktop-*
+          merge-multiple: true
+          path: installers
+
+      # Both runners' files together: the Windows installer and the Linux packages.
+      - name: Write the manifest
+        run: node apps/desktop/manifest.mjs installers
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: desktop-downloads
+          path: installers
+          if-no-files-found: error
+
+      # The Android workflow may open the release first, or at the same time. An rc has none.
+      - name: Upload the installers
+        if: ${{ !contains(github.ref_name, '-rc.') }}
+        run: |
+          gh release create "$TAG" --title "$TAG" --notes "" 2> /dev/null || gh release view "$TAG" > /dev/null
+          gh release upload "$TAG" installers/* --clobber
+
+  downloads:
+    name: Publish for the site
+    needs: publish
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/publish-downloads.yml
+    with:
+      name: desktop
+      artifact: desktop-downloads

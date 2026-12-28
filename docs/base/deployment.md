@@ -15,7 +15,7 @@ On a change it backs up the database, checks out the tag, pulls, restarts and pr
 A failed release is not retried until a new one replaces it.\
 Apart from the deploy, it follows the `downloads-*` images and copies their installers into the
 site: see [native-builds](native-builds.md).\
-With the desktop option, the prod server then builds the macOS app of its tag, once per tag, and
+With the desktop option, the server then builds the macOS app of its tag, once per tag, and
 logs the build in its state folder, `macos.log`.\
 `DRY_RUN=1` prints the decision, `DEMO=1` sends sample Telegram messages.
 

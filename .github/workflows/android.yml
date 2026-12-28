@@ -1,0 +1,109 @@
+name: Android build
+
+# An rc tag builds the preprod's app, a final tag the prod's: each calls its own API.
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+      - "v[0-9]+.[0-9]+.[0-9]+-rc.[0-9]+"
+
+permissions:
+  contents: read
+
+jobs:
+  versions:
+    name: Versions
+    uses: ./.github/workflows/versions.yml
+
+  build:
+    name: Build the signed APK and AAB
+    needs: versions
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ fromJSON(needs.versions.outputs.env).NODEJS_VERSION }}
+
+      - uses: castor-php/setup-castor@2a495b8c91f00be6768ad8a040ba8634c797d386 # v1.1.0
+        with:
+          version: v${{ fromJSON(needs.versions.outputs.env).CASTOR_VERSION }}
+
+      - name: Install pnpm
+        run: npm install -g pnpm@${{ fromJSON(needs.versions.outputs.env).PNPM_VERSION }}
+
+      - name: Install the web app
+        run: castor setup:frontend
+
+      # The same key signs every release: Android refuses an update signed by another one.
+      - name: Restore the release keystore
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE" ]; then
+            echo "::error::ANDROID_KEYSTORE_BASE64 is missing: see docs/base/manual-steps.md"
+            exit 1
+          fi
+          base64 -d <<< "$KEYSTORE" > "$RUNNER_TEMP/release.jks"
+
+      - name: Build
+        env:
+          ANDROID_KEYSTORE: ${{ runner.temp }}/release.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: castor android:build --app-version="${TAG#v}"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: android
+          path: apps/android/release/rubiks-companion.*
+          if-no-files-found: error
+
+      # The site serves the APK that updates itself, never the Play Store's AAB.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: android-downloads
+          path: |
+            apps/android/release/rubiks-companion.apk
+            apps/android/release/manifest.json
+          if-no-files-found: error
+
+  publish:
+    name: Attach to the release
+    needs: build
+    if: ${{ !contains(github.ref_name, '-rc.') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: android
+          path: android
+
+      # The desktop workflow may open the release first, or at the same time.
+      - name: Upload the APK and the AAB
+        run: |
+          gh release create "$TAG" --title "$TAG" --notes "" 2> /dev/null || gh release view "$TAG" > /dev/null
+          gh release upload "$TAG" android/* --clobber
+
+  downloads:
+    name: Publish for the site
+    needs: build
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/publish-downloads.yml
+    with:
+      name: android
+      artifact: android-downloads

@@ -1,7 +1,9 @@
 docker/compose.yaml
 docker/compose.prod.yaml
+docker/options/android.prod.yaml
 docker/options/auth.yaml
 docker/options/back-office.prod.yaml
+docker/options/desktop.prod.yaml
 docker/options/mailer.yaml
 docker/compose.preprod.yaml
 docker/options/redis.yaml
