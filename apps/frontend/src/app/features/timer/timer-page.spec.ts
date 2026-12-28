@@ -75,7 +75,7 @@ describe('TimerPage', () => {
       fixture.detectChanges();
 
       expect(element.querySelector('.timer-page__shortcuts')?.hasAttribute('open')).toBe(true);
-      expect(element.querySelectorAll('.timer-page__shortcut').length).toBe(8);
+      expect(element.querySelectorAll('.timer-page__shortcut').length).toBe(9);
     });
 
     it('shows the time, date and scramble of a solve in its options', async () => {

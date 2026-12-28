@@ -1,5 +1,6 @@
 @use '../../../styles/landscape';
 @use '../../../styles/interaction';
+@use '../../../styles/tool';
 
 .timer-page {
   display: flex;
@@ -46,22 +47,11 @@
   }
 
   &__icon-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 48px;
-    border: 0;
-    border-radius: 14px;
-    background: var(--color-surface);
-    color: inherit;
-    cursor: pointer;
+    @include tool.button;
 
     &--linked {
       color: var(--color-accent);
     }
-
-    @include interaction.hover-ring;
   }
 
   // Sits under the scramble drawing, to compare the cube in hand with the one asked.

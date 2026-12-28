@@ -52,7 +52,12 @@
     "preview": "Puzzle mélangé",
     "collapsePanel": "Replier les résolutions",
     "expandPanel": "Déplier les résolutions",
-    "statsHandle": "Glisser vers le haut pour plus de résolutions"
+    "statsHandle": "Glisser vers le haut pour plus de résolutions",
+    "scrambleHistory": {
+      "title": "Mélanges déjà vus",
+      "previous": "Précédent",
+      "next": "Suivant"
+    }
   },
   "settings": {
     "title": "Réglages",
@@ -247,7 +252,8 @@
     "penalty": "Dernière résolution : OK, +2, DNF",
     "undo": "Annuler la dernière suppression",
     "help": "Afficher ces raccourcis",
-    "close": "Fermer"
+    "close": "Fermer",
+    "steps": "Mélange précédent, suivant"
   },
   "cubes": {
     "title": "Mes cubes",

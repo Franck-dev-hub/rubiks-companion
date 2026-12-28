@@ -52,7 +52,12 @@
     "preview": "Puzle mezclado",
     "collapsePanel": "Plegar las resoluciones",
     "expandPanel": "Desplegar las resoluciones",
-    "statsHandle": "Desliza hacia arriba para ver más tiempos"
+    "statsHandle": "Desliza hacia arriba para ver más tiempos",
+    "scrambleHistory": {
+      "title": "Mezclas ya vistas",
+      "previous": "Anterior",
+      "next": "Siguiente"
+    }
   },
   "settings": {
     "title": "Ajustes",
@@ -247,7 +252,8 @@
     "penalty": "Última resolución: OK, +2, DNF",
     "undo": "Deshacer el último borrado",
     "help": "Mostrar estos atajos",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "steps": "Mezcla anterior, siguiente"
   },
   "cubes": {
     "title": "Mis cubos",

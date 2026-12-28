@@ -22,6 +22,7 @@ import { CubesService } from '../../shared/cubes/cubes.service';
 import { SolvesService } from '../../shared/solves/solves.service';
 import { CubeStart } from './cube-start.service';
 import { ScrambleBar } from './scramble/scramble-bar';
+import { ScrambleButton } from './scramble/scramble-button';
 import { ScrambleState } from './scramble/scramble-state.service';
 import { SessionPath } from './session-path/session-path';
 import { SessionTree, TreeLevel } from './session-tree/session-tree';
@@ -45,6 +46,7 @@ import { TimerSettingsService } from '../../core/timer-settings.service';
     TimerOptions,
     PreviewSheet,
     ScrambleBar,
+    ScrambleButton,
     TimerPad,
     StatsPanel,
   ],
@@ -76,10 +78,13 @@ export class TimerPage {
   private readonly cubeSheet = viewChild.required(CubeSheet);
   private readonly cubeView = viewChild.required(CubeView);
   private readonly timerOptions = viewChild.required(TimerOptions);
+  // Only there while scrambles are generated.
+  private readonly scrambleButton = viewChild(ScrambleButton);
   private readonly previewSheet = viewChild.required(PreviewSheet);
   protected readonly shortcuts = [
     { keys: ['trainer.keys.space'], label: 'shortcuts.timer' },
     { keys: ['N'], label: 'shortcuts.newScramble' },
+    { keys: ['←', '→'], label: 'shortcuts.steps' },
     { keys: ['C'], label: 'shortcuts.picker' },
     { keys: ['↑', '↓'], label: 'shortcuts.session' },
     { keys: ['1', '2', '3'], label: 'shortcuts.penalty' },
@@ -113,6 +118,7 @@ export class TimerPage {
       this.sessionTree().isOpen() ||
       this.cubeSheet().isOpen() ||
       this.previewSheet().isOpen() ||
+      this.scrambleButton()?.isOpen() === true ||
       this.cubeView().isOpen() ||
       this.timerOptions().isOpen() ||
       this.shortcutsDialog().nativeElement.hasAttribute('open') ||
@@ -122,10 +128,6 @@ export class TimerPage {
 
   protected refresh(): void {
     this.changes.detectChanges();
-  }
-
-  protected newScramble(): void {
-    void this.scramble.nextScramble();
   }
 
   protected openOptions(): void {

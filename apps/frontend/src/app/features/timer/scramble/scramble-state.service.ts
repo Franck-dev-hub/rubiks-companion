@@ -1,5 +1,6 @@
 import { Injectable, computed, effect, inject, signal, untracked } from '@angular/core';
 import { CubesService } from '../../../shared/cubes/cubes.service';
+import { EventId } from '../../../shared/cubes/events';
 import { SolveScramble } from '../../../shared/solves/solve';
 import { Layer, movePadOf, onLayer, withMove, withoutLastMove } from '../move-pad';
 import { SCRAMBLE_CHECKER, ScrambleCheck } from '../../../shared/scramble/scramble-check';
@@ -21,6 +22,14 @@ export class ScrambleState {
   private readonly failed = signal(false);
   readonly scrambleFailed = this.failed.asReadonly();
   private scrambleRequest = 0;
+  // The scrambles shown for this event. The position is past the last one while another is awaited.
+  private readonly shown = signal<{ event: EventId | null; scrambles: string[]; at: number }>({
+    event: null,
+    scrambles: [],
+    at: 0,
+  });
+  readonly hasPrevious = computed(() => this.shown().at > 0);
+  readonly hasNext = computed(() => this.shown().at < this.shown().scrambles.length - 1);
   private readonly typed = signal('');
   readonly typedScramble = this.typed.asReadonly();
   readonly movePad = computed(() => {
@@ -115,6 +124,7 @@ export class ScrambleState {
     const request = ++this.scrambleRequest;
     this.generated.set(null);
     this.failed.set(false);
+    this.leaveLast();
     if (this.settings.scrambles() !== 'generated') {
       return;
     }
@@ -126,6 +136,7 @@ export class ScrambleState {
         // A slow scramble of an event left meanwhile must not replace the new one.
         if (request === this.scrambleRequest) {
           this.generated.set(scramble);
+          this.shown.update((shown) => ({ ...shown, scrambles: [...shown.scrambles, scramble] }));
         }
       }
     } catch {
@@ -133,6 +144,36 @@ export class ScrambleState {
         this.failed.set(true);
       }
     }
+  }
+
+  previousScramble(): void {
+    if (this.hasPrevious()) {
+      this.show(this.shown().at - 1);
+    }
+  }
+
+  followingScramble(): void {
+    if (this.hasNext()) {
+      this.show(this.shown().at + 1);
+    }
+  }
+
+  private show(at: number): void {
+    // A scramble still awaited must not replace the one asked for.
+    this.scrambleRequest++;
+    this.failed.set(false);
+    this.shown.update((shown) => ({ ...shown, at }));
+    this.generated.set(this.shown().scrambles[at]);
+  }
+
+  // A scramble only suits its event: another event starts afresh.
+  private leaveLast(): void {
+    const event = this.cubes.event()?.id ?? null;
+    this.shown.update((shown) => {
+      const scrambles = shown.event === event ? shown.scrambles : [];
+
+      return { event, scrambles, at: scrambles.length };
+    });
   }
 
   // Only the latest text counts: a slower check of an older text is dropped.

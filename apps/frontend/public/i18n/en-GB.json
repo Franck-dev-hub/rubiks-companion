@@ -52,7 +52,12 @@
     "preview": "Scrambled puzzle",
     "collapsePanel": "Fold the solves",
     "expandPanel": "Unfold the solves",
-    "statsHandle": "Swipe up for more solves"
+    "statsHandle": "Swipe up for more solves",
+    "scrambleHistory": {
+      "title": "Scrambles already shown",
+      "previous": "Previous",
+      "next": "Next"
+    }
   },
   "settings": {
     "title": "Settings",
@@ -247,7 +252,8 @@
     "penalty": "Last solve: OK, +2, DNF",
     "undo": "Undo the last deletion",
     "help": "Show these shortcuts",
-    "close": "Close"
+    "close": "Close",
+    "steps": "Previous, next scramble"
   },
   "cubes": {
     "title": "My cubes",

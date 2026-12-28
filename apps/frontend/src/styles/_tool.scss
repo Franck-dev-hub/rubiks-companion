@@ -1,0 +1,17 @@
+@use 'interaction';
+
+// A square icon button at the head of a page.
+@mixin button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 48px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--color-surface);
+  color: inherit;
+  cursor: pointer;
+
+  @include interaction.hover-ring;
+}

@@ -52,7 +52,12 @@
     "preview": "Puzzle mescolato",
     "collapsePanel": "Comprimi le risoluzioni",
     "expandPanel": "Espandi le risoluzioni",
-    "statsHandle": "Scorri verso l'alto per altri tempi"
+    "statsHandle": "Scorri verso l'alto per altri tempi",
+    "scrambleHistory": {
+      "title": "Mescolate già viste",
+      "previous": "Precedente",
+      "next": "Successiva"
+    }
   },
   "settings": {
     "title": "Impostazioni",
@@ -247,7 +252,8 @@
     "penalty": "Ultima risoluzione: OK, +2, DNF",
     "undo": "Annulla l'ultima eliminazione",
     "help": "Mostra queste scorciatoie",
-    "close": "Chiudi"
+    "close": "Chiudi",
+    "steps": "Mescolata precedente, successiva"
   },
   "cubes": {
     "title": "I miei cubi",

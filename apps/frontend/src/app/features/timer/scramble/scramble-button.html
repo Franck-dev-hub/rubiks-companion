@@ -1,0 +1,43 @@
+<!-- popovertarget: without it, letting go of the hold counts as a tap outside and closes the menu. -->
+<button
+  #button
+  type="button"
+  class="scramble-button"
+  popovertarget="scramble-menu"
+  [attr.aria-label]="'timer.newScramble' | transloco"
+  (pointerdown)="press($event)"
+  (pointerup)="release()"
+  (pointerleave)="release()"
+  (pointercancel)="release()"
+  (contextmenu)="openMenu($event)"
+  (click)="renew($event)"
+>
+  <app-icon class="scramble-button__icon" [icon]="icons.renew" />
+</button>
+<div
+  #menu
+  id="scramble-menu"
+  class="scramble-button__menu"
+  popover
+  role="group"
+  [attr.aria-label]="'timer.scrambleHistory.title' | transloco"
+>
+  <button
+    type="button"
+    class="scramble-button__step"
+    [disabled]="!scramble.hasPrevious()"
+    (click)="scramble.previousScramble()"
+  >
+    <app-icon class="scramble-button__icon" [icon]="icons.previous" />
+    {{ 'timer.scrambleHistory.previous' | transloco }}
+  </button>
+  <button
+    type="button"
+    class="scramble-button__step"
+    [disabled]="!scramble.hasNext()"
+    (click)="scramble.followingScramble()"
+  >
+    {{ 'timer.scrambleHistory.next' | transloco }}
+    <app-icon class="scramble-button__icon" [icon]="icons.next" />
+  </button>
+</div>
