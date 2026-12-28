@@ -34,6 +34,16 @@
   --color-scrim: #8e96a1;
   --color-ao5: #0e7490;
   --color-ao12: #6d28d9;
+  --color-ao100: #d01c8b;
+  --chart-solve: #8a97ab;
+  --chart-line: var(--color-accent);
+  /* Beside the accent, told apart by a colour-blind reader. */
+  --chart-execution: #c2620c;
+  /* From no practice to the busiest days. The second also draws what is out of focus. */
+  --chart-level-0: #e3e6ea;
+  --chart-level-1: #b4c9ef;
+  --chart-level-2: #7fa5e6;
+  --chart-level-3: var(--color-accent);
   --sticker-white: #fff;
   --sticker-yellow: #f2c230;
   --sticker-red: #d0343b;
@@ -96,6 +106,12 @@ html:has(.trainer__due, .set-page__session, .set-page__mark, .case-card__foot) {
   --color-scrim: #05070a;
   --color-ao5: #5ccfe6;
   --color-ao12: #b9a2ff;
+  --color-ao100: #f472b6;
+  --chart-solve: #6f7a8a;
+  --chart-execution: #d97a2b;
+  --chart-level-0: #2c3542;
+  --chart-level-1: #33496f;
+  --chart-level-2: #4a6fb0;
   --sticker-white: #f2f4f7;
   --sticker-yellow: #ebc33f;
   --sticker-red: #e0484e;

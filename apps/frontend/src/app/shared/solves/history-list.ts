@@ -5,16 +5,16 @@ import { LanguageService } from '../../core/i18n/language.service';
 import { HistoryDay, ScrubberMark, groupByDay, scrubberMarks } from './history';
 import { Penalty, Solve } from './solve';
 import { NumberedSolve } from './solve-sheet';
-import { formatCentiseconds, formatSolve } from './solve-time';
+import { formatCentiseconds } from './solve-time';
 import { SolvesService } from './solves.service';
 import { UndoDeleteService } from './undo-delete.service';
-import { RecordBadges } from './record-badges';
+import { SolveResult } from './solve-result';
 
 // Every solve of the session, by day, with a scrubber to jump back and a multi-select.
 // The stats panel shows it once pulled up full height.
 @Component({
   selector: 'app-history-list',
-  imports: [RecordBadges, TranslocoPipe],
+  imports: [SolveResult, TranslocoPipe],
   templateUrl: './history-list.html',
   styleUrl: './history-list.scss',
 })
@@ -32,7 +32,6 @@ export class HistoryList {
   protected readonly selecting = signal(false);
   protected readonly selected = signal<ReadonlySet<string>>(new Set());
   protected readonly currentDay = signal<string | null>(null);
-  protected readonly formatSolve = formatSolve;
 
   // The mark of the day at the top of the list: the last mark not newer than it.
   protected readonly currentMark = computed(() => {

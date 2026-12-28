@@ -111,7 +111,8 @@
     "move": "Move",
     "delete": "Delete",
     "selectAll": "Select all",
-    "deselectAll": "Deselect all"
+    "deselectAll": "Deselect all",
+    "recordSet": "{count, plural, one {Record broken} other {Records broken}}"
   },
   "puzzles": {
     "222": "2x2x2",

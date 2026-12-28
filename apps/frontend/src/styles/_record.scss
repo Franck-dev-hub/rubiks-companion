@@ -8,3 +8,13 @@
   font-stretch: 100%;
   line-height: 16px;
 }
+
+// The personal best with its time.
+@mixin best {
+  @include badge;
+
+  background: var(--color-best);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

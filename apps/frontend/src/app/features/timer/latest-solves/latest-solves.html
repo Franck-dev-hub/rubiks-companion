@@ -6,18 +6,7 @@
   @for (each of numbered(); track each.solve.id) {
     <li class="latest-solves__row">
       <span class="latest-solves__number">{{ each.number }}</span>
-      <span
-        class="latest-solves__solve-time"
-        [class.latest-solves__solve-time--plus-two]="each.solve.penalty === '+2'"
-        [class.latest-solves__solve-time--dnf]="each.solve.penalty === 'DNF'"
-        [class.latest-solves__solve-time--best]="solves.topRecord(each.solve.id) === 'pb'"
-        [class.latest-solves__solve-time--ao5]="solves.topRecord(each.solve.id) === 'ao5'"
-        [class.latest-solves__solve-time--ao12]="solves.topRecord(each.solve.id) === 'ao12'"
-        >{{ formatSolve(each.solve) }}</span
-      >
-      @if (solves.records().has(each.solve.id)) {
-        <app-record-badges class="latest-solves__badges" [solveId]="each.solve.id" />
-      }
+      <app-solve-result class="latest-solves__solve-time" [solve]="each.solve" />
       <button
         type="button"
         class="latest-solves__penalty"

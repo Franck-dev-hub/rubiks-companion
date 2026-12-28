@@ -22,11 +22,11 @@ describe('LatestSolves', () => {
       key('keyup', 1_500);
       key('keydown', 11_500);
       key('keyup', 11_600);
-      await expectText('.latest-solves__solve-time', '10.00');
+      await expectText('.solve-result__time', '10.00');
 
       (element.querySelector('.latest-solves__penalty') as HTMLButtonElement).click();
 
-      await expectText('.latest-solves__solve-time', '12.00+');
+      await expectText('.solve-result__time', '12.00+');
       expect(element.querySelector('.stats-panel__stat--best dd')?.textContent?.trim()).toBe(
         '12.00',
       );
@@ -45,7 +45,7 @@ describe('LatestSolves', () => {
 
     const rows = () =>
       [...element.querySelectorAll('.latest-solves__row')].map((row) =>
-        [...row.querySelectorAll('.latest-solves__number, .latest-solves__solve-time')]
+        [...row.querySelectorAll('.latest-solves__number, .solve-result__time')]
           .map((cell) => cell.textContent?.trim())
           .join(' '),
       );

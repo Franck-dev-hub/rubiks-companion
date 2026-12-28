@@ -52,35 +52,15 @@
                     (change)="toggle(numbered.solve.id)"
                   />
                   <span class="history-list__number">{{ numbered.number }}</span>
-                  <span
+                  <app-solve-result
                     class="history-list__time"
-                    [class.history-list__time--plus-two]="numbered.solve.penalty === '+2'"
-                    [class.history-list__time--dnf]="numbered.solve.penalty === 'DNF'"
-                    [class.history-list__time--best]="solves.topRecord(numbered.solve.id) === 'pb'"
-                    [class.history-list__time--ao5]="solves.topRecord(numbered.solve.id) === 'ao5'"
-                    [class.history-list__time--ao12]="
-                      solves.topRecord(numbered.solve.id) === 'ao12'
-                    "
-                    >{{ formatSolve(numbered.solve) }}</span
-                  >
-                  @if (solves.records().has(numbered.solve.id)) {
-                    <app-record-badges class="history-list__badges" [solveId]="numbered.solve.id" />
-                  }
+                    [solve]="numbered.solve"
+                    [still]="true"
+                  />
                 </label>
               } @else {
                 <span class="history-list__number">{{ numbered.number }}</span>
-                <span
-                  class="history-list__time"
-                  [class.history-list__time--plus-two]="numbered.solve.penalty === '+2'"
-                  [class.history-list__time--dnf]="numbered.solve.penalty === 'DNF'"
-                  [class.history-list__time--best]="solves.topRecord(numbered.solve.id) === 'pb'"
-                  [class.history-list__time--ao5]="solves.topRecord(numbered.solve.id) === 'ao5'"
-                  [class.history-list__time--ao12]="solves.topRecord(numbered.solve.id) === 'ao12'"
-                  >{{ formatSolve(numbered.solve) }}</span
-                >
-                @if (solves.records().has(numbered.solve.id)) {
-                  <app-record-badges class="history-list__badges" [solveId]="numbered.solve.id" />
-                }
+                <app-solve-result class="history-list__time" [solve]="numbered.solve" />
                 <button
                   type="button"
                   class="history-list__penalty"

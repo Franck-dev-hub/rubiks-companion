@@ -111,7 +111,8 @@
     "move": "Mover",
     "delete": "Eliminar",
     "selectAll": "Seleccionar todo",
-    "deselectAll": "Deseleccionar todo"
+    "deselectAll": "Deseleccionar todo",
+    "recordSet": "{count, plural, one {Récord batido} other {Récords batidos}}"
   },
   "puzzles": {
     "222": "2x2x2",

@@ -30,7 +30,7 @@ describe('TimerPage', () => {
 
     const rows = () =>
       [...element.querySelectorAll('.latest-solves__row')].map((row) =>
-        [...row.querySelectorAll('.latest-solves__number, .latest-solves__solve-time')]
+        [...row.querySelectorAll('.latest-solves__number, .solve-result__time')]
           .map((cell) => cell.textContent?.trim())
           .join(' '),
       );

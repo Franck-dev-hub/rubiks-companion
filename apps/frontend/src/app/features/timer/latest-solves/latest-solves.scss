@@ -22,49 +22,14 @@
 
   &__number {
     flex-shrink: 0;
-    width: 34px;
+    min-width: 34px;
     color: var(--color-muted);
     font-size: 13px;
     font-variant-numeric: tabular-nums;
   }
 
   &__solve-time {
-    flex: 1;
     font-size: 19px;
-    font-weight: 680;
-    font-stretch: 80%;
-    font-variant-numeric: tabular-nums;
-
-    &--plus-two {
-      color: var(--color-plus-two);
-    }
-
-    &--dnf {
-      color: var(--color-dnf);
-    }
-
-    // A record keeps its +2 mark, but the record is the news.
-    &--best {
-      color: var(--color-best);
-    }
-
-    &--ao5 {
-      color: var(--color-ao5);
-    }
-
-    &--ao12 {
-      color: var(--color-ao12);
-    }
-  }
-
-  // Beside its time: the gap before the buttons moves after the badge.
-  &__solve-time:has(+ &__badges) {
-    flex: 0 1 auto;
-  }
-
-  &__badges {
-    flex: 0 1 auto;
-    margin-right: auto;
   }
 
   &__penalty {
@@ -87,6 +52,7 @@
   }
 
   &__more {
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -105,7 +71,6 @@
     &__row,
     &__number,
     &__solve-time,
-    &__badges,
     &__penalty,
     &__more {
       transition:
@@ -121,14 +86,14 @@
     // Folded, only the latest times show. Hidden, the rest leaves the tab order too, and moves smoothly.
     &--collapsed &__number,
     &--collapsed &__penalty,
-    &--collapsed &__more,
-    &--collapsed &__badges {
+    &--collapsed &__more {
       opacity: 0;
       visibility: hidden;
     }
 
     &--collapsed &__number {
       width: 0;
+      min-width: 0;
       margin-right: -8px;
     }
 
@@ -142,6 +107,9 @@
     }
 
     &--collapsed &__solve-time {
+      --record-badges: none;
+      --record-height: 33px;
+
       font-size: 15px;
     }
   }
@@ -154,7 +122,7 @@
     }
 
     &:not(&--collapsed) &__number {
-      width: 22px;
+      min-width: 22px;
     }
 
     &__penalty {

@@ -71,14 +71,8 @@
     height: 20px;
   }
 
-  &__pb {
-    @include record.badge;
-
-    background: var(--color-best);
-  }
-
   &__best {
-    white-space: nowrap;
+    @include record.best;
   }
 
   &__events {

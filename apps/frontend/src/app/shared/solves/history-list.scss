@@ -129,49 +129,15 @@
   }
 
   &__number {
-    width: 34px;
+    flex-shrink: 0;
+    min-width: 34px;
     color: var(--color-muted);
     font-size: 13px;
     font-variant-numeric: tabular-nums;
   }
 
   &__time {
-    flex: 1;
     font-size: 18px;
-    font-weight: 680;
-    font-stretch: 80%;
-    font-variant-numeric: tabular-nums;
-
-    &--plus-two {
-      color: var(--color-plus-two);
-    }
-
-    &--dnf {
-      color: var(--color-dnf);
-    }
-
-    // A record keeps its +2 mark, but the record is the news.
-    &--best {
-      color: var(--color-best);
-    }
-
-    &--ao5 {
-      color: var(--color-ao5);
-    }
-
-    &--ao12 {
-      color: var(--color-ao12);
-    }
-  }
-
-  // Beside its time: the gap before the buttons moves after the badge.
-  &__time:has(+ &__badges) {
-    flex: 0 1 auto;
-  }
-
-  &__badges {
-    flex: 0 1 auto;
-    margin-right: auto;
   }
 
   &__penalty {
@@ -194,6 +160,7 @@
   }
 
   &__more {
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;

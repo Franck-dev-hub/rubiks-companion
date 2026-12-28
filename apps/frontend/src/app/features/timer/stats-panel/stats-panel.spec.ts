@@ -28,7 +28,7 @@ describe('StatsPanel', () => {
 
     const rows = () =>
       [...element.querySelectorAll('.latest-solves__row')].map((row) =>
-        [...row.querySelectorAll('.latest-solves__number, .latest-solves__solve-time')]
+        [...row.querySelectorAll('.latest-solves__number, .solve-result__time')]
           .map((cell) => cell.textContent?.trim())
           .join(' '),
       );
@@ -136,7 +136,7 @@ describe('StatsPanel', () => {
       fixture.detectChanges();
 
       expect(element.querySelector('.stats-panel--collapsed')).not.toBeNull();
-      expect(element.querySelector('.latest-solves__solve-time')?.textContent).toBe('10.00');
+      expect(element.querySelector('.solve-result__time')?.textContent).toBe('10.00');
       expect(localStorage.getItem('rubiks-companion.solves-panel-collapsed')).toBe('true');
       localStorage.removeItem('rubiks-companion.solves-panel-collapsed');
     });
