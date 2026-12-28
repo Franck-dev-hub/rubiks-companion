@@ -1,0 +1,24 @@
+@if (shown(); as environment) {
+  <div
+    class="environment-banner"
+    [class]="'environment-banner--' + environment"
+    [class.environment-banner--folded]="folded()"
+  >
+    <!-- t(ui.environment.dev, ui.environment.preprod, ui.environment.fold, ui.environment.unfold) -->
+    <button
+      #tab
+      class="environment-banner__tab"
+      type="button"
+      [attr.aria-label]="folded() ? ('ui.environment.' + environment | transloco) : null"
+      [attr.aria-expanded]="!folded()"
+      [title]="'ui.environment.' + (folded() ? 'unfold' : 'fold') | transloco"
+      (click)="toggle()"
+    >
+      @if (folded()) {
+        <app-icon class="environment-banner__icon" [icon]="icons.unfold" />
+      } @else {
+        {{ 'ui.environment.' + environment | transloco }}
+      }
+    </button>
+  </div>
+}

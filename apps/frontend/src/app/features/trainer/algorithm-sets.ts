@@ -1,7 +1,13 @@
 import { AlgorithmSetId } from '../../core/drill';
 import { CROSS } from './algorithms/cross';
 import { F2L } from './algorithms/f2l';
-import { FIRST_LAYER_CORNERS, LAST_LAYER, SECOND_LAYER_EDGES } from './algorithms/lbl';
+import {
+  FIRST_LAYER_CORNERS,
+  SECOND_LAYER_EDGES,
+  YELLOW_CORNERS_PLACED,
+  YELLOW_CORNERS_TURNED,
+  YELLOW_EDGES,
+} from './algorithms/lbl';
 import { CORNER_CASES, OLL_GROUPS, YELLOW_CROSS } from './algorithms/oll';
 import { PLL } from './algorithms/pll';
 import { CaseGroup, CaseLook, TrainerCase } from './trainer-case';
@@ -39,6 +45,7 @@ export interface AlgorithmSet {
   groups?: CaseGroup[];
 }
 
+// Within a method, in the order of a solve: their place is the number of the step.
 export const ALGORITHM_SETS: readonly AlgorithmSet[] = [
   {
     id: 'cross',
@@ -62,11 +69,32 @@ export const ALGORITHM_SETS: readonly AlgorithmSet[] = [
     cases: SECOND_LAYER_EDGES,
   },
   {
-    id: 'lbl-last-layer',
+    id: 'lbl-yellow-cross',
+    methods: ['lbl'],
+    level: 'beginner',
+    picture: 'orientation',
+    cases: YELLOW_CROSS,
+  },
+  {
+    id: 'lbl-yellow-edges',
     methods: ['lbl'],
     level: 'beginner',
     picture: 'permutation',
-    cases: LAST_LAYER,
+    cases: YELLOW_EDGES,
+  },
+  {
+    id: 'lbl-corners-placed',
+    methods: ['lbl'],
+    level: 'beginner',
+    picture: 'permutation',
+    cases: YELLOW_CORNERS_PLACED,
+  },
+  {
+    id: 'lbl-corners-turned',
+    methods: ['lbl'],
+    level: 'beginner',
+    picture: 'orientation',
+    cases: YELLOW_CORNERS_TURNED,
   },
   {
     id: 'f2l',
@@ -106,6 +134,25 @@ export const ALGORITHM_SETS: readonly AlgorithmSet[] = [
 
 export function algorithmSet(id: AlgorithmSetId): AlgorithmSet {
   return ALGORITHM_SETS.find((set) => set.id === id) as AlgorithmSet;
+}
+
+// Its sets are only a part of the solve: numbers would promise a whole one.
+const WITHOUT_STEPS: readonly Method[] = ['zz', 'roux'];
+
+export interface MethodStep {
+  method: Method;
+  number: number;
+  count: number;
+}
+
+// Where a set comes in the solve of a method that holds it.
+export function stepOf(set: AlgorithmSet, method: Method | null): MethodStep | null {
+  if (method === null || WITHOUT_STEPS.includes(method) || !set.methods.includes(method)) {
+    return null;
+  }
+  const steps = ALGORITHM_SETS.filter((each) => each.methods.includes(method));
+
+  return { method, number: steps.indexOf(set) + 1, count: steps.length };
 }
 
 export function lookOf(set: AlgorithmSet, trainerCase: TrainerCase): CaseLook {

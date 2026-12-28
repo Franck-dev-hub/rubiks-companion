@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-// Written by the auth option: replaces the core file that measures nothing.
+// Written by the interest option: replaces the core file that measures nothing.
 @Injectable({ providedIn: 'root' })
 export class AudienceService {
   private readonly http = inject(HttpClient);

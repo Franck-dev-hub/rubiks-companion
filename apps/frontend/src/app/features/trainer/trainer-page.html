@@ -33,6 +33,7 @@
               <span class="trainer__card-text">
                 <app-level-name
                   class="trainer__card-name"
+                  [step]="card.step?.number ?? null"
                   [name]="'trainer.sets.' + card.set.id + '.name' | transloco"
                   [level]="card.set.level"
                 />
@@ -92,7 +93,10 @@
   trainer.stateName.known, trainer.stateName.learning, trainer.stateName.new,
   trainer.sets.lbl-first-layer.name, trainer.sets.lbl-first-layer.description,
   trainer.sets.lbl-second-layer.name, trainer.sets.lbl-second-layer.description,
-  trainer.sets.lbl-last-layer.name, trainer.sets.lbl-last-layer.description,
+  trainer.sets.lbl-yellow-cross.name, trainer.sets.lbl-yellow-cross.description,
+  trainer.sets.lbl-yellow-edges.name, trainer.sets.lbl-yellow-edges.description,
+  trainer.sets.lbl-corners-placed.name, trainer.sets.lbl-corners-placed.description,
+  trainer.sets.lbl-corners-turned.name, trainer.sets.lbl-corners-turned.description,
   trainer.sets.f2l.name, trainer.sets.f2l.description, trainer.sets.oll-2look.name,
   trainer.sets.cross.name, trainer.sets.cross.description,
   trainer.sets.oll-2look.description, trainer.sets.pll-2look.name,

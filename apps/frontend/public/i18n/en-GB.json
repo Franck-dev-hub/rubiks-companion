@@ -88,14 +88,14 @@
     "noTarget": "This cube has no other session for this event yet."
   },
   "sessions": {
-    "default": "Default"
+    "default": "Session 1"
   },
   "undo": {
     "deletedOne": "Solve {number} deleted",
     "deletedMany": "{count} solves deleted",
     "undo": "Undo",
     "sessionDeleted": "Session {name} deleted",
-    "defaultSessionDeleted": "Session Default deleted",
+    "defaultSessionDeleted": "Session 1 deleted",
     "cubeDeleted": "Cube {name} deleted"
   },
   "history": {
@@ -152,7 +152,6 @@
     "smartCube": "Smart cube",
     "addCube": "Add a cube",
     "event": "Event",
-    "sessions": "Sessions on this cube",
     "newSession": "New session",
     "back": "Back",
     "on": "On {cube}, {event}",
@@ -170,8 +169,6 @@
     "deleteSession": "Delete the session",
     "cubeOptions": "Options for {name}",
     "reorder": "Arrange",
-    "moveUp": "Move up",
-    "moveDown": "Move down",
     "unofficial": "Not a WCA event.",
     "deleteWhat": "Its sessions and solves go with it.",
     "sessionCount": "{count, plural, one {# session} other {# sessions}}",
@@ -254,7 +251,8 @@
   "cubes": {
     "title": "My cubes",
     "done": "Done",
-    "time": "Start timing"
+    "moveUp": "Move {name} up",
+    "moveDown": "Move {name} down"
   },
   "path": {
     "title": "Path",
@@ -308,9 +306,21 @@
         "name": "Second layer",
         "description": "Place the four edges of the middle"
       },
-      "lbl-last-layer": {
-        "name": "Last layer",
-        "description": "Cross, edges, corners placed, corners turned"
+      "lbl-yellow-cross": {
+        "name": "Yellow cross",
+        "description": "Make the yellow cross on top"
+      },
+      "lbl-yellow-edges": {
+        "name": "Yellow edges",
+        "description": "Match each edge with its centre"
+      },
+      "lbl-corners-placed": {
+        "name": "Yellow corners placed",
+        "description": "Put each corner in its place, even turned wrong"
+      },
+      "lbl-corners-turned": {
+        "name": "Yellow corners turned",
+        "description": "Turn each corner, yellow on top"
       },
       "f2l": {
         "name": "F2L",
@@ -332,6 +342,16 @@
         "name": "PLL",
         "description": "Permute the last layer in one step"
       }
+    },
+    "step": "Step {number} of {count}",
+    "guide": {
+      "cross": "Start here. Keep white at the bottom: each white edge also matches the centre of its side.",
+      "lbl-first-layer": "The white cross is done, at the bottom. Bring a white corner above its place, then find the case you see. Do it again for all four corners.",
+      "lbl-second-layer": "The first layer is done. Find an edge without yellow on top and bring it in front of its centre. If there is none, do one of the cases: it brings one out.",
+      "lbl-yellow-cross": "The first two layers are done. Look only at the yellow edges on top, not at the corners.",
+      "lbl-yellow-edges": "The yellow cross is done. Turn the top until two edges match their centres. If all four do, go to the next step.",
+      "lbl-corners-placed": "The yellow edges match their centres. A corner is in its place when its three colours are those of the faces around it, even turned wrong.",
+      "lbl-corners-turned": "Every corner is in its place. Turn them one at a time, moving only the top between two corners. The bottom gets mixed on the way: this is normal, go on to the end."
     },
     "review": "Review",
     "done": "{count, plural, one {# case drilled} other {# cases drilled}}",
@@ -401,7 +421,7 @@
       "play": "Play the algorithm",
       "pause": "Pause",
       "forward": "Next move",
-      "slow": "Slow playback"
+      "speed": "Playback speed"
     },
     "hint": {
       "title": "How to recognise it",

@@ -8,13 +8,17 @@ description: "The /admin of the back-office option: its pages, how to add one, m
 `/admin` opens to a `ROLE_ADMIN` account logged in through the app, and in prod to the addresses of
 `ADMIN_ALLOWED_IPS` only: see [deployment](deployment.md#back-office-addresses).\
 The account also needs 2FA on, from the app's Settings page: an admin account takes every account.\
+The role is given only to an account with 2FA already on: with a password alone, a thief could turn
+2FA on and get in.\
+The first admin signs up, turns 2FA on, then `bin/console app:user:promote <email>` in the api
+container gives the role.\
 A token of the desktop or Android build never opens it.
 
 | Page | Does |
 |---|---|
 | Dashboard | What to check, when there is something, counts, a chart per metric with its own span (24 hours to all time), the last changes |
 | Users | A list to search, filter and sort, with its buttons on each row, a CSV export of the accounts filtered, then on each account: what admins changed on it, roles, suspension, sign-out everywhere, a reset link, 2FA off, the data export. A deletion the owner asked shows its date |
-| Feature interest | How many accounts want each feature not built yet, page by page, read only |
+| Feature interest | With the interest option: how many accounts want each feature not built yet, page by page, read only |
 | Admin log | Each change made in `/admin`, with the admin and the fields, read only |
 | Security log | Failed, throttled and suspended logins, resets asked and done, read only |
 | Health | Environment, PHP and Symfony versions, migrations waiting, free disk, last mail sent, maintenance, known vulnerabilities of the PHP packages by severity |
@@ -31,7 +35,9 @@ A token of the desktop or Android build never opens it.
 - "Sign out" beside a device ends that browser or app only.
 - "Turn off 2FA" is for a lost phone and lost backup codes: the account then logs in with its
   password alone, and can turn it on again.
-  A lone admin locked out runs `bin/console app:two-factor:remove <email>` in the api container.
+- An admin whose 2FA goes off, by any way, loses the role: 2FA on again first, then the role.
+  A lone admin locked out runs `bin/console app:two-factor:remove <email>` in the api container, logs
+  in, turns 2FA on, then runs `bin/console app:user:promote <email>`.
 - An admin can neither suspend, delete, change the roles nor turn off the 2FA of their own account.
 - The changes logged keep `hidden` in place of a password, a secret, a token, a code, a hash or a
   stamp.
@@ -141,6 +147,7 @@ final readonly class Orders implements Metric
 
 ## Feature interest
 
+The interest option, off by default. Without it, the "coming soon" pages and teasers show no button.\
 Two buttons, "I'm interested" and "I'm not interested", measure the demand for a feature before it is
 built.\
 Each account answers once per feature, wherever the question is.\
@@ -164,7 +171,7 @@ A new `feature` shows up there by itself, at its first view.
 | Interest rate | Interested / Users |
 | Yes among answers | Interested / (Interested + Not interested): silence is left out |
 
-- The auth option collects it, in `feature_interest`; without back-office, read
+- The interest option collects it, in `feature_interest`; without back-office, read
   `App\Audience\FeatureInterests::summary()`.
 - It is personal data: it leaves with the account and is part of the data export.
   Name it in the privacy page, `public/i18n/legal/`: see [processing-register](processing-register.md).

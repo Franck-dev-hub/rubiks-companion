@@ -5,7 +5,7 @@ import { LucideHistory } from '@lucide/angular';
 import { LearningState } from '../../core/case-state';
 import { AppLinkPipe } from '../../core/i18n/app-link.pipe';
 import { Icon } from '../../shared/ui/icon/icon';
-import { ALGORITHM_SETS } from './algorithm-sets';
+import { ALGORITHM_SETS, stepOf } from './algorithm-sets';
 import { CasePicture } from './case-picture';
 import { DrillsService } from './drills.service';
 import { NoMatch } from './no-match';
@@ -67,9 +67,9 @@ export class TrainerPage {
   protected readonly shownCards = computed(() => {
     const method = this.method();
 
-    return this.cards().filter(
-      (card) => card.shown && (method === null || card.set.methods.includes(method)),
-    );
+    return this.cards()
+      .filter((card) => card.shown && (method === null || card.set.methods.includes(method)))
+      .map((card) => ({ ...card, step: stepOf(card.set, method) }));
   });
   // The cases of the method, each once though it may sit in two sets.
   protected readonly counts = computed(() => {

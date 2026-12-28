@@ -88,14 +88,14 @@
     "noTarget": "Ce cube n'a pas encore d'autre session pour cette épreuve."
   },
   "sessions": {
-    "default": "Défaut"
+    "default": "Session 1"
   },
   "undo": {
     "deletedOne": "Résolution {number} supprimée",
     "deletedMany": "{count} résolutions supprimées",
     "undo": "Annuler",
     "sessionDeleted": "Session {name} supprimée",
-    "defaultSessionDeleted": "Session Défaut supprimée",
+    "defaultSessionDeleted": "Session 1 supprimée",
     "cubeDeleted": "Cube {name} supprimé"
   },
   "history": {
@@ -152,7 +152,6 @@
     "smartCube": "Cube connecté",
     "addCube": "Ajouter un cube",
     "event": "Épreuve",
-    "sessions": "Sessions sur ce cube",
     "newSession": "Nouvelle session",
     "back": "Retour",
     "on": "Sur {cube}, {event}",
@@ -170,8 +169,6 @@
     "deleteSession": "Supprimer la session",
     "cubeOptions": "Options de {name}",
     "reorder": "Organiser",
-    "moveUp": "Monter",
-    "moveDown": "Descendre",
     "unofficial": "Hors épreuves WCA.",
     "deleteWhat": "Ses sessions et ses résolutions partent avec lui.",
     "sessionCount": "{count, plural, one {# session} other {# sessions}}",
@@ -254,7 +251,8 @@
   "cubes": {
     "title": "Mes cubes",
     "done": "Terminé",
-    "time": "Chronométrer"
+    "moveUp": "Monter {name}",
+    "moveDown": "Descendre {name}"
   },
   "path": {
     "title": "Parcours",
@@ -308,9 +306,21 @@
         "name": "Deuxième couche",
         "description": "Placer les quatre arêtes du milieu"
       },
-      "lbl-last-layer": {
-        "name": "Dernière couche",
-        "description": "Croix, arêtes, coins placés, coins tournés"
+      "lbl-yellow-cross": {
+        "name": "Croix jaune",
+        "description": "Former la croix jaune en haut"
+      },
+      "lbl-yellow-edges": {
+        "name": "Arêtes jaunes",
+        "description": "Mettre chaque arête face à son centre"
+      },
+      "lbl-corners-placed": {
+        "name": "Coins jaunes placés",
+        "description": "Mettre chaque coin à sa place, même mal tourné"
+      },
+      "lbl-corners-turned": {
+        "name": "Coins jaunes tournés",
+        "description": "Tourner chaque coin, le jaune en haut"
       },
       "f2l": {
         "name": "F2L",
@@ -332,6 +342,16 @@
         "name": "PLL",
         "description": "Permuter la dernière couche en une étape"
       }
+    },
+    "step": "Étape {number} sur {count}",
+    "guide": {
+      "cross": "Commencez ici. Gardez le blanc en bas : chaque arête blanche va aussi avec le centre de son côté.",
+      "lbl-first-layer": "La croix blanche est faite, en bas. Amenez un coin blanc au-dessus de sa place, puis cherchez le cas que vous voyez. Recommencez pour les quatre coins.",
+      "lbl-second-layer": "La première couche est finie. Cherchez en haut une arête sans jaune et amenez-la face à son centre. S'il n'y en a pas, faites un des cas : il en sortira une.",
+      "lbl-yellow-cross": "Les deux premières couches sont finies. Regardez seulement les arêtes jaunes du haut, pas les coins.",
+      "lbl-yellow-edges": "La croix jaune est faite. Tournez le haut jusqu'à ce que deux arêtes aillent avec leur centre. Si les quatre vont, passez à l'étape suivante.",
+      "lbl-corners-placed": "Les arêtes jaunes vont avec leur centre. Un coin est à sa place quand ses trois couleurs sont celles des faces autour, même s'il est mal tourné.",
+      "lbl-corners-turned": "Tous les coins sont à leur place. Tournez-les un par un, en ne bougeant que le haut entre deux coins. Le bas se mélange en route : c'est normal, allez jusqu'au bout."
     },
     "review": "Révision",
     "done": "{count, plural, one {# cas travaillé} other {# cas travaillés}}",
@@ -401,7 +421,7 @@
       "play": "Voir l'algorithme",
       "pause": "Pause",
       "forward": "Mouvement suivant",
-      "slow": "Lecture lente"
+      "speed": "Vitesse de lecture"
     },
     "hint": {
       "title": "Le reconnaître",

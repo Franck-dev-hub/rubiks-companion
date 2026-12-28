@@ -1,5 +1,5 @@
 import { STICKERS } from '../../shared/cube/facelets';
-import { CaseLook } from './trainer-case';
+import { CaseLook, TrainerCase } from './trainer-case';
 
 // A sticker of a piece the step does not care about.
 export const IGNORED_STICKER = 'X';
@@ -39,6 +39,28 @@ export function focusOn(look: CaseLook, facelets: string): string {
         (look === 'cross' && colours.length === 3);
 
       return later && !centre ? IGNORED_STICKER : sticker;
+    })
+    .join('');
+}
+
+// Greys what a step of the last layer leaves for later: solved in full, it would seem to end the cube.
+export function focusOnStep(
+  look: CaseLook,
+  { edgesOnly, turnedLater }: TrainerCase,
+  facelets: string,
+): string {
+  return [...focusOn(look, facelets)]
+    .map((sticker, index) => {
+      const colours = PIECES[index].map((each) => facelets[each]);
+      if (!colours.includes('U') || colours.length === 1) {
+        return sticker;
+      }
+      const corner = colours.length === 3;
+      const later =
+        (edgesOnly && (corner || (look === 'orientation' && sticker !== 'U'))) ||
+        (turnedLater && corner && sticker === 'U');
+
+      return later ? IGNORED_STICKER : sticker;
     })
     .join('');
 }

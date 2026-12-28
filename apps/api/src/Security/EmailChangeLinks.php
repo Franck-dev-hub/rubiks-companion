@@ -10,8 +10,8 @@ use Symfony\Component\HttpFoundation\UriSigner;
 use Symfony\Component\Mailer\MailerInterface;
 
 /**
- * The link that moves an account to a new email: signed on both addresses, it dies after an hour,
- * or once used, since the current address it names is gone.
+ * The link that moves an account to a new email: it dies after an hour, or as soon as the account's
+ * password, address or sessions change.
  */
 final readonly class EmailChangeLinks
 {
@@ -28,17 +28,23 @@ final readonly class EmailChangeLinks
     // The new address gets the link, the current one a notice: a stolen session cannot move the account unseen.
     public function send(User $user, string $email, string $language): void
     {
-        $signed = $this->signer->sign($this->uri($user->getEmail(), $email), time() + self::LIFETIME);
+        $signed = $this->signer->sign($this->uri($user->getEmail(), $email), time() + self::LIFETIME, self::state($user));
         $link = rtrim($this->site, '/').'/'.$language.'/confirm-email?'.parse_url($signed, \PHP_URL_QUERY);
         $this->mailer->send(EmailChangeMail::confirm($this->from, $email, $link, $language));
         $this->mailer->send(EmailChangeMail::notice($this->from, $user->getEmail(), $email, $language));
     }
 
-    public function isValid(string $current, string $email, int $expires, string $hash): bool
+    public function isValid(User $user, string $email, int $expires, string $hash): bool
     {
         $query = http_build_query(['_expiration' => $expires, '_hash' => $hash]);
 
-        return $this->signer->check($this->uri($current, $email).'&'.$query);
+        return $this->signer->check($this->uri($user->getEmail(), $email).'&'.$query, self::state($user));
+    }
+
+    // Two accounts may hold the same address one after the other: a link must only move the one that asked.
+    private static function state(User $user): string
+    {
+        return $user->getPassword().$user->getSessionStamp();
     }
 
     private function uri(string $current, string $email): string

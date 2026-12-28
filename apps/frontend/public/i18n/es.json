@@ -88,14 +88,14 @@
     "noTarget": "Este cubo aún no tiene otra sesión para esta prueba."
   },
   "sessions": {
-    "default": "Por defecto"
+    "default": "Sesión 1"
   },
   "undo": {
     "deletedOne": "Resolución {number} eliminada",
     "deletedMany": "{count} resoluciones eliminadas",
     "undo": "Deshacer",
     "sessionDeleted": "Sesión {name} eliminada",
-    "defaultSessionDeleted": "Sesión Por defecto eliminada",
+    "defaultSessionDeleted": "Sesión 1 eliminada",
     "cubeDeleted": "Cubo {name} eliminado"
   },
   "history": {
@@ -152,7 +152,6 @@
     "smartCube": "Cubo inteligente",
     "addCube": "Añadir un cubo",
     "event": "Prueba",
-    "sessions": "Sesiones de este cubo",
     "newSession": "Nueva sesión",
     "back": "Volver",
     "on": "En {cube}, {event}",
@@ -170,8 +169,6 @@
     "deleteSession": "Eliminar la sesión",
     "cubeOptions": "Opciones de {name}",
     "reorder": "Organizar",
-    "moveUp": "Subir",
-    "moveDown": "Bajar",
     "unofficial": "No es una prueba WCA.",
     "deleteWhat": "Sus sesiones y resoluciones se van con él.",
     "sessionCount": "{count, plural, one {# sesión} other {# sesiones}}",
@@ -254,7 +251,8 @@
   "cubes": {
     "title": "Mis cubos",
     "done": "Listo",
-    "time": "Cronometrar"
+    "moveUp": "Subir {name}",
+    "moveDown": "Bajar {name}"
   },
   "path": {
     "title": "Ruta",
@@ -308,9 +306,21 @@
         "name": "Segunda capa",
         "description": "Colocar las cuatro aristas del medio"
       },
-      "lbl-last-layer": {
-        "name": "Última capa",
-        "description": "Cruz, aristas, esquinas colocadas, esquinas giradas"
+      "lbl-yellow-cross": {
+        "name": "Cruz amarilla",
+        "description": "Formar la cruz amarilla arriba"
+      },
+      "lbl-yellow-edges": {
+        "name": "Aristas amarillas",
+        "description": "Poner cada arista frente a su centro"
+      },
+      "lbl-corners-placed": {
+        "name": "Esquinas amarillas colocadas",
+        "description": "Poner cada esquina en su sitio, aunque esté mal girada"
+      },
+      "lbl-corners-turned": {
+        "name": "Esquinas amarillas giradas",
+        "description": "Girar cada esquina, con el amarillo arriba"
       },
       "f2l": {
         "name": "F2L",
@@ -332,6 +342,16 @@
         "name": "PLL",
         "description": "Permutar la última capa en un paso"
       }
+    },
+    "step": "Paso {number} de {count}",
+    "guide": {
+      "cross": "Empieza aquí. Mantén el blanco abajo: cada arista blanca coincide también con el centro de su lado.",
+      "lbl-first-layer": "La cruz blanca está hecha, abajo. Lleva una esquina blanca encima de su sitio y busca el caso que ves. Repítelo con las cuatro esquinas.",
+      "lbl-second-layer": "La primera capa está terminada. Busca arriba una arista sin amarillo y llévala frente a su centro. Si no hay ninguna, haz uno de los casos: sacará una.",
+      "lbl-yellow-cross": "Las dos primeras capas están terminadas. Mira solo las aristas amarillas de arriba, no las esquinas.",
+      "lbl-yellow-edges": "La cruz amarilla está hecha. Gira la capa de arriba hasta que dos aristas coincidan con su centro. Si coinciden las cuatro, pasa al paso siguiente.",
+      "lbl-corners-placed": "Las aristas amarillas coinciden con su centro. Una esquina está en su sitio cuando sus tres colores son los de las caras de alrededor, aunque esté mal girada.",
+      "lbl-corners-turned": "Todas las esquinas están en su sitio. Gíralas una por una, moviendo solo la capa de arriba entre dos esquinas. La parte de abajo se mezcla por el camino: es normal, sigue hasta el final."
     },
     "review": "Repaso",
     "done": "{count, plural, one {# caso practicado} other {# casos practicados}}",
@@ -401,7 +421,7 @@
       "play": "Ver el algoritmo",
       "pause": "Pausa",
       "forward": "Movimiento siguiente",
-      "slow": "Reproducción lenta"
+      "speed": "Velocidad de reproducción"
     },
     "hint": {
       "title": "Cómo reconocerlo",

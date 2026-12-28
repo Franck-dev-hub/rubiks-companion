@@ -10,7 +10,7 @@ import { SetPage } from './set-page';
 describe('SetPage', () => {
   beforeEach(() => localStorage.clear());
 
-  async function render() {
+  async function render(set = 'pll') {
     TestBed.configureTestingModule({
       imports: [SetPage, ...translocoTesting()],
       providers: [
@@ -20,7 +20,7 @@ describe('SetPage', () => {
       ],
     });
     const fixture = TestBed.createComponent(SetPage);
-    fixture.componentRef.setInput('set', 'pll');
+    fixture.componentRef.setInput('set', set);
     fixture.detectChanges();
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
@@ -84,6 +84,14 @@ describe('SetPage', () => {
     expect(element.querySelector('.session-plan__start')?.getAttribute('href')).toMatch(
       /\/trainer\/pll\/drill\?filter=learning$/,
     );
+  });
+
+  it('tells a beginner where the step comes and what to look for, whatever the method', async () => {
+    const { element } = await render('lbl-yellow-edges');
+    const step = element.querySelector('.set-page__step')?.textContent;
+
+    expect(step).toContain('Step 5 of 7');
+    expect(step).toContain('Turn the top until two edges match their centres.');
   });
 
   it('opens the page of a case from its tile', async () => {

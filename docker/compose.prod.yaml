@@ -37,6 +37,7 @@ services:
     build: !reset
     environment:
       APP_VERSION: ${APP_VERSION:-dev}
+      PROJECT_ENV: ${PROJECT_ENV:?error}
 
   database:
     logging: *logging

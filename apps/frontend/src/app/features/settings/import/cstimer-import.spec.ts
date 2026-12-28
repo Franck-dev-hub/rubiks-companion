@@ -71,7 +71,7 @@ describe('CsTimerImport', () => {
     const selects = [...element.querySelectorAll<HTMLSelectElement>('select')];
     expect(selects.map((select) => select.selectedOptions[0].textContent?.trim())).toEqual([
       'New cube: Blue cube',
-      'Default',
+      'Session 1',
       "Don't import",
     ]);
     expect(text('.cstimer-import__primary')).toEqual(['Import 2 solves']);

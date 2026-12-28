@@ -23,11 +23,17 @@ A method is a way to solve at one level, so CFOP is two methods.
 
 | Method | Sets |
 |---|---|
-| Layer by layer (`lbl`) | Cross, first layer, second layer, last layer |
+| Layer by layer (`lbl`) | Cross, first layer, second layer, yellow cross, yellow edges, yellow corners placed, yellow corners turned |
 | CFOP in 4 steps (`cfop-4look`) | Cross, F2L, 2-look OLL, 2-look PLL |
 | CFOP in 2 steps (`cfop`) | Cross, F2L, OLL, PLL |
 | ZZ (`zz`) | 2-look PLL, PLL |
 | Roux (`roux`) | None yet |
+
+The sets of a method are listed in the order of a solve, and numbered once a method is chosen, but for ZZ and Roux, which hold only a part of one.
+A step of layer by layer also says what is done already and what to look for.
+
+A case starts from a solved cube, so it always ends on one: a beginner would take the yellow cross for the end of the solve.
+The picture and the 3D cube grey what a step of layer by layer leaves for later.
 
 ## Cross
 

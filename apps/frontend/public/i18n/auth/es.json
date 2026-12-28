@@ -3,7 +3,7 @@
   "email": "Correo",
   "login": "Correo o nombre de usuario",
   "submit": "Iniciar sesión",
-  "allRequired": "Todos los campos son obligatorios.",
+  "required": "* obligatorio",
   "remember": "Mantener la sesión",
   "noAccount": "¿Aún no tienes cuenta?",
   "password": {
@@ -17,7 +17,7 @@
   },
   "failure": {
     "invalid_credentials": "Usuario o contraseña incorrectos",
-    "too_many_attempts": "Demasiados intentos, prueba de nuevo en 15 minutos",
+    "too_many_attempts": "Demasiados intentos, prueba de nuevo más tarde",
     "account_suspended": "Cuenta suspendida, contáctanos",
     "invalid_code": "Código incorrecto, espera el siguiente o usa un código de respaldo",
     "unknown": "Algo ha fallado, prueba de nuevo",
@@ -46,6 +46,7 @@
     },
     "password": {
       "too_short": "{missing, plural, one {Falta # carácter} other {Faltan # caracteres}}.",
+      "digits_only": "Solo cifras: 16 como mínimo",
       "too_long": "{extra} caracteres de más",
       "contains_identity": "Sin tu nombre de usuario ni tu correo",
       "compromised": "Contraseña filtrada, elige otra",
@@ -73,7 +74,8 @@
     "again": "Pedir un enlace nuevo"
   },
   "checklist": {
-    "length": "De 16 a 100 caracteres",
+    "length": "De 12 a 100 caracteres",
+    "digits": "Solo cifras: 16 como mínimo",
     "characters": "Caracteres comunes",
     "identity": "Sin tu nombre de usuario ni tu correo",
     "match": "Igual en los dos campos",
@@ -109,6 +111,7 @@
     "disable": {
       "title": "Desactivar la verificación en dos pasos",
       "lead": "Tu cuenta solo estará protegida por tu contraseña",
+      "admin": "También perderás el rol de administrador",
       "submit": "Desactivar"
     },
     "failure": {

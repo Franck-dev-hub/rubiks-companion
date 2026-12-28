@@ -7,7 +7,7 @@ import { LearningState } from '../../core/case-state';
 import { AppLinkPipe } from '../../core/i18n/app-link.pipe';
 import { formatCentiseconds } from '../../shared/solves/solve-time';
 import { Icon } from '../../shared/ui/icon/icon';
-import { ALGORITHM_SETS } from './algorithm-sets';
+import { ALGORITHM_SETS, stepOf } from './algorithm-sets';
 import { CasePicture } from './case-picture';
 import { DrillsService } from './drills.service';
 import { LearningMark } from './learning-mark';
@@ -19,6 +19,7 @@ import { SessionPlan } from './session-plan';
 import { SetLevel } from './set-level';
 import { StateChange } from './state-change.service';
 import { StateChoice } from './state-choice';
+import { TrainerMethodService } from './trainer-method.service';
 import { TrainerPath } from './trainer-path';
 
 @Component({
@@ -45,6 +46,7 @@ import { TrainerPath } from './trainer-path';
 export class SetPage {
   private readonly drills = inject(DrillsService);
   private readonly stateChange = inject(StateChange);
+  private readonly method = inject(TrainerMethodService).method;
 
   readonly set = input.required<string>();
 
@@ -57,6 +59,12 @@ export class SetPage {
   protected readonly algorithmSet = computed(
     () => ALGORITHM_SETS.find((each) => each.id === this.set()) ?? null,
   );
+  // Outside the chosen method, a step of layer by layer still says where it comes: a beginner may not have chosen.
+  protected readonly step = computed(() => {
+    const set = this.algorithmSet();
+
+    return set && (stepOf(set, this.method()) ?? stepOf(set, 'lbl'));
+  });
   protected readonly groups = computed(() => {
     const set = this.algorithmSet();
     const groups = set?.groups ?? [{ shape: null, cases: set?.cases ?? [] }];

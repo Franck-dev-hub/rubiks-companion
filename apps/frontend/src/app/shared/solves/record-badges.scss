@@ -1,3 +1,5 @@
+@use '../../../styles/record';
+
 :host {
   display: flex;
   flex-wrap: wrap;
@@ -8,13 +10,7 @@
 }
 
 .record-badges__badge {
-  padding: 1px 6px;
-  border-radius: 6px;
-  color: var(--color-surface);
-  font-size: 11px;
-  font-weight: 760;
-  font-stretch: 100%;
-  line-height: 16px;
+  @include record.badge;
 
   &--pb {
     background: var(--color-best);

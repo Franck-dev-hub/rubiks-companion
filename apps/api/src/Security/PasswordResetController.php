@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Security;
 
 use App\Entity\User;
+use App\Http\ClientNetwork;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -40,7 +41,7 @@ final readonly class PasswordResetController
             return new JsonResponse(['errors' => ['email' => 'invalid']], Response::HTTP_UNPROCESSABLE_ENTITY);
         }
         $language = \is_string($body['language'] ?? null) && 1 === preg_match('/^[a-z]{2}(-[A-Z]{2})?$/', $body['language']) ? $body['language'] : 'en-GB';
-        foreach (['ip:'.$request->getClientIp(), 'email:'.$email] as $key) {
+        foreach (['ip:'.ClientNetwork::of($request), 'email:'.$email] as $key) {
             if (!$this->passwordResetLimiter->create($key)->consume()->isAccepted()) {
                 return new JsonResponse(['error' => 'too_many_attempts'], Response::HTTP_TOO_MANY_REQUESTS);
             }

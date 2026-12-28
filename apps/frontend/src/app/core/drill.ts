@@ -2,7 +2,12 @@ export const ALGORITHM_SET_IDS = [
   'cross',
   'lbl-first-layer',
   'lbl-second-layer',
+  // Split into the four below: older drills and backups still hold it.
   'lbl-last-layer',
+  'lbl-yellow-cross',
+  'lbl-yellow-edges',
+  'lbl-corners-placed',
+  'lbl-corners-turned',
   'f2l',
   'oll-2look',
   'pll-2look',

@@ -3,7 +3,7 @@
   "email": "Email",
   "login": "Email or username",
   "submit": "Log in",
-  "allRequired": "All fields are required.",
+  "required": "* required",
   "remember": "Stay logged in",
   "noAccount": "No account yet?",
   "password": {
@@ -17,7 +17,7 @@
   },
   "failure": {
     "invalid_credentials": "Wrong login or password",
-    "too_many_attempts": "Too many attempts, try again in 15 minutes",
+    "too_many_attempts": "Too many attempts, try again later",
     "account_suspended": "Account suspended, contact us",
     "invalid_code": "Wrong code, wait for the next one or use a backup code",
     "unknown": "Something went wrong, try again",
@@ -46,6 +46,7 @@
     },
     "password": {
       "too_short": "{missing, plural, one {# character} other {# characters}} missing.",
+      "digits_only": "Digits only: 16 minimum",
       "too_long": "{extra} characters too many",
       "contains_identity": "Without your username or email",
       "compromised": "Leaked password, pick another",
@@ -73,7 +74,8 @@
     "again": "Ask for a new link"
   },
   "checklist": {
-    "length": "16 to 100 characters",
+    "length": "12 to 100 characters",
+    "digits": "Digits only: 16 minimum",
     "characters": "Common characters",
     "identity": "Without your username or email",
     "match": "The same in both fields",
@@ -109,6 +111,7 @@
     "disable": {
       "title": "Turn off two-factor authentication",
       "lead": "Your account will only be protected by your password",
+      "admin": "You will also lose the admin role",
       "submit": "Turn off"
     },
     "failure": {

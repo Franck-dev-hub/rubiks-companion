@@ -1,0 +1,197 @@
+@let puzzle = 'puzzles.' + cube().puzzle | transloco;
+@let name = cube().name ?? puzzle;
+<div class="cube-card__head">
+  @if (arranging()) {
+    <span class="cube-card__handle" cdkDragHandle>
+      <app-icon class="cube-card__glyph" [icon]="icons.handle" />
+    </span>
+  }
+  <h2 class="cube-card__title">
+    <button
+      type="button"
+      class="cube-card__fold"
+      [attr.aria-expanded]="open()"
+      [attr.aria-current]="current() && !open() ? 'true' : null"
+      (click)="toggled.emit()"
+    >
+      <app-cube-icon [cube]="cube()" />
+      <span class="cube-card__text">
+        <span class="cube-card__name">
+          {{ name }}
+          @if (cube().smart) {
+            <app-icon
+              class="cube-card__smart"
+              role="img"
+              [attr.aria-label]="'picker.smartCube' | transloco"
+              [icon]="icons.smart"
+            />
+          }
+        </span>
+        @if (name !== puzzle || tally().count > 0) {
+          <span class="cube-card__detail">
+            @if (name !== puzzle) {
+              <span>{{ puzzle }}</span>&ngsp;
+            }
+            <ng-container
+              [ngTemplateOutlet]="tallied"
+              [ngTemplateOutletContext]="{ $implicit: tally() }"
+            />
+          </span>
+        }
+      </span>
+      @if (!arranging()) {
+        <app-icon class="cube-card__glyph" [icon]="open() ? icons.up : icons.down" />
+      }
+    </button>
+  </h2>
+  @if (arranging()) {
+    <button
+      type="button"
+      class="cube-card__more"
+      [disabled]="first()"
+      [attr.aria-label]="'cubes.moveUp' | transloco: { name }"
+      (click)="moved.emit(-1)"
+    >
+      <app-icon class="cube-card__glyph" [icon]="icons.up" />
+    </button>
+    <button
+      type="button"
+      class="cube-card__more"
+      [disabled]="last()"
+      [attr.aria-label]="'cubes.moveDown' | transloco: { name }"
+      (click)="moved.emit(1)"
+    >
+      <app-icon class="cube-card__glyph" [icon]="icons.down" />
+    </button>
+  } @else {
+    <button
+      type="button"
+      class="cube-card__more"
+      [attr.aria-label]="'picker.cubeOptions' | transloco: { name }"
+      (click)="edited.emit()"
+    >
+      <app-icon class="cube-card__glyph" [icon]="icons.options" />
+    </button>
+  }
+</div>
+
+@if (open()) {
+  <div class="cube-card__events" role="group" [attr.aria-label]="'picker.event' | transloco">
+    @for (each of events(); track each.id) {
+      <button
+        type="button"
+        class="cube-card__event"
+        [class.cube-card__event--pressed]="each.id === event()"
+        [attr.aria-pressed]="each.id === event()"
+        (click)="event.set(each.id)"
+      >
+        <app-event-icon class="cube-card__event-icon" [kind]="each.kind" />
+        {{ 'events.' + each.kind | transloco }}
+      </button>
+    }
+  </div>
+  @if (!official()) {
+    <p class="cube-card__detail">{{ 'picker.unofficial' | transloco }}</p>
+  }
+  <div
+    class="cube-card__sessions"
+    cdkDropList
+    cdkDropListLockAxis="y"
+    [cdkDropListDisabled]="!arranging()"
+    (cdkDropListDropped)="moveSession($event.previousIndex, $event.currentIndex)"
+  >
+    @for (
+      entry of sessions();
+      track entry.session.id;
+      let index = $index, first = $first, last = $last
+    ) {
+      @let session = entry.session.name ?? ('sessions.default' | transloco);
+      <div
+        class="cube-card__row"
+        cdkDrag
+        cdkDragPreviewContainer="parent"
+        cdkDragPreviewClass="cube-card__row--preview"
+        cdkDragBoundary=".cube-card__sessions"
+        [class.cube-card__row--sorting]="dragging()"
+        (cdkDragStarted)="onDragStarted($event)"
+        (cdkDragEnded)="dragging.set(false)"
+        [cdkDragDisabled]="!arranging()"
+      >
+        @if (arranging()) {
+          <span class="cube-card__handle" cdkDragHandle>
+            <app-icon class="cube-card__glyph" [icon]="icons.handle" />
+          </span>
+        }
+        <button
+          type="button"
+          class="cube-card__session"
+          [class.cube-card__session--current]="entry.current"
+          [attr.aria-current]="entry.current ? 'true' : null"
+          (click)="pick(entry.session)"
+        >
+          <span
+            class="cube-card__swatch"
+            [style.background]="'var(--sticker-' + entry.session.colour + ')'"
+          ></span>
+          <span class="cube-card__text">
+            <span class="cube-card__session-name">{{ session }}</span>
+            @if (entry.count > 0 && !arranging()) {
+              <span class="cube-card__detail">
+                <ng-container
+                  [ngTemplateOutlet]="tallied"
+                  [ngTemplateOutletContext]="{ $implicit: entry }"
+                />
+              </span>
+            }
+          </span>
+        </button>
+        @if (arranging()) {
+          <button
+            type="button"
+            class="cube-card__more"
+            [disabled]="first"
+            [attr.aria-label]="'cubes.moveUp' | transloco: { name: session }"
+            (click)="moveSession(index, index - 1)"
+          >
+            <app-icon class="cube-card__glyph" [icon]="icons.up" />
+          </button>
+          <button
+            type="button"
+            class="cube-card__more"
+            [disabled]="last"
+            [attr.aria-label]="'cubes.moveDown' | transloco: { name: session }"
+            (click)="moveSession(index, index + 1)"
+          >
+            <app-icon class="cube-card__glyph" [icon]="icons.down" />
+          </button>
+        } @else {
+          <button
+            type="button"
+            class="cube-card__more"
+            [attr.aria-label]="'picker.sessionOptions' | transloco: { name: session }"
+            (click)="sessionEdited.emit(entry.session)"
+          >
+            <app-icon class="cube-card__glyph" [icon]="icons.options" />
+          </button>
+        }
+      </div>
+    }
+  </div>
+  @if (!arranging()) {
+    <button type="button" class="cube-card__add" (click)="sessionAdded.emit(event())">
+      <app-icon class="cube-card__glyph" [icon]="icons.add" />
+      {{ 'picker.newSession' | transloco }}
+    </button>
+  }
+}
+
+<ng-template #tallied let-tally>
+  @if (tally.count > 0) {
+    <span>{{ 'timer.solveCount' | transloco: { count: tally.count } }}</span>&ngsp;
+  }
+  @if (tally.best !== null) {
+    <span class="cube-card__best"
+      ><span class="cube-card__pb">PB</span> {{ time(tally.best) }}</span
+    >
+  }
+</ng-template>

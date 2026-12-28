@@ -2,13 +2,13 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { Level } from './algorithm-sets';
 import { SetLevel } from './set-level';
 
-// A name with its level on the same line.
+// A name with its level on the same line, after its number when it is a step of a method.
 @Component({
   selector: 'app-level-name',
   imports: [SetLevel],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <span class="level-name">{{ name() }}</span>
+    <span class="level-name">{{ step() === null ? '' : step() + '. ' }}{{ name() }}</span>
     <app-set-level class="level-name__dots" [level]="level()" />
   `,
   styles: `
@@ -34,5 +34,6 @@ import { SetLevel } from './set-level';
 })
 export class LevelName {
   readonly name = input.required<string>();
+  readonly step = input<number | null>(null);
   readonly level = input.required<Level>();
 }

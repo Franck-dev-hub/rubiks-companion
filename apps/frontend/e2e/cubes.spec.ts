@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { Locator, expect, test } from '@playwright/test';
 import { signIn } from './sign-in';
 
 test('adds a cube from the cubes page, then picks its event and session in the timer', { tag: '@main' }, async ({
@@ -14,7 +14,7 @@ test('adds a cube from the cubes page, then picks its event and session in the t
   await sheet.getByRole('button', { name: '4x4x4' }).click();
   await sheet.locator('.options-sheet__primary').click();
   await expect(sheet).toBeHidden();
-  await expect(page.locator('.cubes-page__option[aria-pressed="true"]')).toContainText('4x4x4');
+  await expect(page.locator('app-cube-card').filter({ has: page.locator('[aria-current]') })).toContainText('4x4x4');
 
   await page.getByRole('link', { name: 'Chrono', exact: true }).click();
   const path = page.locator('.session-path__part');
@@ -23,7 +23,7 @@ test('adds a cube from the cubes page, then picks its event and session in the t
   await path.first().click();
   await sheet.getByRole('button', { name: '3x3x3' }).click();
   await sheet.getByRole('button', { name: 'À une main' }).click();
-  await sheet.getByRole('button', { name: 'Défaut' }).click();
+  await sheet.getByRole('button', { name: 'Session 1' }).click();
   await expect(sheet).toBeHidden();
   await expect(path.nth(0)).toContainText('3x3x3');
   await expect(path.nth(1)).toContainText('À une main');
@@ -42,21 +42,41 @@ test('hides the longest name of the path first when room runs out', async ({ pag
   await page.goto('/fr/timer');
   const names = page.locator('.session-path__name');
   await expect(names.nth(0)).toHaveClass(/--hidden/);
-  await expect(names.nth(1)).toHaveText('Défaut');
+  await expect(names.nth(1)).toHaveText('Session 1');
   await expect(names.nth(1)).not.toHaveClass(/--hidden/);
 
   await page.setViewportSize({ width: 1600, height: 760 });
   await expect(names.nth(0)).not.toHaveClass(/--hidden/);
 });
 
-test('goes to the timer with the picked cube, from the foot of the cubes page', async ({
-  page,
-}) => {
+test('moves a session by its handle, then its cube', async ({ page }) => {
   await signIn(page);
   await page.goto('/fr/cubes');
-  await expect(page.locator('.cubes-foot__bar')).toContainText('3x3x3');
-  await page.getByRole('link', { name: 'Chronométrer' }).press('Enter');
-  await expect(page).toHaveURL(/\/fr\/timer$/);
+  await page.getByRole('button', { name: 'Nouvelle session' }).click();
+  await page.getByRole('dialog').getByRole('textbox').fill('CFOP');
+  await page.locator('.options-sheet__primary').click();
+  await page.getByRole('button', { name: 'Ajouter un cube' }).click();
+  await page.getByRole('dialog').getByRole('textbox').fill('Mon GAN');
+  await page.locator('.options-sheet__primary').click();
+  await page.getByRole('button', { name: 'Organiser' }).click();
+
+  const drag = async (list: Locator): Promise<void> => {
+    const [from, to] = [await list.nth(1).boundingBox(), await list.nth(0).boundingBox()];
+    await page.mouse.move(from!.x + 10, from!.y + 20);
+    await page.mouse.down();
+    await page.mouse.move(to!.x + 10, to!.y + 10, { steps: 15 });
+    await page.mouse.up();
+  };
+  const sessions = page.locator('.cube-card__session-name');
+  await expect(sessions).toHaveText(['Session 1', 'CFOP', 'Session 1']);
+  await drag(page.locator('.cube-card__row .cube-card__handle'));
+  await expect(sessions).toHaveText(['CFOP', 'Session 1', 'Session 1']);
+
+  const names = page.locator('.cube-card__name');
+  await page.locator('.cube-card__fold').nth(0).click();
+  await expect(sessions).toHaveText(['Session 1']);
+  await drag(page.locator('.cube-card__head .cube-card__handle'));
+  await expect(names).toHaveText(['Mon GAN', '3x3x3']);
 });
 
 test('takes the data out as a file, then brings it back to an empty browser', { tag: '@main' }, async ({
@@ -68,7 +88,7 @@ test('takes the data out as a file, then brings it back to an empty browser', { 
   await page.getByRole('button', { name: 'Ajouter un cube' }).click();
   await page.getByRole('dialog').getByRole('textbox').fill('Mon GAN');
   await page.locator('.options-sheet__primary').click();
-  await expect(page.locator('.cubes-foot__bar')).toContainText('Mon GAN');
+  await expect(page.locator('app-cube-card').filter({ has: page.locator('[aria-current]') })).toContainText('Mon GAN');
 
   await page.goto('/fr/settings');
   const saved = page.waitForEvent('download');
@@ -81,6 +101,6 @@ test('takes the data out as a file, then brings it back to an empty browser', { 
   await other.locator('app-backup-rows input').setInputFiles(file);
   await expect(other.getByText('Sauvegarde rechargée')).toBeVisible();
   await other.goto('/fr/cubes');
-  await expect(other.locator('.cubes-page__option').filter({ hasText: 'Mon GAN' })).toBeVisible();
+  await expect(other.locator('.cube-card__fold').filter({ hasText: 'Mon GAN' })).toBeVisible();
   await other.context().close();
 });

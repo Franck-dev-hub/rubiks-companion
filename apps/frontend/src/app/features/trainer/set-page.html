@@ -11,6 +11,14 @@
     }
   </header>
   @if (algorithmSet(); as algorithmSet) {
+    @if (step(); as step) {
+      <p class="set-page__step">
+        <strong class="set-page__step-number">{{ 'trainer.step' | transloco: step }}</strong>
+        @if (step.method === 'lbl') {
+          {{ 'trainer.guide.' + algorithmSet.id | transloco }}
+        }
+      </p>
+    }
     <div class="set-page__bar">
       <app-progress-filter class="set-page__filters" [(value)]="filter" [counts]="counts()" />
       @let edit = (editing() ? 'trainer.states.done' : 'trainer.states.edit') | transloco;
@@ -111,4 +119,9 @@
   }
 </div>
 <!-- Keys built at run time, for the key check. -->
-<!-- t(trainer.shape.cross, trainer.shape.line, trainer.shape.angle, trainer.shape.dot) -->
+<!--
+  t(trainer.shape.cross, trainer.shape.line, trainer.shape.angle, trainer.shape.dot,
+  trainer.guide.cross, trainer.guide.lbl-first-layer, trainer.guide.lbl-second-layer,
+  trainer.guide.lbl-yellow-cross, trainer.guide.lbl-yellow-edges, trainer.guide.lbl-corners-placed,
+  trainer.guide.lbl-corners-turned)
+-->

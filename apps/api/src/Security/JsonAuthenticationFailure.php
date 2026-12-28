@@ -19,7 +19,9 @@ final class JsonAuthenticationFailure implements AuthenticationFailureHandlerInt
     public function onAuthenticationFailure(Request $request, AuthenticationException $exception): JsonResponse
     {
         if ($exception instanceof TooManyLoginAttemptsAuthenticationException) {
-            return new JsonResponse(['error' => 'too_many_attempts'], Response::HTTP_TOO_MANY_REQUESTS);
+            $minutes = $exception->getMessageData()['%count%'] ?? null;
+
+            return new JsonResponse(['error' => 'too_many_attempts'], Response::HTTP_TOO_MANY_REQUESTS, ['Retry-After' => (string) (60 * (\is_int($minutes) ? $minutes : 1))]);
         }
 
         // Only after the right password: UserChecker refuses a suspended or paused account then.

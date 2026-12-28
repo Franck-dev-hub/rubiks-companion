@@ -68,6 +68,9 @@ export class CasePicture {
       if (corner && this.trainerCase().edgesOnly) {
         return IGNORED;
       }
+      if (corner && face === 'U' && this.trainerCase().turnedLater) {
+        return IGNORED;
+      }
       if (this.look() === 'orientation') {
         return face === 'U' ? FACE_FILLS.U : OFF;
       }

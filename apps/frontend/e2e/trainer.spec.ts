@@ -124,6 +124,24 @@ test('keeps the session at hand while the cases scroll', async ({ page }) => {
   await expect(start).toBeInViewport({ ratio: 1 });
 });
 
+test('keeps the foot bar clear of the menu above the gesture bar of a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  const insets = { bottom: 34, bottomMax: 34 };
+  const session = await page.context().newCDPSession(page);
+  await session.send('Emulation.setSafeAreaInsetsOverride', { insets });
+  await page.goto('/fr/trainer/oll');
+  const bar = page.locator('.set-page__session');
+  await expect(bar).toBeVisible();
+  await page.mouse.wheel(0, 400);
+  await expect
+    .poll(async () => {
+      const [foot, menu] = [await bar.boundingBox(), await page.locator('.app-nav').boundingBox()];
+
+      return menu!.y - (foot!.y + foot!.height);
+    })
+    .toBeGreaterThan(0);
+});
+
 test('plays every move asked for in a hurry', async ({ page }) => {
   await signIn(page);
   await page.goto('/fr/trainer/pll/case?caseId=pll/t');

@@ -8,6 +8,7 @@ import {
   LucideLock,
   LucideTriangleAlert,
 } from '@lucide/angular';
+import { AuthService } from '../../../core/auth/auth.service';
 import {
   TwoFactorFailure,
   TwoFactorService,
@@ -30,6 +31,7 @@ import { Icon } from '../../../shared/ui/icon/icon';
 })
 export class TwoFactorSettings {
   private readonly twoFactor = inject(TwoFactorService);
+  private readonly user = inject(AuthService).user;
 
   protected readonly icons = {
     code: LucideKeyRound,
@@ -50,7 +52,7 @@ export class TwoFactorSettings {
   protected readonly failure = signal<TwoFactorFailure | null>(null);
   protected readonly pending = signal(false);
   /** The open dialog: each step asks for a code, so only one at a time. */
-  protected readonly dialog = signal<'setup' | 'renew' | 'disable' | null>(null);
+  protected readonly dialog = signal<'start' | 'setup' | 'renew' | 'disable' | null>(null);
   /** Every failure but the password belongs to the code field. */
   protected readonly codeError = computed(() => {
     const failure = this.failure();
@@ -58,14 +60,17 @@ export class TwoFactorSettings {
     return failure !== null && failure !== 'invalid_password';
   });
 
+  protected readonly admin = computed(() => this.user()?.roles.includes('ROLE_ADMIN') ?? false);
+
   constructor() {
     void this.load();
   }
 
   protected async start(): Promise<void> {
     await this.run(async () => {
-      const answer = await this.twoFactor.start();
+      const answer = await this.twoFactor.start(this.password());
       if (answer.ok) {
+        this.password.set('');
         this.setup.set(answer.value);
         this.dialog.set('setup');
       }
@@ -98,7 +103,7 @@ export class TwoFactorSettings {
     return secret.match(/.{1,4}/g)?.join(' ') ?? secret;
   }
 
-  protected open(dialog: 'renew' | 'disable'): void {
+  protected open(dialog: 'start' | 'renew' | 'disable'): void {
     this.dialog.set(dialog);
     this.failure.set(null);
   }

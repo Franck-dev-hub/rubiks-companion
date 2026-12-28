@@ -82,22 +82,24 @@ export function findCases(
   if (wanted === '') {
     return [];
   }
-  const found = new Map<string, FoundCase>();
+  const named = new Map<string, FoundCase>();
+  const bySet = new Map<string, FoundCase>();
   for (const set of ALGORITHM_SETS) {
     for (const trainerCase of set.cases) {
       const names = `${labelOf(trainerCase)} ${trainerCase.alias ?? ''}`;
-      const matches =
-        startsAWord(names, wanted) || hasEveryWord(`${names} ${setNameOf(set)}`, query);
-      if (!matches) {
+      const isNamed = startsAWord(names, wanted);
+      if (!isNamed && !hasEveryWord(`${names} ${setNameOf(set)}`, query)) {
         continue;
       }
+      const found = isNamed ? named : bySet;
       const entry = found.get(trainerCase.id) ?? { trainerCase, sets: [] };
       entry.sets.push(set);
       found.set(trainerCase.id, entry);
     }
   }
 
-  return [...found.values()];
+  // The name of a case says more than the name of its set.
+  return [...named.values(), ...bySet.values()];
 }
 
 // A case shared by sets is drilled in the largest: its average is the fairer target.

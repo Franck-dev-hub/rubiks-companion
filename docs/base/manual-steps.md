@@ -115,6 +115,10 @@ With the desktop option, install Node.js on the server: its macOS build needs `n
 
 Install it as [deployment](deployment.md) says.
 
+Set `CADDY_TRUSTED_PROXIES` in `.env.prod.local`: left at its default, a client of the home network
+chooses the address the limits, the logs and the `/admin` filter see.\
+See [deployment](deployment.md#back-office-addresses).
+
 With the matomo or back-office option, `/matomo/` and `/admin` answer 403 until `.env.prod.local`
 lists the allowed addresses: see [deployment](deployment.md#back-office-addresses).
 
@@ -128,8 +132,8 @@ With the matomo option, finish its install wizard at `/matomo/`, then in Adminis
 
 They live in Matomo's database, so no file of the base can set them.
 
-With the back-office option, `/admin` also needs an admin with 2FA on: create the account, log in to
-the app, turn it on in Security.
+With the back-office option, make the first admin: sign up in the app, turn 2FA on in Settings,
+Security, then run `bin/console app:user:promote <email>` in the api container.
 
 With the auth option, set `TOTP_KEY` in `.env.prod.local` from `openssl rand -hex 32`.\
 It seals the 2FA secrets: logins fail while it keeps the dev value.\

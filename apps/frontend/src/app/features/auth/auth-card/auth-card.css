@@ -52,7 +52,7 @@
 
 .auth-card__required {
   margin: 0;
-  color: var(--ink-soft);
+  color: var(--danger);
   font-size: var(--text-caption);
 }
 

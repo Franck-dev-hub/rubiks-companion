@@ -16,6 +16,8 @@ export interface TrainerCase {
   algorithms: string[];
   // The corners do not matter yet: the picture greys them.
   edgesOnly?: boolean;
+  // The corners only go to their places here: their yellow is greyed, a later step turns it up.
+  turnedLater?: boolean;
   // Where it differs from the rest of its set.
   picture?: CaseLook;
 }
