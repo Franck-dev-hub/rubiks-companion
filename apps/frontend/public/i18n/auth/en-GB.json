@@ -211,12 +211,13 @@
     "current": "This device",
     "seen": "Seen {date}",
     "signOut": "Sign out",
-    "signOutDevice": "Sign out {device}"
+    "signOutDevice": "Sign out {device}",
+    "all": "{count, plural, one {See # more device} other {See # more devices}}"
   },
   "exportData": {
     "section": "Your data",
     "title": "Export your data",
-    "label": "JSON file",
+    "label": "The data of your account, as JSON",
     "open": "Export",
     "submit": "Download"
   },

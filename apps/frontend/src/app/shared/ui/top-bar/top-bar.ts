@@ -9,7 +9,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslocoPipe } from '@jsverse/transloco';
+import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
 import { AccountButton } from '../account-button/account-button';
 import { Logo } from '../logo/logo';
 
@@ -17,6 +17,7 @@ import { Logo } from '../logo/logo';
 @Component({
   selector: 'app-top-bar',
   imports: [RouterLink, TranslocoPipe, Logo, AccountButton],
+  viewProviders: [provideTranslocoScope('ui')],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'top-bar', role: 'banner' },

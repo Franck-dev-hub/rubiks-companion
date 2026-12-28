@@ -211,12 +211,13 @@
     "current": "Cet appareil",
     "seen": "Vu le {date}",
     "signOut": "Déconnecter",
-    "signOutDevice": "Déconnecter {device}"
+    "signOutDevice": "Déconnecter {device}",
+    "all": "{count, plural, one {Voir # autre appareil} other {Voir les # autres appareils}}"
   },
   "exportData": {
     "section": "Vos données",
     "title": "Exporter vos données",
-    "label": "Fichier JSON",
+    "label": "Les données de votre compte, en JSON",
     "open": "Exporter",
     "submit": "Télécharger"
   },

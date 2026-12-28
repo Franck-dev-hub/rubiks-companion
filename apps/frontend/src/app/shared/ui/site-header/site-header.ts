@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslocoPipe } from '@jsverse/transloco';
+import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
 import { APP_PAGES } from '../../../app.pages';
 import { AccountService } from '../../../core/account/account.service';
 import { LanguageService } from '../../../core/i18n/language.service';
@@ -14,6 +14,7 @@ import { ThemeToggle } from '../theme-toggle/theme-toggle';
 @Component({
   selector: 'app-site-header',
   imports: [RouterLink, TranslocoPipe, LanguageMenu, Logo, ThemeToggle],
+  viewProviders: [provideTranslocoScope('ui')],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'site-header' },
   templateUrl: './site-header.html',
