@@ -20,7 +20,7 @@ services:
         client_host=host.docker.internal
         client_port=9003
       PHP_IDE_CONFIG: serverName=${PROJECT_NAME:?error}
-    # !override drops the api_var volume: root-owned, it would hide the bind-mounted var/.
+    # !override drops the api_state volume: root-owned, it would hide the bind-mounted var/state/.
     volumes: !override
       - ../apps:/home/${PROJECT_NAME:?error}/sources
       - ./caddy/api.Caddyfile:/etc/frankenphp/Caddyfile:ro
