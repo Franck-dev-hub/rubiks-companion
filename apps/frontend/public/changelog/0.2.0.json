@@ -1,0 +1,49 @@
+{
+    "date": "2026-12-28",
+    "notes": {
+        "en-GB": [
+            "The timer starts on the first move of a smart cube",
+            "The 3x3x3 scramble shows in 3D, and turns",
+            "A phone on its side shows the timer alone",
+            "My cubes has its own page, to sort cubes and sessions",
+            "Training is sorted by method, with all 57 OLL cases",
+            "An algorithm also plays at half speed",
+            "A session ends on its results and the cases to work on",
+            "Your times save to a file and load back",
+            "You can create an account and protect it with a code"
+        ],
+        "es": [
+            "El cronómetro empieza con el primer movimiento del cubo conectado",
+            "La mezcla del 3x3x3 se ve en 3D y se puede girar",
+            "Con el móvil en horizontal, solo se ve el cronómetro",
+            "Mis cubos tiene su página, para ordenar cubos y sesiones",
+            "El entrenamiento está ordenado por método, con los 57 casos OLL",
+            "Un algoritmo también se reproduce a media velocidad",
+            "Una sesión termina con sus resultados y los casos por trabajar",
+            "Tus tiempos se guardan en un archivo y se vuelven a cargar",
+            "Puedes crear una cuenta y protegerla con un código"
+        ],
+        "fr": [
+            "Le chrono démarre au premier mouvement du cube connecté",
+            "Le mélange du 3x3x3 se voit en 3D et se tourne",
+            "Au téléphone, l'écran couché ne montre que le chrono",
+            "Mes cubes a sa page, pour ranger cubes et sessions",
+            "L'entraînement est rangé par méthode, avec les 57 cas OLL complets",
+            "Un algorithme se joue aussi à demi-vitesse",
+            "Une séance finit sur ses résultats et ses cas à retravailler",
+            "Vos temps s'enregistrent dans un fichier et se rechargent",
+            "Vous pouvez créer un compte et le protéger par un code"
+        ],
+        "it": [
+            "Il cronometro parte alla prima mossa del cubo connesso",
+            "Il mescolamento del 3x3x3 si vede in 3D e si gira",
+            "Con il telefono in orizzontale si vede solo il cronometro",
+            "I miei cubi ha la sua pagina, per ordinare cubi e sessioni",
+            "L'allenamento è ordinato per metodo, con tutti i 57 casi OLL",
+            "Un algoritmo si riproduce anche a metà velocità",
+            "Una sessione finisce con i risultati e i casi da rivedere",
+            "I tuoi tempi si salvano in un file e si ricaricano",
+            "Puoi creare un account e proteggerlo con un codice"
+        ]
+    }
+}

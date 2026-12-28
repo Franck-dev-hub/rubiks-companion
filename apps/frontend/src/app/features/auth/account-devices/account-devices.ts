@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, inject, resource, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  resource,
+  signal,
+} from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { LucideMonitor, LucideSmartphone } from '@lucide/angular';
 import { AccountDataService, Device } from '../../../core/auth/account-data.service';
@@ -6,6 +13,8 @@ import { LanguageService } from '../../../core/i18n/language.service';
 import { Button } from '../../../shared/ui/button/button';
 import { Icon } from '../../../shared/ui/icon/icon';
 import { ToastService } from '../../../shared/ui/toast/toast.service';
+
+const SHOWN = 5;
 
 // The browsers and apps signed in to the account, and the way to sign each one out.
 @Component({
@@ -23,6 +32,15 @@ export class AccountDevices {
 
   protected readonly icons = { web: LucideMonitor, app: LucideSmartphone };
   protected readonly devices = resource({ loader: () => this.data.devices() });
+  protected readonly all = signal(false);
+  // This device first, then the last seen: the API sorts them.
+  private readonly sorted = computed(() =>
+    [...(this.devices.value() ?? [])].sort((a, b) => Number(b.current) - Number(a.current)),
+  );
+  protected readonly shown = computed(() =>
+    this.all() ? this.sorted() : this.sorted().slice(0, SHOWN),
+  );
+  protected readonly hidden = computed(() => this.sorted().length - this.shown().length);
   /** The device being signed out, by its id. */
   protected readonly pending = signal<number | null>(null);
 

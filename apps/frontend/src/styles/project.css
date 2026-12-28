@@ -49,12 +49,31 @@
   /* A trainer case: stickers that do not matter at its step. */
   --sticker-off: #aeb6c2;
   --sticker-ignored: #dde1e6;
+  /* Beside white stickers, which it must not pass for. */
+  --sticker-later: #7f8996;
+
+  /* How far a case is learnt. Its mark keeps a shape of its own too. */
+  --state-known: var(--success);
+  --state-learning: var(--color-plus-two);
+  --state-new: var(--color-accent);
+  --state-due: var(--danger);
+  --state-due-soft: var(--danger-soft);
 
   /* What the menus take from the height of a phone. The side menu of a wide screen takes none. */
   --nav-height: calc(var(--tab-bar-height) + 1px);
   --top-height: max(56px, calc(45px + env(safe-area-inset-top)));
   /* The top bar already clears the notch: focus mode, which hides it, gives the inset back. */
   --page-inset: 0px;
+}
+
+/* What scrolls into view, a focused link first, stops clear of the menus and of the foot bars. */
+html {
+  scroll-padding-top: var(--top-height);
+  scroll-padding-bottom: calc(var(--nav-height) + 1rem);
+}
+
+html:has(.trainer__due, .set-page__session, .set-page__mark, .case-card__foot, .cubes-page__foot) {
+  scroll-padding-bottom: calc(var(--nav-height) + 9rem);
 }
 
 @media (min-width: 56rem) {
@@ -91,6 +110,7 @@
   --sticker-grey: #98a0aa;
   --sticker-off: #4f5a69;
   --sticker-ignored: #2c3542;
+  --sticker-later: #2c3542;
 }
 
 /* The side menu is too narrow for the name of this app at full width. */

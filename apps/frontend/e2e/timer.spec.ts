@@ -70,6 +70,14 @@ test('shows the scramble in 3D, and fits it on a phone on its side', async ({ pa
 
   await sheet.getByRole('button', { name: '3D' }).click();
   await expect(sheet.locator('.cube-model__sticker')).toHaveCount(54);
+  const cube = sheet.locator('.cube-turntable__stage');
+  const view = () => cube.evaluate((it) => it.innerHTML.match(/matrix3d\([^)]*\)/)?.[0]);
+  const first = await view();
+  expect(first).toBeDefined();
+  await sheet.locator('.cube-arrows__arrow--right').click();
+  await expect.poll(view).not.toBe(first);
+  await sheet.getByRole('button', { name: 'Remettre la vue de départ' }).click();
+  await expect.poll(view).toBe(first);
   await sheet.getByRole('button', { name: 'Fermer' }).click();
   await expect(sheet).toBeHidden();
 });

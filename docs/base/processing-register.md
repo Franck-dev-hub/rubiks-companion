@@ -19,7 +19,7 @@ itself.
 | Access log | none, always there | IP, URL, date, status | trace an attack | legitimate interest | 6 months |
 | Devices | auth | browser and system names, hash of the device cookie or app token, last use | list the signed-in devices, warn of a new one | contract | 30 days after the last use |
 | Deletions | auth | account, due date | delete the account 30 days after it asks, unless it logs in | contract | until done or cancelled |
-| Inactivity | auth | account, date of the warning | delete accounts unused for 3 years | legitimate interest | 30 days, then the account goes |
+| Inactivity | auth | account, date of the warning | pause accounts unused for 2 years, delete them after 10 | legitimate interest: people come back years later and expect their data, a pause closes the account meanwhile | 30 days, then the account goes |
 | Mails | auth | email, reset or confirmation link, security alert | reset a password, confirm an email, warn of a change | contract | not kept |
 | Feature interest | auth | account, features not built yet it saw, the page and count, its answer | choose what to build next | legitimate interest | while the account exists |
 | Use counts | back-office | account and day it opened the app | count active accounts | legitimate interest | 13 months |

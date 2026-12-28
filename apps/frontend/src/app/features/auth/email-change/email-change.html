@@ -28,6 +28,7 @@
     </div>
   } @else if (opened()) {
     <form class="account-dialog" novalidate (ngSubmit)="submit()">
+      <p class="account-dialog__text">{{ 'auth.allRequired' | transloco }}</p>
       <app-field
         type="email"
         autocomplete="email"

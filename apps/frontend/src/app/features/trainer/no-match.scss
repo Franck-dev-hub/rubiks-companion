@@ -1,0 +1,22 @@
+@use './action';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 40px 16px;
+  text-align: center;
+}
+
+.no-match {
+  &__text {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 620;
+  }
+
+  &__all {
+    @include action.secondary;
+  }
+}

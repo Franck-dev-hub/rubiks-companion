@@ -1,0 +1,8 @@
+# The installers of "castor desktop:build": more specific than /downloads/*, so it wins.
+handle /downloads/desktop/* {
+	root * /srv/apps/desktop/release
+	uri strip_prefix /downloads/desktop
+	header Cache-Control no-cache
+	header Access-Control-Allow-Origin *
+	file_server
+}

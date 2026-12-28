@@ -2,7 +2,13 @@
   <header class="about-page__hero">
     <app-logo class="about-page__logo" />
     <p class="about-page__eyebrow">{{ 'ui.about.title' | transloco }}</p>
-    <h1 class="about-page__name" id="about-title">{{ 'app.name' | transloco }}</h1>
+    <h1
+      class="about-page__name"
+      id="about-title"
+      [attr.data-page-title]="'ui.about.title' | transloco"
+    >
+      {{ 'app.name' | transloco }}
+    </h1>
     <p class="about-page__version">
       {{ 'ui.account.version' | transloco: { version: version() } }}
     </p>

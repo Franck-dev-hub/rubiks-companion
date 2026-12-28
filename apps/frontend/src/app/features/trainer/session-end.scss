@@ -1,0 +1,156 @@
+@use '../../../styles/interaction';
+@use '../../../styles/landscape';
+@use './action';
+
+:host {
+  display: flex;
+  flex: 1;
+}
+
+.session-end {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 40rem;
+  margin: 0 auto;
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: safe center;
+    gap: 14px;
+  }
+
+  &__heading {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 740;
+    text-align: center;
+  }
+
+  &__figures {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+  }
+
+  &__figure {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: var(--color-surface);
+  }
+
+  &__name {
+    color: var(--color-muted);
+    font-size: 13px;
+    font-stretch: 85%;
+  }
+
+  &__value {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 740;
+    font-variant-numeric: tabular-nums;
+
+    &--passed {
+      color: var(--color-best);
+    }
+
+    &--rework {
+      color: var(--color-dnf);
+    }
+  }
+
+  &__change {
+    margin: 0;
+    font-weight: 620;
+    font-variant-numeric: tabular-nums;
+
+    &--faster {
+      color: var(--color-best);
+    }
+  }
+
+  &__subheading {
+    align-self: flex-start;
+    margin: 8px 0 -6px;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  &__cases {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    gap: 8px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__case {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 56px;
+    padding: 6px 12px 6px 8px;
+    border-radius: 14px;
+    background: var(--color-surface);
+    color: inherit;
+    font-weight: 650;
+    text-decoration: none;
+
+    @include interaction.hover-ring;
+  }
+
+  &__picture {
+    flex-shrink: 0;
+    width: 44px;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  &__back {
+    @include action.secondary;
+
+    flex: 1;
+    text-align: center;
+  }
+
+  &__more {
+    @include action.primary;
+
+    flex: 1;
+  }
+
+  &__key {
+    @include action.key;
+  }
+
+  @include landscape.phone {
+    gap: 10px;
+
+    &__body {
+      gap: 8px;
+    }
+
+    &__heading {
+      font-size: 22px;
+    }
+
+    &__subheading {
+      margin: 0;
+    }
+  }
+}

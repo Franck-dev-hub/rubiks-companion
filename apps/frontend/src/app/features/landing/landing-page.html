@@ -134,7 +134,7 @@
         <!-- t(landing.platforms.files.appimage, landing.platforms.files.deb, landing.platforms.files.rpm) -->
         <!-- t(landing.platforms.files.pacman, landing.platforms.files.dmg, landing.platforms.files.exe) -->
         <!-- t(landing.platforms.files.apk) -->
-        @for (system of systems(); track system.key) {
+        @for (system of ready(); track system.key) {
           <li class="landing__card landing__card--platform">
             <div class="landing__card-head">
               <span class="landing__tile">
@@ -163,19 +163,30 @@
                     kind: 'outline',
                   }"
                 />
-              } @else if (system.key === 'android' && playStore) {
+              } @else {
                 <a
                   class="landing__action landing__action--outline landing__action--pill"
                   [href]="playStore"
                   >{{ 'landing.platforms.android.action' | transloco }}</a
                 >
-              } @else {
-                <span class="landing__soon">{{ 'landing.platforms.soon' | transloco }}</span>
               }
             </div>
           </li>
         }
       </ul>
+      @if (later().length > 0) {
+        <p class="landing__later">
+          {{ 'landing.platforms.later' | transloco }}
+          @for (system of later(); track system.key) {
+            <span class="landing__later-system">
+              <svg class="landing__later-logo" viewBox="0 0 24 24" aria-hidden="true">
+                <path [attr.d]="logos[system.logo]" />
+              </svg>
+              {{ 'landing.platforms.' + system.key + '.title' | transloco }}
+            </span>
+          }
+        </p>
+      }
     }
   </section>
 </div>

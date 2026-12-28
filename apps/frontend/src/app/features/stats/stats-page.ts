@@ -7,7 +7,13 @@ import { SoonPage } from '../../shared/soon-page/soon-page';
   selector: 'app-stats-page',
   imports: [SoonPage, TranslocoPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<app-soon-page [title]="'stats.title' | transloco" [icon]="icon" />`,
+  template: `<app-soon-page
+    link="/timer"
+    [title]="'stats.title' | transloco"
+    [icon]="icon"
+    [text]="'stats.soon' | transloco"
+    [linkText]="'stats.link' | transloco"
+  />`,
 })
 export class StatsPage {
   protected readonly icon = LucideChartLine;

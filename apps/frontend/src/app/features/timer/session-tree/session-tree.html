@@ -18,7 +18,7 @@
     </div>
 
     @if (cubes.cube(); as selected) {
-      <div class="session-tree__levels">
+      <div class="session-tree__levels" [style.--rows]="rows()">
         <div
           class="session-tree__level"
           [class.session-tree__level--open]="level() === 'cube'"
@@ -33,8 +33,9 @@
               }}</span>
             </button>
           } @else {
-            <div class="session-tree__list">
-              @for (cube of cubes.cubes(); track cube.id) {
+            <div class="session-tree__list" animate.leave="session-tree__list--leaving">
+              @for (entry of tallied(); track entry.cube.id) {
+                @let cube = entry.cube;
                 <button
                   type="button"
                   class="session-tree__option"
@@ -47,8 +48,13 @@
                     <span class="session-tree__name">{{
                       cube.name ?? ('puzzles.' + cube.puzzle | transloco)
                     }}</span>
+                    @if (cube.name) {
+                      <span class="session-tree__detail">{{
+                        'puzzles.' + cube.puzzle | transloco
+                      }}</span>
+                    }
                     <span class="session-tree__detail">{{
-                      'puzzles.' + cube.puzzle | transloco
+                      'timer.solveCount' | transloco: { count: entry.count }
                     }}</span>
                   </span>
                   @if (cube.id === selected.id) {
@@ -75,7 +81,7 @@
                 }}</span>
               </button>
             } @else if (level() === 'event') {
-              <div class="session-tree__list">
+              <div class="session-tree__list" animate.leave="session-tree__list--leaving">
                 @for (event of events(); track event.id) {
                   <button
                     type="button"
@@ -92,6 +98,10 @@
                       <span class="session-tree__detail">{{
                         'picker.sessionCount' | transloco: { count: event.sessions }
                       }}</span>
+                      <ng-container
+                        [ngTemplateOutlet]="tally"
+                        [ngTemplateOutletContext]="{ $implicit: event }"
+                      />
                     </span>
                     @if (event.id === current.id) {
                       <app-icon class="session-tree__glyph" [icon]="icons.check" />
@@ -105,7 +115,7 @@
 
         <div class="session-tree__level" [class.session-tree__level--open]="level() === 'session'">
           @if (level() === 'session') {
-            <div class="session-tree__list">
+            <div class="session-tree__list" animate.leave="session-tree__list--leaving">
               @for (entry of sessions(); track entry.session.id) {
                 <button
                   type="button"
@@ -122,9 +132,10 @@
                     <span class="session-tree__name">{{
                       entry.session.name ?? ('sessions.default' | transloco)
                     }}</span>
-                    <span class="session-tree__detail">{{
-                      'timer.solveCount' | transloco: { count: entry.count }
-                    }}</span>
+                    <ng-container
+                      [ngTemplateOutlet]="tally"
+                      [ngTemplateOutletContext]="{ $implicit: entry }"
+                    />
                   </span>
                   @if (entry.session.id === cubes.session()?.id) {
                     <app-icon class="session-tree__glyph" [icon]="icons.check" />
@@ -142,5 +153,15 @@
     }}</a>
   </div>
 </dialog>
+<ng-template #tally let-tally>
+  <span class="session-tree__detail">{{
+    'timer.solveCount' | transloco: { count: tally.count }
+  }}</span>
+  @if (tally.best !== null) {
+    <span class="session-tree__detail">{{
+      'picker.best' | transloco: { time: time(tally.best) }
+    }}</span>
+  }
+</ng-template>
 <!-- Keys built at run time, for the key check. -->
 <!-- t(picker.ask.cube, picker.ask.event, picker.ask.session) -->

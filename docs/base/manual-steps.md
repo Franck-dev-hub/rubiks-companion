@@ -87,7 +87,7 @@ on GitHub: the server reads the registry without an account.
 
 ## 6. Android keystore
 
-With the android option, before the first final tag.
+With the android option, before the first rc tag.
 The key signs every release for good: Android refuses an update signed by another one.
 
 ```sh
@@ -105,10 +105,10 @@ Lost, it ends every update of the installed app: its users would have to uninsta
 
 For the Play Store, upload the AAB of a release by hand: Play App Signing then keeps its own key.
 
-After the first final tag, make the `downloads-desktop` and `downloads-android` packages public on
+After the first rc tag, make the `downloads-desktop` and `downloads-android` packages public on
 GitHub, as the `api` one: the server pulls them without an account.
 
-With the desktop option, install Node.js on the prod server: its macOS build needs `node` and
+With the desktop option, install Node.js on the server: its macOS build needs `node` and
 `corepack`. Commit `apps/desktop/pnpm-lock.yaml`: the build installs from it.
 
 ## 7. Server

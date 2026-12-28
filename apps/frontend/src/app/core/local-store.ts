@@ -3,24 +3,30 @@ import { DBSchema, IDBPDatabase, IDBPTransaction, StoreNames, openDB } from 'idb
 import { v7 as uuidv7 } from 'uuid';
 import { Cube, Session } from '../shared/cubes/cube';
 import { Solve } from '../shared/solves/solve';
+import { CaseNote } from './case-note';
+import { CaseState } from './case-state';
 import { Drill } from './drill';
 
 const DATABASE_NAME = 'rubiks-companion';
 // Bump on each schema change, with its upgrade step in openLocalStore.
-const DATABASE_VERSION = 3;
+const DATABASE_VERSION = 5;
 
 export interface CompanionDatabase extends DBSchema {
   solves: { key: string; value: Solve };
   cubes: { key: string; value: Cube };
   sessions: { key: string; value: Session };
   drills: { key: string; value: Drill };
+  caseNotes: { key: string; value: CaseNote };
+  caseStates: { key: string; value: CaseState };
 }
 
-interface Records {
+export interface Records {
   solves: Solve;
   cubes: Cube;
   sessions: Session;
   drills: Drill;
+  caseNotes: CaseNote;
+  caseStates: CaseState;
 }
 
 // The device's copy of the user's data, tombstones included: callers decide what to show.
@@ -42,6 +48,19 @@ export class LocalStore {
 
   async all<S extends keyof Records>(store: S): Promise<Records[S][]> {
     return (await this.database.getAll(store)) as Records[S][];
+  }
+
+  // A real delete, with no tombstone: for data that was never the user's.
+  async deleteWhere<S extends keyof Records>(
+    store: S,
+    match: (value: Records[S]) => boolean,
+  ): Promise<void> {
+    const transaction = this.database.transaction(store, 'readwrite');
+    const values = (await transaction.store.getAll()) as Records[S][];
+    await Promise.all([
+      ...values.filter(match).map(({ id }) => transaction.store.delete(id)),
+      transaction.done,
+    ]);
   }
 
   close(): void {
@@ -91,6 +110,12 @@ export async function openLocalStore(name = DATABASE_NAME): Promise<LocalStore> 
       }
       if (oldVersion < 3) {
         upgrading.createObjectStore('drills', { keyPath: 'id' });
+      }
+      if (oldVersion < 4) {
+        upgrading.createObjectStore('caseNotes', { keyPath: 'id' });
+      }
+      if (oldVersion < 5) {
+        upgrading.createObjectStore('caseStates', { keyPath: 'id' });
       }
     },
   });

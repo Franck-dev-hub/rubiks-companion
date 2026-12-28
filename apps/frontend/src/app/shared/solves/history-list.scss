@@ -259,8 +259,8 @@
     gap: 8px;
     padding: 8px 8px 8px 16px;
     border-radius: 18px;
-    background: var(--color-primary);
-    color: var(--color-on-primary);
+    background: var(--color-ink);
+    color: var(--color-ground);
   }
 
   &__bar-text {
@@ -288,15 +288,15 @@
 
   &__bar-move {
     padding: 0 16px;
-    background: var(--color-on-primary);
-    color: var(--color-primary);
+    background: var(--color-ground);
+    color: var(--color-ink);
     font-weight: 650;
   }
 
   &__bar-delete {
     padding: 0 12px;
     background: transparent;
-    color: var(--color-on-primary);
+    color: var(--color-ground);
     font-weight: 600;
   }
 }

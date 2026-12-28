@@ -1,0 +1,6 @@
+packages:
+  - '.'
+
+# @capacitor/assets resizes the icon with sharp, which installs its binary in a script.
+allowBuilds:
+  sharp: true

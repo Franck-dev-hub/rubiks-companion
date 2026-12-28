@@ -1,3 +1,4 @@
+import { CaseState } from '../../core/case-state';
 import { Drill } from '../../core/drill';
 import { progressByCase, targetMs } from './leitner';
 
@@ -23,10 +24,10 @@ function drill(caseId: string, at: number, timeMs: number, failed = false): Dril
 }
 
 describe('progressByCase', () => {
-  it('moves a case up one box per drill, while the set has too few drills for a target', () => {
+  it('moves a case up one box per day, while the set has too few drills for a target', () => {
     const progress = progressByCase(
-      [drill('pll/t', MONDAY, 3000), drill('pll/t', MONDAY + 1, 3000)],
-      MONDAY,
+      [drill('pll/t', MONDAY, 3000), drill('pll/t', MONDAY + DAY, 3000)],
+      MONDAY + DAY,
     );
 
     expect(progress.get('pll/t')).toMatchObject({ box: 2, state: 'learning', averageMs: 3000 });
@@ -45,31 +46,75 @@ describe('progressByCase', () => {
     const drills = [
       ...warmUp,
       drill('pll/t', MONDAY + 10, 1500),
-      drill('pll/t', MONDAY + 11, 1500),
+      drill('pll/t', MONDAY + DAY, 1500),
     ];
 
     expect(
-      progressByCase([...drills, drill('pll/t', MONDAY + 12, 2500)], MONDAY).get('pll/t')?.box,
+      progressByCase([...drills, drill('pll/t', MONDAY + 2 * DAY, 2500)], MONDAY).get('pll/t')?.box,
     ).toBe(1);
     expect(
-      progressByCase([...drills, drill('pll/t', MONDAY + 12, 1700)], MONDAY).get('pll/t')?.box,
+      progressByCase([...drills, drill('pll/t', MONDAY + 2 * DAY, 1700)], MONDAY).get('pll/t')?.box,
     ).toBe(3);
   });
 
   it('sends a failed case back to box 1, and keeps its time out of the averages', () => {
     const drills = [
       drill('pll/t', MONDAY, 2000),
-      drill('pll/t', MONDAY + 1, 2000),
-      drill('pll/t', MONDAY + 2, 500, true),
+      drill('pll/t', MONDAY + DAY, 2000),
+      drill('pll/t', MONDAY + 2 * DAY, 500, true),
     ];
 
     expect(progressByCase(drills, MONDAY).get('pll/t')).toMatchObject({ box: 1, averageMs: 2000 });
   });
 
   it('marks a case known from box 3, and keeps it in the top box', () => {
-    const drills = [0, 1, 2, 3, 4, 5].map((index) => drill('pll/t', MONDAY + index, 2000));
+    const drills = [0, 1, 2, 3, 4, 5].map((index) => drill('pll/t', MONDAY + index * DAY, 2000));
 
     expect(progressByCase(drills, MONDAY).get('pll/t')).toMatchObject({ box: 4, state: 'known' });
+  });
+
+  it('moves a case once a day, on its first drill, and counts the time of the others', () => {
+    const passed = [2000, 1000, 1500].map((ms, index) => drill('pll/t', MONDAY + index, ms));
+    const failedFirst = [true, false].map((failed, index) =>
+      drill('pll/y', MONDAY + index, 1000, failed),
+    );
+
+    expect(progressByCase(passed, MONDAY).get('pll/t')).toMatchObject({ box: 1, averageMs: 1500 });
+    expect(progressByCase(failedFirst, MONDAY).get('pll/y')?.box).toBe(1);
+  });
+
+  describe('with a state set by hand', () => {
+    const byHand = (state: CaseState['state'], deletedAt: number | null = null): CaseState => ({
+      id: 'pll/t',
+      state,
+      createdAt: MONDAY,
+      updatedAt: MONDAY,
+      deletedAt,
+    });
+
+    it('takes a case never drilled as known or in progress', () => {
+      expect(progressByCase([], MONDAY, [byHand('known')]).get('pll/t')).toMatchObject({
+        state: 'known',
+        due: false,
+        averageMs: null,
+      });
+      expect(progressByCase([], MONDAY + DAY, [byHand('learning')]).get('pll/t')).toMatchObject({
+        state: 'learning',
+        due: true,
+      });
+    });
+
+    it('forgets the drills before it, not the ones after', () => {
+      const before = drill('pll/t', MONDAY - DAY, 2000);
+
+      expect(progressByCase([before], MONDAY, [byHand('new')]).has('pll/t')).toBe(false);
+      expect(
+        progressByCase([before, drill('pll/t', MONDAY + 1, 9000, true)], MONDAY, [
+          byHand('known'),
+        ]).get('pll/t')?.box,
+      ).toBe(1);
+      expect(progressByCase([before], MONDAY, [byHand('new', MONDAY)]).get('pll/t')?.box).toBe(1);
+    });
   });
 
   it('leaves out deleted drills and cases never drilled', () => {
@@ -83,7 +128,20 @@ describe('targetMs', () => {
   it('is the mean of the last timed drills of the set, once it has enough', () => {
     const drills = [drill('pll/t', MONDAY, 1000), drill('pll/y', MONDAY + 1, 2000)];
 
-    expect(targetMs(drills, 'pll')).toBeNull();
-    expect(targetMs([...drills, drill('pll/h', MONDAY + 2, 3000)], 'pll')).toBe(2000);
+    expect(targetMs(drills, { setId: 'pll', caseId: 'pll/t' })).toBeNull();
+    expect(
+      targetMs([...drills, drill('pll/h', MONDAY + 2, 3000)], { setId: 'pll', caseId: 'pll/t' }),
+    ).toBe(2000);
+  });
+
+  it('measures each cross length against itself', () => {
+    const cross = (moves: number, timeMs: number): Drill => ({
+      ...drill(`cross/${moves}`, MONDAY + moves, timeMs),
+      setId: 'cross',
+    });
+    const drills = [cross(1, 1000), cross(1, 1000), cross(1, 1000), cross(6, 9000)];
+
+    expect(targetMs(drills, { setId: 'cross', caseId: 'cross/1' })).toBe(1000);
+    expect(targetMs(drills, { setId: 'cross', caseId: 'cross/6' })).toBeNull();
   });
 });

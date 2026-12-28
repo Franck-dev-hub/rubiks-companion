@@ -1,12 +1,14 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { LucideIcon } from '@lucide/angular';
+import { AppLinkPipe } from '../../core/i18n/app-link.pipe';
 import { Icon } from '../ui/icon/icon';
 
 // Holds the place of a page that is not built yet, so the phone menu keeps its odd number of icons.
 @Component({
   selector: 'app-soon-page',
-  imports: [Icon, TranslocoPipe],
+  imports: [AppLinkPipe, Icon, RouterLink, TranslocoPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="soon-page">
@@ -16,6 +18,8 @@ import { Icon } from '../ui/icon/icon';
           <app-icon class="soon-page__icon-image" [icon]="icon()" />
         </span>
         <p class="soon-page__heading">{{ 'app.soon' | transloco }}</p>
+        <p class="soon-page__text">{{ text() }}</p>
+        <a class="soon-page__link" [routerLink]="link() | appLink">{{ linkText() }}</a>
       </div>
     </section>
   `,
@@ -23,17 +27,18 @@ import { Icon } from '../ui/icon/icon';
     .soon-page {
       display: flex;
       flex-direction: column;
-      max-width: 40rem;
+      width: 100%;
+      max-width: var(--content-max);
       min-height: calc(
         100dvh - var(--top-height) - var(--nav-height) - env(safe-area-inset-bottom)
       );
       margin: 0 auto;
-      padding: calc(var(--page-inset) + 24px) 20px 24px;
+      padding: calc(var(--page-inset) + var(--page-top)) var(--page-gutter) 16px;
       box-sizing: border-box;
     }
 
     .soon-page__title {
-      margin: 0;
+      margin: 0 4px;
       font-size: 30px;
       font-weight: 740;
       font-stretch: 85%;
@@ -71,9 +76,36 @@ import { Icon } from '../ui/icon/icon';
       font-size: 22px;
       font-weight: 700;
     }
+
+    .soon-page__text {
+      max-width: 22rem;
+      margin: 0;
+      color: var(--color-muted);
+    }
+
+    .soon-page__link {
+      align-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 14px;
+      background: var(--color-surface);
+      color: var(--color-accent);
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    @media (hover: hover) {
+      .soon-page__link:hover {
+        text-decoration: underline;
+      }
+    }
   `,
 })
 export class SoonPage {
   readonly title = input.required<string>();
   readonly icon = input.required<LucideIcon>();
+  /** What the page will bring, and the page that already holds some of it. */
+  readonly text = input.required<string>();
+  readonly link = input.required<string>();
+  readonly linkText = input.required<string>();
 }

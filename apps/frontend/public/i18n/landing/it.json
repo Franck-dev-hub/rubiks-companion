@@ -29,7 +29,7 @@
     },
     "trainer": {
       "title": "Allenamento",
-      "text": "I casi OLL e PLL, da ripassare al momento giusto."
+      "text": "Dalla croce alla PLL, ogni caso torna al momento giusto."
     },
     "smartCube": {
       "title": "Cubo smart",
@@ -42,7 +42,6 @@
   },
   "platforms": {
     "title": "Per iniziare",
-    "soon": "Prossimamente",
     "download": "Scarica per {system}",
     "all": "Tutte le piattaforme",
     "get": "Scarica",
@@ -80,7 +79,8 @@
       "dmg": "Immagine disco (.dmg)",
       "exe": "Programma di installazione (.exe)",
       "apk": "APK"
-    }
+    },
+    "later": "Prossimamente anche su"
   },
   "footer": "Informazioni"
 }

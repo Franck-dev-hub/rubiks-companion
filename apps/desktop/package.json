@@ -1,0 +1,23 @@
+{
+  "name": "rubiks-companion-desktop",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Rubik's Companion",
+  "author": "franck-dev-hub",
+  "homepage": "https://rubiks.home.tabularium.fr:8443",
+  "main": "dist/main.js",
+  "desktopName": "rubiks-companion.desktop",
+  "packageManager": "pnpm@12.30.1",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "typescript": "~6.0.3"
+  }
+}

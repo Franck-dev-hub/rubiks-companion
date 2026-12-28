@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { stubDialog } from '../../../../testing/dialog';
 import { CubesService } from '../../../shared/cubes/cubes.service';
+import { SolvesService } from '../../../shared/solves/solves.service';
 import { TimerPageHarness } from '../timer-page.harness';
 
 describe('SessionTree', () => {
@@ -71,5 +72,32 @@ describe('SessionTree', () => {
 
     expect(texts('.session-tree__title')).toEqual(['Which cube?']);
     expect(texts('.session-tree__option .session-tree__name')).toEqual(['3x3x3', 'QiYi']);
+  });
+
+  it('counts the solves of each cube, event and session, with the best time', async () => {
+    const solves = TestBed.inject(SolvesService);
+    cubes.select(cubes.sessions().find((session) => session.event === '333')!.id);
+    for (const timeMs of [12_340, 10_050]) {
+      await solves.add({ scramble: null, timeMs, penalty: 'none', source: 'manual' });
+    }
+    page.fixture.detectChanges();
+    click('.session-path__part', 'Cube');
+    expect(texts('.session-tree__option .session-tree__detail')).toEqual([
+      '2 solves',
+      'Pyraminx',
+      '0 solves',
+    ]);
+
+    click('.session-tree__option', '3x3x3');
+    expect(texts('.session-tree__option .session-tree__detail').slice(0, 3)).toEqual([
+      '1 session',
+      '2 solves',
+      'best 10.05',
+    ]);
+    click('.session-tree__option', 'Standard');
+    expect(texts('.session-tree__option .session-tree__detail')).toEqual([
+      '2 solves',
+      'best 10.05',
+    ]);
   });
 });

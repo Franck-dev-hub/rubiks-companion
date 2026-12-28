@@ -66,13 +66,16 @@ export class LandingPage {
 
   protected readonly legalPages = LEGAL_PAGES;
   protected readonly downloads = inject(DownloadsService);
-  protected readonly systems = computed(() =>
+  private readonly systems = computed(() =>
     SYSTEMS.map((system) => ({
       ...system,
       files: this.downloads.files().filter((file) => system.formats.includes(file.format)),
     })),
   );
   protected readonly playStore = DOWNLOADS.playStore;
+  protected readonly ready = computed(() => this.systems().filter((each) => this.available(each)));
+  // Named in one line: a card with nothing to download only takes room.
+  protected readonly later = computed(() => this.systems().filter((each) => !this.available(each)));
   // The visitor's own installer comes first: the other systems wait behind a button.
   protected readonly allPlatforms = signal(false);
   protected readonly logos = PLATFORM_LOGOS;
@@ -87,6 +90,10 @@ export class LandingPage {
     import: LucideFileInput,
     web: LucideGlobe,
   };
+
+  private available(system: { key: string; files: readonly unknown[] }): boolean {
+    return system.files.length > 0 || (system.key === 'android' && this.playStore !== '');
+  }
 
   // Opens upwards when the window has no room below it, as a right-click menu does.
   protected placeMenu(event: Event): void {

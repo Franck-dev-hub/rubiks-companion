@@ -1,0 +1,46 @@
+// Same size and view as cube-model.scss.
+:host {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 6 / 5;
+  container-type: inline-size;
+  perspective: 900px;
+}
+
+.turning-cube__body {
+  --cell: calc(38cqw / 3);
+
+  position: relative;
+  width: 38cqw;
+  height: 38cqw;
+}
+
+.turning-cube__body,
+.turning-cube__half {
+  transform-style: preserve-3d;
+}
+
+.turning-cube__half {
+  position: absolute;
+  inset: 0;
+}
+
+.turning-cube__cut {
+  position: absolute;
+  inset: 0;
+  background: #16181d;
+}
+
+.turning-cube__cell {
+  position: absolute;
+  inset: calc(50% - var(--cell) / 2);
+  display: grid;
+  padding: calc(var(--cell) * 0.045);
+  background: #16181d;
+  // Firefox lets the far stickers show through at the seams.
+  backface-visibility: hidden;
+}
+
+.turning-cube__sticker {
+  border-radius: 14%;
+}

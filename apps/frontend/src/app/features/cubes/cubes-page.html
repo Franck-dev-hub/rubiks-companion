@@ -24,7 +24,8 @@
             track cube.id;
             let index = $index, first = $first, last = $last
           ) {
-            @let name = cube.name ?? ('puzzles.' + cube.puzzle | transloco);
+            @let puzzle = 'puzzles.' + cube.puzzle | transloco;
+            @let name = cube.name ?? puzzle;
             <div
               class="cubes-page__row"
               cdkDrag
@@ -61,7 +62,9 @@
                       />
                     }
                   </span>
-                  <span class="cubes-page__detail">{{ 'puzzles.' + cube.puzzle | transloco }}</span>
+                  @if (name !== puzzle) {
+                    <span class="cubes-page__detail">{{ puzzle }}</span>
+                  }
                 </span>
                 @if (cube.id === selected.id && !arranging()) {
                   <app-icon class="cubes-page__glyph" [icon]="icons.check" />
@@ -230,6 +233,6 @@
   <a class="cubes-page__import" [routerLink]="'/settings/import' | appLink">{{
     'import.title' | transloco
   }}</a>
-  <app-undo-toast class="cubes-page__toast" />
+  <app-cubes-foot class="cubes-page__foot" />
 </div>
 <app-options-sheet />

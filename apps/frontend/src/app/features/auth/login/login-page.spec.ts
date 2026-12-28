@@ -30,19 +30,30 @@ describe('LoginPage', () => {
       await fixture.whenStable();
       fixture.detectChanges();
     };
+    const type = (autocomplete: string, value: string): void => {
+      const input = page.querySelector<HTMLInputElement>(`input[autocomplete="${autocomplete}"]`)!;
+      input.value = value;
+      input.dispatchEvent(new Event('input'));
+    };
     fixture.detectChanges();
     expect(page.querySelector('input[autocomplete="one-time-code"]')).toBeNull();
 
     await submit();
+    expect(login).not.toHaveBeenCalled();
+    expect(page.querySelectorAll('.field__error')).toHaveLength(2);
+
+    type('username', 'user');
+    type('current-password', 'secret');
+    await submit();
+    expect(page.querySelector('.field__error')).toBeNull();
     expect(navigate).not.toHaveBeenCalled();
     expect(page.querySelector('[role="alert"]')).toBeNull();
     const code = page.querySelector<HTMLInputElement>('input[autocomplete="one-time-code"]');
     expect(code).not.toBeNull();
 
-    code!.value = ' 123456 ';
-    code!.dispatchEvent(new Event('input'));
+    type('one-time-code', ' 123456 ');
     await submit();
-    expect(login).toHaveBeenLastCalledWith('', '', false, '123456', false);
+    expect(login).toHaveBeenLastCalledWith('user', 'secret', false, '123456', false);
     expect(navigate).toHaveBeenCalled();
   });
 });

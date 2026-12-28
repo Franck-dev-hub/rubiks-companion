@@ -1,0 +1,77 @@
+<label class="trainer-search__box">
+  <svg class="trainer-search__icon" aria-hidden="true" viewBox="0 0 20 20">
+    <circle cx="9" cy="9" r="6" />
+    <path d="M13.5 13.5L17 17" />
+  </svg>
+  <input
+    #field
+    class="trainer-search__input"
+    type="search"
+    autocomplete="off"
+    [attr.aria-label]="'trainer.search' | transloco"
+    [placeholder]="'trainer.search' | transloco"
+    [value]="query()"
+    (input)="search($event)"
+    (focus)="open.set(true)"
+  />
+</label>
+<p class="visually-hidden" aria-live="polite">
+  @if (listed()) {
+    {{ 'trainer.results' | transloco: { count: count() } }}
+  }
+</p>
+@if (listed()) {
+  <!-- Safari gives a tapped link no focus: the list must not close before its click. -->
+  <div class="trainer-search__list" (mousedown)="$event.preventDefault()">
+    @if (count() === 0) {
+      <p class="trainer-search__empty">{{ 'trainer.noMatch' | transloco }}</p>
+    }
+    @if (sets().length > 0) {
+      <p class="trainer-search__heading">
+        {{ 'trainer.setCount' | transloco: { count: sets().length } }}
+      </p>
+      @for (set of sets(); track set.id) {
+        <a class="trainer-search__result" [routerLink]="['/trainer' | appLink, set.id]">
+          <span class="trainer-search__picture">
+            <app-case-picture
+              [trainerCase]="set.cases[0]"
+              [set]="set"
+              [label]="'trainer.sets.' + set.id + '.name' | transloco"
+            />
+          </span>
+          <app-level-name
+            class="trainer-search__name"
+            [name]="'trainer.sets.' + set.id + '.name' | transloco"
+            [level]="set.level"
+          />
+        </a>
+      }
+    }
+    @if (cases().length > 0) {
+      <p class="trainer-search__heading">
+        {{ 'trainer.cases' | transloco: { count: cases().length } }}
+      </p>
+      @for (found of cases(); track found.trainerCase.id) {
+        <a
+          class="trainer-search__result"
+          [routerLink]="['/trainer' | appLink, found.sets[0].id, 'case']"
+          [queryParams]="{ caseId: found.trainerCase.id }"
+        >
+          <span class="trainer-search__picture">
+            <app-case-picture
+              [trainerCase]="found.trainerCase"
+              [set]="found.sets[0]"
+              [label]="caseLabel(found.trainerCase)"
+            />
+          </span>
+          <span class="trainer-search__name">{{ caseLabel(found.trainerCase) }}</span>
+          <span class="trainer-search__sets">
+            @for (set of found.sets; track set.id) {
+              <span>{{ 'trainer.sets.' + set.id + '.name' | transloco }}</span>
+            }
+          </span>
+        </a>
+      }
+    }
+  </div>
+}

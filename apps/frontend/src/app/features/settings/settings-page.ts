@@ -31,6 +31,7 @@ export class SettingsPage {
   protected readonly languages: readonly SegmentOption[] = LANGUAGES.map((code) => ({
     value: code,
     label: nativeName(code),
+    lang: code,
   }));
 
   constructor() {

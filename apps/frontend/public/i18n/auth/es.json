@@ -3,6 +3,7 @@
   "email": "Correo",
   "login": "Correo o nombre de usuario",
   "submit": "Iniciar sesión",
+  "allRequired": "Todos los campos son obligatorios.",
   "remember": "Mantener la sesión",
   "noAccount": "¿Aún no tienes cuenta?",
   "password": {
@@ -31,6 +32,7 @@
     "usernameExample": "Ado"
   },
   "errors": {
+    "missing": "Rellena este campo",
     "username": {
       "invalid": "De 3 a 30 caracteres: A-Z a-z 0-9 . - _",
       "taken": "Nombre de usuario ya usado",
@@ -210,12 +212,13 @@
     "current": "Este dispositivo",
     "seen": "Visto el {date}",
     "signOut": "Cerrar sesión",
-    "signOutDevice": "Cerrar la sesión de {device}"
+    "signOutDevice": "Cerrar la sesión de {device}",
+    "all": "{count, plural, one {Ver # dispositivo más} other {Ver # dispositivos más}}"
   },
   "exportData": {
     "section": "Tus datos",
     "title": "Exportar tus datos",
-    "label": "Archivo JSON",
+    "label": "Los datos de tu cuenta, en JSON",
     "open": "Exportar",
     "submit": "Descargar"
   },

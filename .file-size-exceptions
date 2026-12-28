@@ -3,5 +3,4 @@ apps/frontend/src/app/features/cubes/cubes-page.spec.ts 393
 apps/frontend/src/app/features/cubes/options-sheet.html 653
 apps/frontend/src/app/features/cubes/options-sheet.scss 629
 apps/frontend/src/app/features/cubes/options-sheet.ts 451
-apps/frontend/src/app/features/trainer/trainer-page.scss 356
 apps/frontend/src/app/shared/solves/history-list.scss 308

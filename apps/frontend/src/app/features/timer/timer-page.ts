@@ -78,14 +78,14 @@ export class TimerPage {
   private readonly timerOptions = viewChild.required(TimerOptions);
   private readonly previewSheet = viewChild.required(PreviewSheet);
   protected readonly shortcuts = [
-    { keys: ['Space'], label: 'shortcuts.timer' },
+    { keys: ['trainer.keys.space'], label: 'shortcuts.timer' },
     { keys: ['N'], label: 'shortcuts.newScramble' },
     { keys: ['C'], label: 'shortcuts.picker' },
     { keys: ['↑', '↓'], label: 'shortcuts.session' },
     { keys: ['1', '2', '3'], label: 'shortcuts.penalty' },
     { keys: ['Ctrl', 'Z'], label: 'shortcuts.undo' },
     { keys: ['?'], label: 'shortcuts.help' },
-    { keys: ['Esc'], label: 'shortcuts.close' },
+    { keys: ['trainer.keys.escape'], label: 'shortcuts.close' },
   ];
   private readonly shortcutsDialog =
     viewChild.required<ElementRef<HTMLDialogElement>>('shortcutsDialog');

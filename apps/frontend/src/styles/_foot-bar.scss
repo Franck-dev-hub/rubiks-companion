@@ -1,0 +1,17 @@
+// What a page is for, in sight whatever the scroll, above the phone's menu.
+@mixin stick {
+  position: sticky;
+  bottom: calc(var(--nav-height) + 12px);
+  z-index: 2;
+  margin-top: auto;
+}
+
+@mixin look {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 18px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-overlay);
+}

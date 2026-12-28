@@ -7,6 +7,7 @@ import {
   formatSolve,
   resultOf,
 } from '../../../shared/solves/solve-time';
+import { TOUCH_SCREEN } from '../../../core/touch-screen';
 import { InspectionView, inspectionView } from '../inspection-view';
 import { TimerClock } from '../timer-clock.service';
 import { TimerInput } from '../timer-input.service';
@@ -25,6 +26,12 @@ export class TimerPad {
   protected readonly input = inject(TimerInput);
   protected readonly settings = inject(TimerSettingsService);
   private readonly solves = inject(SolvesService);
+
+  private readonly touch = inject(TOUCH_SCREEN);
+  // The words change with the colour once the timer is ready.
+  protected readonly hint = computed(() =>
+    this.clock.armed() ? 'timer.hint.release' : `timer.hint.${this.touch ? 'touch' : 'keys'}`,
+  );
 
   protected readonly display = computed(() => this.displayOf(this.clock.state(), this.clock.now()));
   protected readonly inspection = computed<InspectionView | null>(() => {

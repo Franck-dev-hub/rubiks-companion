@@ -3,9 +3,18 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { LOCAL_STORE, openLocalStore } from '../../core/local-store';
 import { translocoTesting, translocoTestingProviders } from '../../../testing/transloco-testing';
+import { stubDialog } from '../../../testing/dialog';
 import { TrainerPage } from './trainer-page';
 
+// Without the level beside it.
+function nameIn(element: Element): string | undefined {
+  return (element.querySelector('.level-name') ?? element).textContent?.trim();
+}
+
 describe('TrainerPage', () => {
+  beforeAll(stubDialog);
+  beforeEach(() => localStorage.clear());
+
   async function render() {
     TestBed.configureTestingModule({
       imports: [TrainerPage, ...translocoTesting()],
@@ -22,8 +31,8 @@ describe('TrainerPage', () => {
     fixture.detectChanges();
     const element = fixture.nativeElement as HTMLElement;
     const names = () =>
-      [...element.querySelectorAll('.trainer__card-name')].map((each) =>
-        each.firstChild?.textContent?.trim(),
+      [...element.querySelectorAll('.trainer__card .level-name')].map((each) =>
+        each.textContent?.trim(),
       );
     const search = (text: string) => {
       const input = element.querySelector('input') as HTMLInputElement;
@@ -38,46 +47,108 @@ describe('TrainerPage', () => {
   it('lists every set, each with its cases all new', async () => {
     const { element, names } = await render();
 
-    expect(names()).toEqual(['2-look OLL', '2-look PLL', 'PLL']);
-    expect(element.querySelector('.trainer__states')?.textContent).toContain('10 new');
+    expect(names()).toEqual([
+      'Cross',
+      'First layer',
+      'Second layer',
+      'Last layer',
+      'F2L',
+      '2-look OLL',
+      '2-look PLL',
+      'OLL',
+      'PLL',
+    ]);
+    expect(element.querySelector('.trainer__states')?.textContent).toContain('7 new');
+    expect(element.querySelectorAll('.trainer__card--new')).toHaveLength(9);
+    expect(element.querySelector('.trainer__due')).toBeNull();
   });
 
-  it('finds a case in every set it belongs to', async () => {
+  it('lists what it finds under the field, and leaves the page as it was', async () => {
     const { element, names, search } = await render();
+    const found = () =>
+      [...element.querySelectorAll('.trainer-search__name')].map((each) => nameIn(each));
+    const before = names();
     search('T p');
 
-    expect(
-      [...element.querySelectorAll('.trainer__case-name')].map((each) => each.textContent?.trim()),
-    ).toEqual(['T-perm']);
-    expect(names()).toEqual(['2-look PLL', 'PLL']);
+    expect(found()).toEqual(['T-perm']);
+    expect(element.querySelector('.trainer-search__sets')?.textContent).toContain('2-look PLL');
+    expect(names()).toEqual(before);
+    search('perm');
+    expect(found()).toHaveLength(21 + 2);
+    search('perm T');
+    expect(found()).toEqual(['T-perm']);
+    search('PLL ja');
+    expect(found()).toEqual(['Ja-perm']);
+    search('2-look P');
+    expect(found()[0]).toBe('2-look PLL');
+    search('neighbour');
+    expect(found()).toEqual(['Two neighbouring edges', 'Turn two neighbours']);
+    search('OLL 27');
+    expect(found()).toEqual(['Sune']);
   });
 
-  it('finds a set by its name', async () => {
-    const { names, search } = await render();
-    search('2-look P');
+  it('closes the results with Escape', async () => {
+    const { fixture, element, search } = await render();
+    search('T p');
+    element
+      .querySelector('input')!
+      .dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    fixture.detectChanges();
 
-    expect(names()).toEqual(['2-look PLL']);
+    expect(element.querySelector('.trainer-search__list')).toBeNull();
   });
 
   it('keeps the sets of the chosen method, and reads each level', async () => {
     const { fixture, element, names } = await render();
-    const zz = [...element.querySelectorAll('button')].find((each) =>
-      each.textContent?.trim().startsWith('ZZ'),
-    )!;
-    zz.click();
+    element.querySelectorAll<HTMLElement>('.trainer-path__part')[1].click();
+    fixture.detectChanges();
+    [...element.querySelectorAll<HTMLElement>('.trainer-tree__option')]
+      .find((each) => each.textContent?.trim().startsWith('ZZ'))!
+      .click();
     fixture.detectChanges();
 
     expect(names()).toEqual(['2-look PLL', 'PLL']);
     expect(
-      [...element.querySelectorAll('.trainer__level')].map((each) => each.textContent?.trim()),
+      [...element.querySelectorAll('.trainer__card .set-level .visually-hidden')].map((each) =>
+        each.textContent?.trim(),
+      ),
     ).toEqual(['Intermediate', 'Advanced']);
+  });
+
+  it('pins the starred methods on top, the first starred first', async () => {
+    const { fixture, element } = await render();
+    element.querySelectorAll<HTMLElement>('.trainer-path__part')[1].click();
+    fixture.detectChanges();
+    const options = () =>
+      [...element.querySelectorAll('.trainer-tree__option .trainer-tree__name')].map((each) =>
+        nameIn(each),
+      );
+    const first = options()[1];
+    const star = (name: string) => {
+      element.querySelector<HTMLElement>(`[aria-label="Pin ${name}"]`)!.click();
+      fixture.detectChanges();
+    };
+    star('ZZ');
+    star('CFOP, last layer in 2 steps');
+    expect(options().slice(0, 4)).toEqual([
+      'All methods',
+      'ZZ',
+      'CFOP, last layer in 2 steps',
+      first,
+    ]);
+
+    TestBed.tick();
+    expect(JSON.parse(localStorage.getItem('trainer-favourites')!)).toEqual(['zz', 'cfop']);
+    star('ZZ');
+    expect(options().slice(0, 3)).toEqual(['All methods', 'CFOP, last layer in 2 steps', first]);
   });
 
   it('hides the sets with nothing due', async () => {
     const { fixture, element, names } = await render();
-    const due = [...element.querySelectorAll('button')].find(
-      (each) => each.textContent?.trim() === 'Due',
+    const due = [...element.querySelectorAll<HTMLElement>('.progress-filter__option')].find(
+      (each) => each.textContent?.includes('Due'),
     )!;
+    expect(due.querySelector('.progress-filter__count')?.textContent).toBe('0');
     due.click();
     fixture.detectChanges();
 

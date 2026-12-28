@@ -1,0 +1,131 @@
+@use '../../../styles/interaction';
+
+.case-hint {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--color-surface);
+
+  &__picture {
+    flex-shrink: 0;
+    width: 52px;
+
+    @media (min-width: 56rem) {
+      width: 104px;
+    }
+
+    // The form takes its room on a phone: the cube above shows the case.
+    @media (max-width: 55.99rem) {
+      .case-hint:has(textarea) & {
+        display: none;
+      }
+    }
+  }
+
+  &__text,
+  &__form {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__title {
+    margin: 0 0 2px;
+    color: var(--color-muted);
+    font-size: 13px;
+    font-weight: 620;
+  }
+
+  &__line {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+
+  &__edit {
+    display: grid;
+    flex-shrink: 0;
+    align-self: flex-start;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--color-muted);
+    cursor: pointer;
+
+    @include interaction.hover;
+  }
+
+  &__edit-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__field {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid var(--color-line);
+    border-radius: 12px;
+    background: var(--color-ground);
+    color: inherit;
+    // Under 16px, iOS zooms the page in on focus.
+    font: inherit;
+    font-size: 16px;
+    resize: vertical;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  &__action {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--color-ground);
+    font-weight: 650;
+    cursor: pointer;
+
+    @include interaction.hover;
+
+    &--main {
+      background: var(--color-accent);
+      color: var(--color-on-accent);
+
+      @include interaction.hover-accent;
+    }
+  }
+
+  // Short on a phone, so the cube stays in view below.
+  @media (max-width: 55.99rem) {
+    padding: 8px 4px 8px 10px;
+
+    &__title {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    &__line {
+      font-size: 14px;
+      line-height: 1.3;
+    }
+  }
+}

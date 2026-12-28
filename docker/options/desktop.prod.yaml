@@ -1,0 +1,32 @@
+# The installers of the last release, copied from their image by pull-deploy.sh when it changes.
+services:
+  caddy:
+    volumes:
+      - downloads:/srv/downloads:ro
+
+  downloads-desktop:
+    image: ${DOCKER_REGISTRY:?error}/downloads-desktop:${PROJECT_ENV:?error}
+    # Out of "up": the first deploy comes before any desktop build exists.
+    profiles: [downloads]
+    labels:
+      diun.enable: "false"
+    # Swapped in whole: a download in progress never reads a half-copied folder.
+    command: ["sh", "-c", "rm -rf /srv/downloads/desktop.new && cp -r /downloads /srv/downloads/desktop.new && rm -rf /srv/downloads/desktop && mv /srv/downloads/desktop.new /srv/downloads/desktop"]
+    volumes:
+      - downloads:/srv/downloads
+    restart: "no"
+
+  # Run by pull-deploy.sh after it builds the macOS app of the deployed tag on this Mac.
+  publish-macos:
+    image: caddy:${CADDY_VERSION:?error}
+    profiles: [macos]
+    labels:
+      diun.enable: "false"
+    command: ["sh", "-c", "rm -rf /srv/downloads/macos.new && mkdir /srv/downloads/macos.new && cp /release/*.dmg /release/latest-mac.yml /release/manifest.json /srv/downloads/macos.new/ && rm -rf /srv/downloads/macos && mv /srv/downloads/macos.new /srv/downloads/macos"]
+    volumes:
+      - downloads:/srv/downloads
+      - ../apps/desktop/release-macos:/release:ro
+    restart: "no"
+
+volumes:
+  downloads:

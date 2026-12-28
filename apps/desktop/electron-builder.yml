@@ -1,0 +1,38 @@
+# The web build is copied into web/ first: "castor desktop:build" does it.
+# Android refuses dashes in an app ID: both builds share this one.
+appId: fr.tabularium.rubiks_companion
+productName: Rubik's Companion
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**
+  - web/**
+  - build/icon.png
+  - package.json
+# No version in the name: a link to the last release stays valid.
+artifactName: rubiks-companion-${arch}.${ext}
+linux:
+  target: [AppImage, deb, rpm, pacman]
+  category: Utility
+  maintainer: franck-dev-hub <noreply@rubiks.home.tabularium.fr>
+  executableName: rubiks-companion
+  # Lets the desktop link the window to its launcher, for the right taskbar icon.
+  syncDesktopName: true
+mac:
+  # Intel and Apple Silicon in one file: the site cannot tell which a visitor's Mac has.
+  target: [{ target: dmg, arch: [universal] }]
+  category: public.app-category.productivity
+  # No Apple certificate: Apple Silicon opens an ad-hoc signed app, never an unsigned one.
+  identity: "-"
+win:
+  target: [nsis]
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+# An rc keeps the latest*.yml names too: the app and manifest.mjs look for no other.
+detectUpdateChannel: false
+# Only for the latest*.yml written next to the installers: the app reads them from the prod site.
+publish:
+  provider: generic
+  url: https://rubiks.home.tabularium.fr:8443/downloads/desktop

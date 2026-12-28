@@ -50,6 +50,8 @@ async function publicPages(page: Page): Promise<string[]> {
 async function open(page: Page, path: string): Promise<void> {
   await page.goto(path);
   await expect(page.locator('main h1').first()).toBeVisible();
+  // The account's texts and devices load after the title: before them, its buttons have no name.
+  await page.waitForLoadState('networkidle');
 }
 
 async function violations(page: Page): Promise<string[]> {
@@ -57,7 +59,17 @@ async function violations(page: Page): Promise<string[]> {
   await page.waitForFunction(() =>
     document.getAnimations().every((animation) => animation.playState !== 'running'),
   );
+  // The page in view with room to spare, as it grows while it loads: a button halfway under the
+  // phone's tab bar would count as too small.
+  const size = page.viewportSize();
+  if (size) {
+    const height = await page.evaluate(() => document.documentElement.scrollHeight);
+    await page.setViewportSize({ width: size.width, height: height + 1000 });
+  }
   const { violations } = await new AxeBuilder({ page }).withTags(WCAG).analyze();
+  if (size) {
+    await page.setViewportSize(size);
+  }
 
   return violations.map(
     ({ id, nodes }) =>
@@ -106,6 +118,19 @@ test('the public pages reflow at 320px, with wider text spacing too', async ({ p
     }
   }
   expect(failures).toEqual([]);
+});
+
+test('the skip link of a visitor page moves the focus past its header', async ({ page }) => {
+  for (const path of (await publicPages(page)).filter((path) => !/about|legal/.test(path))) {
+    await open(page, path);
+    if ((await page.locator('app-site-header').count()) === 0) {
+      continue;
+    }
+    await page.keyboard.press('Tab');
+    await expect(page.locator(':focus')).toHaveAttribute('href', '#main');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('main h1')).toBeFocused();
+  }
 });
 
 test.describe('signed in', () => {

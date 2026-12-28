@@ -1,7 +1,20 @@
 import { ALGORITHM_SETS, AlgorithmSet, TrainerCase } from './algorithm-sets';
 import { CaseProgress } from './leitner';
 
-export type ProgressFilter = 'all' | 'due' | 'learning' | 'new';
+export type ProgressFilter = 'all' | 'known' | 'due' | 'learning' | 'new';
+
+export const PROGRESS_FILTERS: readonly ProgressFilter[] = [
+  'all',
+  'known',
+  'due',
+  'learning',
+  'new',
+];
+
+// From an address, where anything can be written.
+export function filterNamed(name: string | undefined): ProgressFilter {
+  return PROGRESS_FILTERS.find((each) => each === name) ?? 'all';
+}
 
 export interface FoundCase {
   trainerCase: TrainerCase;
@@ -10,27 +23,61 @@ export interface FoundCase {
 
 // "T p", "t-perm" and "TPerm" all find the T-perm.
 export function normalise(text: string): string {
-  return text.toLowerCase().replace(/[^a-z0-9]/g, '');
+  return text
+    .normalize('NFD')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '');
 }
 
-export function caseLabel(trainerCase: TrainerCase): string {
-  return trainerCase.id.startsWith('pll/') ? `${trainerCase.name}-perm` : trainerCase.name;
+function words(text: string): string[] {
+  return text
+    .split(/[^\p{L}\p{N}]+/u)
+    .map(normalise)
+    .filter((word) => word !== '');
+}
+
+// From the start of a word: "perm" finds the T-perm, "e" does not find every name with an e.
+function startsAWord(text: string, wanted: string): boolean {
+  const parts = words(text);
+
+  return parts.some((_, index) => parts.slice(index).join('').startsWith(wanted));
+}
+
+// In any order, the set included: "perm T" and "PLL T".
+function hasEveryWord(text: string, query: string): boolean {
+  const parts = words(text);
+  const wanted = words(query);
+
+  return wanted.length > 1 && wanted.every((word) => parts.some((part) => part.startsWith(word)));
 }
 
 export function matchesFilter(progress: CaseProgress, filter: ProgressFilter): boolean {
   switch (filter) {
     case 'due':
       return progress.due;
-    case 'learning':
-      return progress.state === 'learning';
-    case 'new':
-      return progress.state === 'new';
-    default:
+    case 'all':
       return true;
+    default:
+      return progress.state === filter;
   }
 }
 
-export function findCases(query: string): FoundCase[] {
+export type FilterCounts = Record<ProgressFilter, number>;
+
+export function countByFilter(progress: readonly CaseProgress[]): FilterCounts {
+  return Object.fromEntries(
+    PROGRESS_FILTERS.map((filter) => [
+      filter,
+      progress.filter((each) => matchesFilter(each, filter)).length,
+    ]),
+  ) as FilterCounts;
+}
+
+export function findCases(
+  query: string,
+  labelOf: (trainerCase: TrainerCase) => string,
+  setNameOf: (set: AlgorithmSet) => string,
+): FoundCase[] {
   const wanted = normalise(query);
   if (wanted === '') {
     return [];
@@ -38,7 +85,10 @@ export function findCases(query: string): FoundCase[] {
   const found = new Map<string, FoundCase>();
   for (const set of ALGORITHM_SETS) {
     for (const trainerCase of set.cases) {
-      if (!normalise(caseLabel(trainerCase)).startsWith(wanted)) {
+      const names = `${labelOf(trainerCase)} ${trainerCase.alias ?? ''}`;
+      const matches =
+        startsAWord(names, wanted) || hasEveryWord(`${names} ${setNameOf(set)}`, query);
+      if (!matches) {
         continue;
       }
       const entry = found.get(trainerCase.id) ?? { trainerCase, sets: [] };

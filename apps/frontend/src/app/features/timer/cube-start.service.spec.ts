@@ -44,8 +44,7 @@ describe('CubeStart', () => {
 
       // The next press starts a new solve, with no stopping key left to release.
       key('keydown', 20_000);
-      fixture.detectChanges();
-      expect(element.querySelector('.timer-pad--holding')).not.toBeNull();
+      expect(page.service(TimerClock).phase()).toBe('holding');
     });
   });
 

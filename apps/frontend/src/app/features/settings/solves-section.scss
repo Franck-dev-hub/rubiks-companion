@@ -1,5 +1,16 @@
 @use '../../../styles/interaction';
 
+// Two sections in one host, spaced as the page spaces its own.
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+app-demo-section:empty {
+  display: none;
+}
+
 .solves-section {
   &__import {
     color: inherit;

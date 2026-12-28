@@ -1,9 +1,7 @@
 .about-page {
   display: flex;
   flex-direction: column;
-  max-width: 48rem;
-  margin-inline: auto;
-  padding-top: var(--space-6);
+  padding-top: var(--page-top);
 }
 
 .about-page__hero {

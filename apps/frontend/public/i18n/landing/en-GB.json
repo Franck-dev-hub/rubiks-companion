@@ -4,7 +4,7 @@
   "hero": {
     "title": "Time your solves,",
     "accent": "learn faster.",
-    "lead": "A timer, a trainer and your smart cube, in the browser."
+    "lead": "A timer, training and your smart cube, in the browser."
   },
   "promises": {
     "label": "Our commitments",
@@ -28,8 +28,8 @@
       "text": "Scrambles for every WCA puzzle, inspection and averages."
     },
     "trainer": {
-      "title": "Trainer",
-      "text": "OLL and PLL cases, reviewed at the right time."
+      "title": "Training",
+      "text": "From the cross to PLL, each case comes back at the right time."
     },
     "smartCube": {
       "title": "Smart cube",
@@ -42,7 +42,6 @@
   },
   "platforms": {
     "title": "Get started",
-    "soon": "Coming soon",
     "download": "Download for {system}",
     "all": "All platforms",
     "get": "Download",
@@ -80,7 +79,8 @@
       "dmg": "Disk image (.dmg)",
       "exe": "Installer (.exe)",
       "apk": "APK"
-    }
+    },
+    "later": "Coming soon to"
   },
   "footer": "Information"
 }

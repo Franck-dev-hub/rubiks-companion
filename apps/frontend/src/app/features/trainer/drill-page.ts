@@ -7,26 +7,31 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { LucideCalendarDays, LucideEye, LucideX } from '@lucide/angular';
+import { FocusModeService } from '../../core/focus-mode.service';
 import { AppLinkPipe } from '../../core/i18n/app-link.pipe';
-import { formatCentiseconds } from '../../shared/solves/solve-time';
-import { ALGORITHM_SETS, AlgorithmSet, TrainerCase } from './algorithm-sets';
+import { LanguageService } from '../../core/i18n/language.service';
+import { TOUCH_SCREEN } from '../../core/touch-screen';
+import { Icon } from '../../shared/ui/icon/icon';
+import { ALGORITHM_SETS, TrainerCase } from './algorithm-sets';
+import { CaseCard } from './case-card';
 import { CasePicture } from './case-picture';
+import { randomCross, randomRest } from './cross-solver';
 import { DrillsService, NewDrill, SETUP_GENERATOR } from './drills.service';
 import { BOX_DELAYS_DAYS, CaseProgress } from './leitner';
-import { caseLabel, homeSet } from './library';
+import { CaseNames } from './case-names.service';
+import { filterNamed } from './library';
+import { CaseResult, SessionEnd, time } from './session-end';
+import { SessionItem, TrainingSessionService } from './training-session.service';
 
-type Phase = 'loading' | 'ready' | 'recognising' | 'executing' | 'result' | 'done';
-
-interface Item {
-  trainerCase: TrainerCase;
-  set: AlgorithmSet;
-}
+// 'card' shows the case itself: before the first drill of a new one, or when the user asks.
+type Phase = 'card' | 'loading' | 'ready' | 'recognising' | 'executing' | 'result' | 'done';
 
 @Component({
   selector: 'app-drill-page',
-  imports: [AppLinkPipe, RouterLink, TranslocoPipe, CasePicture],
+  imports: [AppLinkPipe, CaseCard, CasePicture, Icon, RouterLink, SessionEnd, TranslocoPipe],
   templateUrl: './drill-page.html',
   styleUrl: './drill-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -34,15 +39,20 @@ interface Item {
 })
 export class DrillPage {
   private readonly drills = inject(DrillsService);
+  private readonly session = inject(TrainingSessionService);
   private readonly generateSetup = inject(SETUP_GENERATOR);
+  private readonly router = inject(Router);
+  private readonly language = inject(LanguageService);
 
   // 'due' reviews the due cases of every set.
   readonly set = input.required<string>();
-  // From a case tile: that case alone, again and again.
+  // From a case's page: that case alone, again and again.
   readonly caseId = input<string>();
+  readonly filter = input<string>();
 
+  protected readonly icons = { calendar: LucideCalendarDays, card: LucideEye, quit: LucideX };
   protected readonly phase = signal<Phase>('loading');
-  protected readonly queue = signal<Item[]>([]);
+  protected readonly queue = signal<SessionItem[]>([]);
   protected readonly position = signal(0);
   protected readonly total = signal(0);
   protected readonly setup = signal('');
@@ -51,37 +61,117 @@ export class DrillPage {
   protected readonly executionMs = signal(0);
   protected readonly outcome = signal<CaseProgress | null>(null);
   protected readonly item = computed(() => this.queue()[this.position()] ?? null);
-  protected readonly caseLabel = caseLabel;
+  // A cross is planned, not recognised, and its solution is new at each drill.
+  protected readonly isCross = computed(() => this.item()?.set.id === 'cross');
+  protected readonly drilled = signal<TrainerCase | null>(null);
+  protected readonly driver = inject(TOUCH_SCREEN) ? 'touch' : 'keys';
+  protected readonly time = time;
+  protected readonly caseLabel = inject(CaseNames).label;
   protected readonly target = computed(() => {
     const item = this.item();
 
-    return item === null ? null : this.drills.target(item.set.id);
+    return item === null ? null : this.drills.target(item.set.id, item.trainerCase.id);
   });
+  protected readonly underTarget = computed(() => {
+    const target = this.target();
+
+    return target !== null && this.elapsed() <= target;
+  });
+  protected readonly quitLink = computed(() => {
+    if (this.set() === 'due') {
+      return ['/trainer'];
+    }
+
+    return ['/trainer', this.set(), ...(this.caseId() === undefined ? [] : ['case'])];
+  });
+  protected readonly quitParams = computed(() =>
+    this.caseId() === undefined ? null : { caseId: this.caseId() },
+  );
   protected readonly title = computed(() =>
     this.set() === 'due' ? 'trainer.review' : `trainer.sets.${this.set()}.name`,
   );
 
+  protected readonly results = signal<readonly CaseResult[]>([]);
+  protected readonly more = computed(() =>
+    this.phase() === 'done' && this.caseId() === undefined
+      ? this.session.more(
+          this.algorithmSet(),
+          new Set(this.results().map((each) => each.trainerCase.id)),
+          this.shown(),
+        )
+      : [],
+  );
+  private readonly algorithmSet = computed(
+    () => ALGORITHM_SETS.find((each) => each.id === this.set()) ?? null,
+  );
+  private readonly shown = computed(() => filterNamed(this.filter()));
+
   private startedAt = 0;
   private recognisedAt = 0;
   private frame = 0;
-  // A failed or slow case comes back once at the end of the review.
-  private readonly retried = new Set<string>();
+  // The first drill of a case counts. Failed or slow, the case comes back once at the end.
+  private readonly attempted = new Set<string>();
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => cancelAnimationFrame(this.frame));
+    const focusMode = inject(FocusModeService);
+    focusMode.timing.set(true);
+    inject(DestroyRef).onDestroy(() => {
+      focusMode.timing.set(false);
+      cancelAnimationFrame(this.frame);
+    });
     void this.start();
   }
 
   protected onKeyDown(event: KeyboardEvent): void {
-    if (event.code !== 'Space' || event.repeat) {
+    if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) {
+      return;
+    }
+    const target = event.target instanceof Element ? event.target : null;
+    if (target?.closest('textarea, input, dialog')) {
       return;
     }
     // A focused button handles its own Space.
-    if (event.target instanceof HTMLButtonElement || event.target instanceof HTMLAnchorElement) {
-      return;
+    if (event.code === 'Space' && target?.closest('button, a') == null) {
+      event.preventDefault();
+      this.space(event.timeStamp);
+    } else if (event.key === 'Escape') {
+      this.quit();
+    } else if (event.key.toLowerCase() === 'r' && this.phase() === 'result') {
+      void this.finish(true);
+    } else if (event.key.toLowerCase() === 'f' && this.phase() === 'ready') {
+      this.showCard();
     }
-    event.preventDefault();
-    this.tap(event.timeStamp);
+  }
+
+  private space(at: number): void {
+    switch (this.phase()) {
+      case 'card':
+        this.train();
+        break;
+      case 'result':
+        void this.finish(false);
+        break;
+      case 'done':
+        void this.goOn();
+        break;
+      default:
+        this.tap(at);
+    }
+  }
+
+  protected showCard(): void {
+    this.phase.set('card');
+  }
+
+  protected train(): void {
+    this.phase.set(this.setup() === '' ? 'loading' : 'ready');
+  }
+
+  private quit(): void {
+    const [root, ...rest] = this.quitLink();
+    void this.router.navigate(['/', this.language.language(), root.slice(1), ...rest], {
+      queryParams: this.quitParams(),
+    });
   }
 
   protected tap(at: number): void {
@@ -107,22 +197,38 @@ export class DrillPage {
   }
 
   protected async finish(failed: boolean): Promise<void> {
+    // A second press while the drill is being saved would count it twice.
+    if (this.phase() !== 'result') {
+      return;
+    }
+    this.phase.set('loading');
     const item = this.item()!;
-    const before = this.drills.progressOf(item.trainerCase.id).box;
+    const { id } = item.trainerCase;
+    const passed = !failed && (this.target() === null || this.underTarget());
+    const previousMs = this.drills.lastTimeOf(id);
     await this.drills.add(this.newDrill(failed));
-    const movedUp = this.drills.progressOf(item.trainerCase.id).box > before;
     if (this.caseId() !== undefined) {
       this.queue.update((queue) => [...queue, item]);
-    } else if ((failed || !movedUp) && !this.retried.has(item.trainerCase.id)) {
-      this.retried.add(item.trainerCase.id);
-      this.queue.update((queue) => [...queue, item]);
+    } else if (!this.attempted.has(id)) {
+      this.attempted.add(id);
+      const result = { ...item, passed, timeMs: failed ? null : this.elapsed(), previousMs };
+      this.results.update((all) => [...all.filter((each) => each.trainerCase.id !== id), result]);
+      if (!passed) {
+        this.queue.update((queue) => [...queue, item]);
+      }
     }
     this.position.update((position) => position + 1);
     await this.prepare();
   }
 
-  protected time(ms: number | null): string {
-    return ms === null ? '-' : formatCentiseconds(Math.floor(ms / 10));
+  protected async goOn(): Promise<void> {
+    const more = this.more();
+    if (more.length === 0) {
+      return;
+    }
+    this.attempted.clear();
+    this.queue.update((queue) => [...queue, ...more]);
+    await this.prepare();
   }
 
   protected backIn(progress: CaseProgress): number {
@@ -137,30 +243,14 @@ export class DrillPage {
     await this.prepare();
   }
 
-  private buildQueue(): Item[] {
-    if (this.set() === 'due') {
-      return [...this.drills.progress()]
-        .filter(([, progress]) => progress.due)
-        .sort(([, a], [, b]) => a.dueAt! - b.dueAt!)
-        .map(([caseId]) => {
-          const set = homeSet(caseId);
-
-          return { set, trainerCase: set.cases.find((each) => each.id === caseId)! };
-        });
-    }
-    const set = ALGORITHM_SETS.find((each) => each.id === this.set());
-    if (set === undefined) {
-      return [];
-    }
-    const single = set.cases.find((each) => each.id === this.caseId());
-    if (single !== undefined) {
+  private buildQueue(): SessionItem[] {
+    const set = this.algorithmSet();
+    const single = set?.cases.find((each) => each.id === this.caseId());
+    if (set !== null && single !== undefined) {
       return [{ trainerCase: single, set }];
     }
-    const queue = this.drills.queue(set);
-    // Nothing due and nothing new: free practice over the whole set.
-    const cases = queue.length > 0 ? queue : shuffle(set.cases);
 
-    return cases.map((trainerCase) => ({ trainerCase, set }));
+    return set === null && this.set() !== 'due' ? [] : this.session.queue(set, this.shown());
   }
 
   private async prepare(): Promise<void> {
@@ -170,10 +260,21 @@ export class DrillPage {
 
       return;
     }
-    this.phase.set('loading');
+    const unseen = this.drills.progressOf(item.trainerCase.id).state === 'new';
+    this.phase.set(unseen && this.caseId() === undefined ? 'card' : 'loading');
     this.elapsed.set(0);
-    this.setup.set(await this.generateSetup(item.trainerCase.algorithms[0]));
-    this.phase.set('ready');
+    this.setup.set('');
+    if (this.isCross()) {
+      const solution = await randomCross(item.set.cases.indexOf(item.trainerCase) + 1);
+      this.drilled.set({ ...item.trainerCase, algorithms: [solution] });
+      this.setup.set(await this.generateSetup(`${solution} ${randomRest()}`, false));
+    } else {
+      this.drilled.set(item.trainerCase);
+      this.setup.set(await this.generateSetup(item.trainerCase.algorithms[0]));
+    }
+    if (this.phase() === 'loading') {
+      this.phase.set('ready');
+    }
   }
 
   private newDrill(failed: boolean): NewDrill {
@@ -194,14 +295,4 @@ export class DrillPage {
       this.tick();
     });
   }
-}
-
-function shuffle<T>(items: readonly T[]): T[] {
-  const shuffled = [...items];
-  for (let index = shuffled.length - 1; index > 0; index -= 1) {
-    const other = Math.floor(Math.random() * (index + 1));
-    [shuffled[index], shuffled[other]] = [shuffled[other], shuffled[index]];
-  }
-
-  return shuffled;
 }

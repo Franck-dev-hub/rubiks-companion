@@ -1,0 +1,30 @@
+@if (demo.available()) {
+  <app-settings-section [heading]="'demo.title' | transloco" anchor="demo">
+    <div class="settings-section__row settings-section__row--stack demo-section__row">
+      <div class="demo-section__profiles">
+        @for (profile of profiles; track profile) {
+          <button
+            class="demo-section__profile"
+            type="button"
+            [disabled]="busy()"
+            (click)="load(profile)"
+          >
+            {{ 'demo.' + profile | transloco }}
+          </button>
+        }
+      </div>
+      @if (demo.loaded()) {
+        <button
+          class="demo-section__profile demo-section__profile--remove"
+          type="button"
+          [disabled]="busy()"
+          (click)="remove()"
+        >
+          {{ 'demo.remove' | transloco }}
+        </button>
+      }
+    </div>
+  </app-settings-section>
+}
+<!-- Keys built at run time, for the key check. -->
+<!-- t(demo.occasional, demo.casual, demo.regular, demo.pro, demo.cube) -->

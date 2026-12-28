@@ -26,6 +26,19 @@
       }
     </div>
   } @else {
-    <p class="solve-page__working">{{ 'smartCube.notConnected' | transloco }}</p>
+    <p class="solve-page__working">{{ 'smartCube.follow' | transloco }}</p>
+    @if (cube.status() === 'unsupported') {
+      <p class="solve-page__working">{{ 'smartCube.unsupported' | transloco }}</p>
+    } @else {
+      <button
+        class="solve-page__connect"
+        type="button"
+        aria-haspopup="dialog"
+        (click)="cubeSheet.open()"
+      >
+        {{ 'smartCube.connect' | transloco }}
+      </button>
+    }
   }
+  <app-cube-sheet #cubeSheet />
 </div>

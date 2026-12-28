@@ -1,13 +1,12 @@
 @use '../../../styles/interaction';
+@use '../../../styles/page';
 
 .solve-page {
   display: flex;
   flex-direction: column;
   gap: 18px;
-  box-sizing: border-box;
-  max-width: 40rem;
-  margin: 0 auto;
-  padding: calc(var(--page-inset) + 16px) 16px 32px;
+
+  @include page.page;
 
   &__back {
     display: flex;
@@ -76,6 +75,21 @@
     color: var(--color-best);
     font-size: 26px;
     font-weight: 700;
+  }
+
+  &__connect {
+    align-self: flex-start;
+    min-height: 52px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-size: 16px;
+    font-weight: 680;
+    cursor: pointer;
+
+    @include interaction.hover-accent;
   }
 
   &__working {

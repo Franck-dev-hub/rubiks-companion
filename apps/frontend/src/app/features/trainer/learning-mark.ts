@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { LearningState } from './leitner';
+import { LearningState } from '../../core/case-state';
 
 // A shape for each state, so it never reads by colour alone.
 @Component({
@@ -9,7 +9,7 @@ import { LearningState } from './leitner';
     <svg class="learning-mark" aria-hidden="true" viewBox="0 0 14 14">
       @switch (state()) {
         @case ('known') {
-          <circle cx="7" cy="7" r="6" fill="var(--color-accent)" />
+          <circle cx="7" cy="7" r="6" fill="var(--state-known)" />
           <path
             d="M4 7.2l2 2 4-4.4"
             fill="none"
@@ -25,10 +25,10 @@ import { LearningState } from './leitner';
             cy="7"
             r="5.6"
             fill="none"
-            stroke="var(--color-accent)"
+            stroke="var(--state-learning)"
             stroke-width="1.6"
           />
-          <path d="M7 1.4a5.6 5.6 0 0 1 0 11.2z" fill="var(--color-accent)" />
+          <path d="M7 1.4a5.6 5.6 0 0 1 0 11.2z" fill="var(--state-learning)" />
         }
         @default {
           <circle
@@ -36,7 +36,7 @@ import { LearningState } from './leitner';
             cy="7"
             r="5.6"
             fill="none"
-            stroke="var(--color-muted)"
+            stroke="var(--state-new)"
             stroke-width="1.6"
             stroke-dasharray="2.2 2"
           />

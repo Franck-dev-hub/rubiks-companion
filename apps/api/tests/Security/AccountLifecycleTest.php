@@ -33,22 +33,37 @@ final class AccountLifecycleTest extends KernelTestCase
         $this->entityManager->flush();
         $this->entityManager->createQuery('UPDATE '.AccountDeletion::class." d SET d.dueAt = '2000-01-01'")->execute();
 
-        self::assertSame(['deleted' => 1, 'warned' => 0], $this->purge());
+        self::assertSame(['deleted' => 1, 'paused' => 0, 'warned' => 0], $this->purge());
 
         self::assertNull($this->find('ada'));
         self::assertInstanceOf(User::class, $this->find('root'), 'The back office keeps one admin.');
     }
 
-    public function testAnUnusedAccountIsWarnedThenDeletedAMonthLater(): void
+    public function testAnAccountUnusedForTwoYearsIsPausedAndKept(): void
     {
-        $this->account('ada', created: '-4 years');
-        $this->account('bob', created: '-4 years');
-        $this->account('new');
-        $this->account('root', ['ROLE_ADMIN'], created: '-4 years');
+        $this->account('ada', created: '-3 years');
+        $this->account('new', created: '-1 year');
+        $this->account('root', ['ROLE_ADMIN'], created: '-3 years');
 
-        self::assertSame(['deleted' => 0, 'warned' => 2], $this->purge());
-        self::assertEmailCount(2);
-        self::assertSame(['deleted' => 0, 'warned' => 0], $this->purge(), 'Warned once.');
+        self::assertSame(['deleted' => 0, 'paused' => 1, 'warned' => 0], $this->purge());
+        self::assertEmailCount(1);
+        self::assertSame(['deleted' => 0, 'paused' => 0, 'warned' => 0], $this->purge(), 'Paused once.');
+
+        self::assertTrue($this->find('ada')?->isPaused());
+        self::assertFalse($this->find('new')?->isPaused());
+        self::assertFalse($this->find('root')?->isPaused(), 'Admins are never paused for inactivity.');
+    }
+
+    public function testAnAccountUnusedForTenYearsIsWarnedThenDeletedAMonthLater(): void
+    {
+        $this->account('ada', created: '-11 years');
+        $this->account('bob', created: '-11 years');
+        $this->account('new');
+        $this->account('root', ['ROLE_ADMIN'], created: '-11 years');
+
+        self::assertSame(['deleted' => 0, 'paused' => 2, 'warned' => 2], $this->purge());
+        self::assertEmailCount(4);
+        self::assertSame(['deleted' => 0, 'paused' => 0, 'warned' => 0], $this->purge(), 'Warned once.');
 
         // Bob comes back: a device seen since the warning keeps the account.
         $bob = $this->find('bob');
@@ -57,7 +72,7 @@ final class AccountLifecycleTest extends KernelTestCase
         $this->entityManager->flush();
         $this->entityManager->createQuery('UPDATE '.InactivityNotice::class." n SET n.sentAt = '2000-01-01'")->execute();
 
-        self::assertSame(['deleted' => 1, 'warned' => 0], $this->purge());
+        self::assertSame(['deleted' => 1, 'paused' => 0, 'warned' => 0], $this->purge());
         self::assertNull($this->find('ada'));
         self::assertInstanceOf(User::class, $this->find('bob'));
         self::assertInstanceOf(User::class, $this->find('new'));
@@ -86,7 +101,7 @@ final class AccountLifecycleTest extends KernelTestCase
     }
 
     /**
-     * @return array{deleted: int, warned: int}
+     * @return array{deleted: int, paused: int, warned: int}
      */
     private function purge(): array
     {

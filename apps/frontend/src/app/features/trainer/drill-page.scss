@@ -1,26 +1,34 @@
 @use '../../../styles/interaction';
+@use '../../../styles/page';
+@use './action';
+@use './drill-landscape';
 
 .drill {
   display: flex;
   flex-direction: column;
-  max-width: 40rem;
-  min-height: calc(100dvh - var(--top-height) - var(--nav-height) - env(safe-area-inset-bottom));
-  margin: 0 auto;
-  padding: var(--page-inset) 16px 16px;
-  box-sizing: border-box;
+  gap: 12px;
+
+  @include page.page;
+  @include page.full-height;
 
   &__bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    min-height: 56px;
+    // Above the cube, which takes the pointer all around it.
+    position: relative;
+    z-index: 1;
   }
 
   &__back {
     display: flex;
     align-items: center;
+    gap: 8px;
     min-height: 44px;
+    margin-left: -8px;
+    padding: 0 12px 0 8px;
+    border-radius: 12px;
     color: var(--color-accent);
     font-weight: 620;
     text-decoration: none;
@@ -105,13 +113,20 @@
     }
   }
 
-  &__result,
-  &__done {
+  &__result {
     display: flex;
+    flex: 1;
     flex-direction: column;
     align-items: center;
     gap: 12px;
-    padding-top: 12px;
+    width: 100%;
+    max-width: 40rem;
+    margin: 0 auto;
+  }
+
+  &__done {
+    display: flex;
+    flex: 1;
   }
 
   &__picture {
@@ -135,7 +150,8 @@
 
   &__times {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
     gap: 8px;
     width: 100%;
     margin: 0;
@@ -150,6 +166,7 @@
   &__figure-name {
     color: var(--color-muted);
     font-size: 13px;
+    font-stretch: 85%;
   }
 
   &__figure-value {
@@ -157,10 +174,25 @@
     font-size: 22px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
+
+    &--under {
+      color: var(--color-best);
+    }
+  }
+
+  &__figure-target {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
   }
 
   &__outcome {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     margin: 0;
+    color: var(--color-muted);
     font-weight: 620;
   }
 
@@ -168,34 +200,56 @@
     display: flex;
     gap: 10px;
     width: 100%;
+
+    // Under the thumb.
+    @media (max-width: 55.99rem) and (orientation: portrait) {
+      margin-top: auto;
+    }
   }
 
-  &__primary,
+  &__primary {
+    @include action.primary;
+
+    flex: 2;
+
+    // Alone in its column.
+    &--card {
+      flex: none;
+      margin-left: auto;
+    }
+  }
+
   &__secondary {
-    display: flex;
+    @include action.secondary;
+
     flex: 1;
+    color: var(--color-dnf);
+  }
+
+  &__key {
+    @include action.key;
+  }
+
+  &__icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  &__show-card {
+    display: flex;
     align-items: center;
-    justify-content: center;
-    min-height: 52px;
-    padding: 0 18px;
+    align-self: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
     border: 0;
-    border-radius: 14px;
-    font-size: 16px;
-    font-weight: 680;
-    text-decoration: none;
+    border-radius: 12px;
+    background: var(--color-surface);
+    font-weight: 620;
     cursor: pointer;
 
     @include interaction.hover;
   }
 
-  &__primary {
-    background: var(--color-accent);
-    color: var(--color-on-accent);
-
-    @include interaction.hover-accent;
-  }
-
-  &__secondary {
-    background: var(--color-surface);
-  }
+  @include drill-landscape.layout;
 }

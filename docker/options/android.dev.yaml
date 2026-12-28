@@ -1,0 +1,5 @@
+# The dev site serves the installers of "castor android:build", as the prod site serves a release's.
+services:
+  caddy:
+    volumes:
+      - ../apps/android:/srv/apps/android:ro

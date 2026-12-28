@@ -11,7 +11,17 @@
 }
 
 :80 {
-	basic_auth {
+	# The installed apps cannot answer a basic auth: the API has its own login, and the installers are
+	# public images already.
+	@gated {
+		not path /downloads/*
+		not {
+			path /api/*
+			header Origin app://rubiks-companion
+			header Origin https://localhost
+		}
+	}
+	basic_auth @gated {
 		{$PREPROD_AUTH_USER} {$PREPROD_AUTH_HASH}
 	}
 

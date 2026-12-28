@@ -1,0 +1,103 @@
+@use '../../../styles/interaction';
+
+.algorithm-player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  // Its place is kept while cubing.js loads.
+  &__cube {
+    position: relative;
+    width: 100%;
+    max-width: var(--player-cube, 18rem);
+    aspect-ratio: 6 / 5;
+    // The model keeps room to turn on its corner: any tighter, it would cross its neighbours.
+    margin-block: calc(var(--player-cube, 18rem) * -0.03);
+  }
+
+  // Dragging the cube does the same: a phone keeps its room.
+  &__arrows {
+    @media not ((min-width: 40rem) and (min-height: 30rem)) {
+      display: none;
+    }
+  }
+
+  &__controls {
+    // Above the empty foot of the cube, which would take the clicks.
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 8px;
+  }
+
+  &__control {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--color-surface);
+    cursor: pointer;
+
+    @include interaction.hover;
+
+    &--main {
+      width: 88px;
+      background: var(--accent-soft);
+      color: var(--on-accent-soft);
+    }
+
+    &--speed {
+      font-size: 15px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    &--on {
+      background: var(--accent-soft);
+      color: var(--on-accent-soft);
+    }
+  }
+
+  &__icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  &__moves {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    // Seven moves a row, down to a 360px screen.
+    gap: 6px 3px;
+    max-width: var(--player-moves, 22.25rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__move {
+    min-width: 44px;
+    height: 44px;
+    padding: 0 6px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--color-surface);
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+
+    @include interaction.hover;
+
+    &--done {
+      color: var(--color-muted);
+    }
+
+    &--on {
+      background: var(--color-accent);
+      color: var(--color-on-accent);
+    }
+  }
+}

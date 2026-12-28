@@ -1,0 +1,5 @@
+# The dev site serves the installers of "castor desktop:build", as the prod site serves a release's.
+services:
+  caddy:
+    volumes:
+      - ../apps/desktop:/srv/apps/desktop:ro

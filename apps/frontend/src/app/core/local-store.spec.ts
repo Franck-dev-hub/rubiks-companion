@@ -50,7 +50,7 @@ describe('openLocalStore', () => {
     expect(cubes).toEqual([]);
   });
 
-  it('keeps the solves, cubes and sessions of a version 2 database, and adds the drills', async () => {
+  it('keeps the solves, cubes and sessions of a version 2 database, and adds the trainer stores', async () => {
     const databaseName = name();
     const v2 = await openDB(databaseName, 2, {
       upgrade: (database) => {
@@ -65,14 +65,18 @@ describe('openLocalStore', () => {
     v2.close();
 
     const store = await openLocalStore(databaseName);
-    const [solves, cubes, sessions, drills] = await Promise.all([
+    const [solves, cubes, sessions, drills, notes, states] = await Promise.all([
       store.all('solves'),
       store.all('cubes'),
       store.all('sessions'),
       store.all('drills'),
+      store.all('caseNotes'),
+      store.all('caseStates'),
     ]);
     store.close();
 
-    expect([solves.length, cubes.length, sessions.length, drills.length]).toEqual([1, 1, 1, 0]);
+    expect(
+      [solves, cubes, sessions, drills, notes, states].map((records) => records.length),
+    ).toEqual([1, 1, 1, 0, 0, 0]);
   });
 });

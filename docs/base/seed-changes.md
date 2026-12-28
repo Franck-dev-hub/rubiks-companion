@@ -89,7 +89,8 @@ office call `isPaused()`.
 from the auth option's seed into `apps/api/src/Migrations/`.\
 The privacy and its register name them: copy the new paragraphs of the base's
 `core/seed/apps/frontend/public/i18n/legal/*.json` into the project's.\
-`app.inactive_after` in `config/packages/auth.yaml` sets when an unused account goes: 3 years.
+`app.paused_after` in `config/packages/auth.yaml` sets when an unused account is paused, 2 years, and
+`app.deleted_after` when it goes, 10 years: say both in the project's privacy page.
 
 ## SEO
 
@@ -121,3 +122,8 @@ shows its key. Fill its placeholders before going live.
 - A copy of the settings page made to add a section can go: provide `PROJECT_SETTINGS` instead, see
   [design-system](design-system.md).
 - The name may hold an apostrophe: correct it in `.base.lock`, then update again.
+
+## Page frame
+
+In `apps/frontend/src/app/app.css`, `.shell__main` takes its sides from `var(--page-gutter)`: replace
+its `--space-4` and `--space-8` sides, and drop any width or side padding a page of the app sets.

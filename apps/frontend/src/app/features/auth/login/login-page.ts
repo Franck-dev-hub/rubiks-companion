@@ -2,6 +2,7 @@ import {
   booleanAttribute,
   ChangeDetectionStrategy,
   Component,
+  computed,
   inject,
   input,
   signal,
@@ -44,10 +45,20 @@ export class LoginPage {
   protected readonly native = inject(NativeSession).native;
   protected readonly failure = signal<LoginFailure | null>(null);
   protected readonly pending = signal(false);
+  // An empty field is not a wrong password: it is said under the field, and nothing is sent.
+  private readonly sent = signal(false);
+  protected readonly loginMissing = computed(() => this.sent() && this.email().trim() === '');
+  protected readonly passwordMissing = computed(() => this.sent() && this.password() === '');
   /** Set once the API said the account is paused or awaits deletion: the next submit undoes it. */
   protected readonly resume = signal<'account_paused' | 'account_deleting' | null>(null);
 
   protected async submit(): Promise<void> {
+    this.sent.set(true);
+    if (this.loginMissing() || this.passwordMissing()) {
+      this.failure.set(null);
+
+      return;
+    }
     this.pending.set(true);
     const code = this.asksCode() ? this.code().trim() : undefined;
     const failure = await this.auth.login(

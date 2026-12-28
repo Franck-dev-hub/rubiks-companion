@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { AppLinkPipe } from '../../core/i18n/app-link.pipe';
 import { CubesService } from '../../shared/cubes/cubes.service';
+import { CubeSheet } from '../../shared/cube/cube-sheet';
 import { CubeStage } from '../../shared/cube/cube-stage';
 import { ScrambleGuide } from '../../shared/cube/scramble-guide';
 import { SmartCubeService } from '../../shared/cube/smart-cube.service';
@@ -10,7 +11,7 @@ import { SmartCubeService } from '../../shared/cube/smart-cube.service';
 // The shortest way back to solved, followed move by move on the connected cube.
 @Component({
   selector: 'app-solve-page',
-  imports: [AppLinkPipe, RouterLink, TranslocoPipe, CubeStage],
+  imports: [AppLinkPipe, RouterLink, TranslocoPipe, CubeSheet, CubeStage],
   providers: [ScrambleGuide],
   templateUrl: './solve-page.html',
   styleUrl: './solve-page.scss',

@@ -1,89 +1,182 @@
+@use '../../../styles/foot-bar';
 @use '../../../styles/interaction';
+@use '../../../styles/page';
 
 .set-page {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  max-width: 40rem;
-  margin: 0 auto;
-  padding: calc(var(--page-inset) + 16px) 16px 16px;
-  box-sizing: border-box;
 
-  &__back {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    align-self: flex-start;
-    min-height: 44px;
-    color: var(--color-accent);
-    font-weight: 620;
-    text-decoration: none;
+  @include page.page;
 
-    @include interaction.hover;
-  }
-
-  &__back-icon {
-    width: 18px;
-    height: 18px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
+  // The bar at the foot stays there with few cases too.
+  @include page.full-height;
 
   &__title {
-    margin: 0 4px;
+    margin: 0;
     font-size: 30px;
     font-weight: 740;
     font-stretch: 85%;
   }
 
-  &__filters {
+  &__header {
     display: flex;
-    gap: 4px;
-    padding: 4px;
-    border-radius: 14px;
-    background: var(--color-surface);
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
   }
 
-  &__filter {
+  &__heading {
+    display: flex;
+    align-items: center;
+    // The dots sit at the right, as in the lists.
+    justify-content: space-between;
+    flex: 1 1 auto;
+    gap: 14px;
+  }
+
+  &__bar {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  &__filters {
     flex: 1;
-    min-height: 40px;
+    min-width: 0;
+  }
+
+  &__tool {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 12px;
     border: 0;
-    border-radius: 10px;
+    border-radius: 12px;
     background: transparent;
+    color: var(--color-accent);
     font-size: 14px;
     font-weight: 620;
     cursor: pointer;
 
-    &--on {
-      background: var(--color-ground);
-    }
-
     @include interaction.hover;
+
+    // A surface of its own, as the filters it stands beside.
+    &--edit {
+      justify-content: center;
+      min-width: 52px;
+      border-radius: 14px;
+      background: var(--color-surface);
+    }
+  }
+
+  &__tool-name {
+    @media (max-width: 40rem) {
+      display: none;
+    }
+  }
+
+  &__icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  &__session,
+  &__mark {
+    @include foot-bar.stick;
+
+    // It would hide a third of a phone on its side.
+    @media (max-height: 30rem) {
+      position: static;
+    }
+  }
+
+  &__mark {
+    padding: 12px;
+    border-radius: 18px;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-overlay);
+  }
+
+  &__mark-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+
+  &__selected {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 620;
+  }
+
+  &__shape {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 6px 4px -4px;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  &__shape-count {
+    color: var(--color-muted);
+    font-size: 14px;
+    font-weight: 620;
   }
 
   &__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
     gap: 10px;
+
+    @media (min-width: 40rem) {
+      grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+    }
+
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   &__tile {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 6px;
+    width: 100%;
+    height: 100%;
     padding: 10px;
+    box-sizing: border-box;
+    border: 0;
     border-radius: 16px;
     background: var(--color-surface);
     color: inherit;
+    text-align: left;
     text-decoration: none;
+    cursor: pointer;
 
     @include interaction.hover-ring;
+
+    &--chosen {
+      outline: 2px solid var(--color-accent);
+      outline-offset: -2px;
+    }
+  }
+
+  &__check {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 16px;
+    height: 16px;
+    padding: 3px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
   }
 
   &__name {
@@ -96,11 +189,10 @@
   }
 
   &__due {
-    padding: 1px 6px;
-    border-radius: 6px;
-    background: var(--color-ground);
-    font-size: 11px;
-    font-weight: 650;
+    width: 15px;
+    height: 15px;
+    margin-left: auto;
+    color: var(--state-due);
   }
 
   &__meta {
@@ -119,28 +211,5 @@
     height: 1px;
     overflow: hidden;
     clip-path: inset(50%);
-  }
-
-  &__drill {
-    position: sticky;
-    bottom: calc(var(--nav-height) + 12px);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 56px;
-    border-radius: 16px;
-    background: var(--color-accent);
-    color: var(--color-on-accent);
-    font-size: 17px;
-    font-weight: 700;
-    text-decoration: none;
-
-    @include interaction.hover-accent;
-  }
-
-  &__drill-due {
-    font-size: 13px;
-    font-weight: 560;
   }
 }

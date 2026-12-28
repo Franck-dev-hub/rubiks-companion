@@ -1,0 +1,119 @@
+@use '../../../styles/foot-bar';
+@use '../../../styles/interaction';
+@use '../../../styles/landscape';
+
+// The host fills the page, so the bar reaches the foot of the screen.
+:host {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.case-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+
+  &__header {
+    grid-area: header;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  &__name {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 740;
+  }
+
+  &__example {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--color-surface);
+    color: var(--color-accent);
+    font-weight: 620;
+    cursor: pointer;
+
+    @include interaction.hover;
+  }
+
+  // Read aloud all the same.
+  &__example-name {
+    @media not (min-width: 40rem) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  &__icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  &__player {
+    --player-cube: 14rem;
+
+    grid-area: player;
+  }
+
+  &__hint {
+    grid-area: hint;
+  }
+
+  // The state, the times and the action.
+  &__foot {
+    @include foot-bar.stick;
+    @include foot-bar.look;
+
+    gap: 8px 12px;
+
+    // Out of the way of the note being written.
+    .case-card:has(textarea) & {
+      position: relative;
+      bottom: auto;
+    }
+  }
+
+  // The cube takes the height left by the rest, so the page holds in the window without a scroll.
+  @media (min-width: 56rem) {
+    &__player {
+      --player-cube: clamp(15rem, calc((100dvh - 29rem) * 1.2), 34rem);
+      --player-moves: 100%;
+    }
+  }
+
+  @include landscape.phone {
+    display: grid;
+    grid-template:
+      'player header' auto 'player hint' auto 'player foot' 1fr / minmax(0, 1fr)
+      minmax(0, 1fr);
+    align-items: start;
+    gap: 8px 24px;
+
+    &__foot {
+      grid-area: foot;
+      position: relative;
+      bottom: auto;
+      // Under the menu it scrolls behind.
+      z-index: auto;
+      margin-top: 0;
+    }
+
+    &__player {
+      --player-cube: 12.5rem;
+      --player-moves: 22.25rem;
+    }
+  }
+}

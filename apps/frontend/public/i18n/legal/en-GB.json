@@ -1,20 +1,19 @@
 {
   "legal-notice": {
     "title": "Legal notice",
-    "updated": "Updated on [To complete: date].",
+    "updated": "Updated in December 2026.",
     "sections": [
       {
         "heading": "Publisher",
         "paragraphs": [
-          "Rubik's Companion is published by [To complete: name or company, legal form, address, registration number].",
-          "Publication director: [To complete: name].",
-          "Contact: contact@rubiks.home.tabularium.fr"
+          "Rubik's Companion is published by an individual, under the name Tabularium.",
+          "Contact: contact+rubiks@tabularium.fr"
         ]
       },
       {
         "heading": "Host",
         "paragraphs": [
-          "[To complete: host name, address, phone]."
+          "The app is hosted by its publisher, on their own server."
         ]
       },
       {
@@ -27,7 +26,7 @@
   },
   "terms": {
     "title": "Terms of use",
-    "updated": "Updated on [To complete: date].",
+    "updated": "Updated in December 2026.",
     "sections": [
       {
         "heading": "Purpose",
@@ -50,14 +49,14 @@
       {
         "heading": "Governing law",
         "paragraphs": [
-          "These terms are governed by French law. [To complete: add terms of sale if the app sells anything.]"
+          "These terms are governed by French law."
         ]
       }
     ]
   },
   "privacy": {
     "title": "Privacy",
-    "updated": "Updated on [To complete: date].",
+    "updated": "Updated in December 2026.",
     "sections": [
       {
         "heading": "Data collected",
@@ -80,22 +79,22 @@
       {
         "heading": "Retention",
         "paragraphs": [
-          "Data is kept while the account exists, then deleted. [To complete: backup retention.]",
+          "Data is kept while the account exists, then deleted. The database is backed up before each update, and the last 7 backups are kept: your data may stay in them after its deletion.",
           "Access log: 6 months. Security logs: 90 days. Use counts: 13 months. Changes made by admins: 1 year. Then they are deleted.",
-          "Devices: 30 days after their last use. An account unused for 3 years: deleted a month after a mail."
+          "Devices: 30 days after their last use. An account unused for 2 years: paused, a login wakes it. Unused for 10 years: deleted a month after a mail."
         ]
       },
       {
         "heading": "Your rights",
         "paragraphs": [
-          "You can access, correct, export or delete your data. Export and deletion are in Settings: the deletion waits 30 days, a login cancels it. Otherwise, write to contact@rubiks.home.tabularium.fr. You can also complain to your data protection authority."
+          "You can access, correct, export or delete your data. Export and deletion are in Settings: the deletion waits 30 days, a login cancels it. Otherwise, write to contact+rubiks@tabularium.fr. You can also complain to your data protection authority."
         ]
       }
     ]
   },
   "cookies": {
     "title": "Cookies",
-    "updated": "Updated on [To complete: date].",
+    "updated": "Updated in December 2026.",
     "sections": [
       {
         "heading": "Necessary cookies",
@@ -128,33 +127,31 @@
       {
         "heading": "Write to us",
         "paragraphs": [
-          "A question, a problem, an idea: contact@rubiks.home.tabularium.fr",
-          "[To complete: usual response time.]"
+          "A question, a problem, an idea: contact+rubiks@tabularium.fr"
         ]
       }
     ]
   },
   "accessibility": {
     "title": "Accessibility",
-    "updated": "Updated on [To complete: date].",
+    "updated": "Updated in December 2026.",
     "sections": [
       {
         "heading": "Compliance",
         "paragraphs": [
-          "Rubik's Companion is [To complete: fully, partially or not] compliant with RGAA 4.1.2, the French take on WCAG 2.1 AA."
+          "Rubik's Companion is partially compliant with RGAA 4.1.2, the French take on WCAG 2.1 AA, by self-assessment. No outside body has checked it."
         ]
       },
       {
         "heading": "Tests",
         "paragraphs": [
-          "Each version passes automatic checks: WCAG 2.2 AA rules, 400% zoom and wider text spacing.",
-          "[To complete: date and result of the last manual audit.]"
+          "Each version passes automatic checks: WCAG 2.2 AA rules, 400% zoom and wider text spacing."
         ]
       },
       {
         "heading": "Report a problem",
         "paragraphs": [
-          "Something you cannot use? Write to contact@rubiks.home.tabularium.fr, we will offer another way."
+          "Something you cannot use? Write to contact+rubiks@tabularium.fr, we will offer another way."
         ]
       },
       {

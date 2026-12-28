@@ -136,7 +136,7 @@
       <div class="timer-page__shortcut">
         <dt class="timer-page__keys">
           @for (key of shortcut.keys; track key) {
-            <kbd class="timer-page__key">{{ key }}</kbd>
+            <kbd class="timer-page__key">{{ key | transloco }}</kbd>
           }
         </dt>
         <dd class="timer-page__shortcut-label">{{ shortcut.label | transloco }}</dd>
