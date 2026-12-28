@@ -118,6 +118,13 @@
         "paragraphs": [
           "Dans les Réglages, ouvrez la zone de danger. La suppression attend 30 jours, une connexion l'annule."
         ]
+      },
+      {
+        "heading": "J'ai perdu mes données",
+        "paragraphs": [
+          "Votre compte : contactez-nous, nous en gardons des sauvegardes.",
+          "Vos temps : ils sont seulement sur votre appareil. Pensez à les sauvegarder dans les Réglages."
+        ]
       }
     ]
   },
