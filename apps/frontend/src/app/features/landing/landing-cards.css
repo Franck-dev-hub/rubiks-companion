@@ -103,15 +103,6 @@
   margin-top: var(--space-3);
 }
 
-.landing__soon {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--target-min);
-  color: var(--muted);
-  font-size: var(--text-caption);
-  font-weight: 600;
-}
-
 .landing__footer {
   padding: var(--space-6) var(--space-4) var(--space-8);
 }

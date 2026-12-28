@@ -4,7 +4,7 @@
   "hero": {
     "title": "Cronometra tus resoluciones,",
     "accent": "aprende más rápido.",
-    "lead": "Un cronómetro, un entrenador y tu cubo inteligente, en el navegador."
+    "lead": "Un cronómetro, entrenamientos y tu cubo inteligente, en el navegador."
   },
   "promises": {
     "label": "Nuestros compromisos",
@@ -28,8 +28,8 @@
       "text": "Mezclas para cada puzzle WCA, inspección y medias."
     },
     "trainer": {
-      "title": "Entrenador",
-      "text": "Los casos OLL y PLL, para repasar en el momento justo."
+      "title": "Entrenamiento",
+      "text": "De la cruz a la PLL, cada caso vuelve en el momento justo."
     },
     "smartCube": {
       "title": "Cubo inteligente",
@@ -42,7 +42,6 @@
   },
   "platforms": {
     "title": "Para empezar",
-    "soon": "Próximamente",
     "download": "Descargar para {system}",
     "all": "Todas las plataformas",
     "get": "Descargar",
@@ -80,7 +79,8 @@
       "dmg": "Imagen de disco (.dmg)",
       "exe": "Instalador (.exe)",
       "apk": "APK"
-    }
+    },
+    "later": "Próximamente también en"
   },
   "footer": "Información"
 }
