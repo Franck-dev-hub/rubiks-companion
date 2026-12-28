@@ -20,3 +20,12 @@ test('speaks of the screen to a finger and of the keyboard to the rest', async (
   await page.keyboard.up('Space');
   await expect(hint).toHaveText('');
 });
+
+test('explains the level dots to a finger without following the link', async ({ page }, info) => {
+  test.skip(info.project.name !== 'mobile', 'A mouse has the tooltip');
+  await signIn(page);
+  await page.goto('/en-GB/trainer');
+  await page.locator('.set-level').first().tap();
+  await expect(page.locator('.set-level__word')).toHaveText('Beginner');
+  await expect(page).toHaveURL(/\/trainer$/);
+});

@@ -29,6 +29,9 @@
   &__heading {
     display: flex;
     align-items: center;
+    // The dots sit at the right, as in the lists.
+    justify-content: space-between;
+    flex: 1 1 auto;
     gap: 14px;
   }
 
@@ -176,12 +179,10 @@
   }
 
   &__due {
-    padding: 1px 6px;
-    border-radius: 6px;
-    background: var(--state-due-soft);
+    width: 15px;
+    height: 15px;
+    margin-left: auto;
     color: var(--state-due);
-    font-size: 11px;
-    font-weight: 650;
   }
 
   &__meta {

@@ -9,19 +9,26 @@ import { SetLevel } from './set-level';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <span class="level-name">{{ name() }}</span>
-    <app-set-level [level]="level()" />
+    <app-set-level class="level-name__dots" [level]="level()" />
   `,
   styles: `
     :host {
       display: flex;
       align-items: center;
+      /* The dots line up at the right, one under the other. */
+      justify-content: space-between;
       gap: 8px;
+      width: 100%;
       min-width: 0;
     }
 
     .level-name {
       min-width: 0;
       line-height: 1.2;
+    }
+
+    .level-name__dots {
+      flex: none;
     }
   `,
 })

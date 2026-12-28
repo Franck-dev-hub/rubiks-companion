@@ -1,17 +1,25 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { TOUCH_SCREEN } from '../../core/touch-screen';
 import { LEVELS, Level } from './algorithm-sets';
 
-// How hard a set or a method is, in dots: their number says it, not only their colour. The word is in the tooltip.
+const EXPLAINED_MS = 2000;
+
+// How hard a set or a method is, in dots: their number says it, not only their colour. The word is in the tooltip,
+// or in a bubble for a finger, which has no hover.
 @Component({
   selector: 'app-set-level',
   imports: [TranslocoPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '(click)': 'explain($event)' },
   template: `
     @let name = 'trainer.level.' + level() | transloco;
     <span class="set-level set-level--{{ level() }}" [title]="name">
       <span aria-hidden="true">{{ dots() }}</span>
       <span class="visually-hidden">{{ name }}</span>
+      @if (explained()) {
+        <span class="set-level__word" aria-hidden="true">{{ name }}</span>
+      }
     </span>
   `,
   styles: `
@@ -25,6 +33,27 @@ import { LEVELS, Level } from './algorithm-sets';
       letter-spacing: 1px;
       line-height: 22px;
       white-space: nowrap;
+    }
+
+    /* Room for a finger around the dots. */
+    .set-level::after {
+      position: absolute;
+      inset: -8px -4px;
+      content: '';
+    }
+
+    .set-level__word {
+      position: absolute;
+      right: 0;
+      bottom: calc(100% + 4px);
+      z-index: 1;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--color-ink);
+      color: var(--color-ground);
+      font-size: 13px;
+      font-weight: 620;
+      letter-spacing: normal;
     }
 
     .set-level--beginner {
@@ -60,4 +89,17 @@ export class SetLevel {
 
     return '●'.repeat(rank) + '○'.repeat(LEVELS.length - rank);
   });
+  protected readonly explained = signal(false);
+  private readonly touch = inject(TOUCH_SCREEN);
+
+  // The dots sit in a link or a button, which the tap must not follow.
+  protected explain(event: Event): void {
+    if (!this.touch) {
+      return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
+    this.explained.set(true);
+    setTimeout(() => this.explained.set(false), EXPLAINED_MS);
+  }
 }

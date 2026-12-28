@@ -59,9 +59,6 @@
             />
             <span class="set-page__name">
               {{ shortName(tile.trainerCase) }}
-              @if (tile.progress.due) {
-                <span class="set-page__due">{{ 'trainer.filter.due' | transloco }}</span>
-              }
             </span>
             <span class="set-page__meta">
               <app-learning-mark [state]="tile.progress.state" />
@@ -70,6 +67,10 @@
               }}</span>
               @if (tile.progress.averageMs; as average) {
                 {{ time(average) }}
+              }
+              @if (tile.progress.due) {
+                <app-icon class="set-page__due" [icon]="icons.due" />
+                <span class="set-page__state">{{ 'trainer.filter.due' | transloco }}</span>
               }
             </span>
           </ng-template>
