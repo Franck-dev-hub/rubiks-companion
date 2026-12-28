@@ -1,3 +1,5 @@
+import { EdgeShape } from './case-look';
+
 // What a case's picture shows: every colour, only the yellow, or the cube with the pieces of its step.
 export type CaseLook = 'permutation' | 'orientation' | 'cross' | 'first-layer' | 'two-layers';
 
@@ -16,4 +18,10 @@ export interface TrainerCase {
   edgesOnly?: boolean;
   // Where it differs from the rest of its set.
   picture?: CaseLook;
+}
+
+// Cases of a long set that look alike.
+export interface CaseGroup {
+  shape: EdgeShape;
+  cases: TrainerCase[];
 }

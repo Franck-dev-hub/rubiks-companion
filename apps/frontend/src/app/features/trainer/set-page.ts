@@ -57,11 +57,20 @@ export class SetPage {
   protected readonly algorithmSet = computed(
     () => ALGORITHM_SETS.find((each) => each.id === this.set()) ?? null,
   );
-  protected readonly tiles = computed(() =>
-    (this.algorithmSet()?.cases ?? [])
-      .map((trainerCase) => ({ trainerCase, progress: this.drills.progressOf(trainerCase.id) }))
-      .filter((tile) => matchesFilter(tile.progress, this.filter())),
-  );
+  protected readonly groups = computed(() => {
+    const set = this.algorithmSet();
+    const groups = set?.groups ?? [{ shape: null, cases: set?.cases ?? [] }];
+
+    return groups
+      .map(({ shape, cases }) => ({
+        shape,
+        tiles: cases
+          .map((trainerCase) => ({ trainerCase, progress: this.drills.progressOf(trainerCase.id) }))
+          .filter((tile) => matchesFilter(tile.progress, this.filter())),
+      }))
+      .filter((group) => group.tiles.length > 0);
+  });
+  protected readonly tiles = computed(() => this.groups().flatMap((group) => group.tiles));
   protected readonly counts = computed(() =>
     countByFilter(
       (this.algorithmSet()?.cases ?? []).map((each) => this.drills.progressOf(each.id)),

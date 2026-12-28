@@ -3,6 +3,7 @@ import { KPattern, KPuzzle } from 'cubing/kpuzzle';
 import { puzzles } from 'cubing/puzzles';
 import { AlgorithmSetId } from '../../core/drill';
 import { ALGORITHM_SETS, algorithmSet } from './algorithm-sets';
+import { edgeShape } from './case-look';
 import { LastLayer, caseOf } from './last-layer';
 
 let kpuzzle: KPuzzle;
@@ -56,6 +57,16 @@ describe('algorithm sets', () => {
     }
     for (const slot of [5, 6, 7]) {
       expect([CORNERS.pieces[slot], CORNERS.orientation[slot]]).toEqual([slot, 0]);
+    }
+  });
+
+  it('group the OLL cases by what their yellow edges draw', async () => {
+    const { cases: all, groups } = algorithmSet('oll');
+    expect(new Set(all).size).toBe(57);
+    for (const { shape, cases: grouped } of groups!) {
+      for (const each of grouped) {
+        expect(edgeShape(await caseOf(each.algorithms[0])), each.name).toBe(shape);
+      }
     }
   });
 

@@ -588,7 +588,13 @@
     },
     "allCases": "Vedi tutti i casi",
     "nothingToDrill": "Niente da allenare per ora",
-    "again": "Ripeti"
+    "again": "Ripeti",
+    "shape": {
+      "cross": "Croce",
+      "line": "Linea",
+      "angle": "L",
+      "dot": "Punto"
+    }
   },
   "smartCube": {
     "open": "Cubo smart",

@@ -177,6 +177,21 @@ test('folds the chosen level without moving its name', async ({ page }) => {
   expect(places).toHaveLength(1);
 });
 
+test('groups the OLL cases by shape, and leaves out a shape with nothing to show', async ({
+  page,
+}) => {
+  await signIn(page);
+  await page.goto('/fr/trainer/oll');
+  await expect(page.locator('.set-page__shape')).toHaveText([
+    /Croix\s+7/,
+    /Ligne\s+15/,
+    /L\s+27/,
+    /Point\s+8/,
+  ]);
+  await page.locator('.progress-filter__option').nth(1).click();
+  await expect(page.locator('.set-page__shape')).toHaveCount(0);
+});
+
 test('opens the search of a phone from its magnifier, over the title', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await signIn(page);

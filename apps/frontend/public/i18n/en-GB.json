@@ -588,7 +588,13 @@
     },
     "allCases": "See every case",
     "nothingToDrill": "Nothing to train for now",
-    "again": "Again"
+    "again": "Again",
+    "shape": {
+      "cross": "Cross",
+      "line": "Line",
+      "angle": "L shape",
+      "dot": "Dot"
+    }
   },
   "smartCube": {
     "open": "Smart cube",

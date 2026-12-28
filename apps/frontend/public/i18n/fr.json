@@ -588,7 +588,13 @@
     },
     "allCases": "Voir tous les cas",
     "nothingToDrill": "Rien à travailler pour l'instant",
-    "again": "Recommencer"
+    "again": "Recommencer",
+    "shape": {
+      "cross": "Croix",
+      "line": "Ligne",
+      "angle": "L",
+      "dot": "Point"
+    }
   },
   "smartCube": {
     "open": "Cube connecté",

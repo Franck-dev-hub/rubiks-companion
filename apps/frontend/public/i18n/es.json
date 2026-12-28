@@ -588,7 +588,13 @@
     },
     "allCases": "Ver todos los casos",
     "nothingToDrill": "Nada que practicar por ahora",
-    "again": "Repetir"
+    "again": "Repetir",
+    "shape": {
+      "cross": "Cruz",
+      "line": "Línea",
+      "angle": "L",
+      "dot": "Punto"
+    }
   },
   "smartCube": {
     "open": "Cubo inteligente",

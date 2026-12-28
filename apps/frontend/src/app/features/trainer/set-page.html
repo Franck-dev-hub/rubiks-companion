@@ -26,57 +26,65 @@
       </button>
     </div>
 
-    <ul class="set-page__grid">
-      @for (tile of tiles(); track tile.trainerCase.id) {
-        <li>
-          @if (editing()) {
-            <button
-              class="set-page__tile"
-              type="button"
-              [class.set-page__tile--chosen]="chosen().has(tile.trainerCase.id)"
-              [attr.aria-pressed]="chosen().has(tile.trainerCase.id)"
-              (click)="toggle(tile.trainerCase.id)"
-            >
-              @if (chosen().has(tile.trainerCase.id)) {
-                <app-icon class="set-page__check" [icon]="icons.check" />
-              }
-              <ng-container [ngTemplateOutlet]="content" />
-            </button>
-          } @else {
-            <a
-              class="set-page__tile"
-              [routerLink]="['/trainer' | appLink, algorithmSet.id, 'case']"
-              [queryParams]="{ caseId: tile.trainerCase.id }"
-            >
-              <ng-container [ngTemplateOutlet]="content" />
-            </a>
-          }
-          <ng-template #content>
-            <app-case-picture
-              [trainerCase]="tile.trainerCase"
-              [set]="algorithmSet"
-              [label]="caseLabel(tile.trainerCase)"
-            />
-            <span class="set-page__name">
-              {{ shortName(tile.trainerCase) }}
-            </span>
-            <span class="set-page__meta">
-              <app-learning-mark [state]="tile.progress.state" />
-              <span class="set-page__state">{{
-                'trainer.stateName.' + tile.progress.state | transloco
-              }}</span>
-              @if (tile.progress.averageMs; as average) {
-                {{ time(average) }}
-              }
-              @if (tile.progress.due) {
-                <app-icon class="set-page__due" [icon]="icons.due" />
-                <span class="set-page__state">{{ 'trainer.filter.due' | transloco }}</span>
-              }
-            </span>
-          </ng-template>
-        </li>
+    @for (group of groups(); track group.shape) {
+      @if (group.shape) {
+        <h2 class="set-page__shape">
+          {{ 'trainer.shape.' + group.shape | transloco }}
+          <span class="set-page__shape-count">{{ group.tiles.length }}</span>
+        </h2>
       }
-    </ul>
+      <ul class="set-page__grid">
+        @for (tile of group.tiles; track tile.trainerCase.id) {
+          <li>
+            @if (editing()) {
+              <button
+                class="set-page__tile"
+                type="button"
+                [class.set-page__tile--chosen]="chosen().has(tile.trainerCase.id)"
+                [attr.aria-pressed]="chosen().has(tile.trainerCase.id)"
+                (click)="toggle(tile.trainerCase.id)"
+              >
+                @if (chosen().has(tile.trainerCase.id)) {
+                  <app-icon class="set-page__check" [icon]="icons.check" />
+                }
+                <ng-container [ngTemplateOutlet]="content" />
+              </button>
+            } @else {
+              <a
+                class="set-page__tile"
+                [routerLink]="['/trainer' | appLink, algorithmSet.id, 'case']"
+                [queryParams]="{ caseId: tile.trainerCase.id }"
+              >
+                <ng-container [ngTemplateOutlet]="content" />
+              </a>
+            }
+            <ng-template #content>
+              <app-case-picture
+                [trainerCase]="tile.trainerCase"
+                [set]="algorithmSet"
+                [label]="caseLabel(tile.trainerCase)"
+              />
+              <span class="set-page__name">
+                {{ shortName(tile.trainerCase) }}
+              </span>
+              <span class="set-page__meta">
+                <app-learning-mark [state]="tile.progress.state" />
+                <span class="set-page__state">{{
+                  'trainer.stateName.' + tile.progress.state | transloco
+                }}</span>
+                @if (tile.progress.averageMs; as average) {
+                  {{ time(average) }}
+                }
+                @if (tile.progress.due) {
+                  <app-icon class="set-page__due" [icon]="icons.due" />
+                  <span class="set-page__state">{{ 'trainer.filter.due' | transloco }}</span>
+                }
+              </span>
+            </ng-template>
+          </li>
+        }
+      </ul>
+    }
     @if (tiles().length === 0) {
       <app-no-match [(filter)]="filter" [label]="'trainer.allCases' | transloco" />
     }
@@ -102,3 +110,5 @@
     <p>{{ 'trainer.noMatch' | transloco }}</p>
   }
 </div>
+<!-- Keys built at run time, for the key check. -->
+<!-- t(trainer.shape.cross, trainer.shape.line, trainer.shape.angle, trainer.shape.dot) -->

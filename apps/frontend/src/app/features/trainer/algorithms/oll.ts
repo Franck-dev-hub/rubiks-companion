@@ -1,4 +1,5 @@
-import { TrainerCase } from '../trainer-case';
+import { EdgeShape } from '../case-look';
+import { CaseGroup, TrainerCase } from '../trainer-case';
 
 // The edge step ignores the corners.
 export const YELLOW_CROSS: TrainerCase[] = [
@@ -77,14 +78,29 @@ const OTHERS: readonly [number, string][] = [
   [57, "R U R' U' M' U R U' r'"],
 ];
 
-const numberOf = (trainerCase: TrainerCase): number =>
-  Number((trainerCase.alias ?? trainerCase.name).slice(4));
+const NUMBERED = new Map<number, TrainerCase>([
+  ...CORNER_CASES.map((each): [number, TrainerCase] => [Number(each.alias!.slice(4)), each]),
+  ...OTHERS.map(([number, algorithm]): [number, TrainerCase] => [
+    number,
+    { id: `oll/${number}`, name: `OLL ${number}`, algorithms: [algorithm] },
+  ]),
+]);
 
-export const OLL: TrainerCase[] = [
-  ...CORNER_CASES,
-  ...OTHERS.map(([number, algorithm]) => ({
-    id: `oll/${number}`,
-    name: `OLL ${number}`,
-    algorithms: [algorithm],
-  })),
-].sort((a, b) => numberOf(a) - numberOf(b));
+// By what the yellow edges draw, the easiest to spot first: the order the full OLL is learnt in.
+const SHAPES: readonly [EdgeShape, readonly number[]][] = [
+  ['cross', [21, 22, 23, 24, 25, 26, 27]],
+  ['line', [13, 14, 15, 16, 33, 34, 39, 40, 45, 46, 51, 52, 55, 56, 57]],
+  [
+    'angle',
+    [
+      5, 6, 7, 8, 9, 10, 11, 12, 28, 29, 30, 31, 32, 35, 36, 37, 38, 41, 42, 43, 44, 47, 48, 49, 50,
+      53, 54,
+    ],
+  ],
+  ['dot', [1, 2, 3, 4, 17, 18, 19, 20]],
+];
+
+export const OLL_GROUPS: CaseGroup[] = SHAPES.map(([shape, numbers]) => ({
+  shape,
+  cases: numbers.map((number) => NUMBERED.get(number)!),
+}));

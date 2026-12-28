@@ -113,6 +113,21 @@
     font-weight: 620;
   }
 
+  &__shape {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 6px 4px -4px;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  &__shape-count {
+    color: var(--color-muted);
+    font-size: 14px;
+    font-weight: 620;
+  }
+
   &__grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));

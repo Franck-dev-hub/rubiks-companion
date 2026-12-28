@@ -2,9 +2,9 @@ import { AlgorithmSetId } from '../../core/drill';
 import { CROSS } from './algorithms/cross';
 import { F2L } from './algorithms/f2l';
 import { FIRST_LAYER_CORNERS, LAST_LAYER, SECOND_LAYER_EDGES } from './algorithms/lbl';
-import { CORNER_CASES, OLL, YELLOW_CROSS } from './algorithms/oll';
+import { CORNER_CASES, OLL_GROUPS, YELLOW_CROSS } from './algorithms/oll';
 import { PLL } from './algorithms/pll';
-import { CaseLook, TrainerCase } from './trainer-case';
+import { CaseGroup, CaseLook, TrainerCase } from './trainer-case';
 
 export type { TrainerCase } from './trainer-case';
 
@@ -35,6 +35,8 @@ export interface AlgorithmSet {
   level: Level;
   picture: CaseLook;
   cases: TrainerCase[];
+  // Its cases again, for a set too long to read in one go.
+  groups?: CaseGroup[];
 }
 
 export const ALGORITHM_SETS: readonly AlgorithmSet[] = [
@@ -91,7 +93,14 @@ export const ALGORITHM_SETS: readonly AlgorithmSet[] = [
       (id) => PLL.find((each) => each.id === id) as TrainerCase,
     ),
   },
-  { id: 'oll', methods: ['cfop'], level: 'advanced', picture: 'orientation', cases: OLL },
+  {
+    id: 'oll',
+    methods: ['cfop'],
+    level: 'advanced',
+    picture: 'orientation',
+    cases: OLL_GROUPS.flatMap((group) => group.cases),
+    groups: OLL_GROUPS,
+  },
   { id: 'pll', methods: ['cfop', 'zz'], level: 'advanced', picture: 'permutation', cases: PLL },
 ];
 
