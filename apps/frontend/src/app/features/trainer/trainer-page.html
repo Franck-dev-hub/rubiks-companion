@@ -20,11 +20,7 @@
     <ul class="trainer__list">
       @for (card of shownCards(); track card.set.id) {
         <li>
-          <a
-            class="trainer__card"
-            [class]="card.whole && 'trainer__card--' + card.whole"
-            [routerLink]="['/trainer' | appLink, card.set.id]"
-          >
+          <a class="trainer__card" [routerLink]="['/trainer' | appLink, card.set.id]">
             <span class="trainer__card-top">
               <span class="trainer__card-picture">
                 <app-case-picture
@@ -65,10 +61,12 @@
             </span>
             <span class="trainer__states">
               @for (state of states; track state) {
-                <span class="trainer__state">
-                  <app-learning-mark [state]="state" />
-                  {{ 'trainer.state.' + state | transloco: { count: card.counts[state] } }}
-                </span>
+                @if (card.counts[state] > 0) {
+                  <span class="trainer__state">
+                    <app-learning-mark [state]="state" />
+                    {{ 'trainer.state.' + state | transloco: { count: card.counts[state] } }}
+                  </span>
+                }
               }
             </span>
           </a>

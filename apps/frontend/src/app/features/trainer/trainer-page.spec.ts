@@ -62,7 +62,7 @@ describe('TrainerPage', () => {
       'PLL',
     ]);
     expect(element.querySelector('.trainer__states')?.textContent).toContain('7 new');
-    expect(element.querySelectorAll('.trainer__card--new')).toHaveLength(12);
+    expect(element.querySelectorAll('.trainer__state')).toHaveLength(12);
     expect(element.querySelector('.trainer__due')).toBeNull();
   });
 
