@@ -31,6 +31,7 @@
     "usernameExample": "Ado"
   },
   "errors": {
+    "missing": "Remplissez ce champ",
     "username": {
       "invalid": "3 à 30 caractères : A-Z a-z 0-9 . - _",
       "taken": "Pseudo déjà pris",

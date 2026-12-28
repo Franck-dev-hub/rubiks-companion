@@ -34,6 +34,7 @@ export class RegisterPage {
   protected readonly failure = signal<string | null>(null);
 
   // Errors show once a field is left or the form is sent, and go as soon as the value changes.
+  protected readonly sent = signal(false);
   private readonly left = signal<ReadonlySet<string>>(new Set());
   private readonly refused = signal<FieldErrors & { values?: Record<string, string> }>({});
 
@@ -65,8 +66,11 @@ export class RegisterPage {
     const api =
       this.refused().values?.['password'] === this.password() ? this.refused().password : undefined;
 
+    // Leaving an empty field says nothing yet, sending it does.
+    const empty = this.sent() && this.password() === '' ? 'too_short' : undefined;
+
     return this.left().has('password') || api
-      ? passwordError(this.password(), this.identity(), api)
+      ? passwordError(this.password(), this.identity(), api ?? empty)
       : null;
   });
 
@@ -81,6 +85,7 @@ export class RegisterPage {
   }
 
   protected async submit(): Promise<void> {
+    this.sent.set(true);
     this.left.set(new Set(['username', 'email', 'password', 'confirmation']));
     if (
       this.usernameError() ||

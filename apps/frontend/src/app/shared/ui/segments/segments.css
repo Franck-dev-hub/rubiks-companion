@@ -30,7 +30,7 @@
 }
 
 .segments__item {
-  min-height: 2.5rem;
+  min-height: var(--target-min);
   padding: var(--space-1) 6px;
   border: 0;
   border-radius: var(--radius-inner);

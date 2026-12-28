@@ -63,6 +63,7 @@
       [password]="password()"
       [confirmation]="confirmation()"
       [identity]="identity()"
+      [checked]="sent()"
     />
     @if (failure(); as failure) {
       <!-- t(auth.failure.too_many_attempts, auth.failure.unknown) -->

@@ -43,7 +43,11 @@ const STRENGTHS = ['weak', 'weak', 'fair', 'good', 'strong'] as const;
     }
     <ul class="password-checklist__list">
       @for (rule of rules(); track rule.key) {
-        <li class="password-checklist__item" [class.password-checklist__item--met]="rule.met">
+        <li
+          class="password-checklist__item"
+          [class.password-checklist__item--met]="rule.met"
+          [class.password-checklist__item--missed]="checked() && !rule.met"
+        >
           <app-icon class="password-checklist__icon" [icon]="rule.met ? icons.met : icons.todo" />
           <!-- t(auth.checklist.length, auth.checklist.characters, auth.checklist.identity, auth.checklist.match) -->
           {{ 'auth.checklist.' + rule.key | transloco }}
@@ -127,6 +131,10 @@ const STRENGTHS = ['weak', 'weak', 'fair', 'good', 'strong'] as const;
       color: var(--ink);
     }
 
+    .password-checklist__item--missed {
+      color: var(--danger);
+    }
+
     .password-checklist__icon {
       flex: none;
       width: 1rem;
@@ -149,6 +157,9 @@ export class PasswordChecklist {
   readonly confirmation = input.required<string>();
   /** The username and email the password must not contain. */
   readonly identity = input<readonly string[]>([]);
+
+  /** Set once the form was sent: the rules still unmet turn red. */
+  readonly checked = input(false);
 
   protected readonly icons = { met: LucideCircleCheck, todo: LucideCircle };
   protected readonly steps = [1, 2, 3, 4];
