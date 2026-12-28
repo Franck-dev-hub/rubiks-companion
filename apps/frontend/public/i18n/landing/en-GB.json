@@ -9,7 +9,7 @@
   "features": {
     "timer": {
       "title": "The timer",
-      "text": "Normal or competition mode: you can choose your level and see your progress. You can also import your times from csTimer, so you lose nothing of your past progress."
+      "text": "Time yourself in normal or competition mode, and see your progress. You can also import your times from csTimer, so you lose nothing of your past progress."
     },
     "trainer": {
       "title": "The algorithms",
@@ -21,7 +21,7 @@
     },
     "smartCube": {
       "title": "The smart cube",
-      "text": "If you have a compatible Bluetooth cube, analyse your moves, your strengths and your weaknesses. You need Chrome, Edge, or the mobile or desktop app."
+      "text": "If you have a compatible Bluetooth cube, follow it live on screen: it starts and stops the timer by itself. You need Chrome, Edge, or the mobile or desktop app."
     }
   },
   "platforms": {

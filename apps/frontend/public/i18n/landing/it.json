@@ -9,7 +9,7 @@
   "features": {
     "timer": {
       "title": "Il timer",
-      "text": "Modalità normale o gara: puoi scegliere il tuo livello e vedere i tuoi progressi. Puoi anche importare i tuoi tempi da csTimer, per non perdere nulla dei progressi passati."
+      "text": "Cronometrati in modalità normale o gara e osserva i tuoi progressi. Puoi anche importare i tuoi tempi da csTimer, per non perdere nulla dei progressi passati."
     },
     "trainer": {
       "title": "Gli algoritmi",
@@ -21,7 +21,7 @@
     },
     "smartCube": {
       "title": "Il cubo smart",
-      "text": "Se hai un cubo Bluetooth compatibile, analizza le tue mosse, i tuoi punti di forza e i tuoi punti deboli. Serve Chrome, Edge oppure l'app per telefono o computer."
+      "text": "Se hai un cubo Bluetooth compatibile, seguilo in diretta sullo schermo: avvia e ferma il timer da solo. Serve Chrome, Edge oppure l'app per telefono o computer."
     }
   },
   "platforms": {
