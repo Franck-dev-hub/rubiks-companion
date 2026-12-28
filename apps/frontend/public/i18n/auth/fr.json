@@ -3,7 +3,7 @@
   "email": "E-mail",
   "login": "E-mail ou pseudo",
   "submit": "Se connecter",
-  "allRequired": "Tous les champs sont obligatoires.",
+  "required": "* obligatoire",
   "remember": "Rester connecté",
   "noAccount": "Pas encore de compte ?",
   "password": {
@@ -17,7 +17,7 @@
   },
   "failure": {
     "invalid_credentials": "Identifiant ou mot de passe incorrect",
-    "too_many_attempts": "Trop de tentatives, réessayez dans 15 minutes",
+    "too_many_attempts": "Trop de tentatives, réessayez plus tard",
     "account_suspended": "Compte suspendu, contactez-nous",
     "invalid_code": "Code incorrect, attendez le suivant ou utilisez un code de secours",
     "unknown": "Échec, réessayez",
@@ -46,6 +46,7 @@
     },
     "password": {
       "too_short": "Il manque {missing, plural, one {# caractère} other {# caractères}}.",
+      "digits_only": "Tout en chiffres : 16 minimum",
       "too_long": "{extra} caractères de trop",
       "contains_identity": "Sans votre pseudo ni votre e-mail",
       "compromised": "Mot de passe divulgué, changez-le",
@@ -73,7 +74,8 @@
     "again": "Demander un nouveau lien"
   },
   "checklist": {
-    "length": "De 16 à 100 caractères",
+    "length": "De 12 à 100 caractères",
+    "digits": "Tout en chiffres : 16 minimum",
     "characters": "Caractères courants",
     "identity": "Sans votre pseudo ni votre e-mail",
     "match": "Identique dans les deux champs",
@@ -109,6 +111,7 @@
     "disable": {
       "title": "Désactiver la double authentification",
       "lead": "Votre compte ne sera protégé que par votre mot de passe",
+      "admin": "Vous perdrez aussi le rôle admin",
       "submit": "Désactiver"
     },
     "failure": {

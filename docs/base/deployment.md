@@ -11,7 +11,9 @@ description: "A tag builds images, the server pulls them: rc tags go to preprod,
 3. On the server, launchd runs `docker/deploy/pull-deploy.sh` every 5 minutes.
 
 The script compares the digest of `api:prod` (or `:preprod`) with the deployed one.
-On a change it backs up the database, checks out the tag, pulls, restarts and probes `/health`.
+On a change it backs up the database, checks out the tag, pulls, restarts and probes `/health`.\
+It refuses an image whose commit has no release tag: `vX.Y.Z` in prod, an rc too in preprod.\
+It also refuses a release whose `change-me` keys are not all in the secrets file.
 A failed release is not retried until a new one replaces it.\
 Apart from the deploy, it follows the `downloads-*` images and copies their installers into the
 site: see [native-builds](native-builds.md).\
@@ -91,10 +93,10 @@ The preprod's container is `rubiks_companion-preprod-caddy-1`.
 The tracker, `/matomo/matomo.php` and `/matomo/matomo.js`, stays public: visits are always counted.\
 Dev is never filtered.\
 Caddy reads the client's address from `X-Forwarded-For`, right to left, skipping the addresses of
-`CADDY_TRUSTED_PROXIES`: a client who forges the header gains nothing.\
-`CADDY_TRUSTED_PROXIES` is `private_ranges` by default, so a client of a private network counts as a
-proxy too and is never allowed.\
-To open both to the home network and the VPN, write these in `.env.prod.local`:
+`CADDY_TRUSTED_PROXIES`: a client from the Internet who forges the header gains nothing.\
+`CADDY_TRUSTED_PROXIES` is `private_ranges` by default, so a client of the home network counts as a
+proxy too: it can claim any address, one of `ADMIN_ALLOWED_IPS` included.\
+Always narrow it to the server's proxies, in `.env.prod.local` and `.env.preprod.local`:
 
 ```sh
 # The Docker networks of the server, where its proxies run: never the home network.
@@ -105,6 +107,7 @@ ADMIN_ALLOWED_IPS="192.168.1.0/24 10.8.0.0/24"
 
 These ranges are examples: list the Docker networks with
 `docker network inspect -f '{{range .IPAM.Config}}{{.Subnet}} {{end}}' $(docker network ls -q)`.\
+Too narrow, it leaves the front proxy out: every visitor then shares its address, and its limits.\
 A bearer token of the desktop or Android build never opens `/admin`: the back office needs a session.
 
 The compose files of each environment are listed in `docker/stack/<env>`, written by the base.

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Security;
 
 use App\Entity\User;
+use App\Http\ClientNetwork;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\SecurityBundle\Security;
@@ -31,7 +32,7 @@ final readonly class RegisterController
     #[Route('/api/auth/register', name: 'auth_register', methods: ['POST'])]
     public function __invoke(Request $request): JsonResponse
     {
-        if (!$this->registrationLimiter->create((string) $request->getClientIp())->consume()->isAccepted()) {
+        if (!$this->registrationLimiter->create(ClientNetwork::of($request))->consume()->isAccepted()) {
             return new JsonResponse(['error' => 'too_many_attempts'], Response::HTTP_TOO_MANY_REQUESTS);
         }
         $body = $request->toArray();

@@ -15,7 +15,7 @@
   >
     @if (opened()) {
       <form class="account-dialog" novalidate (ngSubmit)="submit()">
-        <p class="account-dialog__text">{{ 'auth.allRequired' | transloco }}</p>
+        <p class="account-dialog__required">{{ 'auth.required' | transloco }}</p>
         <div class="account-dialog__warning" role="note">
           <p class="account-dialog__warning-title">
             <app-icon class="account-dialog__warning-icon" [icon]="icons.warning" />

@@ -34,6 +34,11 @@ final readonly class SecurityMails
         $this->send(SecurityMail::PASSWORD_CHANGED, $user, $this->site);
     }
 
+    public function twoFactorOn(User $user): void
+    {
+        $this->send(SecurityMail::TWO_FACTOR_ON, $user, $this->site);
+    }
+
     public function twoFactorOff(User $user): void
     {
         $this->send(SecurityMail::TWO_FACTOR_OFF, $user, $this->site);

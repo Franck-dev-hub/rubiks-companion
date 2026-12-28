@@ -14,6 +14,14 @@ New seeds, such as migrations, arrive alone.
 Tag the few the app cannot live without: `test('…', { tag: '@main' }, async …)`.\
 In `AGENTS.md`, `castor ci` replaces `castor ci:all`.
 
+## interest: the poll leaves auth
+
+The "I'm interested" buttons were part of auth: they are now the interest option, off by default.
+
+- To keep them, add `interest` to the `options` of `.base.lock` before the update.
+- Without it, the `feature_interest` table stays: drop it in a migration of the project, and take
+  it out of the privacy page, `public/i18n/legal/`.
+
 ## back-office: EasyAdmin is gone
 
 The easyadmin option is now `back-office`, with pages of its own: the update renames it by itself.

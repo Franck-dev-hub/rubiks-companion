@@ -35,7 +35,7 @@ export class Field implements ControlValueAccessor {
   readonly hint = input<string>();
   readonly error = input<string>();
   readonly required = input(false, { transform: booleanAttribute });
-  /** Marks the label "(optional)": forms mark the few optional fields, never the required ones. */
+  /** Marks the label "(optional)". */
   readonly optional = input(false, { transform: booleanAttribute });
   readonly icon = input<LucideIcon>();
   readonly inputmode = input<string>();

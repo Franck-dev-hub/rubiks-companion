@@ -9,6 +9,11 @@ parameters:
     app.deleted_after: '10 years'
 
 rate_limiter:
+    # CNIL deliberation 2022-100: 12 characters are enough only with such a limit.
+    login_account:
+        policy: sliding_window
+        limit: 10
+        interval: '1 hour'
     registration:
         policy: sliding_window
         limit: 5

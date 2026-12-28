@@ -48,7 +48,8 @@ final class RegisterTest extends WebTestCase
      */
     public static function weakPasswords(): iterable
     {
-        yield 'under 16 characters' => ['fifteen chars!!', 'too_short'];
+        yield 'under 12 characters' => ['elevenchars', 'too_short'];
+        yield 'digits alone under 16' => ['123456789012345', 'digits_only'];
         yield 'over 100 characters' => [str_repeat('a', 101), 'too_long'];
         yield 'an emoji' => ['une phrase de passe 🙂 longue', 'unsupported_character'];
         yield 'holds the username' => ['my name is grace hopper', 'contains_identity'];
@@ -70,6 +71,20 @@ final class RegisterTest extends WebTestCase
 
         self::assertResponseStatusCodeSame(422);
         self::assertSame(['errors' => ['username' => 'invalid', 'email' => 'invalid']], $this->json());
+    }
+
+    public function testSixteenDigitsPass(): void
+    {
+        $this->register(['username' => 'ada', 'email' => 'ada@example.com', 'password' => '4929173305816642']);
+
+        self::assertResponseStatusCodeSame(201);
+    }
+
+    public function testRefusesAQuotedEmail(): void
+    {
+        $this->register(['username' => 'ada', 'email' => '"a;=1+1;b"@example.com', 'password' => self::PASSWORD]);
+
+        self::assertSame(['errors' => ['email' => 'invalid']], $this->json());
     }
 
     /**

@@ -44,7 +44,8 @@ With the auth option, `castor setup` and `castor reset` create two accounts, in 
 `castor 2fa` shows the current code, or type the secret in an authenticator app (Aegis).
 
 The fixtures bundle is a dev dependency: a preprod or prod build has neither the bundle nor the accounts.\
-There, run `bin/console app:user:create <email> <username> [--admin]` in the api container.\
+There, `bin/console app:user:create <email> <username>` in the api container makes an account, and
+`app:user:promote <email>` makes it an admin once its 2FA is on.\
 A project adds its own fixtures in `apps/api/src/DataFixtures/`: a new class is its own file.\
 `--append` never wipes: a fixture checks what is already there, as `DevAccountsFixtures` does.
 

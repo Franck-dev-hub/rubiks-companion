@@ -13,6 +13,7 @@ final class SecurityMail
 {
     public const string NEW_DEVICE = 'new_device';
     public const string PASSWORD_CHANGED = 'password_changed';
+    public const string TWO_FACTOR_ON = 'two_factor_on';
     public const string TWO_FACTOR_OFF = 'two_factor_off';
     public const string DELETION_SCHEDULED = 'deletion_scheduled';
     public const string PAUSED = 'paused';
@@ -22,6 +23,7 @@ final class SecurityMail
         'fr' => [
             self::NEW_DEVICE => ['Nouvelle connexion', "Depuis %s.\nPas vous ? Changez votre mot de passe."],
             self::PASSWORD_CHANGED => ['Mot de passe changé', 'Pas vous ? Réinitialisez-le sur %s.'],
+            self::TWO_FACTOR_ON => ['Double authentification activée', 'Pas vous ? Contactez-nous sur %s.'],
             self::TWO_FACTOR_OFF => ['Double authentification coupée', 'Pas vous ? Changez votre mot de passe sur %s.'],
             self::DELETION_SCHEDULED => ['Suppression prévue', "Compte supprimé le %s.\nSe connecter avant annule."],
             self::PAUSED => ['Compte mis en pause', "Vous ne l'utilisez plus.\nSe connecter sur %s le réveille."],
@@ -30,6 +32,7 @@ final class SecurityMail
         'es' => [
             self::NEW_DEVICE => ['Nuevo inicio de sesión', "Desde %s.\n¿No has sido tú? Cambia tu contraseña."],
             self::PASSWORD_CHANGED => ['Contraseña cambiada', '¿No has sido tú? Restablécela en %s.'],
+            self::TWO_FACTOR_ON => ['Doble autenticación activada', '¿No has sido tú? Contáctanos en %s.'],
             self::TWO_FACTOR_OFF => ['Doble autenticación desactivada', '¿No has sido tú? Cambia tu contraseña en %s.'],
             self::DELETION_SCHEDULED => ['Eliminación prevista', "Cuenta eliminada el %s.\nIniciar sesión antes la cancela."],
             self::PAUSED => ['Cuenta en pausa', "Ya no la usas.\nIniciar sesión en %s la reactiva."],
@@ -38,6 +41,7 @@ final class SecurityMail
         'it' => [
             self::NEW_DEVICE => ['Nuovo accesso', "Da %s.\nNon sei stato tu? Cambia la password."],
             self::PASSWORD_CHANGED => ['Password cambiata', 'Non sei stato tu? Reimpostala su %s.'],
+            self::TWO_FACTOR_ON => ['Doppia autenticazione attivata', 'Non sei stato tu? Contattaci su %s.'],
             self::TWO_FACTOR_OFF => ['Doppia autenticazione disattivata', 'Non sei stato tu? Cambia la password su %s.'],
             self::DELETION_SCHEDULED => ['Eliminazione prevista', "Account eliminato il %s.\nAccedere prima la annulla."],
             self::PAUSED => ['Account in pausa', "Non lo usi più.\nAccedere su %s lo riattiva."],
@@ -46,6 +50,7 @@ final class SecurityMail
         'en' => [
             self::NEW_DEVICE => ['New sign-in', "From %s.\nNot you? Change your password."],
             self::PASSWORD_CHANGED => ['Password changed', 'Not you? Reset it on %s.'],
+            self::TWO_FACTOR_ON => ['Two-factor on', 'Not you? Contact us on %s.'],
             self::TWO_FACTOR_OFF => ['Two-factor off', 'Not you? Change your password on %s.'],
             self::DELETION_SCHEDULED => ['Deletion scheduled', "Account deleted on %s.\nLogging in before cancels it."],
             self::PAUSED => ['Account paused', "You no longer use it.\nLogging in on %s wakes it."],

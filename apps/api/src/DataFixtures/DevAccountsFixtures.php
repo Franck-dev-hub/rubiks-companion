@@ -7,6 +7,7 @@ namespace App\DataFixtures;
 use App\Entity\TwoFactor;
 use App\Entity\User;
 use App\Repository\UserRepository;
+use App\Security\Admins;
 use App\Security\TwoFactor\TwoFactorCodes;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
@@ -46,8 +47,9 @@ final class DevAccountsFixtures extends Fixture
                 $manager->persist($user);
                 $manager->flush();
             }
-            // Also for an admin made before /admin asked for 2FA, which would find it closed.
+            // Also for a dev admin who turned 2FA off, which took the role away.
             if (\in_array('ROLE_ADMIN', $roles, true) && !$this->codes->of($user) instanceof TwoFactor) {
+                Admins::promote($user);
                 $this->codes->enable($user, self::TOTP_SECRET);
             }
         }

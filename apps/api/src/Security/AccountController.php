@@ -114,7 +114,9 @@ final readonly class AccountController
         $this->log->record(SecurityLog::PASSWORD_CHANGED, $user->getEmail());
         $this->mails->passwordChanged($user);
 
-        return $this->keeper->keep($user, $request);
+        $token = $this->keeper->keep($user, $request);
+
+        return null === $token ? new JsonResponse(null, Response::HTTP_NO_CONTENT) : new JsonResponse(['token' => $token]);
     }
 
     // The password, and the code once 2FA is on: a session left open cannot move the account.
@@ -149,7 +151,7 @@ final readonly class AccountController
         $email = EmailRules::normalise($body['email'] ?? null);
         $expires = \is_int($body['expires'] ?? null) ? $body['expires'] : 0;
         $user = $this->users->findOneByEmail($current);
-        if ('' === $email || !$user instanceof User || !$this->links->isValid($current, $email, $expires, IdentityCheck::text($body, 'hash'))) {
+        if ('' === $email || !$user instanceof User || !$this->links->isValid($user, $email, $expires, IdentityCheck::text($body, 'hash'))) {
             return new JsonResponse(['error' => 'invalid_link'], Response::HTTP_BAD_REQUEST);
         }
         if (null !== $this->emails->check($email)) {

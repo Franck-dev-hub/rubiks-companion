@@ -79,7 +79,8 @@ final readonly class Maintenance
 
     public function __invoke(RequestEvent $event): void
     {
-        $path = $event->getRequest()->getPathInfo();
+        // Decoded as the router does: /%61pi is /api.
+        $path = rawurldecode($event->getRequest()->getPathInfo());
         if (!$event->isMainRequest() || !str_starts_with($path, '/api') || 1 === preg_match(self::OPEN, $path)
             || !$this->isOn() || $this->security->isGranted('ROLE_ADMIN')) {
             return;

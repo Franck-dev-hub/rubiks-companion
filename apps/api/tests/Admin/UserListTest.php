@@ -6,6 +6,7 @@ namespace App\Tests\Admin;
 
 use App\Entity\AccountDeletion;
 use App\Entity\AdminLog;
+use App\Entity\User;
 use Symfony\Component\DomCrawler\Crawler;
 
 final class UserListTest extends AdminTestCase
@@ -60,6 +61,7 @@ final class UserListTest extends AdminTestCase
     public function testTheCsvExportKeepsFormulasAsTextAndIsLogged(): void
     {
         $this->bob->rename('=cmd');
+        $this->entityManager->persist(new User('"a;=1+1"@example.com', 'quoted'));
         $this->entityManager->flush();
 
         $this->client->request('GET', '/admin/user/export.csv');
@@ -69,6 +71,7 @@ final class UserListTest extends AdminTestCase
         self::assertResponseHeaderSame('Content-Type', 'text/csv; charset=utf-8');
         self::assertStringContainsString("'=cmd,bob@example.com", $csv);
         self::assertStringNotContainsString('$2y$', $csv);
+        self::assertStringContainsString("a;'=1+1", $csv, 'Split at the ;, the formula is still text.');
         self::assertSame(1, $this->entityManager->getRepository(AdminLog::class)->count(['action' => 'export', 'entityId' => '*']));
     }
 

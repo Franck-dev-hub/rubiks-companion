@@ -131,8 +131,10 @@ final class SystemPagesTest extends AdminTestCase
             $this->client->getCookieJar()->clear();
             $this->client->request('GET', '/api');
             self::assertResponseStatusCodeSame(503);
-            $this->client->request('GET', '/api/auth/me');
-            self::assertResponseStatusCodeSame(503);
+            foreach (['/api/auth/me', '/%61pi/auth/me'] as $path) {
+                $this->client->request('GET', $path);
+                self::assertResponseStatusCodeSame(503);
+            }
             $this->client->request('POST', '/api/auth/login', server: ['CONTENT_TYPE' => 'application/json'], content: '{"login":"x@example.com","password":"wrong-password"}');
             self::assertResponseStatusCodeSame(401);
         } finally {

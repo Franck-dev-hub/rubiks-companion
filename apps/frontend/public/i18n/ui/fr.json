@@ -87,5 +87,11 @@
     "open": "Ouvrir l'app",
     "light": "Passer au thème clair",
     "dark": "Passer au thème sombre"
+  },
+  "environment": {
+    "dev": "Développement",
+    "preprod": "Préproduction",
+    "fold": "Réduire",
+    "unfold": "Afficher l'environnement"
   }
 }

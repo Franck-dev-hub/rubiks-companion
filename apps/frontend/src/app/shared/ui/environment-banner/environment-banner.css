@@ -1,0 +1,66 @@
+/* Fixed over the page, so it moves no layout and stays above the sticky header. */
+.environment-banner {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 10;
+  height: 0;
+  border-block-start: 3px solid var(--environment-colour);
+  /* Only the tab takes clicks: the strip lets them through to the header. */
+  pointer-events: none;
+}
+
+.environment-banner--dev {
+  --environment-colour: var(--environment-dev);
+}
+
+.environment-banner--preprod {
+  --environment-colour: var(--environment-preprod);
+}
+
+/* Hangs from the strip, in the middle: folded, a quarter disc tucked in the top-left corner. */
+.environment-banner__tab {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 var(--space-2) var(--space-1);
+  border: 0;
+  border-radius: 0 0 var(--radius-inner) var(--radius-inner);
+  background: var(--environment-colour);
+  /* The ground is light in the light theme and dark in the dark one: both read on the colour. */
+  color: var(--ground);
+  font: inherit;
+  font-size: var(--text-caption);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.environment-banner__tab:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.environment-banner--folded .environment-banner__tab {
+  left: 0;
+  translate: none;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0.0625rem;
+  border-radius: 0 0 100% 0;
+}
+
+.environment-banner__icon {
+  width: 1rem;
+  height: 1rem;
+}

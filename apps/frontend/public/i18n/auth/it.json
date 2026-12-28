@@ -3,7 +3,7 @@
   "email": "E-mail",
   "login": "E-mail o nome utente",
   "submit": "Accedi",
-  "allRequired": "Tutti i campi sono obbligatori.",
+  "required": "* obbligatorio",
   "remember": "Resta connesso",
   "noAccount": "Non hai ancora un account?",
   "password": {
@@ -17,7 +17,7 @@
   },
   "failure": {
     "invalid_credentials": "Nome utente o password errati",
-    "too_many_attempts": "Troppi tentativi, riprova tra 15 minuti",
+    "too_many_attempts": "Troppi tentativi, riprova più tardi",
     "account_suspended": "Account sospeso, contattaci",
     "invalid_code": "Codice errato, aspetta il prossimo o usa un codice di riserva",
     "unknown": "Qualcosa non ha funzionato, riprova",
@@ -46,6 +46,7 @@
     },
     "password": {
       "too_short": "{missing, plural, one {Manca # carattere} other {Mancano # caratteri}}.",
+      "digits_only": "Solo cifre: almeno 16",
       "too_long": "{extra} caratteri di troppo",
       "contains_identity": "Senza il tuo nome utente né la tua e-mail",
       "compromised": "Password divulgata, scegline un'altra",
@@ -73,7 +74,8 @@
     "again": "Chiedi un nuovo link"
   },
   "checklist": {
-    "length": "Da 16 a 100 caratteri",
+    "length": "Da 12 a 100 caratteri",
+    "digits": "Solo cifre: almeno 16",
     "characters": "Caratteri comuni",
     "identity": "Senza il tuo nome utente né la tua e-mail",
     "match": "Uguale nei due campi",
@@ -109,6 +111,7 @@
     "disable": {
       "title": "Disattiva la verifica in due passaggi",
       "lead": "Il tuo account sarà protetto solo dalla password",
+      "admin": "Perderai anche il ruolo di amministratore",
       "submit": "Disattiva"
     },
     "failure": {
