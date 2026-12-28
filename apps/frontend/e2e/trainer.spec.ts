@@ -123,3 +123,30 @@ test('keeps the session at hand while the cases scroll', async ({ page }) => {
   await page.locator('.set-page__tile').nth(30).scrollIntoViewIfNeeded();
   await expect(start).toBeInViewport({ ratio: 1 });
 });
+
+test('plays every move asked for in a hurry', async ({ page }) => {
+  await signIn(page);
+  await page.goto('/fr/trainer/pll/case?caseId=pll/t');
+  await expect(page.locator('.turning-cube__body')).toBeVisible();
+  const steps = await page.evaluate(async () => {
+    const forward = document.querySelectorAll<HTMLElement>('.algorithm-player__control')[3];
+    const on = () =>
+      [...document.querySelectorAll('.algorithm-player__move')].findIndex((move) =>
+        move.classList.contains('algorithm-player__move--on'),
+      );
+    const seen = new Set<number>();
+    for (let click = 0; click < 5; click++) {
+      forward.click();
+      await new Promise((resolve) => setTimeout(resolve, 60));
+      seen.add(on());
+    }
+    const end = performance.now() + 1500;
+    while (performance.now() < end) {
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+      seen.add(on());
+    }
+
+    return [...seen];
+  });
+  expect(steps).toEqual([-1, 0, 1, 2, 3, 4]);
+});

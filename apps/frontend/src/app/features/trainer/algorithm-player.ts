@@ -22,6 +22,7 @@ import { scrambledFacelets } from '../../shared/cube/cube-pattern';
 import { CubeArrows } from '../../shared/cube/cube-arrows';
 import { CubeTurntable } from '../../shared/cube/cube-turntable';
 import { LayerTurn, layerTurn, reversed } from '../../shared/cube/layer-turn';
+import { TurnQueue } from '../../shared/cube/turn-queue';
 import { Icon } from '../../shared/ui/icon/icon';
 import { FACE_FILLS } from './case-fills';
 import { focusOn } from './slot-look';
@@ -65,11 +66,13 @@ export class AlgorithmPlayer {
   });
 
   private readonly turntable = viewChild(CubeTurntable);
-  private frame = 0;
+  private readonly queue = new TurnQueue();
+  // The step the waiting turns lead to.
+  private target = 0;
   private pause: ReturnType<typeof setTimeout> | undefined;
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => this.halt());
+    inject(DestroyRef).onDestroy(() => this.goTo(0));
     effect(() => {
       const algorithm = this.algorithm();
       untracked(() => {
@@ -86,15 +89,18 @@ export class AlgorithmPlayer {
 
   protected toggle(): void {
     if (this.playing()) {
-      this.halt();
+      this.hold();
 
       return;
     }
-    if (this.step() === this.moves().length) {
+    if (this.target === this.moves().length) {
       this.goTo(0);
     }
     this.playing.set(true);
-    this.playNext();
+    // A turn under way calls the next one when it ends.
+    if (this.queue.idle) {
+      this.turnTo(this.target + 1);
+    }
   }
 
   // The view turned by hand comes back too.
@@ -104,68 +110,60 @@ export class AlgorithmPlayer {
   }
 
   protected goTo(step: number): void {
-    this.halt();
+    this.hold();
+    this.queue.clear();
+    this.turn.set(null);
+    this.target = step;
     this.step.set(step);
   }
 
   protected forward(): void {
-    this.halt();
-    const step = this.step();
-    if (step < this.moves().length) {
-      this.animate(layerTurn(this.moves()[step]), () => this.step.set(step + 1));
+    this.hold();
+    if (this.target < this.moves().length) {
+      this.turnTo(this.target + 1);
     }
   }
 
   protected back(): void {
-    this.halt();
-    const step = this.step();
-    if (step > 0) {
-      this.animate(reversed(layerTurn(this.moves()[step - 1])), () => this.step.set(step - 1));
+    this.hold();
+    if (this.target > 0) {
+      this.turnTo(this.target - 1);
     }
   }
 
-  private playNext(): void {
-    const step = this.step();
-    this.animate(layerTurn(this.moves()[step]), () => {
-      this.step.set(step + 1);
-      if (step + 1 === this.moves().length) {
-        this.playing.set(false);
-
-        return;
-      }
-      this.pause = setTimeout(() => this.playNext(), PAUSE_MS);
+  private turnTo(step: number): void {
+    const move = layerTurn(this.moves()[Math.min(step, this.target)]);
+    const turn = step > this.target ? move : reversed(move);
+    this.target = step;
+    this.queue.add({
+      durationMs: TURN_MS * (Math.abs(turn.quarters) === 2 ? 1.5 : 1),
+      frame: (part) => {
+        this.turn.set(turn);
+        this.angle.set(part);
+      },
+      done: () => {
+        this.turn.set(null);
+        this.step.set(step);
+        this.playOn();
+      },
     });
   }
 
-  private animate(turn: LayerTurn, done: () => void): void {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      done();
+  private playOn(): void {
+    if (!this.playing() || this.step() !== this.target) {
+      return;
+    }
+    if (this.target === this.moves().length) {
+      this.playing.set(false);
 
       return;
     }
-    const duration = TURN_MS * (Math.abs(turn.quarters) === 2 ? 1.5 : 1);
-    let startedAt: number | null = null;
-    this.angle.set(0);
-    this.turn.set(turn);
-    const tick = (now: number): void => {
-      startedAt ??= now;
-      const progress = Math.min(1, (now - startedAt) / duration);
-      if (progress === 1) {
-        this.turn.set(null);
-        done();
-
-        return;
-      }
-      this.angle.set(progress * progress * (3 - 2 * progress));
-      this.frame = requestAnimationFrame(tick);
-    };
-    this.frame = requestAnimationFrame(tick);
+    this.pause = setTimeout(() => this.turnTo(this.target + 1), PAUSE_MS);
   }
 
-  private halt(): void {
-    cancelAnimationFrame(this.frame);
+  // The turn under way still ends: a cube is never left between two moves.
+  private hold(): void {
     clearTimeout(this.pause);
-    this.turn.set(null);
     this.playing.set(false);
   }
 }

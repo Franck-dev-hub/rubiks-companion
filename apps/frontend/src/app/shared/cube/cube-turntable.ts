@@ -10,6 +10,7 @@ import { FaceColours } from '../cubes/cube';
 import { CubeModel } from './cube-model';
 import { LayerTurn } from './layer-turn';
 import { Quaternion, THREE_QUARTER, aboutAxis, between, conjugate, multiply } from './quaternion';
+import { TurnQueue } from './turn-queue';
 import { TurningCube } from './turning-cube';
 
 // Radians the cube turns for each pixel dragged.
@@ -66,18 +67,17 @@ export class CubeTurntable {
   readonly angle = input(0);
   protected readonly rotation = signal<Quaternion>(THREE_QUARTER);
   private dragFrom: { x: number; y: number } | null = null;
-  private frame = 0;
-  // Where the turn under way ends.
-  private target: Quaternion | null = null;
+  private readonly queue = new TurnQueue();
+  // Where the last turn of the queue ends.
+  private target: Quaternion = THREE_QUARTER;
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => cancelAnimationFrame(this.frame));
+    inject(DestroyRef).onDestroy(() => this.queue.clear());
   }
 
   // About the cube's own upright axes, so three faces stay in sight after each turn.
   quarterTurn(axis: 'x' | 'y', quarters: number): void {
-    this.settle();
-    const from = this.rotation();
+    const from = this.queue.idle ? this.rotation() : this.target;
     const at = (part: number): Quaternion =>
       multiply(
         multiply(
@@ -91,43 +91,22 @@ export class CubeTurntable {
 
   // The shortest way back to the first view.
   reset(): void {
-    this.settle();
+    this.queue.clear();
     const from = this.rotation();
     this.animate((part) => between(from, THREE_QUARTER, part), THREE_QUARTER);
   }
 
   private animate(at: (part: number) => Quaternion, target: Quaternion): void {
     this.target = target;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      this.settle();
-
-      return;
-    }
-    let startedAt: number | null = null;
-    const tick = (now: number): void => {
-      startedAt ??= now;
-      const part = Math.min(1, (now - startedAt) / TURN_MS);
-      if (part === 1) {
-        this.settle();
-
-        return;
-      }
-      this.rotation.set(at(part * part * (3 - 2 * part)));
-      this.frame = requestAnimationFrame(tick);
-    };
-    this.frame = requestAnimationFrame(tick);
-  }
-
-  private settle(): void {
-    cancelAnimationFrame(this.frame);
-    if (this.target !== null) {
-      this.rotation.set(this.target);
-      this.target = null;
-    }
+    this.queue.add({
+      durationMs: TURN_MS,
+      frame: (part) => this.rotation.set(at(part)),
+      done: () => this.rotation.set(target),
+    });
   }
 
   protected onDragStart(event: PointerEvent): void {
-    this.settle();
+    this.queue.finish();
     (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
     this.dragFrom = { x: event.clientX, y: event.clientY };
   }
