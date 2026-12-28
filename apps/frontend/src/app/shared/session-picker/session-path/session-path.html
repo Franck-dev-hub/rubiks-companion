@@ -1,0 +1,69 @@
+@if (choice.cube(); as cube) {
+  @let session = choice.session();
+  @if (session !== null || choice.allowsAll) {
+    <app-filter-bar
+      [name]="cube.name ?? ('puzzles.' + cube.puzzle | transloco)"
+      [detail]="detail()"
+      [label]="'picker.open' | transloco"
+      (opened)="opened.emit(null)"
+    >
+      <app-cube-icon [cube]="cube" />
+    </app-filter-bar>
+    <div
+      class="session-path"
+      role="group"
+      (cdkObserveContent)="fit()"
+      [attr.aria-label]="'picker.open' | transloco"
+    >
+      <button
+        type="button"
+        class="session-path__part"
+        aria-haspopup="dialog"
+        (click)="opened.emit('cube')"
+      >
+        <span class="visually-hidden">{{ 'picker.cube' | transloco }}&ngsp;</span>
+        <app-cube-icon class="session-path__cube" [cube]="cube" />
+        <span class="session-path__name">{{
+          cube.name ?? ('puzzles.' + cube.puzzle | transloco)
+        }}</span>
+      </button>
+      @if (choice.event(); as event) {
+        <button
+          type="button"
+          class="session-path__part"
+          aria-haspopup="dialog"
+          [attr.title]="'events.' + event.kind | transloco"
+          (click)="opened.emit('event')"
+        >
+          <span class="visually-hidden">{{ 'picker.event' | transloco }}&ngsp;</span>
+          <app-event-icon [kind]="event.kind" />
+          <span class="session-path__name session-path__name--event">{{
+            'events.' + event.kind | transloco
+          }}</span>
+        </button>
+      }
+      <button
+        type="button"
+        class="session-path__part"
+        aria-haspopup="dialog"
+        (click)="opened.emit('session')"
+      >
+        <span class="visually-hidden">{{ 'picker.session' | transloco }}&ngsp;</span>
+        @if (session === null) {
+          <app-icon class="session-path__all" [icon]="allIcon" />
+          <span class="session-path__name session-path__name--all">{{
+            'picker.all' | transloco
+          }}</span>
+        } @else {
+          <span
+            class="session-path__swatch"
+            [style.background]="'var(--sticker-' + session.colour + ')'"
+          ></span>
+          <span class="session-path__name">{{
+            session.name ?? ('sessions.default' | transloco)
+          }}</span>
+        }
+      </button>
+    </div>
+  }
+}

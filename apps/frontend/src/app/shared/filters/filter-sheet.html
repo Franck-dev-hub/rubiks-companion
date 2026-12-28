@@ -1,0 +1,68 @@
+<!-- The keyboard closes it with Escape, natively: the backdrop tap is only a pointer shortcut. -->
+<!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+<dialog
+  #dialog
+  class="filter-sheet"
+  aria-labelledby="filter-sheet-title"
+  (click)="onDialogClick($event)"
+>
+  <div class="filter-sheet__body">
+    <app-sheet-handle />
+    <div class="filter-sheet__head">
+      @if (field() && !alone()) {
+        <button
+          type="button"
+          class="filter-sheet__button"
+          [attr.aria-label]="'picker.back' | transloco"
+          (click)="back()"
+        >
+          <app-icon [icon]="icons.back" />
+        </button>
+      }
+      <h2 id="filter-sheet-title" class="filter-sheet__title">{{ field()?.ask ?? heading() }}</h2>
+      <button
+        type="button"
+        class="filter-sheet__button filter-sheet__button--close"
+        [attr.aria-label]="'picker.close' | transloco"
+        (click)="close()"
+      >
+        <app-icon [icon]="icons.close" />
+      </button>
+    </div>
+    @if (field(); as field) {
+      <div class="filter-sheet__panel">
+        <div class="filter-sheet__choices">
+          <ng-container
+            [ngTemplateOutlet]="choices()"
+            [ngTemplateOutletContext]="{ $implicit: field.id }"
+          />
+        </div>
+      </div>
+    } @else {
+      <div class="filter-sheet__fields">
+        @for (each of fields(); track each.id) {
+          <button type="button" class="filter-sheet__field" (click)="show(each.id)">
+            <span class="filter-sheet__icon" aria-hidden="true">
+              <ng-container
+                [ngTemplateOutlet]="icon()"
+                [ngTemplateOutletContext]="{ $implicit: each.id }"
+              />
+            </span>
+            <span class="filter-sheet__label">{{ each.label }}&ngsp;</span>
+            <span class="filter-sheet__value">{{ each.value }}</span>
+            <app-icon class="filter-sheet__chevron" [icon]="icons.open" />
+          </button>
+        }
+      </div>
+      <!-- What else the page lets the user choose. -->
+      <ng-content />
+      <button type="button" class="filter-sheet__action" (click)="close()">
+        {{
+          result() === null
+            ? ('filters.done' | transloco)
+            : ('filters.show' | transloco: { what: result() })
+        }}
+      </button>
+    }
+  </div>
+</dialog>

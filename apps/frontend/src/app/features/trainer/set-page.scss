@@ -1,3 +1,4 @@
+@use '../../../styles/back';
 @use '../../../styles/foot-bar';
 @use '../../../styles/interaction';
 @use '../../../styles/page';
@@ -21,9 +22,18 @@
 
   &__header {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px 16px;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__back {
+    @include back.link;
+
+    margin-bottom: -10px;
+  }
+
+  &__back-icon {
+    @include back.icon;
   }
 
   &__heading {
@@ -31,7 +41,6 @@
     align-items: center;
     // The dots sit at the right, as in the lists.
     justify-content: space-between;
-    flex: 1 1 auto;
     gap: 14px;
   }
 

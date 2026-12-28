@@ -1,0 +1,108 @@
+@use 'interaction';
+
+// The text and the lines of a chart: quiet, the data stands out.
+@mixin axis {
+  fill: var(--color-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+@mixin key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 8px 0 0;
+  padding: 0;
+  color: var(--color-ink-soft);
+  font-size: 13px;
+  list-style: none;
+}
+
+@mixin key-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@mixin key-line($colour) {
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  background: $colour;
+}
+
+@mixin key-dot($colour) {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: $colour;
+}
+
+// A picture, a name and a time over a bar, to rank a few things.
+@mixin ranks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@mixin rank {
+  display: grid;
+  grid-template-columns: var(--rank-picture, 28px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3px 10px;
+  padding: 10px 0;
+
+  &:not(:first-child) {
+    border-top: 1px solid var(--color-line-soft);
+  }
+}
+
+@mixin rank-picture {
+  grid-row: 1 / span 3;
+}
+
+@mixin rank-name {
+  font-weight: 620;
+  overflow-wrap: anywhere;
+}
+
+@mixin rank-time {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+@mixin rank-bar {
+  display: flex;
+  grid-column: 2 / -1;
+  gap: 2px;
+  height: 10px;
+}
+
+@mixin rank-detail {
+  grid-column: 2 / -1;
+  color: var(--color-muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+// What to do next, under what the numbers say.
+@mixin action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 12px;
+  padding: 0 18px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 14px;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 16px;
+  font-weight: 680;
+  text-decoration: none;
+  cursor: pointer;
+
+  @include interaction.hover-accent;
+}

@@ -1,6 +1,9 @@
 <div class="set-page">
   <header class="set-page__header">
-    <app-trainer-path [set]="algorithmSet()" [back]="[]" />
+    <a class="set-page__back" [routerLink]="'/trainer' | appLink">
+      <app-icon class="set-page__back-icon" [icon]="icons.back" />
+      {{ 'trainer.title' | transloco }}
+    </a>
     @if (algorithmSet(); as algorithmSet) {
       <div class="set-page__heading">
         <h1 class="set-page__title">
@@ -9,6 +12,7 @@
         <app-set-level [level]="algorithmSet.level" />
       </div>
     }
+    <app-trainer-path [set]="algorithmSet()" />
   </header>
   @if (algorithmSet(); as algorithmSet) {
     @if (step(); as step) {

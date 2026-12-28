@@ -1,5 +1,14 @@
 @use '../../../styles/interaction';
 
+// Still read out by a screen reader.
+@mixin name-read-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
 :host {
   display: block;
   container-type: inline-size;
@@ -30,11 +39,9 @@
     white-space: nowrap;
     cursor: pointer;
 
-    // The number under its icon says what the icon stands for.
     @container (width < 35rem) {
-      flex-direction: column;
-      gap: 2px;
-      min-height: 52px;
+      gap: 4px;
+      padding: 0 4px;
     }
 
     &--on {
@@ -55,17 +62,19 @@
     color: var(--color-muted);
     font-size: 13px;
     font-variant-numeric: tabular-nums;
-    line-height: 1.2;
   }
 
   // Where five names are too tight, only the chosen filter shows its own.
   &__option:not(&__option--on) &__name {
     @container (width < 35rem) {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
+      @include name-read-only;
+    }
+  }
+
+  // The narrowest phones have no room for that one either.
+  &__name {
+    @container (width < 16rem) {
+      @include name-read-only;
     }
   }
 

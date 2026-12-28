@@ -1,0 +1,149 @@
+<app-filter-sheet
+  [heading]="heading()"
+  [fields]="fields()"
+  [choices]="choices"
+  [icon]="icon"
+  [result]="result()"
+>
+  <ng-content />
+</app-filter-sheet>
+<ng-template #icon let-field>
+  @switch (field) {
+    @case ('cube') {
+      @if (choice.cube(); as cube) {
+        <app-cube-icon [cube]="cube" />
+      }
+    }
+    @case ('event') {
+      @if (choice.event(); as event) {
+        <app-event-icon [kind]="event.kind" />
+      }
+    }
+    @case ('session') {
+      @if (choice.session(); as session) {
+        <span
+          class="session-sheet__swatch"
+          [style.background]="'var(--sticker-' + session.colour + ')'"
+        ></span>
+      } @else {
+        <app-icon class="session-sheet__glyph" [icon]="icons.all" />
+      }
+    }
+  }
+</ng-template>
+<ng-template #choices let-field>
+  @switch (field) {
+    @case ('cube') {
+      @for (entry of tallied(); track entry.cube.id) {
+        @let cube = entry.cube;
+        <button
+          type="button"
+          class="session-sheet__option"
+          [class.session-sheet__option--current]="cube.id === choice.cube()?.id"
+          [attr.aria-pressed]="cube.id === choice.cube()?.id"
+          (click)="pickCube(cube.id)"
+        >
+          <app-cube-icon [cube]="cube" />
+          <span class="session-sheet__text">
+            <span class="session-sheet__name">{{
+              cube.name ?? ('puzzles.' + cube.puzzle | transloco)
+            }}</span>
+            @if (cube.name) {
+              <span class="session-sheet__detail">{{ 'puzzles.' + cube.puzzle | transloco }}</span>
+            }
+            <span class="session-sheet__detail">{{
+              'timer.solveCount' | transloco: { count: entry.count }
+            }}</span>
+          </span>
+          @if (cube.id === choice.cube()?.id) {
+            <app-icon class="session-sheet__glyph" [icon]="icons.check" />
+          }
+        </button>
+      }
+    }
+    @case ('event') {
+      @for (event of events(); track event.id) {
+        <button
+          type="button"
+          class="session-sheet__option"
+          [class.session-sheet__option--current]="event.id === choice.event()?.id"
+          [attr.aria-pressed]="event.id === choice.event()?.id"
+          (click)="pickEvent(event.id)"
+        >
+          <app-event-icon [kind]="event.kind" />
+          <span class="session-sheet__text">
+            <span class="session-sheet__name">{{ 'events.' + event.kind | transloco }}</span>
+            <span class="session-sheet__detail">{{
+              'picker.sessionCount' | transloco: { count: event.sessions }
+            }}</span>
+            <ng-container
+              [ngTemplateOutlet]="tally"
+              [ngTemplateOutletContext]="{ $implicit: event }"
+            />
+          </span>
+          @if (event.id === choice.event()?.id) {
+            <app-icon class="session-sheet__glyph" [icon]="icons.check" />
+          }
+        </button>
+      }
+    }
+    @case ('session') {
+      @if (choice.allowsAll) {
+        <button
+          type="button"
+          class="session-sheet__option"
+          [class.session-sheet__option--current]="choice.session() === null"
+          [attr.aria-pressed]="choice.session() === null"
+          (click)="pickSession(null)"
+        >
+          <app-icon class="session-sheet__glyph" [icon]="icons.all" />
+          <span class="session-sheet__text">
+            <span class="session-sheet__name">{{ 'picker.allSessions' | transloco }}</span>
+          </span>
+          @if (choice.session() === null) {
+            <app-icon class="session-sheet__glyph" [icon]="icons.check" />
+          }
+        </button>
+      }
+      @for (entry of sessions(); track entry.session.id) {
+        <button
+          type="button"
+          class="session-sheet__option"
+          [class.session-sheet__option--current]="entry.session.id === choice.session()?.id"
+          [attr.aria-pressed]="entry.session.id === choice.session()?.id"
+          (click)="pickSession(entry.session.id)"
+        >
+          <span
+            class="session-sheet__swatch"
+            [style.background]="'var(--sticker-' + entry.session.colour + ')'"
+          ></span>
+          <span class="session-sheet__text">
+            <span class="session-sheet__name">{{
+              entry.session.name ?? ('sessions.default' | transloco)
+            }}</span>
+            <ng-container
+              [ngTemplateOutlet]="tally"
+              [ngTemplateOutletContext]="{ $implicit: entry }"
+            />
+          </span>
+          @if (entry.session.id === choice.session()?.id) {
+            <app-icon class="session-sheet__glyph" [icon]="icons.check" />
+          }
+        </button>
+      }
+    }
+  }
+  <a class="session-sheet__manage" [routerLink]="'/cubes' | appLink">{{
+    'picker.manage' | transloco
+  }}</a>
+</ng-template>
+<ng-template #tally let-tally>
+  <span class="session-sheet__detail">{{
+    'timer.solveCount' | transloco: { count: tally.count }
+  }}</span>
+  @if (tally.best !== null) {
+    <span class="session-sheet__best">PB {{ time(tally.best) }}</span>
+  }
+</ng-template>
+<!-- Keys built at run time, for the key check. -->
+<!-- t(picker.cube, picker.event, picker.session, picker.ask.cube, picker.ask.event, picker.ask.session) -->

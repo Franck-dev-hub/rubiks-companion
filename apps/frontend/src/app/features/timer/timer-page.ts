@@ -8,6 +8,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { LucideSettings } from '@lucide/angular';
 import { CubeNet } from '../../shared/cube/cube-net';
 import { ScrambleGuide } from '../../shared/cube/scramble-guide';
 import { CubeView } from '../../shared/cube/cube-view';
@@ -24,8 +25,12 @@ import { CubeStart } from './cube-start.service';
 import { ScrambleBar } from './scramble/scramble-bar';
 import { ScrambleButton } from './scramble/scramble-button';
 import { ScrambleState } from './scramble/scramble-state.service';
-import { SessionPath } from './session-path/session-path';
-import { SessionTree, TreeLevel } from './session-tree/session-tree';
+import { SessionPath } from '../../shared/session-picker/session-path/session-path';
+import {
+  SessionField,
+  SessionSheet,
+} from '../../shared/session-picker/session-sheet/session-sheet';
+import { Icon } from '../../shared/ui/icon/icon';
 import { PreviewSheet } from './preview-sheet/preview-sheet';
 import { StatsPanel } from './stats-panel/stats-panel';
 import { TimerClock } from './timer-clock.service';
@@ -40,10 +45,11 @@ import { TimerSettingsService } from '../../core/timer-settings.service';
     TranslocoPipe,
     SolveSheet,
     SessionPath,
-    SessionTree,
+    SessionSheet,
     CubeSheet,
     CubeView,
     TimerOptions,
+    Icon,
     PreviewSheet,
     ScrambleBar,
     ScrambleButton,
@@ -62,6 +68,7 @@ import { TimerSettingsService } from '../../core/timer-settings.service';
   },
 })
 export class TimerPage {
+  protected readonly settingsIcon = LucideSettings;
   protected readonly cubes = inject(CubesService);
   protected readonly settings = inject(TimerSettingsService);
   protected readonly smartCube = inject(SmartCubeService);
@@ -74,7 +81,7 @@ export class TimerPage {
 
   private readonly statsPanel = viewChild.required(StatsPanel);
   private readonly solveSheet = viewChild.required(SolveSheet);
-  private readonly sessionTree = viewChild.required(SessionTree);
+  private readonly sessionSheet = viewChild.required(SessionSheet);
   private readonly cubeSheet = viewChild.required(CubeSheet);
   private readonly cubeView = viewChild.required(CubeView);
   private readonly timerOptions = viewChild.required(TimerOptions);
@@ -108,14 +115,14 @@ export class TimerPage {
     this.input.bind({
       sheetOpen,
       openShortcuts: () => this.openShortcuts(),
-      openPicker: () => this.openTree('cube'),
+      openPicker: () => this.openPicker('cube'),
     });
   }
 
   private sheetOpen(): boolean {
     return (
       this.solveSheet().isOpen() ||
-      this.sessionTree().isOpen() ||
+      this.sessionSheet().isOpen() ||
       this.cubeSheet().isOpen() ||
       this.previewSheet().isOpen() ||
       this.scrambleButton()?.isOpen() === true ||
@@ -160,9 +167,9 @@ export class TimerPage {
     this.solveSheet().open(numbered);
   }
 
-  protected openTree(level: TreeLevel): void {
+  protected openPicker(field: SessionField | null): void {
     this.clock.cancel();
-    this.sessionTree().open(level);
+    this.sessionSheet().open(field);
   }
 
   protected moveSolves(solves: Solve[]): void {

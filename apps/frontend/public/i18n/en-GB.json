@@ -158,6 +158,8 @@
     "smartCube": "Smart cube",
     "addCube": "Add a cube",
     "event": "Event",
+    "all": "All",
+    "allSessions": "All sessions",
     "newSession": "New session",
     "back": "Back",
     "on": "On {cube}, {event}",
@@ -204,7 +206,7 @@
       "event": "Which event?",
       "session": "Which session?"
     },
-    "best": "best {time}"
+    "title": "Cube and session"
   },
   "faces": {
     "U": "Up face",
@@ -393,7 +395,7 @@
       "expert": "Expert"
     },
     "method": {
-      "lbl": "Layer by layer (LBL)",
+      "lbl": "LBL",
       "cfop-4look": "CFOP, last layer in 4 steps",
       "cfop": "CFOP, last layer in 2 steps",
       "zz": "ZZ",
@@ -473,7 +475,6 @@
     },
     "path": {
       "open": "Change method or set",
-      "back": "Back",
       "puzzle": "Which puzzle?",
       "method": "Which method?",
       "set": "Which set?",
@@ -633,6 +634,12 @@
       "same": "Same time as last time",
       "more": "{count} more"
     },
+    "field": {
+      "puzzle": "Puzzle",
+      "method": "Method",
+      "set": "Set",
+      "all": "All"
+    },
     "does": {
       "orient": "orient the last layer",
       "permute": "permute the last layer"
@@ -710,5 +717,10 @@
     "restored": "{count, plural, =0 {Backup loaded, no new time.} one {Backup loaded, # time added.} other {Backup loaded, # times added.}}",
     "invalid": "This file is not a Rubik's Companion backup.",
     "failed": "The backup could not be loaded. Try again."
+  },
+  "filters": {
+    "title": "Filters",
+    "show": "Show {what}",
+    "done": "Done"
   }
 }

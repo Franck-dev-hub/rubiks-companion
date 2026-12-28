@@ -158,6 +158,8 @@
     "smartCube": "Cubo inteligente",
     "addCube": "Añadir un cubo",
     "event": "Prueba",
+    "all": "Todas",
+    "allSessions": "Todas las sesiones",
     "newSession": "Nueva sesión",
     "back": "Volver",
     "on": "En {cube}, {event}",
@@ -204,7 +206,7 @@
       "event": "¿Qué prueba?",
       "session": "¿Qué sesión?"
     },
-    "best": "mejor {time}"
+    "title": "Cubo y sesión"
   },
   "faces": {
     "U": "Cara superior",
@@ -393,7 +395,7 @@
       "expert": "Experto"
     },
     "method": {
-      "lbl": "Capa por capa (LBL)",
+      "lbl": "LBL",
       "cfop-4look": "CFOP en 4 pasos",
       "cfop": "CFOP en 2 pasos",
       "zz": "ZZ",
@@ -473,7 +475,6 @@
     },
     "path": {
       "open": "Cambiar de método o de conjunto",
-      "back": "Volver",
       "puzzle": "¿Qué puzle?",
       "method": "¿Qué método?",
       "set": "¿Qué conjunto?",
@@ -633,6 +634,12 @@
       "same": "El mismo tiempo que la última vez",
       "more": "{count} más"
     },
+    "field": {
+      "puzzle": "Puzle",
+      "method": "Método",
+      "set": "Conjunto",
+      "all": "Todos"
+    },
     "does": {
       "orient": "orientar la última capa",
       "permute": "permutar la última capa"
@@ -710,5 +717,10 @@
     "restored": "{count, plural, =0 {Copia cargada, ningún tiempo nuevo.} one {Copia cargada, # tiempo añadido.} other {Copia cargada, # tiempos añadidos.}}",
     "invalid": "Este archivo no es una copia de Rubik's Companion.",
     "failed": "No se pudo cargar la copia. Inténtalo de nuevo."
+  },
+  "filters": {
+    "title": "Filtros",
+    "show": "Ver {what}",
+    "done": "Listo"
   }
 }

@@ -2,7 +2,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LucideCheck, LucideHistory, LucidePencil } from '@lucide/angular';
+import { LucideCheck, LucideChevronLeft, LucideHistory, LucidePencil } from '@lucide/angular';
 import { LearningState } from '../../core/case-state';
 import { AppLinkPipe } from '../../core/i18n/app-link.pipe';
 import { formatCentiseconds } from '../../shared/solves/solve-time';
@@ -50,7 +50,12 @@ export class SetPage {
 
   readonly set = input.required<string>();
 
-  protected readonly icons = { check: LucideCheck, due: LucideHistory, edit: LucidePencil };
+  protected readonly icons = {
+    back: LucideChevronLeft,
+    check: LucideCheck,
+    due: LucideHistory,
+    edit: LucidePencil,
+  };
   protected readonly filter = signal<Filter>('all');
   protected readonly editing = signal(false);
   protected readonly chosen = signal<ReadonlySet<string>>(new Set());

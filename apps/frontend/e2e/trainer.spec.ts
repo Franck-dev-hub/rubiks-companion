@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { pickFilter } from './filters';
 import { signIn } from './sign-in';
 
 test.beforeEach(async ({ page }) => signIn(page));
@@ -40,9 +41,8 @@ test('goes from the trainer to a set through the path, and marks a case as known
   page,
 }) => {
   await page.goto('/fr/trainer');
-  await page.locator('.trainer-path__part').nth(1).press('Enter');
-  await page.locator('.trainer-tree__option', { hasText: 'CFOP en 2 temps' }).press('Enter');
-  await page.getByRole('button', { name: 'PLL Avancé' }).press('Enter');
+  await pickFilter(page, 1, 'CFOP en 2 temps');
+  await pickFilter(page, 2, 'PLL Avancé', true);
   await expect(page).toHaveURL(/\/fr\/trainer\/pll$/);
 
   await page.locator('.set-page__tool--edit').press('Enter');
@@ -167,32 +167,6 @@ test('plays every move asked for in a hurry', async ({ page }) => {
     return [...seen];
   });
   expect(steps).toEqual([-1, 0, 1, 2, 3, 4]);
-});
-
-test('folds the chosen level without moving its name', async ({ page }) => {
-  await signIn(page);
-  await page.goto('/en-GB/trainer');
-  await page.locator('.trainer-path__part').nth(1).click();
-  const places = await page
-    .locator('.trainer-tree__option')
-    .nth(1)
-    .evaluate(async (option) => {
-      const seen = new Set<string>();
-      const start = performance.now();
-      (option as HTMLElement).click();
-      while (performance.now() - start < 500) {
-        await new Promise(requestAnimationFrame);
-        const name = document
-          .querySelectorAll('.trainer-tree__fold-name')[1]
-          ?.getBoundingClientRect();
-        if (name) {
-          seen.add(`${Math.round(name.x)} ${Math.round(name.y)}`);
-        }
-      }
-
-      return [...seen];
-    });
-  expect(places).toHaveLength(1);
 });
 
 test('groups the OLL cases by shape, and leaves out a shape with nothing to show', async ({

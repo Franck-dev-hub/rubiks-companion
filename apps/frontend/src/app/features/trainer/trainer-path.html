@@ -1,216 +1,161 @@
-<div class="trainer-path">
-  @if (back(); as back) {
-    <a
-      class="trainer-path__back"
-      [routerLink]="['/trainer' | appLink, ...back]"
-      [attr.aria-label]="'trainer.path.back' | transloco"
+<app-filter-bar
+  [name]="(set() ? 'trainer.sets.' + set()!.id + '.name' : 'trainer.path.allSets') | transloco"
+  [detail]="detail()"
+  [label]="'trainer.path.open' | transloco"
+  (opened)="open(null)"
+>
+  <app-icon class="trainer-path__icon" [icon]="fieldIcons.set" />
+</app-filter-bar>
+<div class="trainer-path" role="group" [attr.aria-label]="'trainer.path.open' | transloco">
+  <button type="button" class="trainer-path__part" aria-haspopup="dialog" (click)="open('puzzle')">
+    <app-icon class="trainer-path__icon" [icon]="fieldIcons.puzzle" /><span
+      class="trainer-path__name"
+      >3x3</span
     >
-      <app-icon class="trainer-path__glyph" [icon]="icons.back" />
-    </a>
-  }
-  <div class="trainer-path__parts" role="group" [attr.aria-label]="'trainer.path.open' | transloco">
-    <button
-      type="button"
-      class="trainer-path__part"
-      aria-haspopup="dialog"
-      (click)="open('puzzle')"
+  </button>
+  <button type="button" class="trainer-path__part" aria-haspopup="dialog" (click)="open('method')">
+    <app-icon class="trainer-path__icon" [icon]="fieldIcons.method" /><span
+      class="trainer-path__name"
+      >{{ (method() ? 'trainer.method.' + method() : 'trainer.path.methods') | transloco }}</span
     >
-      <span class="trainer-path__name">3x3</span>
-    </button>
-    <span class="trainer-path__arrow" aria-hidden="true">›</span>
-    <button
-      type="button"
-      class="trainer-path__part"
-      aria-haspopup="dialog"
-      (click)="open('method')"
+  </button>
+  <button type="button" class="trainer-path__part" aria-haspopup="dialog" (click)="open('set')">
+    <app-icon class="trainer-path__icon" [icon]="fieldIcons.set" /><span
+      class="trainer-path__name"
+      >{{ (set() ? 'trainer.sets.' + set()!.id + '.name' : 'trainer.path.sets') | transloco }}</span
     >
-      <span class="trainer-path__name">{{
-        (method() ? 'trainer.method.' + method() : 'trainer.path.methods') | transloco
-      }}</span>
-    </button>
-    <span class="trainer-path__arrow" aria-hidden="true">›</span>
-    <button type="button" class="trainer-path__part" aria-haspopup="dialog" (click)="open('set')">
-      <span class="trainer-path__name">{{
-        (set() ? 'trainer.sets.' + set()!.id + '.name' : 'trainer.path.sets') | transloco
-      }}</span>
-    </button>
-  </div>
+  </button>
 </div>
 
-<!-- The keyboard closes it with Escape, natively: the backdrop tap is only a pointer shortcut. -->
-<!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
-<dialog #dialog class="trainer-tree" aria-labelledby="trainer-tree" (click)="onDialogClick($event)">
-  <div class="trainer-tree__body">
-    <app-sheet-handle />
-    <div class="trainer-tree__head">
-      <h2 id="trainer-tree" class="trainer-tree__title">
-        {{ 'trainer.path.' + level() | transloco }}
-      </h2>
+<app-filter-sheet
+  [heading]="'filters.title' | transloco"
+  [fields]="fields()"
+  [choices]="choices"
+  [icon]="icon"
+  [result]="result()"
+>
+  <ng-content />
+</app-filter-sheet>
+<ng-template #icon let-field>
+  <app-icon class="trainer-path__icon" [icon]="iconOf(field)" />
+</ng-template>
+<ng-template #choices let-field>
+  @switch (field) {
+    @case ('puzzle') {
       <button
         type="button"
-        class="trainer-tree__close"
-        [attr.aria-label]="'picker.close' | transloco"
-        (click)="close()"
+        class="trainer-choices__option trainer-choices__option--current"
+        aria-pressed="true"
+        (click)="pickPuzzle()"
       >
-        <app-icon class="trainer-tree__glyph" [icon]="icons.close" />
+        <span class="trainer-choices__text">
+          <span class="trainer-choices__name">3x3</span>
+        </span>
+        <app-icon class="trainer-choices__glyph" [icon]="checkIcon" />
       </button>
-    </div>
-
-    <div class="trainer-tree__levels">
-      <div
-        class="trainer-tree__level"
-        [class.trainer-tree__level--open]="level() === 'puzzle'"
-        [class.trainer-tree__level--folded]="folded('puzzle')"
+    }
+    @case ('method') {
+      <button
+        type="button"
+        class="trainer-choices__option"
+        [class.trainer-choices__option--current]="chosenMethod() === null"
+        [attr.aria-pressed]="chosenMethod() === null"
+        (click)="pickMethod(null)"
       >
-        @if (folded('puzzle')) {
-          <button type="button" class="trainer-tree__fold" (click)="show('puzzle')">
-            <span class="trainer-tree__fold-name">3x3</span>
-          </button>
-        } @else {
-          <div class="trainer-tree__list" animate.leave="trainer-tree__list--leaving">
-            <button
-              type="button"
-              class="trainer-tree__option trainer-tree__option--current"
-              aria-pressed="true"
-              (click)="show('method')"
-            >
-              <span class="trainer-tree__text">
-                <span class="trainer-tree__name">3x3</span>
-              </span>
-              <app-icon class="trainer-tree__glyph" [icon]="icons.check" />
-            </button>
-          </div>
+        <span class="trainer-choices__text">
+          <span class="trainer-choices__name">{{ 'trainer.allMethods' | transloco }}</span>
+        </span>
+        @if (chosenMethod() === null) {
+          <app-icon class="trainer-choices__glyph" [icon]="checkIcon" />
         }
-      </div>
-
-      <div
-        class="trainer-tree__level"
-        [class.trainer-tree__level--open]="level() === 'method'"
-        [class.trainer-tree__level--folded]="folded('method')"
-      >
-        @if (folded('method')) {
-          <button type="button" class="trainer-tree__fold" (click)="show('method')">
-            <span class="trainer-tree__fold-name">{{
-              (choice.method() ? 'trainer.method.' + choice.method() : 'trainer.allMethods')
-                | transloco
-            }}</span>
-          </button>
-        } @else if (level() === 'method') {
-          <div class="trainer-tree__list" animate.leave="trainer-tree__list--leaving">
-            <button
-              type="button"
-              class="trainer-tree__option"
-              [class.trainer-tree__option--current]="choice.method() === null"
-              [attr.aria-pressed]="choice.method() === null"
-              (click)="pickMethod(null)"
-            >
-              <span class="trainer-tree__text">
-                <span class="trainer-tree__name">{{ 'trainer.allMethods' | transloco }}</span>
-                <span class="trainer-tree__detail">{{
-                  'trainer.setCount' | transloco: { count: setCount }
-                }}</span>
-              </span>
-              @if (choice.method() === null) {
-                <app-icon class="trainer-tree__glyph" [icon]="icons.check" />
-              }
-            </button>
-            @for (each of methods(); track each.method) {
-              <div class="trainer-tree__line" #line>
-                <app-trainer-pin
-                  [id]="each.method"
-                  [name]="'trainer.method.' + each.method | transloco"
-                  (moved)="followPin(line)"
-                />
-                <button
-                  type="button"
-                  class="trainer-tree__option"
-                  [class.trainer-tree__option--current]="each.method === choice.method()"
-                  [attr.aria-pressed]="each.method === choice.method()"
-                  (click)="pickMethod(each.method)"
-                >
-                  <span class="trainer-tree__text">
-                    <app-level-name
-                      class="trainer-tree__name"
-                      [name]="'trainer.method.' + each.method | transloco"
-                      [level]="each.level"
-                    />
-                    <span class="trainer-tree__detail">
-                      @for (set of each.sets; track set.id) {
-                        {{ 'trainer.sets.' + set.id + '.name' | transloco }}{{ $last ? '' : ', ' }}
-                      }
-                    </span>
-                  </span>
-                  @if (each.method === choice.method()) {
-                    <app-icon class="trainer-tree__glyph" [icon]="icons.check" />
-                  }
-                </button>
-              </div>
+      </button>
+      @for (each of methods(); track each.method) {
+        <div class="trainer-choices__line" #line>
+          <app-trainer-pin
+            [id]="each.method"
+            [name]="'trainer.method.' + each.method | transloco"
+            (moved)="followPin(line)"
+          />
+          <button
+            type="button"
+            class="trainer-choices__option"
+            [class.trainer-choices__option--current]="each.method === chosenMethod()"
+            [attr.aria-pressed]="each.method === chosenMethod()"
+            (click)="pickMethod(each.method)"
+          >
+            <span class="trainer-choices__text">
+              <app-level-name
+                class="trainer-choices__name"
+                [name]="'trainer.method.' + each.method | transloco"
+                [level]="each.level"
+              />
+            </span>
+            @if (each.method === chosenMethod()) {
+              <app-icon class="trainer-choices__glyph" [icon]="checkIcon" />
             }
-          </div>
-        }
-      </div>
-
-      <div class="trainer-tree__level" [class.trainer-tree__level--open]="level() === 'set'">
-        @if (level() === 'set') {
-          <div class="trainer-tree__list" animate.leave="trainer-tree__list--leaving">
-            <button
-              type="button"
-              class="trainer-tree__option"
-              [class.trainer-tree__option--current]="set() === null"
-              [attr.aria-pressed]="set() === null"
-              (click)="pickSet(null)"
-            >
-              <span class="trainer-tree__text">
-                <span class="trainer-tree__name">{{ 'trainer.path.allSets' | transloco }}</span>
-              </span>
-              @if (set() === null) {
-                <app-icon class="trainer-tree__glyph" [icon]="icons.check" />
-              }
-            </button>
-            @for (each of sets(); track each.set.id) {
-              @let name = 'trainer.sets.' + each.set.id + '.name' | transloco;
-              <div class="trainer-tree__line" #line>
-                <app-trainer-pin [id]="each.set.id" [name]="name" (moved)="followPin(line)" />
-                <button
-                  type="button"
-                  class="trainer-tree__option"
-                  [class.trainer-tree__option--current]="each.set === set()"
-                  [attr.aria-pressed]="each.set === set()"
-                  (click)="pickSet(each.set)"
-                >
-                  <app-case-picture
-                    class="trainer-tree__picture"
-                    aria-hidden="true"
-                    [trainerCase]="each.set.cases[0]"
-                    [set]="each.set"
-                    [label]="name"
-                  />
-                  <span class="trainer-tree__text">
-                    <app-level-name
-                      class="trainer-tree__name"
-                      [step]="each.step?.number ?? null"
-                      [name]="name"
-                      [level]="each.set.level"
-                    />
-                    <span class="trainer-tree__detail">{{
-                      'trainer.sets.' + each.set.id + '.description' | transloco
-                    }}</span>
-                    <span class="trainer-tree__detail"
-                      >{{ 'trainer.caseCount' | transloco: { count: each.set.cases.length } }},
-                      {{ 'trainer.state.known' | transloco: { count: each.known } }}</span
-                    >
-                  </span>
-                  @if (each.set === set()) {
-                    <app-icon class="trainer-tree__glyph" [icon]="icons.check" />
-                  }
-                </button>
-              </div>
+          </button>
+        </div>
+      }
+    }
+    @case ('set') {
+      @if (offered() === null) {
+        <button
+          type="button"
+          class="trainer-choices__option"
+          [class.trainer-choices__option--current]="set() === null"
+          [attr.aria-pressed]="set() === null"
+          (click)="pickSet(null)"
+        >
+          <span class="trainer-choices__text">
+            <span class="trainer-choices__name">{{ 'trainer.path.allSets' | transloco }}</span>
+          </span>
+          @if (set() === null) {
+            <app-icon class="trainer-choices__glyph" [icon]="checkIcon" />
+          }
+        </button>
+      }
+      @for (each of sets(); track each.set.id) {
+        @let name = 'trainer.sets.' + each.set.id + '.name' | transloco;
+        <div class="trainer-choices__line" #line>
+          <app-trainer-pin [id]="each.set.id" [name]="name" (moved)="followPin(line)" />
+          <button
+            type="button"
+            class="trainer-choices__option"
+            [class.trainer-choices__option--current]="each.set === set()"
+            [attr.aria-pressed]="each.set === set()"
+            (click)="pickSet(each.set)"
+          >
+            <app-case-picture
+              class="trainer-choices__picture"
+              aria-hidden="true"
+              [trainerCase]="each.set.cases[0]"
+              [set]="each.set"
+              [label]="name"
+            />
+            <span class="trainer-choices__text">
+              <app-level-name
+                class="trainer-choices__name"
+                [step]="each.step?.number ?? null"
+                [name]="name"
+                [level]="each.set.level"
+              />
+              <span class="trainer-choices__detail">{{
+                'trainer.sets.' + each.set.id + '.description' | transloco
+              }}</span>
+              <span class="trainer-choices__detail"
+                >{{ 'trainer.caseCount' | transloco: { count: each.set.cases.length } }},
+                {{ 'trainer.state.known' | transloco: { count: each.known } }}</span
+              >
+            </span>
+            @if (each.set === set()) {
+              <app-icon class="trainer-choices__glyph" [icon]="checkIcon" />
             }
-          </div>
-        }
-      </div>
-    </div>
-  </div>
-</dialog>
+          </button>
+        </div>
+      }
+    }
+  }
+</ng-template>
 <!-- Keys built at run time, for the key check. -->
 <!-- t(trainer.path.puzzle, trainer.path.method, trainer.path.set) -->
+<!-- t(trainer.field.puzzle, trainer.field.method, trainer.field.set, trainer.field.all) -->

@@ -1,5 +1,6 @@
 @use '../../../../styles/interaction';
 @use '../../../../styles/option';
+@use '../../../../styles/sheet';
 
 :host {
   display: block;
@@ -10,19 +11,41 @@
   align-items: center;
   // Its natural width, compared with the room it is given.
   width: max-content;
-  padding: 2px;
-  border-radius: 14px;
-  background: var(--color-surface);
+  gap: 8px;
+
+  // The filter bar says it all there.
+  @include sheet.phone-only {
+    display: none;
+  }
+
+  &--cut {
+    width: 100%;
+  }
+
+  &--cut &__part {
+    flex: none;
+
+    &:has(.session-path__name:not(.session-path__name--hidden)) {
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+  }
+
+  &--cut &__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 
   &__part {
     display: flex;
     align-items: center;
     gap: 6px;
     min-height: 44px;
-    padding: 0 6px;
+    padding: 0 12px;
     border: 0;
-    border-radius: 12px;
-    background: transparent;
+    border-radius: 14px;
+    background: var(--color-surface);
+    color: var(--color-ink);
     cursor: pointer;
 
     @include interaction.hover;
@@ -40,6 +63,11 @@
     border-radius: 4px;
   }
 
+  &__all {
+    width: 18px;
+    height: 18px;
+  }
+
   &__name {
     font-size: 15px;
     font-weight: 650;
@@ -53,9 +81,5 @@
       overflow: hidden;
       clip-path: inset(50%);
     }
-  }
-
-  &__arrow {
-    color: var(--color-muted);
   }
 }

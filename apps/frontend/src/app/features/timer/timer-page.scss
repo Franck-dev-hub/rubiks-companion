@@ -46,6 +46,11 @@
     gap: 8px;
   }
 
+  &__glyph {
+    width: 22px;
+    height: 22px;
+  }
+
   &__icon-button {
     @include tool.button;
 

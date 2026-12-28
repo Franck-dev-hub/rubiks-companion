@@ -1,21 +1,11 @@
+@use '../../../../styles/choices';
 @use '../../../../styles/interaction';
 @use '../../../../styles/option';
-@use '../../../../styles/sheet';
-@use '../../../../styles/tree';
+@use '../../../../styles/record';
 
-.session-tree {
-  @include tree.tree;
+.session-sheet {
+  @include choices.choices;
 
-  &__levels {
-    // Two folded levels and their gaps on a phone, the padding of the list elsewhere.
-    height: min(36rem, 66dvh, var(--rows) * 70px + 20px);
-
-    @include sheet.phone-only {
-      height: min(36rem, 66dvh, var(--rows) * 70px + 128px);
-    }
-  }
-
-  // The room the wide dialog leaves.
   &__option {
     --cube-icon-size: 40px;
     --event-icon-size: 32px;
@@ -23,7 +13,6 @@
 
   // The details side by side under the name.
   &__text {
-    display: flex;
     flex-flow: row wrap;
     gap: 0 14px;
   }
@@ -32,12 +21,12 @@
     flex-basis: 100%;
   }
 
-  &__swatch {
-    @include option.swatch;
+  &__best {
+    @include record.best;
   }
 
-  &__fold-cube {
-    --cube-icon-size: 34px;
+  &__swatch {
+    @include option.swatch;
   }
 
   &__manage {
