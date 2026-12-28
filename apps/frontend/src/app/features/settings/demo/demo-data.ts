@@ -2,11 +2,15 @@ import { AlgorithmSetId, Drill } from '../../../core/drill';
 import { Cube, Session } from '../../../shared/cubes/cube';
 import { EventId, Puzzle } from '../../../shared/cubes/events';
 import { Penalty, Solve } from '../../../shared/solves/solve';
+import { expertDrills, expertSolves } from './demo-expert';
+import { EXPERT_DAYS } from './demo-expert-lessons';
 
 // Every id starts with it: this is how the demo data is told from the user's own, and removed.
 export const DEMO_PREFIX = 'demo-';
-export const DEMO_PROFILES = ['occasional', 'casual', 'regular', 'pro'] as const;
+export const DEMO_PROFILES = ['occasional', 'casual', 'regular', 'pro', 'expert'] as const;
 export type DemoProfile = (typeof DEMO_PROFILES)[number];
+// The expert's history is told day by day, in its own file.
+type SteadyProfile = Exclude<DemoProfile, 'expert'>;
 
 export interface DemoData {
   cubes: Cube[];
@@ -39,7 +43,7 @@ const CASES: Partial<Record<AlgorithmSetId, string[]>> = {
     (name) => `pll/${name}`,
   ),
 };
-const PRACTICES: Record<DemoProfile, Practice[]> = {
+const PRACTICES: Record<SteadyProfile, Practice[]> = {
   occasional: [{ puzzle: '333', event: '333', solves: 60, from: 190, to: 105 }],
   casual: [
     { puzzle: '333', event: '333', solves: 420, from: 85, to: 42 },
@@ -58,7 +62,7 @@ const PRACTICES: Record<DemoProfile, Practice[]> = {
   ],
 };
 // The sets each one trains, how many cases of it, and the average time of a case.
-const TRAINING: Record<DemoProfile, [AlgorithmSetId, number, number][]> = {
+const TRAINING: Record<SteadyProfile, [AlgorithmSetId, number, number][]> = {
   occasional: [
     ['lbl-first-layer', 5, 9000],
     ['lbl-second-layer', 2, 11_000],
@@ -79,6 +83,11 @@ const TRAINING: Record<DemoProfile, [AlgorithmSetId, number, number][]> = {
     ['pll', 15, 950],
   ],
 };
+const EXPERT_PRACTICES: Pick<Practice, 'puzzle' | 'event'>[] = [
+  { puzzle: '333', event: '333' },
+  { puzzle: '333', event: '333oh' },
+  { puzzle: '222', event: '222' },
+];
 const FACES: Partial<Record<Puzzle, string>> = { '333': 'URFDLB', '222': 'URF' };
 const DAY = 24 * 60 * 60 * 1000;
 const COLOURS = ['blue', 'orange', 'green', 'yellow'] as const;
@@ -92,8 +101,8 @@ export function demoData(profile: DemoProfile, name: string, now: number): DemoD
     updatedAt: createdAt,
     deletedAt: null,
   });
-  const start = now - 365 * DAY;
-  const practices = PRACTICES[profile];
+  const start = now - (profile === 'expert' ? EXPERT_DAYS + 1 : 365) * DAY;
+  const practices = profile === 'expert' ? EXPERT_PRACTICES : PRACTICES[profile];
   const puzzles = [...new Set(practices.map(({ puzzle }) => puzzle))];
   const cubes = puzzles.map((puzzle, index) => ({
     ...dated(`cube-${puzzle}`, start),
@@ -113,26 +122,27 @@ export function demoData(profile: DemoProfile, name: string, now: number): DemoD
     colour: COLOURS[index],
     order: 1000 + index,
   }));
-  const solves = practices.flatMap(({ puzzle, event, solves: count, from, to }) =>
-    Array.from({ length: count }, (_, index): Solve => {
-      const part = (index + 1) / count;
-      // Fast gains first, then slower ones, with a few bad solves.
-      const average = to + (from - to) * (1 - part) ** 2;
-      const luck = 1 + (random() + random() + random() - 1.5) * 0.22 + (random() < 0.04 ? 0.35 : 0);
-
-      return {
-        ...dated(`solve-${event}-${index}`, Math.round(start + part * (now - start) - DAY / 24)),
-        cubeId: `${DEMO_PREFIX}cube-${puzzle}`,
-        event,
-        sessionId: `${DEMO_PREFIX}session-${event}`,
-        scramble: scramble(puzzle, random),
-        timeMs: Math.round(average * luck * 1000),
-        penalty: penalty(random()),
-        source: 'manual',
-        moves: null,
-      };
+  const solves = timed(profile, now, random).map(
+    ({ puzzle, event, createdAt, timeMs, penalty }, index): Solve => ({
+      ...dated(`solve-${event}-${index}`, createdAt),
+      cubeId: `${DEMO_PREFIX}cube-${puzzle}`,
+      event,
+      sessionId: `${DEMO_PREFIX}session-${event}`,
+      scramble: scramble(puzzle, random),
+      timeMs,
+      penalty,
+      source: 'manual',
+      moves: null,
     }),
   );
+  if (profile === 'expert') {
+    const drills = expertDrills(now, random).map(({ createdAt, ...drill }, index): Drill => ({
+      ...dated(`drill-${index}`, createdAt),
+      ...drill,
+    }));
+
+    return { cubes, sessions, solves, drills };
+  }
   const drills = TRAINING[profile].flatMap(([setId, known, average]) =>
     (CASES[setId] ?? []).slice(0, known).flatMap((caseId, index) => {
       // The first learnt have the most reviews behind them.
@@ -154,6 +164,34 @@ export function demoData(profile: DemoProfile, name: string, now: number): DemoD
   );
 
   return { cubes, sessions, solves, drills };
+}
+
+type Timed = Pick<Solve, 'event' | 'createdAt' | 'timeMs' | 'penalty'> & { puzzle: Puzzle };
+
+function timed(profile: DemoProfile, now: number, random: () => number): Timed[] {
+  if (profile === 'expert') {
+    return EXPERT_PRACTICES.flatMap(({ puzzle, event }) =>
+      expertSolves(event, now, random).map((solve) => ({ ...solve, puzzle, event })),
+    );
+  }
+  const start = now - 365 * DAY;
+
+  return PRACTICES[profile].flatMap(({ puzzle, event, solves: count, from, to }) =>
+    Array.from({ length: count }, (_, index) => {
+      const part = (index + 1) / count;
+      // Fast gains first, then slower ones, with a few bad solves.
+      const average = to + (from - to) * (1 - part) ** 2;
+      const luck = 1 + (random() + random() + random() - 1.5) * 0.22 + (random() < 0.04 ? 0.35 : 0);
+
+      return {
+        puzzle,
+        event,
+        createdAt: Math.round(start + part * (now - start) - DAY / 24),
+        timeMs: Math.round(average * luck * 1000),
+        penalty: penalty(random()),
+      };
+    }),
+  );
 }
 
 function penalty(chance: number): Penalty {

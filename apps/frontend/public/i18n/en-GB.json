@@ -689,6 +689,7 @@
     "casual": "Casual",
     "regular": "Regular",
     "pro": "Pro",
+    "expert": "0 to hero",
     "cube": "Demo {profile}",
     "remove": "Remove the demo data"
   },
