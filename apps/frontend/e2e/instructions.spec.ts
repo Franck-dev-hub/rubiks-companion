@@ -21,6 +21,22 @@ test('speaks of the screen to a finger and of the keyboard to the rest', async (
   await expect(hint).toHaveText('');
 });
 
+test('never hides the focused case under the session bar', async ({ page }) => {
+  await signIn(page);
+  await page.goto('/en-GB/trainer/oll');
+  await page.locator('.set-page__tile').first().focus();
+  for (let step = 0; step < 24; step++) {
+    await page.keyboard.press('Tab');
+    const clear = await page.evaluate(() => {
+      const box = document.activeElement!.getBoundingClientRect();
+      const bar = document.querySelector('.set-page__session')!.getBoundingClientRect();
+
+      return box.bottom <= bar.top;
+    });
+    expect(clear).toBe(true);
+  }
+});
+
 test('explains the level dots to a finger without following the link', async ({ page }, info) => {
   test.skip(info.project.name !== 'mobile', 'A mouse has the tooltip');
   await signIn(page);
