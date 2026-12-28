@@ -10,7 +10,7 @@
 
   &__picture {
     flex-shrink: 0;
-    width: 76px;
+    width: 52px;
 
     @media (min-width: 56rem) {
       width: 104px;
@@ -108,6 +108,24 @@
       color: var(--color-on-accent);
 
       @include interaction.hover-accent;
+    }
+  }
+
+  // Short on a phone, so the cube stays in view below.
+  @media (max-width: 55.99rem) {
+    padding: 8px 4px 8px 10px;
+
+    &__title {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    &__line {
+      font-size: 14px;
+      line-height: 1.3;
     }
   }
 }
