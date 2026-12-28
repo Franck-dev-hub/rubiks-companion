@@ -18,7 +18,7 @@
     </div>
 
     @if (cubes.cube(); as selected) {
-      <div class="session-tree__levels">
+      <div class="session-tree__levels" [style.--rows]="rows()">
         <div
           class="session-tree__level"
           [class.session-tree__level--open]="level() === 'cube'"

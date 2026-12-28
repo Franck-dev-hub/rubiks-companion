@@ -55,6 +55,10 @@ export class SessionTree {
   protected readonly icons = { check: LucideCheck, close: LucideX };
   protected readonly level = signal<TreeLevel>('cube');
   protected readonly time = formatResult;
+  // The longest of the three levels sets the height: the same for all, or the sheet would jump.
+  protected readonly rows = computed(() =>
+    Math.max(this.cubes.cubes().length, this.events().length, this.sessions().length),
+  );
   protected readonly tallied = computed(() =>
     this.cubes.cubes().map((cube) => ({
       cube,

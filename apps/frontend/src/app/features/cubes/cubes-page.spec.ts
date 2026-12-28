@@ -96,7 +96,7 @@ describe('CubesPage', () => {
         'Default',
       ]);
     });
-    expect(texts('.cubes-page__detail')[1]).toBe('Pyraminx');
+    expect(texts('.cubes-page__detail')[0]).toBe('Pyraminx');
     expect(element.querySelector('.cubes-page__smart')?.getAttribute('aria-label')).toBe(
       'Smart cube',
     );

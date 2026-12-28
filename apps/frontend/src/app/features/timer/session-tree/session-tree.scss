@@ -1,9 +1,19 @@
 @use '../../../../styles/interaction';
 @use '../../../../styles/option';
+@use '../../../../styles/sheet';
 @use '../../../../styles/tree';
 
 .session-tree {
   @include tree.tree;
+
+  &__levels {
+    // Two folded levels and their gaps on a phone, the padding of the list elsewhere.
+    height: min(36rem, 66dvh, var(--rows) * 70px + 20px);
+
+    @include sheet.phone-only {
+      height: min(36rem, 66dvh, var(--rows) * 70px + 128px);
+    }
+  }
 
   // The room the wide dialog leaves.
   &__option {
