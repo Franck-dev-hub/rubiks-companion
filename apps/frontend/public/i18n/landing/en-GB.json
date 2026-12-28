@@ -2,53 +2,33 @@
   "signUp": "Create an account",
   "open": "Open the app",
   "hero": {
-    "title": "Time your solves,",
-    "accent": "learn faster.",
-    "lead": "A timer, training and your smart cube, in the browser."
+    "title": "A companion for the Rubik's Cube",
+    "lead": "Time your solves, from 2x2 to megaminx, and learn the algorithms."
   },
-  "promises": {
-    "label": "Our commitments",
-    "free": {
-      "title": "Free",
-      "text": "No card, no adverts."
-    },
-    "local": {
-      "title": "Your times stay yours",
-      "text": "Your solves are kept in your browser."
-    },
-    "privacy": {
-      "title": "GDPR at heart",
-      "text": "Your account data: never sold, exportable, erasable."
-    }
-  },
+  "preview": "The timer after a {time} second solve, with its scramble and averages",
   "features": {
-    "title": "What Rubik's Companion does for you",
     "timer": {
-      "title": "Timer",
-      "text": "Scrambles for every WCA puzzle, inspection and averages."
+      "title": "The timer",
+      "text": "Normal or competition mode: you can choose your level and see your progress. You can also import your times from csTimer, so you lose nothing of your past progress."
     },
     "trainer": {
-      "title": "Training",
-      "text": "From the cross to PLL, each case comes back at the right time."
+      "title": "The algorithms",
+      "text": "LBL, CFOP and others: learn to solve a Rubik's Cube from scratch and improve at your own pace, guided by tips or entirely on your own."
+    },
+    "stats": {
+      "title": "The stats",
+      "text": "Every solve is saved. The charts let you analyse your progress."
     },
     "smartCube": {
-      "title": "Smart cube",
-      "text": "Your Bluetooth cube starts and stops the timer, in Chrome or Edge."
-    },
-    "import": {
-      "title": "csTimer import",
-      "text": "Your history comes with you."
+      "title": "The smart cube",
+      "text": "If you have a compatible Bluetooth cube, analyse your moves, your strengths and your weaknesses. You need Chrome, Edge, or the mobile or desktop app."
     }
   },
   "platforms": {
-    "title": "Get started",
-    "download": "Download for {system}",
+    "download": "{system}",
     "all": "All platforms",
     "get": "Download",
-    "web": {
-      "title": "Web",
-      "action": "Open"
-    },
+    "web": "Web",
     "linux": {
       "title": "Linux"
     },
@@ -75,10 +55,7 @@
       "appimage": "AppImage",
       "deb": "Debian (.deb)",
       "rpm": "Fedora (.rpm)",
-      "pacman": "Arch (.pacman)",
-      "dmg": "Disk image (.dmg)",
-      "exe": "Installer (.exe)",
-      "apk": "APK"
+      "pacman": "Arch (.pacman)"
     },
     "later": "Coming soon to"
   },

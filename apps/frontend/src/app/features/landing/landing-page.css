@@ -2,14 +2,7 @@
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
-  /* The same faint accent glow as the sign-in card, so the way in feels like one place. */
-  background:
-    radial-gradient(
-      60rem 40rem at 50% -10%,
-      color-mix(in srgb, var(--accent) 14%, transparent),
-      transparent 70%
-    ),
-    var(--ground);
+  background: var(--ground);
 }
 
 .landing__action {
@@ -17,10 +10,10 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-1);
-  min-height: var(--target-min);
+  min-height: var(--control-height);
   padding: 0 var(--space-4);
   border-radius: var(--radius-control);
-  font-weight: 650;
+  font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -31,7 +24,7 @@
   border: 0;
   background: none;
   font: inherit;
-  font-weight: 650;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -41,28 +34,12 @@
 }
 
 .landing__action--ghost {
-  padding: 0 var(--space-3);
-  color: var(--accent);
-}
-
-.landing__action--soft {
-  background: var(--accent-soft);
   color: var(--accent);
 }
 
 .landing__action--outline {
   box-shadow: inset 0 0 0 1px var(--line);
   color: var(--ink);
-}
-
-.landing__action--pill {
-  padding: 0 var(--space-4) 0 var(--space-5);
-  border-radius: var(--radius-pill);
-}
-
-.landing__action--soft.landing__action--pill,
-.landing__action--outline.landing__action--pill {
-  padding: 0 var(--space-4);
 }
 
 .landing__chevron {
@@ -88,89 +65,38 @@
 }
 
 .landing__hero {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.landing__pitch {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.landing__mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 88px;
-  height: 88px;
-  margin-bottom: var(--space-5);
-  border-radius: 24px;
-  background: var(--surface);
-  box-shadow:
-    0 0 0 1px var(--line-soft),
-    var(--shadow-overlay);
-}
-
-.logo.landing__logo {
-  width: 52px;
-  height: 52px;
+  align-items: flex-start;
 }
 
 .landing__title {
   margin: 0;
   font-family: var(--display-family);
-  font-size: clamp(2rem, 7vw, 3.25rem);
-  line-height: 1.12;
-  font-weight: 800;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-stretch: 85%;
+  line-height: 1.06;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   text-wrap: balance;
-}
-
-.landing__accent {
-  display: block;
-  color: var(--accent);
 }
 
 .landing__lead {
   max-width: 30rem;
   margin: var(--space-4) 0 0;
   color: var(--ink-soft);
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
 }
 
 .landing__start {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
   margin-top: var(--space-6);
-}
-
-/* What decides a sign-up: tinted, so it is not read as one more feature. */
-.landing__promises {
-  display: grid;
-  gap: var(--space-3);
-  margin: calc(var(--space-6) - var(--space-12)) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.landing__promise {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-panel);
-  background: var(--accent-soft);
-}
-
-.landing__promise-icon {
-  color: var(--accent);
-}
-
-.landing__promise-body {
-  display: flex;
-  flex-direction: column;
-}
-
-.landing__promise-title {
-  font-weight: 700;
-}
-
-.landing__promise-text {
-  color: var(--ink-soft);
-  font-size: var(--text-caption);
-  line-height: 1.25rem;
 }
