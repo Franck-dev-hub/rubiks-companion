@@ -15,6 +15,7 @@ final class SecurityMail
     public const string PASSWORD_CHANGED = 'password_changed';
     public const string TWO_FACTOR_OFF = 'two_factor_off';
     public const string DELETION_SCHEDULED = 'deletion_scheduled';
+    public const string PAUSED = 'paused';
     public const string INACTIVE = 'inactive';
 
     private const array TEXTS = [
@@ -23,6 +24,7 @@ final class SecurityMail
             self::PASSWORD_CHANGED => ['Mot de passe changé', 'Pas vous ? Réinitialisez-le sur %s.'],
             self::TWO_FACTOR_OFF => ['Double authentification coupée', 'Pas vous ? Changez votre mot de passe sur %s.'],
             self::DELETION_SCHEDULED => ['Suppression prévue', "Compte supprimé le %s.\nSe connecter avant annule."],
+            self::PAUSED => ['Compte mis en pause', "Vous ne l'utilisez plus.\nSe connecter sur %s le réveille."],
             self::INACTIVE => ['Compte inutilisé', "Supprimé le %s.\nSe connecter avant le garde."],
         ],
         'es' => [
@@ -30,6 +32,7 @@ final class SecurityMail
             self::PASSWORD_CHANGED => ['Contraseña cambiada', '¿No has sido tú? Restablécela en %s.'],
             self::TWO_FACTOR_OFF => ['Doble autenticación desactivada', '¿No has sido tú? Cambia tu contraseña en %s.'],
             self::DELETION_SCHEDULED => ['Eliminación prevista', "Cuenta eliminada el %s.\nIniciar sesión antes la cancela."],
+            self::PAUSED => ['Cuenta en pausa', "Ya no la usas.\nIniciar sesión en %s la reactiva."],
             self::INACTIVE => ['Cuenta sin usar', "Eliminada el %s.\nIniciar sesión antes la conserva."],
         ],
         'it' => [
@@ -37,6 +40,7 @@ final class SecurityMail
             self::PASSWORD_CHANGED => ['Password cambiata', 'Non sei stato tu? Reimpostala su %s.'],
             self::TWO_FACTOR_OFF => ['Doppia autenticazione disattivata', 'Non sei stato tu? Cambia la password su %s.'],
             self::DELETION_SCHEDULED => ['Eliminazione prevista', "Account eliminato il %s.\nAccedere prima la annulla."],
+            self::PAUSED => ['Account in pausa', "Non lo usi più.\nAccedere su %s lo riattiva."],
             self::INACTIVE => ['Account inutilizzato', "Eliminato il %s.\nAccedere prima lo conserva."],
         ],
         'en' => [
@@ -44,6 +48,7 @@ final class SecurityMail
             self::PASSWORD_CHANGED => ['Password changed', 'Not you? Reset it on %s.'],
             self::TWO_FACTOR_OFF => ['Two-factor off', 'Not you? Change your password on %s.'],
             self::DELETION_SCHEDULED => ['Deletion scheduled', "Account deleted on %s.\nLogging in before cancels it."],
+            self::PAUSED => ['Account paused', "You no longer use it.\nLogging in on %s wakes it."],
             self::INACTIVE => ['Unused account', "Deleted on %s.\nLogging in before keeps it."],
         ],
     ];

@@ -29,9 +29,9 @@
 }
 
 .account-dialog__value {
-  overflow: hidden;
+  min-width: 0;
   color: var(--ink-soft);
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 
 .account-dialog__end {

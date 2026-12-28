@@ -2,6 +2,7 @@
   <!-- t(auth.errors.username.invalid, auth.errors.username.taken, auth.errors.email.invalid, auth.errors.email.taken, auth.errors.confirmation.mismatch) -->
   <!-- t(auth.errors.password.too_short, auth.errors.password.too_long, auth.errors.password.unsupported_character, auth.errors.password.contains_identity, auth.errors.password.compromised) -->
   <form class="auth-card__form" novalidate (ngSubmit)="submit()">
+    <p class="auth-card__required">{{ 'auth.allRequired' | transloco }}</p>
     @let usernameKey = usernameError();
     <app-field
       autocomplete="username"

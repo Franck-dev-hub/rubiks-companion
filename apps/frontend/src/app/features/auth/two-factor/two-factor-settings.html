@@ -61,6 +61,7 @@
     </div>
   } @else if (dialog() === 'setup' && setup(); as setup) {
     <form class="two-factor__dialog" (ngSubmit)="confirm()">
+      <p class="two-factor__text">{{ 'auth.allRequired' | transloco }}</p>
       <div class="two-factor__scan">
         <p class="two-factor__text">{{ 'auth.twoFactor.setup.scan' | transloco }}</p>
         <img
@@ -99,6 +100,7 @@
     </form>
   } @else if (dialog() === 'renew') {
     <form class="two-factor__dialog" (ngSubmit)="renew()">
+      <p class="two-factor__text">{{ 'auth.allRequired' | transloco }}</p>
       @if (state(); as state) {
         <p class="two-factor__text">
           {{ 'auth.twoFactor.left' | transloco: { count: state.backupCodes } }}
@@ -127,6 +129,7 @@
     </form>
   } @else if (dialog() === 'disable') {
     <form class="two-factor__dialog" (ngSubmit)="disable()">
+      <p class="two-factor__text">{{ 'auth.allRequired' | transloco }}</p>
       <p class="two-factor__warning" role="note">
         <app-icon [icon]="icons.warning" />
         {{ 'auth.twoFactor.disable.lead' | transloco }}

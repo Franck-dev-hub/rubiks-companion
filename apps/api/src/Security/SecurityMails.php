@@ -44,7 +44,12 @@ final readonly class SecurityMails
         $this->send(SecurityMail::DELETION_SCHEDULED, $user, $at->format('Y-m-d'));
     }
 
-    // Sent by the purge: the request that woke it is someone else's, so its language is not the account's.
+    // This one and the next are sent by the purge: the request that woke it is someone else's, so its language too.
+    public function paused(User $user): void
+    {
+        $this->send(SecurityMail::PAUSED, $user, $this->site, $this->defaultLanguage);
+    }
+
     public function inactive(User $user, \DateTimeImmutable $at): void
     {
         $this->send(SecurityMail::INACTIVE, $user, $at->format('Y-m-d'), $this->defaultLanguage);

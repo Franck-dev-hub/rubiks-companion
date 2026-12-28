@@ -89,7 +89,8 @@ office call `isPaused()`.
 from the auth option's seed into `apps/api/src/Migrations/`.\
 The privacy and its register name them: copy the new paragraphs of the base's
 `core/seed/apps/frontend/public/i18n/legal/*.json` into the project's.\
-`app.inactive_after` in `config/packages/auth.yaml` sets when an unused account goes: 3 years.
+`app.paused_after` in `config/packages/auth.yaml` sets when an unused account is paused, 2 years, and
+`app.deleted_after` when it goes, 10 years: say both in the project's privacy page.
 
 ## SEO
 

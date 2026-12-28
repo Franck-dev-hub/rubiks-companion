@@ -8,12 +8,13 @@ import { LANGUAGES, Language, nativeName } from '../../../core/i18n/languages';
 import { ThemeService } from '../../../core/theme/theme.service';
 import { LanguageChoice, LanguageMenu } from '../language-menu/language-menu';
 import { Logo } from '../logo/logo';
+import { SkipLink } from '../skip-link/skip-link';
 import { ThemeToggle } from '../theme-toggle/theme-toggle';
 
 /** The bar of the pages a visitor sees: the landing and the way in, with the language and the theme. */
 @Component({
   selector: 'app-site-header',
-  imports: [RouterLink, TranslocoPipe, LanguageMenu, Logo, ThemeToggle],
+  imports: [RouterLink, TranslocoPipe, LanguageMenu, Logo, SkipLink, ThemeToggle],
   viewProviders: [provideTranslocoScope('ui')],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'site-header' },

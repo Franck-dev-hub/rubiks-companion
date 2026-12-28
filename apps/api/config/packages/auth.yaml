@@ -3,8 +3,10 @@ parameters:
     # The language of a mail sent without a request, such as the warning to an unused account.
     app.default_language: 'en-GB'
     app.languages: ['en-GB', 'fr', 'es', 'it']
-    # An account unused this long gets a warning mail, then goes a month later: admins never do.
-    app.inactive_after: '3 years'
+    # An account unused this long is paused, with a mail: a login wakes it. Admins never are.
+    app.paused_after: '2 years'
+    # Unused this long, it gets a warning mail, then goes a month later: admins never do.
+    app.deleted_after: '10 years'
 
 rate_limiter:
     registration:

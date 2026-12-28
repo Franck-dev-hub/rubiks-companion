@@ -3,6 +3,7 @@
   "email": "E-mail",
   "login": "E-mail o nome utente",
   "submit": "Accedi",
+  "allRequired": "Tutti i campi sono obbligatori.",
   "remember": "Resta connesso",
   "noAccount": "Non hai ancora un account?",
   "password": {
