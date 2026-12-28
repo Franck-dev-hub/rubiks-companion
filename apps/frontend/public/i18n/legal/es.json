@@ -1,20 +1,19 @@
 {
   "legal-notice": {
     "title": "Aviso legal",
-    "updated": "Actualizado el [To complete: fecha].",
+    "updated": "Actualizado en diciembre de 2026.",
     "sections": [
       {
         "heading": "Editor",
         "paragraphs": [
-          "Rubik's Companion está publicado por [To complete: nombre o empresa, forma jurídica, dirección, número de registro].",
-          "Director de la publicación: [To complete: nombre].",
-          "Contacto: contact@rubiks.home.tabularium.fr"
+          "Rubik's Companion está publicado a título personal, con el nombre de Tabularium.",
+          "Contacto: contact+rubiks@tabularium.fr"
         ]
       },
       {
         "heading": "Alojamiento",
         "paragraphs": [
-          "[To complete: nombre, dirección y teléfono del proveedor]."
+          "La app está alojada por su editor, en su propio servidor."
         ]
       },
       {
@@ -27,7 +26,7 @@
   },
   "terms": {
     "title": "Condiciones de uso",
-    "updated": "Actualizado el [To complete: fecha].",
+    "updated": "Actualizado en diciembre de 2026.",
     "sections": [
       {
         "heading": "Objeto",
@@ -50,14 +49,14 @@
       {
         "heading": "Ley aplicable",
         "paragraphs": [
-          "Estas condiciones se rigen por la ley francesa. [To complete: añadir condiciones de venta si la app vende algo.]"
+          "Estas condiciones se rigen por la ley francesa."
         ]
       }
     ]
   },
   "privacy": {
     "title": "Privacidad",
-    "updated": "Actualizado el [To complete: fecha].",
+    "updated": "Actualizado en diciembre de 2026.",
     "sections": [
       {
         "heading": "Datos recogidos",
@@ -80,22 +79,22 @@
       {
         "heading": "Conservación",
         "paragraphs": [
-          "Los datos se conservan mientras exista la cuenta y después se eliminan. [To complete: conservación de las copias de seguridad.]",
+          "Los datos se conservan mientras exista la cuenta y después se eliminan. La base de datos se copia antes de cada actualización y se guardan las 7 últimas copias: tus datos pueden permanecer en ellas después de su eliminación.",
           "Registro de acceso: 6 meses. Registros de seguridad: 90 días. Recuento de uso: 13 meses. Cambios hechos por administradores: 1 año. Después se eliminan.",
-          "Dispositivos: 30 días después de su último uso. Una cuenta sin usar durante 3 años: eliminada un mes después de un correo."
+          "Dispositivos: 30 días después de su último uso. Una cuenta sin usar 2 años: en pausa, un inicio de sesión la reactiva. Sin usar 10 años: eliminada un mes después de un correo."
         ]
       },
       {
         "heading": "Tus derechos",
         "paragraphs": [
-          "Puedes consultar, corregir, exportar o eliminar tus datos. La exportación y la eliminación están en los Ajustes: la eliminación espera 30 días y un inicio de sesión la cancela. Para lo demás, escribe a contact@rubiks.home.tabularium.fr. También puedes reclamar ante tu autoridad de protección de datos."
+          "Puedes consultar, corregir, exportar o eliminar tus datos. La exportación y la eliminación están en los Ajustes: la eliminación espera 30 días y un inicio de sesión la cancela. Para lo demás, escribe a contact+rubiks@tabularium.fr. También puedes reclamar ante tu autoridad de protección de datos."
         ]
       }
     ]
   },
   "cookies": {
     "title": "Cookies",
-    "updated": "Actualizado el [To complete: fecha].",
+    "updated": "Actualizado en diciembre de 2026.",
     "sections": [
       {
         "heading": "Cookies necesarias",
@@ -128,33 +127,31 @@
       {
         "heading": "Escríbenos",
         "paragraphs": [
-          "Una pregunta, un problema, una idea: contact@rubiks.home.tabularium.fr",
-          "[To complete: plazo habitual de respuesta.]"
+          "Una pregunta, un problema, una idea: contact+rubiks@tabularium.fr"
         ]
       }
     ]
   },
   "accessibility": {
     "title": "Accesibilidad",
-    "updated": "Actualizado el [To complete: fecha].",
+    "updated": "Actualizado en diciembre de 2026.",
     "sections": [
       {
         "heading": "Conformidad",
         "paragraphs": [
-          "Rubik's Companion es [To complete: total, parcialmente o no] conforme con el RGAA 4.1.2, la versión francesa de las WCAG 2.1 AA."
+          "Rubik's Companion es parcialmente conforme con el RGAA 4.1.2, la versión francesa de las WCAG 2.1 AA, según una autoevaluación. Ningún organismo externo la ha verificado."
         ]
       },
       {
         "heading": "Pruebas",
         "paragraphs": [
-          "Cada versión pasa controles automáticos: reglas WCAG 2.2 AA, zoom del 400 % y texto más espaciado.",
-          "[To complete: fecha y resultado de la última auditoría manual.]"
+          "Cada versión pasa controles automáticos: reglas WCAG 2.2 AA, zoom del 400 % y texto más espaciado."
         ]
       },
       {
         "heading": "Señalar un problema",
         "paragraphs": [
-          "¿Hay algo que no puedes usar? Escribe a contact@rubiks.home.tabularium.fr y te ofreceremos otra forma."
+          "¿Hay algo que no puedes usar? Escribe a contact+rubiks@tabularium.fr y te ofreceremos otra forma."
         ]
       },
       {
