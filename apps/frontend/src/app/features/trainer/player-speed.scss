@@ -1,0 +1,60 @@
+@use '../../../styles/interaction';
+
+.player-speed {
+  position: relative;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+
+  &__head,
+  &__option {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--color-surface);
+    cursor: pointer;
+
+    @include interaction.hover;
+  }
+
+  &__head {
+    list-style: none;
+
+    // Safari draws its own arrow.
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &--changed {
+      background: var(--accent-soft);
+      color: var(--on-accent-soft);
+    }
+  }
+
+  // Over the moves: nothing on the page shifts when it opens.
+  &__choice {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    display: flex;
+    gap: 4px;
+    padding: 6px;
+    border-radius: 18px;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-overlay);
+  }
+
+  &__option {
+    background: var(--color-ground);
+
+    &--on {
+      background: var(--color-accent);
+      color: var(--color-on-accent);
+
+      @include interaction.hover-accent;
+    }
+  }
+}

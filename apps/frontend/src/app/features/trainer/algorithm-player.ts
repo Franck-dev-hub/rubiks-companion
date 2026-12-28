@@ -25,17 +25,18 @@ import { LayerTurn, layerTurn, reversed } from '../../shared/cube/layer-turn';
 import { TurnQueue } from '../../shared/cube/turn-queue';
 import { Icon } from '../../shared/ui/icon/icon';
 import { FACE_FILLS } from './case-fills';
+import { PlayerSpeed, SPEEDS, Speed } from './player-speed';
 import { focusOnStep } from './slot-look';
 import { CaseLook, TrainerCase } from './trainer-case';
 
 const TURN_MS = 420;
 const PAUSE_MS = 220;
-const SLOW_KEY = 'trainer-slow-player';
+const SPEED_KEY = 'trainer-player-speed';
 
 // The case in 3D, solved move by move.
 @Component({
   selector: 'app-algorithm-player',
-  imports: [CubeArrows, CubeTurntable, Icon, TranslocoPipe],
+  imports: [CubeArrows, CubeTurntable, Icon, PlayerSpeed, TranslocoPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './algorithm-player.html',
   styleUrl: './algorithm-player.scss',
@@ -58,10 +59,10 @@ export class AlgorithmPlayer {
   protected readonly states = signal<readonly string[]>([]);
   protected readonly step = signal(0);
   protected readonly playing = signal(false);
-  // Twice as long, kept from one case to the next.
-  protected readonly slow = signal(localStorage.getItem(SLOW_KEY) === 'true');
-  protected readonly speed = computed(() => (this.slow() ? '0.5×' : '1×'));
-  private readonly stretch = computed(() => (this.slow() ? 2 : 1));
+  // Kept from one case to the next.
+  protected readonly speed = signal<Speed>(
+    SPEEDS.find((each) => String(each) === localStorage.getItem(SPEED_KEY)) ?? 1,
+  );
   protected readonly turn = signal<LayerTurn | null>(null);
   protected readonly angle = signal(0);
 
@@ -79,7 +80,7 @@ export class AlgorithmPlayer {
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.goTo(0));
-    effect(() => localStorage.setItem(SLOW_KEY, String(this.slow())));
+    effect(() => localStorage.setItem(SPEED_KEY, String(this.speed())));
     effect(() => {
       const algorithm = this.algorithm();
       untracked(() => {
@@ -143,7 +144,7 @@ export class AlgorithmPlayer {
     const turn = step > this.target ? move : reversed(move);
     this.target = step;
     this.queue.add({
-      durationMs: TURN_MS * this.stretch() * (Math.abs(turn.quarters) === 2 ? 1.5 : 1),
+      durationMs: (TURN_MS / this.speed()) * (Math.abs(turn.quarters) === 2 ? 1.5 : 1),
       frame: (part) => {
         this.turn.set(turn);
         this.angle.set(part);
@@ -165,7 +166,7 @@ export class AlgorithmPlayer {
 
       return;
     }
-    this.pause = setTimeout(() => this.turnTo(this.target + 1), PAUSE_MS * this.stretch());
+    this.pause = setTimeout(() => this.turnTo(this.target + 1), PAUSE_MS / this.speed());
   }
 
   // The turn under way still ends: a cube is never left between two moves.

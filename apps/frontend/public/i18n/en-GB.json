@@ -423,7 +423,7 @@
       "play": "Play the algorithm",
       "pause": "Pause",
       "forward": "Next move",
-      "slow": "Slow playback"
+      "speed": "Playback speed"
     },
     "hint": {
       "title": "How to recognise it",

@@ -423,7 +423,7 @@
       "play": "Guarda l'algoritmo",
       "pause": "Pausa",
       "forward": "Mossa successiva",
-      "slow": "Riproduzione lenta"
+      "speed": "Velocità di riproduzione"
     },
     "hint": {
       "title": "Come riconoscerlo",

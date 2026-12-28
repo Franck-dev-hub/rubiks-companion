@@ -423,7 +423,7 @@
       "play": "Voir l'algorithme",
       "pause": "Pause",
       "forward": "Mouvement suivant",
-      "slow": "Lecture lente"
+      "speed": "Vitesse de lecture"
     },
     "hint": {
       "title": "Le reconnaître",
