@@ -1,6 +1,12 @@
 @use '../../../styles/interaction';
 @use '../../../styles/tree';
 
+// Never wider than the page: its names are cut instead.
+:host {
+  min-width: 0;
+  max-width: 100%;
+}
+
 .trainer-path {
   display: flex;
   align-items: center;

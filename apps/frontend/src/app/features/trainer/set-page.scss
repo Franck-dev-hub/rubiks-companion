@@ -35,6 +35,21 @@
     gap: 14px;
   }
 
+  // What is done already, and what to look for now.
+  &__step {
+    max-width: 48rem;
+    margin: 0 4px;
+    color: var(--color-muted);
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  &__step-number {
+    display: block;
+    color: var(--color-ink);
+    font-weight: 680;
+  }
+
   &__bar {
     display: flex;
     align-items: stretch;

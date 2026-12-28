@@ -188,6 +188,7 @@
                   <span class="trainer-tree__text">
                     <app-level-name
                       class="trainer-tree__name"
+                      [step]="each.step?.number ?? null"
                       [name]="name"
                       [level]="each.set.level"
                     />

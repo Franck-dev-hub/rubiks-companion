@@ -308,9 +308,21 @@
         "name": "Secondo strato",
         "description": "Mettere i quattro spigoli centrali"
       },
-      "lbl-last-layer": {
-        "name": "Ultimo strato",
-        "description": "Croce, spigoli, angoli a posto, angoli girati"
+      "lbl-yellow-cross": {
+        "name": "Croce gialla",
+        "description": "Formare la croce gialla in alto"
+      },
+      "lbl-yellow-edges": {
+        "name": "Spigoli gialli",
+        "description": "Mettere ogni spigolo di fronte al suo centro"
+      },
+      "lbl-corners-placed": {
+        "name": "Angoli gialli a posto",
+        "description": "Mettere ogni angolo al suo posto, anche se girato male"
+      },
+      "lbl-corners-turned": {
+        "name": "Angoli gialli girati",
+        "description": "Girare ogni angolo, con il giallo in alto"
       },
       "f2l": {
         "name": "F2L",
@@ -332,6 +344,16 @@
         "name": "PLL",
         "description": "Permutare l'ultimo strato in una fase"
       }
+    },
+    "step": "Passo {number} di {count}",
+    "guide": {
+      "cross": "Inizia qui. Tieni il bianco in basso: ogni spigolo bianco corrisponde anche al centro del suo lato.",
+      "lbl-first-layer": "La croce bianca è fatta, in basso. Porta un angolo bianco sopra il suo posto, poi cerca il caso che vedi. Ripeti per tutti e quattro gli angoli.",
+      "lbl-second-layer": "Il primo strato è finito. Cerca in alto uno spigolo senza giallo e portalo di fronte al suo centro. Se non ce n'è nessuno, esegui uno dei casi: ne farà uscire uno.",
+      "lbl-yellow-cross": "I primi due strati sono finiti. Guarda solo gli spigoli gialli in alto, non gli angoli.",
+      "lbl-yellow-edges": "La croce gialla è fatta. Gira lo strato in alto finché due spigoli corrispondono al loro centro. Se corrispondono tutti e quattro, vai al passo successivo.",
+      "lbl-corners-placed": "Gli spigoli gialli corrispondono al loro centro. Un angolo è al suo posto quando i suoi tre colori sono quelli delle facce intorno, anche se è girato male.",
+      "lbl-corners-turned": "Tutti gli angoli sono al loro posto. Girali uno alla volta, muovendo solo lo strato in alto tra un angolo e l'altro. La parte bassa si mescola strada facendo: è normale, vai fino in fondo."
     },
     "review": "Ripasso",
     "done": "{count, plural, one {# caso allenato} other {# casi allenati}}",

@@ -19,7 +19,7 @@ import { LanguageService } from '../../core/i18n/language.service';
 import { SheetHandle } from '../../core/sheet-handle';
 import { focusChoice } from '../../shared/ui/focus-choice';
 import { Icon } from '../../shared/ui/icon/icon';
-import { ALGORITHM_SETS, AlgorithmSet, METHOD_LEVEL, Method } from './algorithm-sets';
+import { ALGORITHM_SETS, AlgorithmSet, METHOD_LEVEL, Method, stepOf } from './algorithm-sets';
 import { CasePicture } from './case-picture';
 import { DrillsService } from './drills.service';
 import { LevelName } from './level-name';
@@ -85,6 +85,7 @@ export class TrainerPath {
       .pinned(setsOf(this.choice.method()), (set) => set.id)
       .map((set) => ({
         set,
+        step: stepOf(set, this.choice.method()),
         known: set.cases.filter((each) => this.drills.progressOf(each.id).state === 'known').length,
       })),
   );

@@ -51,7 +51,10 @@ describe('TrainerPage', () => {
       'Cross',
       'First layer',
       'Second layer',
-      'Last layer',
+      'Yellow cross',
+      'Yellow edges',
+      'Yellow corners placed',
+      'Yellow corners turned',
       'F2L',
       '2-look OLL',
       '2-look PLL',
@@ -59,7 +62,7 @@ describe('TrainerPage', () => {
       'PLL',
     ]);
     expect(element.querySelector('.trainer__states')?.textContent).toContain('7 new');
-    expect(element.querySelectorAll('.trainer__card--new')).toHaveLength(9);
+    expect(element.querySelectorAll('.trainer__card--new')).toHaveLength(12);
     expect(element.querySelector('.trainer__due')).toBeNull();
   });
 
@@ -70,7 +73,8 @@ describe('TrainerPage', () => {
     const before = names();
     search('T p');
 
-    expect(found()).toEqual(['T-perm']);
+    // "Three corners" too, for the "placed" of its set.
+    expect(found()[0]).toBe('T-perm');
     expect(element.querySelector('.trainer-search__sets')?.textContent).toContain('2-look PLL');
     expect(names()).toEqual(before);
     search('perm');
@@ -113,6 +117,21 @@ describe('TrainerPage', () => {
         each.textContent?.trim(),
       ),
     ).toEqual(['Intermediate', 'Advanced']);
+  });
+
+  it('numbers the steps of a method, in the order of a solve', async () => {
+    localStorage.setItem('trainer-method', 'lbl');
+    const { names } = await render();
+
+    expect(names()).toEqual([
+      '1. Cross',
+      '2. First layer',
+      '3. Second layer',
+      '4. Yellow cross',
+      '5. Yellow edges',
+      '6. Yellow corners placed',
+      '7. Yellow corners turned',
+    ]);
   });
 
   it('pins the starred methods on top, the first starred first', async () => {
