@@ -34,7 +34,7 @@
     margin: 0 0 2px;
     color: var(--color-muted);
     font-size: 13px;
-    font-weight: 620;
+    font-weight: 600;
   }
 
   &__line {
@@ -98,7 +98,7 @@
     border: 0;
     border-radius: 12px;
     background: var(--color-ground);
-    font-weight: 650;
+    font-weight: 600;
     cursor: pointer;
 
     @include interaction.hover;

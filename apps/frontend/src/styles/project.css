@@ -3,6 +3,7 @@
   --accent: #2361d1;
   /* The titles of this app keep the full width of Archivo, those of the base included. */
   --display-stretch: 100%;
+  --shadow-overlay: 0 8px 24px rgb(17 19 24 / 0.1);
 
   /* The pages of this app read these names: each is a role of the base. */
   --color-ground: var(--ground);
@@ -105,6 +106,7 @@ html:has(.trainer__due, .set-page__session, .set-page__mark, .case-card__foot) {
 :root[data-theme='dark'] {
   /* Lighter than the light accent, so text in it keeps 4.5:1 on the dark ground. */
   --accent: #6898f0;
+  --shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.4);
 
   --color-preview: #1f2631;
   --color-line: #3a4452;

@@ -95,7 +95,7 @@
     color: var(--color-dnf);
     font: inherit;
     font-size: 15px;
-    font-weight: 650;
+    font-weight: 600;
     cursor: pointer;
 
     &:hover {
@@ -161,7 +161,7 @@
     gap: 6px;
     white-space: nowrap;
     font-size: 15px;
-    font-weight: 620;
+    font-weight: 600;
   }
 
   &__loss-icon,
@@ -199,7 +199,7 @@
     border-radius: 12px;
     font: inherit;
     font-size: 15px;
-    font-weight: 650;
+    font-weight: 600;
     cursor: pointer;
 
     @include interaction.hover;
@@ -442,7 +442,7 @@
   &__name {
     margin: 0;
     font-size: 16px;
-    font-weight: 620;
+    font-weight: 600;
   }
 
   &__detail,
@@ -539,7 +539,7 @@
   &__puzzle--pressed {
     border-color: var(--color-ink);
     background: var(--color-surface-raised);
-    font-weight: 650;
+    font-weight: 600;
   }
 
   &__colour {
@@ -556,7 +556,7 @@
 
   &__used {
     min-height: 13px;
-    font-size: 11px;
+    font-size: 12px;
     text-align: center;
   }
 
@@ -621,7 +621,7 @@
     color: var(--color-on-primary);
     font: inherit;
     font-size: 17px;
-    font-weight: 650;
+    font-weight: 600;
     cursor: pointer;
 
     @include interaction.hover;

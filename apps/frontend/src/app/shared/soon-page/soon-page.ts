@@ -40,7 +40,7 @@ import { Icon } from '../ui/icon/icon';
     .soon-page__title {
       margin: 0 4px;
       font-size: 30px;
-      font-weight: 740;
+      font-weight: 700;
       font-stretch: 85%;
     }
 
@@ -90,7 +90,7 @@ import { Icon } from '../ui/icon/icon';
       border-radius: 14px;
       background: var(--color-surface);
       color: var(--color-accent);
-      font-weight: 650;
+      font-weight: 600;
       text-decoration: none;
     }
 

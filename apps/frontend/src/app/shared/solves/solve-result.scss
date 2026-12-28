@@ -32,7 +32,7 @@
 
   &__time {
     flex-shrink: 0;
-    font-weight: 680;
+    font-weight: 700;
     font-stretch: 80%;
     font-variant-numeric: tabular-nums;
 
@@ -73,7 +73,7 @@
     box-shadow: var(--shadow-overlay);
     color: var(--color-ink);
     font-size: 14px;
-    font-weight: 620;
+    font-weight: 600;
     translate: 0 -50%;
 
     // Not on the element itself: it would show it while closed.

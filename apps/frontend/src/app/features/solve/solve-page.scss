@@ -28,7 +28,7 @@
   &__title {
     margin: 0;
     font-size: 30px;
-    font-weight: 740;
+    font-weight: 700;
     font-stretch: 85%;
   }
 
@@ -52,7 +52,7 @@
     border-radius: 10px;
     background: var(--color-surface);
     font-size: 20px;
-    font-weight: 650;
+    font-weight: 600;
     text-align: center;
 
     // The move to make now stands out from those after it.
@@ -79,7 +79,7 @@
     background: var(--color-accent);
     color: var(--color-on-accent);
     font-size: 16px;
-    font-weight: 680;
+    font-weight: 700;
     cursor: pointer;
 
     @include interaction.hover-accent;

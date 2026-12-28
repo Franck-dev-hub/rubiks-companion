@@ -81,7 +81,7 @@
     padding: 14px 4px 6px;
     background: var(--color-surface);
     font-size: 15px;
-    font-weight: 650;
+    font-weight: 600;
   }
 
   &__summary,
@@ -149,7 +149,7 @@
     color: inherit;
     font: inherit;
     font-size: 14px;
-    font-weight: 650;
+    font-weight: 600;
     cursor: pointer;
 
     &--pressed {
@@ -196,7 +196,7 @@
     background: transparent;
     color: var(--color-muted);
     font: inherit;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 500;
     line-height: 1.1;
     cursor: pointer;
@@ -257,7 +257,7 @@
     padding: 0 16px;
     background: var(--color-ground);
     color: var(--color-ink);
-    font-weight: 650;
+    font-weight: 600;
   }
 
   &__bar-delete {
