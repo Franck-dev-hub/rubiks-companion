@@ -45,6 +45,17 @@
     >
       <app-icon class="algorithm-player__icon" [icon]="icons.forward" />
     </button>
+    <button
+      class="algorithm-player__control algorithm-player__control--speed"
+      type="button"
+      [class.algorithm-player__control--on]="slow()"
+      [attr.aria-label]="'trainer.player.slow' | transloco"
+      [title]="'trainer.player.slow' | transloco"
+      [attr.aria-pressed]="slow()"
+      (click)="slow.set(!slow())"
+    >
+      {{ slow() ? '0.5×' : '1×' }}
+    </button>
   </div>
   <ol class="algorithm-player__moves">
     @for (move of moves(); track $index) {

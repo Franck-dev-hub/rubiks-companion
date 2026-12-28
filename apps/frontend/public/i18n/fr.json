@@ -399,7 +399,8 @@
       "back": "Mouvement précédent",
       "play": "Voir l'algorithme",
       "pause": "Pause",
-      "forward": "Mouvement suivant"
+      "forward": "Mouvement suivant",
+      "slow": "Lecture lente"
     },
     "hint": {
       "title": "Le reconnaître",

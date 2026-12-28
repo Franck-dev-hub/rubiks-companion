@@ -30,6 +30,7 @@ import { CaseLook } from './trainer-case';
 
 const TURN_MS = 420;
 const PAUSE_MS = 220;
+const SLOW_KEY = 'trainer-slow-player';
 
 // The case in 3D, solved move by move.
 @Component({
@@ -56,6 +57,9 @@ export class AlgorithmPlayer {
   protected readonly states = signal<readonly string[]>([]);
   protected readonly step = signal(0);
   protected readonly playing = signal(false);
+  // Twice as long, kept from one case to the next.
+  protected readonly slow = signal(localStorage.getItem(SLOW_KEY) === 'true');
+  private readonly stretch = computed(() => (this.slow() ? 2 : 1));
   protected readonly turn = signal<LayerTurn | null>(null);
   protected readonly angle = signal(0);
 
@@ -73,6 +77,7 @@ export class AlgorithmPlayer {
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.goTo(0));
+    effect(() => localStorage.setItem(SLOW_KEY, String(this.slow())));
     effect(() => {
       const algorithm = this.algorithm();
       untracked(() => {
@@ -136,7 +141,7 @@ export class AlgorithmPlayer {
     const turn = step > this.target ? move : reversed(move);
     this.target = step;
     this.queue.add({
-      durationMs: TURN_MS * (Math.abs(turn.quarters) === 2 ? 1.5 : 1),
+      durationMs: TURN_MS * this.stretch() * (Math.abs(turn.quarters) === 2 ? 1.5 : 1),
       frame: (part) => {
         this.turn.set(turn);
         this.angle.set(part);
@@ -158,7 +163,7 @@ export class AlgorithmPlayer {
 
       return;
     }
-    this.pause = setTimeout(() => this.turnTo(this.target + 1), PAUSE_MS);
+    this.pause = setTimeout(() => this.turnTo(this.target + 1), PAUSE_MS * this.stretch());
   }
 
   // The turn under way still ends: a cube is never left between two moves.

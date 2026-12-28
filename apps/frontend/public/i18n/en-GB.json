@@ -399,7 +399,8 @@
       "back": "Previous move",
       "play": "Play the algorithm",
       "pause": "Pause",
-      "forward": "Next move"
+      "forward": "Next move",
+      "slow": "Slow playback"
     },
     "hint": {
       "title": "How to recognise it",

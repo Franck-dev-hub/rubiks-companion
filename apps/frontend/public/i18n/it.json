@@ -399,7 +399,8 @@
       "back": "Mossa precedente",
       "play": "Guarda l'algoritmo",
       "pause": "Pausa",
-      "forward": "Mossa successiva"
+      "forward": "Mossa successiva",
+      "slow": "Riproduzione lenta"
     },
     "hint": {
       "title": "Come riconoscerlo",
