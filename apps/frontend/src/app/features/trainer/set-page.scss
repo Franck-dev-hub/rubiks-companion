@@ -16,7 +16,7 @@
   &__title {
     margin: 0;
     font-size: 30px;
-    font-weight: 740;
+    font-weight: 700;
     font-stretch: 85%;
   }
 
@@ -56,7 +56,7 @@
   &__step-number {
     display: block;
     color: var(--color-ink);
-    font-weight: 680;
+    font-weight: 700;
   }
 
   &__bar {
@@ -81,7 +81,7 @@
     background: transparent;
     color: var(--color-accent);
     font-size: 14px;
-    font-weight: 620;
+    font-weight: 600;
     cursor: pointer;
 
     @include interaction.hover;
@@ -134,7 +134,7 @@
   &__selected {
     margin: 0;
     font-size: 14px;
-    font-weight: 620;
+    font-weight: 600;
   }
 
   &__shape {
@@ -149,7 +149,7 @@
   &__shape-count {
     color: var(--color-muted);
     font-size: 14px;
-    font-weight: 620;
+    font-weight: 600;
   }
 
   &__grid {
@@ -209,7 +209,7 @@
     justify-content: space-between;
     gap: 4px;
     font-size: 17px;
-    font-weight: 720;
+    font-weight: 700;
   }
 
   &__due {

@@ -101,7 +101,7 @@ describe('CubeStart', () => {
       await connect();
       await scramble(1_000);
       expect(phase()).toBe('idle');
-      await expectText('.scramble-bar__scramble', 'Scrambled!');
+      await expectText('.scramble-bar__scramble', 'Scrambled');
 
       await play('D', 5_000);
       expect(phase()).toBe('running');
@@ -127,7 +127,7 @@ describe('CubeStart', () => {
       await vi.waitFor(() => {
         fixture.detectChanges();
         expect(element.querySelector('.scramble-bar__scramble')?.textContent).toContain(
-          'Scrambled!',
+          'Scrambled',
         );
       });
     });
@@ -188,7 +188,7 @@ describe('CubeStart', () => {
 
     it('starts on the move after a cube already scrambled at connection (CA13)', async () => {
       await connect(SCRAMBLE.split(' ').reduce(turn, SOLVED_FACELETS));
-      await expectText('.scramble-bar__scramble', 'Scrambled!');
+      await expectText('.scramble-bar__scramble', 'Scrambled');
 
       await play('D', 1_000);
       expect(phase()).toBe('running');

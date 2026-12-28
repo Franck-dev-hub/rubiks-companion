@@ -3,6 +3,7 @@
   --accent: #2361d1;
   /* The titles of this app keep the full width of Archivo, those of the base included. */
   --display-stretch: 100%;
+  --shadow-overlay: 0 8px 24px rgb(17 19 24 / 0.1);
 
   /* The pages of this app read these names: each is a role of the base. */
   --color-ground: var(--ground);
@@ -69,6 +70,15 @@
   --state-due: var(--danger);
   --state-due-soft: var(--danger-soft);
 
+  /* The marks of the systems, close to their own colours but readable on each ground. */
+  --brand-linux: var(--ink);
+  --brand-debian: #a81d33;
+  --brand-fedora: #3c6eb4;
+  --brand-arch: #1180ba;
+  --brand-android: #1f8a4c;
+  --brand-windows: #0078d4;
+  --brand-apple: var(--ink);
+
   /* What the menus take from the height of a phone. The side menu of a wide screen takes none. */
   --nav-height: calc(var(--tab-bar-height) + 1px);
   --top-height: max(56px, calc(45px + env(safe-area-inset-top)));
@@ -96,6 +106,7 @@ html:has(.trainer__due, .set-page__session, .set-page__mark, .case-card__foot) {
 :root[data-theme='dark'] {
   /* Lighter than the light accent, so text in it keeps 4.5:1 on the dark ground. */
   --accent: #6898f0;
+  --shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.4);
 
   --color-preview: #1f2631;
   --color-line: #3a4452;
@@ -127,6 +138,12 @@ html:has(.trainer__due, .set-page__session, .set-page__mark, .case-card__foot) {
   --sticker-off: #4f5a69;
   --sticker-ignored: #2c3542;
   --sticker-later: #2c3542;
+  --brand-linux: #fcc624;
+  --brand-debian: #f2607a;
+  --brand-fedora: #51a2da;
+  --brand-arch: #1793d1;
+  --brand-android: #3ddc84;
+  --brand-windows: #4ca6ee;
 }
 
 /* The side menu is too narrow for the name of this app at full width. */

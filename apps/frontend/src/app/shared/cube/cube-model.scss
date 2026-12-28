@@ -27,6 +27,14 @@
   backface-visibility: hidden;
 }
 
+// Shows between the rounded faces. Its sides cross each other: only touching, they leave a bright seam.
+.cube-model__core {
+  position: absolute;
+  inset: 0.6%;
+  background: #16181d;
+  backface-visibility: hidden;
+}
+
 .cube-model__sticker {
   border-radius: 14%;
 }

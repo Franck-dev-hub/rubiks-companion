@@ -20,6 +20,10 @@ export const FACES = [
   template: `
     <div class="cube-model__body" [style.transform]="transform()">
       @for (face of faces(); track face.face) {
+        <span
+          class="cube-model__core"
+          [style.transform]="face.place + ' translateZ(calc(var(--half) * 0.98))'"
+        ></span>
         <div class="cube-model__face" [style.transform]="face.place + ' translateZ(var(--half))'">
           @for (fill of face.fills; track $index) {
             <span class="cube-model__sticker" [style.background]="fill"></span>

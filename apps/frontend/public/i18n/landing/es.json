@@ -2,53 +2,33 @@
   "signUp": "Crear una cuenta",
   "open": "Abrir la app",
   "hero": {
-    "title": "Cronometra tus resoluciones,",
-    "accent": "aprende más rápido.",
-    "lead": "Un cronómetro, entrenamientos y tu cubo inteligente, en el navegador."
+    "title": "Un compañero para el cubo de Rubik",
+    "lead": "Cronometra tus resoluciones, del 2x2 al megaminx, y aprende los algoritmos."
   },
-  "promises": {
-    "label": "Nuestros compromisos",
-    "free": {
-      "title": "Gratis",
-      "text": "Sin tarjeta, sin publicidad."
-    },
-    "local": {
-      "title": "Tus tiempos son tuyos",
-      "text": "Tus resoluciones se quedan en tu navegador."
-    },
-    "privacy": {
-      "title": "Respeto del RGPD",
-      "text": "Los datos de tu cuenta: nunca vendidos, exportables y eliminables."
-    }
-  },
+  "preview": "El cronómetro tras una resolución de {time} segundos, con su mezcla y sus medias",
   "features": {
-    "title": "Lo que Rubik's Companion hace por ti",
     "timer": {
-      "title": "Cronómetro",
-      "text": "Mezclas para cada puzzle WCA, inspección y medias."
+      "title": "El cronómetro",
+      "text": "Modo normal o competición: puedes elegir tu nivel y ver tu progreso. También puedes importar tus tiempos de csTimer para no perder nada de tu progreso anterior."
     },
     "trainer": {
-      "title": "Entrenamiento",
-      "text": "De la cruz a la PLL, cada caso vuelve en el momento justo."
+      "title": "Los algoritmos",
+      "text": "LBL, CFOP y otros: aprende a resolver un cubo de Rubik desde cero y progresa a tu ritmo, con consejos o por tu cuenta."
+    },
+    "stats": {
+      "title": "Las estadísticas",
+      "text": "Cada resolución queda guardada. Los gráficos te permiten analizar tu progreso."
     },
     "smartCube": {
-      "title": "Cubo inteligente",
-      "text": "Tu cubo Bluetooth inicia y para el cronómetro, en Chrome o Edge."
-    },
-    "import": {
-      "title": "Importar desde csTimer",
-      "text": "Tu historial viene contigo."
+      "title": "El cubo inteligente",
+      "text": "Si tienes un cubo Bluetooth compatible, analiza tus movimientos, tus puntos fuertes y tus puntos débiles. Necesitas Chrome, Edge o la app para móvil u ordenador."
     }
   },
   "platforms": {
-    "title": "Para empezar",
-    "download": "Descargar para {system}",
+    "download": "{system}",
     "all": "Todas las plataformas",
     "get": "Descargar",
-    "web": {
-      "title": "Web",
-      "action": "Abrir"
-    },
+    "web": "Web",
     "linux": {
       "title": "Linux"
     },
@@ -75,10 +55,7 @@
       "appimage": "AppImage",
       "deb": "Debian (.deb)",
       "rpm": "Fedora (.rpm)",
-      "pacman": "Arch (.pacman)",
-      "dmg": "Imagen de disco (.dmg)",
-      "exe": "Instalador (.exe)",
-      "apk": "APK"
+      "pacman": "Arch (.pacman)"
     },
     "later": "Próximamente también en"
   },

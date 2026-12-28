@@ -1,0 +1,27 @@
+<div class="solve-preview" role="img" [attr.aria-label]="'landing.preview' | transloco: { time }">
+  <div class="solve-preview__scramble">
+    @for (move of moves; track $index) {
+      <span class="solve-preview__move">{{ move }}</span>
+    }
+  </div>
+  <div class="solve-preview__solve">
+    <span class="solve-preview__time">{{ time }}</span>
+    <app-cube-drawing class="solve-preview__cube" [facelets]="facelets" />
+  </div>
+  <div class="solve-preview__stats">
+    @for (average of averages; track average.label) {
+      <span class="solve-preview__stat">
+        <span class="solve-preview__label" [class]="'solve-preview__label--' + average.label">{{
+          average.label
+        }}</span>
+        <span class="solve-preview__value">{{ average.value }}</span>
+      </span>
+    }
+    <span class="solve-preview__stat">
+      <span class="solve-preview__label solve-preview__label--best">{{
+        'timer.best' | transloco
+      }}</span>
+      <span class="solve-preview__value">{{ best }}</span>
+    </span>
+  </div>
+</div>

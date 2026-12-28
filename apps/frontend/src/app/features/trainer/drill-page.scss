@@ -30,7 +30,7 @@
     padding: 0 12px 0 8px;
     border-radius: 12px;
     color: var(--color-accent);
-    font-weight: 620;
+    font-weight: 600;
     text-decoration: none;
 
     @include interaction.hover;
@@ -80,14 +80,14 @@
   &__setup {
     margin: 0;
     font-size: 24px;
-    font-weight: 650;
+    font-weight: 600;
     word-spacing: 0.2em;
   }
 
   &__time {
     margin: 0;
     font-size: clamp(4rem, 22vw, 8rem);
-    font-weight: 760;
+    font-weight: 700;
     font-stretch: 75%;
     font-variant-numeric: tabular-nums;
   }
@@ -109,7 +109,7 @@
     &--on {
       outline: 2px solid var(--color-accent);
       color: var(--color-ink);
-      font-weight: 650;
+      font-weight: 600;
     }
   }
 
@@ -136,7 +136,7 @@
   &__heading {
     margin: 0;
     font-size: 28px;
-    font-weight: 740;
+    font-weight: 700;
     text-align: center;
   }
 
@@ -193,7 +193,7 @@
     gap: 8px;
     margin: 0;
     color: var(--color-muted);
-    font-weight: 620;
+    font-weight: 600;
   }
 
   &__actions {
@@ -245,7 +245,7 @@
     border: 0;
     border-radius: 12px;
     background: var(--color-surface);
-    font-weight: 620;
+    font-weight: 600;
     cursor: pointer;
 
     @include interaction.hover;

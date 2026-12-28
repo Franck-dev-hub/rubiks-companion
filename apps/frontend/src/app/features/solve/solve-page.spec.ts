@@ -70,6 +70,6 @@ describe('SolvePage', () => {
 
     events.next({ type: 'move', move: 'U', hostMs: 0, cubeMs: null });
     fixture.detectChanges();
-    expect(element.querySelector('.solve-page__solved')?.textContent?.trim()).toBe('Solved!');
+    expect(element.querySelector('.solve-page__solved')?.textContent?.trim()).toBe('Solved');
   });
 });

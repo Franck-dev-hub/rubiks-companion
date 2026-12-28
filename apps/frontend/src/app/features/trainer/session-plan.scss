@@ -45,14 +45,14 @@
   &__title {
     margin: 0;
     font-size: 17px;
-    font-weight: 720;
+    font-weight: 700;
   }
 
   &__filter {
     margin-left: 4px;
     color: var(--color-muted);
     font-size: 14px;
-    font-weight: 620;
+    font-weight: 600;
   }
 
   &__counts {
@@ -109,7 +109,7 @@
     background: transparent;
     color: var(--color-ink);
     font-size: 15px;
-    font-weight: 680;
+    font-weight: 700;
     cursor: pointer;
 
     @include interaction.hover;

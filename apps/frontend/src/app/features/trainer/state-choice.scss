@@ -16,7 +16,7 @@
     border-radius: 12px;
     background: var(--state-choice-ground, var(--color-ground));
     font-size: 14px;
-    font-weight: 650;
+    font-weight: 600;
     cursor: pointer;
 
     @include interaction.hover;

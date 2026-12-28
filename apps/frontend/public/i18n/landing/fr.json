@@ -2,53 +2,33 @@
   "signUp": "Créer un compte",
   "open": "Ouvrir l'app",
   "hero": {
-    "title": "Chronométrez vos résolutions,",
-    "accent": "progressez plus vite.",
-    "lead": "Un chrono, des entraînements et votre cube connecté, dans le navigateur."
+    "title": "Un compagnon pour le Rubik's Cube",
+    "lead": "Chronométrez vos résolutions, du 2x2 au megaminx, et apprenez les algorithmes."
   },
-  "promises": {
-    "label": "Nos engagements",
-    "free": {
-      "title": "Gratuit",
-      "text": "Sans carte bancaire, sans publicité."
-    },
-    "local": {
-      "title": "Vos temps restent chez vous",
-      "text": "Vos résolutions restent dans votre navigateur."
-    },
-    "privacy": {
-      "title": "Respect du RGPD",
-      "text": "Données de compte jamais revendues, exportables et supprimables."
-    }
-  },
+  "preview": "Le chrono après une résolution en {time} secondes, avec son mélange et ses moyennes",
   "features": {
-    "title": "Ce que Rubik's Companion fait pour vous",
     "timer": {
-      "title": "Chrono",
-      "text": "Des mélanges pour chaque puzzle WCA, inspection et moyennes."
+      "title": "Le chrono",
+      "text": "Mode normal ou compétition, vous pouvez choisir votre niveau et visualiser vos progrès. Vous pouvez aussi importer vos temps de csTimer pour ne rien perdre de votre ancienne progression."
     },
     "trainer": {
-      "title": "Entraînement",
-      "text": "De la croix à la PLL, chaque cas revient au bon moment."
+      "title": "Les algorithmes",
+      "text": "LBL, CFOP et autres : apprenez à résoudre un Rubik's Cube de zéro et progressez à votre rythme, guidé par des conseils ou en totale autonomie."
+    },
+    "stats": {
+      "title": "Les stats",
+      "text": "Chaque résolution est enregistrée. Les outils de visualisation permettent d'analyser votre progression."
     },
     "smartCube": {
-      "title": "Cube connecté",
-      "text": "Votre cube Bluetooth lance et arrête le chrono, dans Chrome ou Edge."
-    },
-    "import": {
-      "title": "Import csTimer",
-      "text": "Votre historique vous suit."
+      "title": "Le cube connecté",
+      "text": "Si vous avez un cube Bluetooth compatible, analysez vos mouvements, vos points forts et vos points faibles. Il faut Chrome, Edge, ou l'app mobile ou desktop."
     }
   },
   "platforms": {
-    "title": "Pour commencer",
-    "download": "Télécharger pour {system}",
+    "download": "{system}",
     "all": "Toutes les plateformes",
     "get": "Télécharger",
-    "web": {
-      "title": "Web",
-      "action": "Ouvrir"
-    },
+    "web": "Web",
     "linux": {
       "title": "Linux"
     },
@@ -75,10 +55,7 @@
       "appimage": "AppImage",
       "deb": "Debian (.deb)",
       "rpm": "Fedora (.rpm)",
-      "pacman": "Arch (.pacman)",
-      "dmg": "Image disque (.dmg)",
-      "exe": "Installateur (.exe)",
-      "apk": "APK"
+      "pacman": "Arch (.pacman)"
     },
     "later": "Bientôt aussi sur"
   },

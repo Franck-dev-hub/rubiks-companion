@@ -192,7 +192,7 @@
   &__name {
     flex: 1;
     font-size: 16px;
-    font-weight: 620;
+    font-weight: 600;
   }
 
   &__count {
@@ -208,7 +208,7 @@
     color: var(--color-on-primary);
     font: inherit;
     font-size: 17px;
-    font-weight: 650;
+    font-weight: 600;
     cursor: pointer;
 
     @include interaction.hover;

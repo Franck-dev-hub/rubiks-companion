@@ -21,7 +21,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
     .stats-headline__title {
       margin: 0;
       font-size: 26px;
-      font-weight: 740;
+      font-weight: 700;
       font-stretch: 88%;
       line-height: 1.15;
       text-wrap: balance;

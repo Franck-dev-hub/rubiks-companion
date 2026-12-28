@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 240 144" width="240" height="144">
+  <g id="trainer" inkscape:groupmode="layer" inkscape:label="Algorithms">
+    <rect x="11.09" y="13.5" width="15.27" height="6.09" rx="2" style="fill:#2361d1" />
+    <rect x="28.36" y="13.5" width="15.27" height="6.09" rx="2" style="fill:#2361d1" />
+    <rect x="45.62" y="13.5" width="15.27" height="6.09" rx="2" style="fill:#f07a1a" />
+    <rect x="3" y="21.59" width="6.09" height="15.27" rx="2" style="fill:#d0343b" />
+    <rect x="11.09" y="21.59" width="15.27" height="15.27" rx="2" style="fill:#f2c230" />
+    <rect x="28.36" y="21.59" width="15.27" height="15.27" rx="2" style="fill:#f2c230" />
+    <rect x="45.62" y="21.59" width="15.27" height="15.27" rx="2" style="fill:#f2c230" />
+    <rect x="62.89" y="21.59" width="6.11" height="15.27" rx="2" style="fill:#16a05a" />
+    <rect x="3" y="38.86" width="6.09" height="15.27" rx="2" style="fill:#f07a1a" />
+    <rect x="11.09" y="38.86" width="15.27" height="15.27" rx="2" style="fill:#f2c230" />
+    <rect x="28.36" y="38.86" width="15.27" height="15.27" rx="2" style="fill:#f2c230" />
+    <rect x="45.62" y="38.86" width="15.27" height="15.27" rx="2" style="fill:#f2c230" />
+    <rect x="62.89" y="38.86" width="6.11" height="15.27" rx="2" style="fill:#d0343b" />
+    <rect x="3" y="56.12" width="6.09" height="15.27" rx="2" style="fill:#d0343b" />
+    <rect x="11.09" y="56.12" width="15.27" height="15.27" rx="2" style="fill:#f2c230" />
+    <rect x="28.36" y="56.12" width="15.27" height="15.27" rx="2" style="fill:#f2c230" />
+    <rect x="45.62" y="56.12" width="15.27" height="15.27" rx="2" style="fill:#f2c230" />
+    <rect x="62.89" y="56.12" width="6.11" height="15.27" rx="2" style="fill:#2361d1" />
+    <rect x="11.09" y="73.39" width="15.27" height="6.11" rx="2" style="fill:#16a05a" />
+    <rect x="28.36" y="73.39" width="15.27" height="6.11" rx="2" style="fill:#16a05a" />
+    <rect x="45.62" y="73.39" width="15.27" height="6.11" rx="2" style="fill:#f07a1a" />
+    <text x="0" y="104.5" style="font-family:Archivo;font-size:15px;font-weight:600;fill:#1b2230">T</text>
+    <g transform="matrix(1.00000,0,0,1.00000,0,113)">
+      <circle cx="7" cy="7" r="6" style="fill:#0f7a43" />
+      <path d="M4 7.2l2 2 4-4.4" style="fill:none;stroke:#ffffff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round" />
+    </g>
+    <text x="18" y="126.5" style="font-family:Archivo;font-size:13px;font-weight:400;fill:#566070">1.42</text>
+    <rect x="95.09" y="13.5" width="15.27" height="6.09" rx="2" style="fill:#16a05a" />
+    <rect x="112.36" y="13.5" width="15.27" height="6.09" rx="2" style="fill:#d0343b" />
+    <rect x="129.62" y="13.5" width="15.27" height="6.09" rx="2" style="fill:#2361d1" />
+    <rect x="87" y="21.59" width="6.09" height="15.27" rx="2" style="fill:#f07a1a" />
+    <rect x="95.09" y="21.59" width="15.27" height="15.27" rx="2" style="fill:#f2c230" />
+    <rect x="112.36" y="21.59" width="15.27" height="15.27" rx="2" style="fill:#f2c230" />
+    <rect x="129.62" y="21.59" width="15.27" height="15.27" rx="2" style="fill:#f2c230" />
+    <rect x="146.89" y="21.59" width="6.11" height="15.27" rx="2" style="fill:#f07a1a" />
+    <rect x="87" y="38.86" width="6.09" height="15.27" rx="2" style="fill:#2361d1" />
+    <rect x="95.09" y="38.86" width="15.27" height="15.27" rx="2" style="fill:#f2c230" />
+    <rect x="112.36" y="38.86" width="15.27" height="15.27" rx="2" style="fill:#f2c230" />
+    <rect x="129.62" y="38.86" width="15.27" height="15.27" rx="2" style="fill:#f2c230" />
+    <rect x="146.89" y="38.86" width="6.11" height="15.27" rx="2" style="fill:#f07a1a" />
+    <rect x="87" y="56.12" width="6.09" height="15.27" rx="2" style="fill:#d0343b" />
+    <rect x="95.09" y="56.12" width="15.27" height="15.27" rx="2" style="fill:#f2c230" />
+    <rect x="112.36" y="56.12" width="15.27" height="15.27" rx="2" style="fill:#f2c230" />
+    <rect x="129.62" y="56.12" width="15.27" height="15.27" rx="2" style="fill:#f2c230" />
+    <rect x="146.89" y="56.12" width="6.11" height="15.27" rx="2" style="fill:#d0343b" />
+    <rect x="95.09" y="73.39" width="15.27" height="6.11" rx="2" style="fill:#16a05a" />
+    <rect x="112.36" y="73.39" width="15.27" height="6.11" rx="2" style="fill:#16a05a" />
+    <rect x="129.62" y="73.39" width="15.27" height="6.11" rx="2" style="fill:#2361d1" />
+    <text x="84" y="104.5" style="font-family:Archivo;font-size:15px;font-weight:600;fill:#1b2230">Y</text>
+    <g transform="matrix(1.00000,0,0,1.00000,84,113)">
+      <circle cx="7" cy="7" r="5.6" style="fill:none;stroke:#a3480b;stroke-width:1.6;stroke-linecap:butt;stroke-linejoin:miter" />
+      <path d="M7 1.4a5.6 5.6 0 0 1 0 11.2z" style="fill:#a3480b" />
+    </g>
+    <text x="102" y="126.5" style="font-family:Archivo;font-size:13px;font-weight:400;fill:#566070">2.31</text>
+    <rect x="179.09" y="13.5" width="15.27" height="6.09" rx="2" style="fill:#2361d1" />
+    <rect x="196.36" y="13.5" width="15.27" height="6.09" rx="2" style="fill:#2361d1" />
+    <rect x="213.62" y="13.5" width="15.27" height="6.09" rx="2" style="fill:#2361d1" />
+    <rect x="171" y="21.59" width="6.09" height="15.27" rx="2" style="fill:#d0343b" />
+    <rect x="179.09" y="21.59" width="15.27" height="15.27" rx="2" style="fill:#f2c230" />
+    <rect x="196.36" y="21.59" width="15.27" height="15.27" rx="2" style="fill:#f2c230" />
+    <rect x="213.62" y="21.59" width="15.27" height="15.27" rx="2" style="fill:#f2c230" />
+    <rect x="230.89" y="21.59" width="6.11" height="15.27" rx="2" style="fill:#f07a1a" />
+    <rect x="171" y="38.86" width="6.09" height="15.27" rx="2" style="fill:#16a05a" />
+    <rect x="179.09" y="38.86" width="15.27" height="15.27" rx="2" style="fill:#f2c230" />
+    <rect x="196.36" y="38.86" width="15.27" height="15.27" rx="2" style="fill:#f2c230" />
+    <rect x="213.62" y="38.86" width="15.27" height="15.27" rx="2" style="fill:#f2c230" />
+    <rect x="230.89" y="38.86" width="6.11" height="15.27" rx="2" style="fill:#d0343b" />
+    <rect x="171" y="56.12" width="6.09" height="15.27" rx="2" style="fill:#d0343b" />
+    <rect x="179.09" y="56.12" width="15.27" height="15.27" rx="2" style="fill:#f2c230" />
+    <rect x="196.36" y="56.12" width="15.27" height="15.27" rx="2" style="fill:#f2c230" />
+    <rect x="213.62" y="56.12" width="15.27" height="15.27" rx="2" style="fill:#f2c230" />
+    <rect x="230.89" y="56.12" width="6.11" height="15.27" rx="2" style="fill:#f07a1a" />
+    <rect x="179.09" y="73.39" width="15.27" height="6.11" rx="2" style="fill:#16a05a" />
+    <rect x="196.36" y="73.39" width="15.27" height="6.11" rx="2" style="fill:#f07a1a" />
+    <rect x="213.62" y="73.39" width="15.27" height="6.11" rx="2" style="fill:#16a05a" />
+    <text x="168" y="104.5" style="font-family:Archivo;font-size:15px;font-weight:600;fill:#1b2230">Ua</text>
+    <g transform="matrix(1.00000,0,0,1.00000,168,113)">
+      <circle cx="7" cy="7" r="6" style="fill:#0f7a43" />
+      <path d="M4 7.2l2 2 4-4.4" style="fill:none;stroke:#ffffff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round" />
+    </g>
+    <text x="186" y="126.5" style="font-family:Archivo;font-size:13px;font-weight:400;fill:#566070">1.18</text>
+  </g>
+</svg>

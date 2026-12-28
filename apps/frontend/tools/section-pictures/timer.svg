@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 240 144" width="240" height="144">
+  <g id="timer" inkscape:groupmode="layer" inkscape:label="Timer">
+    <text x="0" y="39.25" style="font-family:Archivo;font-size:13px;font-weight:400;fill:#566070">1403</text>
+    <text x="52" y="41.5" style="font-family:Archivo;font-size:18px;font-weight:700;font-stretch:condensed;fill:#1b2230">17.84</text>
+    <path d="M 0,54.5 H 240" style="fill:none;stroke:#dde1e6;stroke-width:1" />
+    <text x="0" y="75.75" style="font-family:Archivo;font-size:13px;font-weight:400;fill:#566070">1402</text>
+    <text x="52" y="78" style="font-family:Archivo;font-size:18px;font-weight:700;font-stretch:condensed;fill:#a3480b">21.06+</text>
+    <path d="M 0,90.5 H 240" style="fill:none;stroke:#dde1e6;stroke-width:1" />
+    <text x="0" y="111.75" style="font-family:Archivo;font-size:13px;font-weight:400;fill:#566070">1401</text>
+    <text x="52" y="114" style="font-family:Archivo;font-size:18px;font-weight:700;font-stretch:condensed;fill:#0f7a43">15.62</text>
+    <rect x="105" y="98.5" width="33" height="20" rx="6" style="fill:#0f7a43" />
+    <text x="113" y="112.5" style="font-family:Archivo;font-size:12px;font-weight:700;fill:#ffffff">PB</text>
+  </g>
+</svg>

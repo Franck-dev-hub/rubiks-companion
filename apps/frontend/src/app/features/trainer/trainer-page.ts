@@ -57,8 +57,6 @@ export class TrainerPage {
             progress.filter((each) => each.state === state).length,
           ]),
         ) as Record<LearningState, number>,
-        // The state every case shares, or none.
-        whole: LEARNING_STATES.find((state) => progress.every((each) => each.state === state)),
         due: progress.filter((each) => each.due).length,
         shown: progress.some((each) => matchesFilter(each, this.filter())),
       };

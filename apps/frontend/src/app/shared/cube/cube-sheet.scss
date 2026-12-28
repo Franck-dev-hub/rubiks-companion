@@ -90,7 +90,7 @@
 
   &__name {
     font-size: 17px;
-    font-weight: 680;
+    font-weight: 700;
   }
 
   &__battery {
@@ -179,7 +179,7 @@
 
   &__label {
     font-size: 16px;
-    font-weight: 650;
+    font-weight: 600;
   }
 
   &__input {
@@ -228,7 +228,7 @@
     color: inherit;
     font: inherit;
     font-size: 16px;
-    font-weight: 680;
+    font-weight: 700;
     cursor: pointer;
 
     @include interaction.hover;

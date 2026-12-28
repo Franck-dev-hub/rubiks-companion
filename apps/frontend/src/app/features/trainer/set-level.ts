@@ -52,7 +52,7 @@ const EXPLAINED_MS = 2000;
       background: var(--color-ink);
       color: var(--color-ground);
       font-size: 13px;
-      font-weight: 620;
+      font-weight: 600;
       letter-spacing: normal;
     }
 

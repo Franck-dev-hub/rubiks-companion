@@ -50,7 +50,7 @@
 
   &--pressed {
     background: $pressed;
-    font-weight: 650;
+    font-weight: 600;
   }
 
   @include interaction.hover;
