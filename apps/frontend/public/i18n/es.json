@@ -88,14 +88,14 @@
     "noTarget": "Este cubo aún no tiene otra sesión para esta prueba."
   },
   "sessions": {
-    "default": "Por defecto"
+    "default": "Sesión 1"
   },
   "undo": {
     "deletedOne": "Resolución {number} eliminada",
     "deletedMany": "{count} resoluciones eliminadas",
     "undo": "Deshacer",
     "sessionDeleted": "Sesión {name} eliminada",
-    "defaultSessionDeleted": "Sesión Por defecto eliminada",
+    "defaultSessionDeleted": "Sesión 1 eliminada",
     "cubeDeleted": "Cubo {name} eliminado"
   },
   "history": {

@@ -58,7 +58,7 @@ describe('CubesPage', () => {
   });
 
   it('shows the cubes, the events of the picked cube and its sessions', () => {
-    expect(texts('.cubes-page__option .cubes-page__name')).toEqual(['3x3x3', 'Default']);
+    expect(texts('.cubes-page__option .cubes-page__name')).toEqual(['3x3x3', 'Session 1']);
     expect(texts('.cubes-page__segment')).toEqual(['Standard', 'One-handed', 'Blindfolded']);
     expect(texts('.cubes-page__option .cubes-page__detail')).toContain('0 solves');
   });
@@ -68,7 +68,7 @@ describe('CubesPage', () => {
     expect(
       texts('.options-sheet__colour[aria-checked="true"] .options-sheet__colour-name'),
     ).toEqual(['Orange']);
-    expect(texts('.options-sheet__used')[0]).toBe('Used by Default');
+    expect(texts('.options-sheet__used')[0]).toBe('Used by Session 1');
     type('  Roux  ');
 
     click('.options-sheet__primary');
@@ -92,7 +92,7 @@ describe('CubesPage', () => {
       fixture.detectChanges();
       expect(texts('.cubes-page__option[aria-pressed="true"] .cubes-page__name')).toEqual(['QiYi']);
       expect(texts('.cubes-page__option[aria-current="true"] .cubes-page__name')).toEqual([
-        'Default',
+        'Session 1',
       ]);
     });
     expect(texts('.cubes-page__detail')[0]).toBe('Pyraminx');
@@ -143,7 +143,7 @@ describe('CubesPage', () => {
   });
 
   it('renames a session', async () => {
-    click('[aria-label="Options for Default"]');
+    click('[aria-label="Options for Session 1"]');
     expect(element.querySelector('.options-sheet__input')).toBeNull();
     click('[aria-label="Rename"]');
     type('Roux');
@@ -160,7 +160,7 @@ describe('CubesPage', () => {
     const listed = (): string[] => cubes.sessionsOf(first.cubeId, '333').map((s) => s.id);
     fixture.detectChanges();
 
-    click('[aria-label="Options for Default"]');
+    click('[aria-label="Options for Session 1"]');
     click('.options-sheet__danger-button');
 
     await vi.waitFor(() => expect(listed()).not.toContain(first.id));
@@ -169,7 +169,7 @@ describe('CubesPage', () => {
 
     await vi.waitFor(() => {
       fixture.detectChanges();
-      expect(texts('.undo-toast__text')).toEqual(['Session Default deleted']);
+      expect(texts('.undo-toast__text')).toEqual(['Session 1 deleted']);
     });
     await TestBed.inject(UndoService).undo();
 

@@ -47,7 +47,7 @@ export interface Cube extends Synced, Ordered {
 export interface Session extends Synced, Ordered {
   cubeId: string;
   event: EventId;
-  // Null for the session the app creates: shown as "Default", in the user's language.
+  // Null for the session the app creates: shown as "Session 1", in the user's language.
   name: string | null;
   colour: StickerColour;
 }

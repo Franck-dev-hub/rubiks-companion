@@ -38,7 +38,7 @@ describe('SessionTree', () => {
     expect(texts('.session-path__part')).toEqual([
       'Cube QiYi',
       'Event Standard',
-      'Session Default',
+      'Session Session 1',
     ]);
   });
 
@@ -59,13 +59,13 @@ describe('SessionTree', () => {
     expect(texts('.session-tree__title')).toEqual(['Which session?']);
     expect(texts('.session-tree__fold-name')).toEqual(['3x3x3', 'One-handed']);
 
-    click('.session-tree__option', 'Default');
+    click('.session-tree__option', 'Session 1');
     expect(isOpen()).toBe(false);
     expect(cubes.session()).toMatchObject({ event: '333oh', name: null });
   });
 
   it('opens straight on the tapped part, and unfolds a level already chosen', () => {
-    click('.session-path__part', 'Default');
+    click('.session-path__part', 'Session 1');
     expect(texts('.session-tree__title')).toEqual(['Which session?']);
 
     click('.session-tree__fold', 'QiYi');

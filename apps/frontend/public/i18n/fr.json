@@ -88,14 +88,14 @@
     "noTarget": "Ce cube n'a pas encore d'autre session pour cette épreuve."
   },
   "sessions": {
-    "default": "Défaut"
+    "default": "Session 1"
   },
   "undo": {
     "deletedOne": "Résolution {number} supprimée",
     "deletedMany": "{count} résolutions supprimées",
     "undo": "Annuler",
     "sessionDeleted": "Session {name} supprimée",
-    "defaultSessionDeleted": "Session Défaut supprimée",
+    "defaultSessionDeleted": "Session 1 supprimée",
     "cubeDeleted": "Cube {name} supprimé"
   },
   "history": {

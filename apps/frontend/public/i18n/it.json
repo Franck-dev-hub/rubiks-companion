@@ -88,14 +88,14 @@
     "noTarget": "Questo cubo non ha ancora un'altra sessione per questa gara."
   },
   "sessions": {
-    "default": "Predefinita"
+    "default": "Sessione 1"
   },
   "undo": {
     "deletedOne": "Risoluzione {number} eliminata",
     "deletedMany": "{count} risoluzioni eliminate",
     "undo": "Annulla",
     "sessionDeleted": "Sessione {name} eliminata",
-    "defaultSessionDeleted": "Sessione Predefinita eliminata",
+    "defaultSessionDeleted": "Sessione 1 eliminata",
     "cubeDeleted": "Cubo {name} eliminato"
   },
   "history": {

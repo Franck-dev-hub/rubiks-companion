@@ -23,7 +23,7 @@ test('adds a cube from the cubes page, then picks its event and session in the t
   await path.first().click();
   await sheet.getByRole('button', { name: '3x3x3' }).click();
   await sheet.getByRole('button', { name: 'À une main' }).click();
-  await sheet.getByRole('button', { name: 'Défaut' }).click();
+  await sheet.getByRole('button', { name: 'Session 1' }).click();
   await expect(sheet).toBeHidden();
   await expect(path.nth(0)).toContainText('3x3x3');
   await expect(path.nth(1)).toContainText('À une main');
@@ -42,7 +42,7 @@ test('hides the longest name of the path first when room runs out', async ({ pag
   await page.goto('/fr/timer');
   const names = page.locator('.session-path__name');
   await expect(names.nth(0)).toHaveClass(/--hidden/);
-  await expect(names.nth(1)).toHaveText('Défaut');
+  await expect(names.nth(1)).toHaveText('Session 1');
   await expect(names.nth(1)).not.toHaveClass(/--hidden/);
 
   await page.setViewportSize({ width: 1600, height: 760 });

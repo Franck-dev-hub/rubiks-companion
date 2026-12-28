@@ -88,14 +88,14 @@
     "noTarget": "This cube has no other session for this event yet."
   },
   "sessions": {
-    "default": "Default"
+    "default": "Session 1"
   },
   "undo": {
     "deletedOne": "Solve {number} deleted",
     "deletedMany": "{count} solves deleted",
     "undo": "Undo",
     "sessionDeleted": "Session {name} deleted",
-    "defaultSessionDeleted": "Session Default deleted",
+    "defaultSessionDeleted": "Session 1 deleted",
     "cubeDeleted": "Cube {name} deleted"
   },
   "history": {
