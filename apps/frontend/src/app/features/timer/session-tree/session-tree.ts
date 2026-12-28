@@ -16,7 +16,6 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { LucideCheck, LucideX } from '@lucide/angular';
 import { AppLinkPipe } from '../../../core/i18n/app-link.pipe';
 import { SheetHandle } from '../../../core/sheet-handle';
-import { Session } from '../../../shared/cubes/cube';
 import { CubeIcon } from '../../../shared/cubes/cube-icon';
 import { CubesService } from '../../../shared/cubes/cubes.service';
 import { EventIcon } from '../../../shared/cubes/event-icon';
@@ -65,7 +64,7 @@ export class SessionTree {
   protected readonly tallied = computed(() =>
     this.cubes.cubes().map((cube) => ({
       cube,
-      ...this.tallyOf(this.cubes.sessions().filter((session) => session.cubeId === cube.id)),
+      ...this.solves.tallyOf(this.cubes.sessions().filter((session) => session.cubeId === cube.id)),
     })),
   );
   protected readonly events = computed(() => {
@@ -76,7 +75,7 @@ export class SessionTree {
       : eventsOf(cube.puzzle).map((event) => ({
           ...event,
           sessions: this.cubes.sessionsOf(cube.id, event.id).length,
-          ...this.tallyOf(this.cubes.sessionsOf(cube.id, event.id)),
+          ...this.solves.tallyOf(this.cubes.sessionsOf(cube.id, event.id)),
         }));
   });
   protected readonly sessions = computed(() => {
@@ -85,7 +84,7 @@ export class SessionTree {
       ? []
       : this.cubes
           .sessionsOf(current.cubeId, current.event)
-          .map((session) => ({ session, ...this.tallyOf([session]) }));
+          .map((session) => ({ session, ...this.solves.tallyOf([session]) }));
   });
 
   open(level: TreeLevel): void {
@@ -97,20 +96,6 @@ export class SessionTree {
 
   isOpen(): boolean {
     return this.dialog().nativeElement.hasAttribute('open');
-  }
-
-  private tallyOf(sessions: readonly Session[]): { count: number; best: number | null } {
-    const bests = sessions
-      .map((session) => this.solves.bests().get(session.id) ?? null)
-      .filter((best) => best !== null);
-
-    return {
-      count: sessions.reduce(
-        (sum, session) => sum + (this.solves.counts().get(session.id) ?? 0),
-        0,
-      ),
-      best: bests.length === 0 ? null : Math.min(...bests),
-    };
   }
 
   // Before the open level: folded to the side. After it: not shown yet.

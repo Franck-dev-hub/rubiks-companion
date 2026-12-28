@@ -2,6 +2,7 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { v7 as uuidv7 } from 'uuid';
 import { NOW } from '../../core/clock';
 import { LOCAL_STORE } from '../../core/local-store';
+import { Session } from '../cubes/cube';
 import { CubesService } from '../cubes/cubes.service';
 import { Penalty, Solve, SolveScramble, TimingSource } from './solve';
 import { Record, averageBests, averageOf, bestSingle, meanOf3, personalBests } from './stats';
@@ -11,6 +12,12 @@ export interface NewSolve {
   timeMs: number;
   penalty: Penalty;
   source: TimingSource;
+}
+
+export interface Tally {
+  count: number;
+  // Hundredths of a second.
+  best: number | null;
 }
 
 // The solves of the selected session, and their stats.
@@ -84,6 +91,17 @@ export class SolvesService {
     };
   });
   readonly averageOf12 = computed(() => averageOf(12, this.solves()));
+
+  tallyOf(sessions: readonly Session[]): Tally {
+    const bests = sessions
+      .map((session) => this.bests().get(session.id) ?? null)
+      .filter((best) => best !== null);
+
+    return {
+      count: sessions.reduce((sum, session) => sum + (this.counts().get(session.id) ?? 0), 0),
+      best: bests.length === 0 ? null : Math.min(...bests),
+    };
+  }
 
   // One load for every page that asks, so two at once never create the first cube twice.
   load(): Promise<void> {
