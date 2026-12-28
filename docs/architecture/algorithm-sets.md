@@ -32,6 +32,9 @@ A method is a way to solve at one level, so CFOP is two methods.
 The sets of a method are listed in the order of a solve, and numbered once a method is chosen, but for ZZ and Roux, which hold only a part of one.
 A step of layer by layer also says what is done already and what to look for.
 
+A case starts from a solved cube, so it always ends on one: a beginner would take the yellow cross for the end of the solve.
+The picture and the 3D cube grey what a step of layer by layer leaves for later.
+
 ## Cross
 
 The white cross is solved by looking, not by an algorithm, so its cases are numbers of moves, from 1 to 7.

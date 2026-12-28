@@ -1,9 +1,9 @@
 import { Alg } from 'cubing/alg';
 import { KPattern, KPuzzle } from 'cubing/kpuzzle';
 import { puzzles } from 'cubing/puzzles';
-import { ALGORITHM_SETS, algorithmSet } from './algorithm-sets';
+import { ALGORITHM_SETS, algorithmSet, lookOf } from './algorithm-sets';
 import { startOf } from './case-start';
-import { focusOn, slotLook } from './slot-look';
+import { focusOn, focusOnStep, slotLook } from './slot-look';
 
 let kpuzzle: KPuzzle;
 
@@ -102,5 +102,26 @@ describe('layer by layer', () => {
     // The centres, the cross and four corners, then the middle edges too.
     expect(visible('first-layer')).toBe(6 + 8 + 12);
     expect(visible('two-layers')).toBe(6 + 8 + 12 + 8);
+  });
+
+  // Solved, as the player leaves it.
+  it.each([
+    ['lbl-yellow-cross', 4 + 1, 0],
+    ['lbl-yellow-edges', 4 + 1, 4],
+    ['lbl-corners-placed', 4 + 1, 12],
+    ['lbl-corners-turned', 9, 12],
+  ] as const)('ends %s with only what it solves', async (id, yellow, sides) => {
+    const set = algorithmSet(id);
+    for (const each of set.cases) {
+      const shown = focusOnStep(lookOf(set, each), each, await startOf("U U'"));
+      const top = [...shown.slice(0, 9)].filter((sticker) => sticker !== 'X');
+      const ring = [9, 18, 36, 45].flatMap((face) => [...shown.slice(face, face + 3)]);
+
+      expect(top, each.name).toHaveLength(yellow);
+      expect(
+        ring.filter((sticker) => sticker !== 'X'),
+        each.name,
+      ).toHaveLength(sides);
+    }
   });
 });

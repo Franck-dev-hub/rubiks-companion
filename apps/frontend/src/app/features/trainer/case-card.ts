@@ -36,7 +36,12 @@ import { StateFold } from './state-fold';
         }
       </header>
       <app-case-hint class="case-card__hint" [trainerCase]="trainerCase()" [set]="set()" />
-      <app-algorithm-player class="case-card__player" [algorithm]="algorithm()" [look]="look()" />
+      <app-algorithm-player
+        class="case-card__player"
+        [trainerCase]="trainerCase()"
+        [algorithm]="algorithm()"
+        [look]="look()"
+      />
       <div class="case-card__foot">
         <app-state-fold [state]="progress().state" (chosen)="mark($event)" />
         <ng-content />

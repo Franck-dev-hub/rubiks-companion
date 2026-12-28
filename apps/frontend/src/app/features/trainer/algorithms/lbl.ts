@@ -58,18 +58,21 @@ export const YELLOW_CORNERS_PLACED: TrainerCase[] = [
     name: 'corners-a',
     translated: true,
     algorithms: ["U R U' L' U R' U' L"],
+    turnedLater: true,
   },
   {
     id: 'lbl/corners-b',
     name: 'corners-b',
     translated: true,
     algorithms: ["U' L' U R U' L U R'"],
+    turnedLater: true,
   },
   {
     id: 'lbl/corners-swap',
     name: 'corners-swap',
     translated: true,
     algorithms: ["U R U' L' U R' U' L U2 R U' L' U R' U' L U'"],
+    turnedLater: true,
   },
 ];
 

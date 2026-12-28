@@ -25,8 +25,8 @@ import { LayerTurn, layerTurn, reversed } from '../../shared/cube/layer-turn';
 import { TurnQueue } from '../../shared/cube/turn-queue';
 import { Icon } from '../../shared/ui/icon/icon';
 import { FACE_FILLS } from './case-fills';
-import { focusOn } from './slot-look';
-import { CaseLook } from './trainer-case';
+import { focusOnStep } from './slot-look';
+import { CaseLook, TrainerCase } from './trainer-case';
 
 const TURN_MS = 420;
 const PAUSE_MS = 220;
@@ -41,6 +41,7 @@ const SLOW_KEY = 'trainer-slow-player';
   styleUrl: './algorithm-player.scss',
 })
 export class AlgorithmPlayer {
+  readonly trainerCase = input.required<TrainerCase>();
   readonly algorithm = input.required<string>();
   readonly look = input<CaseLook>('permutation');
 
@@ -67,7 +68,7 @@ export class AlgorithmPlayer {
   protected readonly shown = computed(() => {
     const facelets = this.states()[this.step()];
 
-    return facelets === undefined ? null : focusOn(this.look(), facelets);
+    return facelets === undefined ? null : focusOnStep(this.look(), this.trainerCase(), facelets);
   });
 
   private readonly turntable = viewChild(CubeTurntable);
