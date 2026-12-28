@@ -26,7 +26,7 @@ test('keeps the addresses without a language', async ({ page }) => {
   await expect(page).toHaveURL(/\/fr\/timer$/);
 });
 
-test('shows the landing to a visitor, then the app once signed in', async ({ page }) => {
+test('shows the landing to a visitor, then the app once signed in', { tag: '@main' }, async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveURL(/\/fr$/);
   await expect(page.locator('.landing__title')).toBeVisible();

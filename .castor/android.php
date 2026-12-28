@@ -80,7 +80,7 @@ function package(string $apiOrigin, string $version, array $flavours): void
     io()->section('Capacitor');
     $env = \dotenv();
     run([
-        'docker', 'run', '--rm', ...container_user(), '-e', 'TABULA_API_ORIGIN='.$apiOrigin, '-e', 'APP_VERSION='.$version,
+        'docker', 'run', '--rm', ...container_user($android), '-e', 'TABULA_API_ORIGIN='.$apiOrigin, '-e', 'APP_VERSION='.$version,
         '-v', $android.':/project', '-w', '/project', 'node:'.$env['NODEJS_VERSION'],
         'sh', '-c', 'npm install --prefix .cache/pnpm pnpm@'.$env['PNPM_VERSION'].' && export PATH="$PWD/.cache/pnpm/node_modules/.bin:$PATH"'
             .' && pnpm install && rm -rf android && pnpm exec cap add android'
@@ -134,8 +134,7 @@ function gradle(string $android, array $tasks): void
     $env = \dotenv();
     $keystore = getenv('ANDROID_KEYSTORE');
     run([
-        // Java finds no home for this uid in the image: the debug key would change on every build.
-        'docker', 'run', '--rm', ...container_user(), '-e', 'GRADLE_USER_HOME=/project/.cache/gradle',
+        'docker', 'run', '--rm', ...container_user($android), '-e', 'GRADLE_USER_HOME=/project/.cache/gradle',
         '-e', 'ANDROID_USER_HOME=/project/.cache/android',
         ...(false !== $keystore && '' !== $keystore ? [
             '-v', $keystore.':/keystore.jks:ro',
@@ -153,9 +152,14 @@ function gradle(string $android, array $tasks): void
 /**
  * @return list<string>
  */
-function container_user(): array
+function container_user(string $android): array
 {
-    return ['--user', getmyuid().':'.getmygid(), '-e', 'HOME=/project/.cache'];
+    // Capacitor looks its user up in /etc/passwd: the images know uid 1000 only, and a CI runner has another.
+    $passwd = $android.'/.cache/passwd';
+    run(['mkdir', '-p', \dirname($passwd)]);
+    file_put_contents($passwd, \sprintf("app:x:%d:%d::/project/.cache:/bin/sh\n", getmyuid(), getmygid()));
+
+    return ['--user', getmyuid().':'.getmygid(), '-e', 'HOME=/project/.cache', '-v', $passwd.':/etc/passwd:ro'];
 }
 
 // 1.2.3 gives 10203, and 1.2.3-rc.4 gives 10203004 to the preprod's own app: each release must have

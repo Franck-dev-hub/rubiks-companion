@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { signIn } from './sign-in';
 
-test('adds a cube from the cubes page, then picks its event and session in the timer', async ({
+test('adds a cube from the cubes page, then picks its event and session in the timer', { tag: '@main' }, async ({
   page,
 }) => {
   await signIn(page);
@@ -59,7 +59,7 @@ test('goes to the timer with the picked cube, from the foot of the cubes page', 
   await expect(page).toHaveURL(/\/fr\/timer$/);
 });
 
-test('takes the data out as a file, then brings it back to an empty browser', async ({
+test('takes the data out as a file, then brings it back to an empty browser', { tag: '@main' }, async ({
   page,
   browser,
 }) => {

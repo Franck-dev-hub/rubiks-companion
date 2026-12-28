@@ -23,7 +23,7 @@ The glossary is `CONTEXT.md`: use its words in code, docs and commits.
 
 ## Checks
 
-`castor ci:all` runs every check the CI runs, Docker builds included.
+`castor ci` runs the checks of a push, and fails over 2 minutes. `castor ci:full` runs every test and builds the images: run it before a release.
 
 ## Language
 

@@ -49,7 +49,8 @@ services:
       APP_DEBUG: 0
       CADDY_ROOT_FOLDER: /home/${PROJECT_NAME:?error}/sources/api/public
     volumes:
-      - api_var:/home/${PROJECT_NAME:?error}/sources/api/var
+      # Not var/ itself: the compiled cache of a release would outlive it and break the next one.
+      - api_state:/home/${PROJECT_NAME:?error}/sources/api/var/state
     depends_on:
       database:
         condition: service_healthy
@@ -82,6 +83,6 @@ services:
 
 volumes:
   database_data:
-  api_var:
+  api_state:
   caddy_data:
   caddy_config:

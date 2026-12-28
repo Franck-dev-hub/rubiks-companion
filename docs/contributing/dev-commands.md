@@ -9,7 +9,8 @@ related:
 
 ```bash
 castor                         # list every task
-castor ci:all                  # every CI check, Docker builds included
+castor ci                      # the checks of a push, 2 minutes at most
+castor ci:full                 # every test and the image builds, before a release
 castor lint:all --fix          # apply the automatic fixes, then lint
 castor backend:composer require foo/bar
 castor frontend:pnpm add foo

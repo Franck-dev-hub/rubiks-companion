@@ -20,14 +20,16 @@ description: "Castor tasks of the dev stack: setup, run, test, lint, CI."
 | `castor tests:all` | PHPUnit and Vitest |
 | `castor tests:backend:infection` | Mutation testing; the CI runs it on the lines a PR changes |
 | `castor lint:all [--fix]` | Every linter, fixing what can be fixed |
-| `castor ci:all` | What the CI runs, the image builds included |
+| `castor ci` | The checks of a push: lint, security, unit tests and the main browser tests. Over 2 minutes, it fails |
+| `castor ci:full` | Every check: the image builds and every browser test too. Run it before a release: GitHub does not |
 
 The web app answers on `http://rubiks-companion.test`.\
 docker-gen-hosts writes that name in `/etc/hosts`, from the `DOMAIN_NAME` of the Caddy container.\
 Without it, use `http://localhost:8090`.\
 The styleguide is on `/<lang>/_styleguide`.\
 Commands run in containers: the host needs Docker and Castor only.\
-`.githooks/pre-push` runs `castor ci:all`.
+`.githooks/pre-push` runs `castor ci`.\
+A browser test joins it with the tag `@main`: keep it for what the app cannot live without.
 
 ## Dev accounts
 

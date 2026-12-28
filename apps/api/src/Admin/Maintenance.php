@@ -29,8 +29,8 @@ final readonly class Maintenance
         #[Autowire(param: 'kernel.project_dir')] string $projectDir,
         #[Autowire(param: 'kernel.environment')] string $environment,
     ) {
-        // In the var/ volume, it outlives a restart and costs no query. The tests share var/ with dev.
-        $this->flag = $projectDir.'/var/maintenance.'.$environment;
+        // In the var/state/ volume, it outlives a release and costs no query. The tests share var/ with dev.
+        $this->flag = $projectDir.'/var/state/maintenance.'.$environment;
     }
 
     #[AsTwigFunction('maintenance_on')]
@@ -45,6 +45,10 @@ final readonly class Maintenance
     public function turnOn(string $message = '', ?\DateTimeImmutable $until = null): void
     {
         $notice = json_encode(['message' => $message, 'until' => $until?->format(\DATE_ATOM)], \JSON_THROW_ON_ERROR);
+        // Only the release image comes with it.
+        if (!is_dir(\dirname($this->flag))) {
+            mkdir(\dirname($this->flag), recursive: true);
+        }
         // Renamed into place: a request never reads half a file.
         file_put_contents($this->flag.'.new', $notice);
         rename($this->flag.'.new', $this->flag);

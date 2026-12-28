@@ -139,8 +139,8 @@ jobs:
   e2e:
     name: E2E (Playwright)
     needs: versions
-    # On an rc tag only, so the publication waits for it. Only with the playwright option.
-    if: github.event_name != 'pull_request' && fromJSON(needs.versions.outputs.env).PLAYWRIGHT_VERSION
+    # Only with the playwright option.
+    if: fromJSON(needs.versions.outputs.env).PLAYWRIGHT_VERSION
     runs-on: ubuntu-latest
     env:
       # The suite drives the dev stack.
@@ -155,5 +155,5 @@ jobs:
       - name: Start the dev stack
         run: castor setup
 
-      - name: Run E2E
-        run: castor tests:e2e
+      - name: Run the main E2E tests
+        run: castor tests:e2e:main
