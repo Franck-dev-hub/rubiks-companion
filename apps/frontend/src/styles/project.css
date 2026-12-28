@@ -69,11 +69,11 @@
 /* What scrolls into view, a focused link first, stops clear of the menus and of the foot bars. */
 html {
   scroll-padding-top: var(--top-height);
-  scroll-padding-bottom: calc(var(--nav-height) + 1rem);
+  scroll-padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + 1rem);
 }
 
 html:has(.trainer__due, .set-page__session, .set-page__mark, .case-card__foot, .cubes-page__foot) {
-  scroll-padding-bottom: calc(var(--nav-height) + 9rem);
+  scroll-padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + 9rem);
 }
 
 @media (min-width: 56rem) {
