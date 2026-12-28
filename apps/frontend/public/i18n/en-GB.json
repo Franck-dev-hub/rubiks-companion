@@ -575,7 +575,16 @@
         }
       },
       "moves": "{count, plural, one {# move} other {# moves}}"
-    }
+    },
+    "nothing": {
+      "known": "No known case yet.",
+      "due": "Nothing to review for now.",
+      "learning": "No case being learnt.",
+      "new": "No new case left."
+    },
+    "allCases": "See every case",
+    "nothingToDrill": "Nothing to train for now",
+    "again": "Again"
   },
   "smartCube": {
     "open": "Smart cube",

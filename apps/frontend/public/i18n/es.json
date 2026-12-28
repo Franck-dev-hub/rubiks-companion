@@ -575,7 +575,16 @@
         }
       },
       "moves": "{count} mov."
-    }
+    },
+    "nothing": {
+      "known": "Ningún caso sabido por ahora.",
+      "due": "Nada que repasar por ahora.",
+      "learning": "Ningún caso en aprendizaje.",
+      "new": "No quedan casos nuevos."
+    },
+    "allCases": "Ver todos los casos",
+    "nothingToDrill": "Nada que practicar por ahora",
+    "again": "Repetir"
   },
   "smartCube": {
     "open": "Cubo inteligente",

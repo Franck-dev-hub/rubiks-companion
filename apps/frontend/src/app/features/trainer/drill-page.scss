@@ -125,6 +125,11 @@
     margin: 0 auto;
   }
 
+  &__done {
+    justify-content: center;
+    gap: 20px;
+  }
+
   &__picture {
     width: 140px;
   }
@@ -213,6 +218,10 @@
       flex: none;
       margin-left: auto;
     }
+  }
+
+  &__primary--alone {
+    flex: none;
   }
 
   &__secondary {

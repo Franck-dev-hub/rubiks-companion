@@ -78,7 +78,7 @@
       }
     </ul>
     @if (tiles().length === 0) {
-      <p class="set-page__empty">{{ 'trainer.noMatch' | transloco }}</p>
+      <app-no-match [(filter)]="filter" [label]="'trainer.allCases' | transloco" />
     }
     @if (editing()) {
       <div class="set-page__mark">

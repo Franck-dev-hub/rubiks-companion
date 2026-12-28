@@ -8,6 +8,7 @@ import { Icon } from '../../shared/ui/icon/icon';
 import { ALGORITHM_SETS } from './algorithm-sets';
 import { CasePicture } from './case-picture';
 import { DrillsService } from './drills.service';
+import { NoMatch } from './no-match';
 import { LevelName } from './level-name';
 import { LearningMark } from './learning-mark';
 import { ProgressFilter as Filter, matchesFilter } from './library';
@@ -25,6 +26,7 @@ import { TrainerSearch } from './trainer-search';
     Icon,
     LearningMark,
     LevelName,
+    NoMatch,
     ProgressFilter,
     RouterLink,
     TrainerPath,

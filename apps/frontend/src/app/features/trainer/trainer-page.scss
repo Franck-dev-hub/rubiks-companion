@@ -79,11 +79,6 @@
     font-weight: 650;
   }
 
-  &__empty {
-    margin: 0;
-    color: var(--color-muted);
-  }
-
   &__list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));

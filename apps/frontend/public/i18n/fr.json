@@ -575,7 +575,16 @@
         }
       },
       "moves": "{count} mouv."
-    }
+    },
+    "nothing": {
+      "known": "Aucun cas connu pour l'instant.",
+      "due": "Rien à revoir pour l'instant.",
+      "learning": "Aucun cas en cours.",
+      "new": "Plus aucun nouveau cas."
+    },
+    "allCases": "Voir tous les cas",
+    "nothingToDrill": "Rien à travailler pour l'instant",
+    "again": "Recommencer"
   },
   "smartCube": {
     "open": "Cube connecté",

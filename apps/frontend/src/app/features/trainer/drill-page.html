@@ -19,11 +19,19 @@
     }
   </header>
 
+  @if (phase() !== 'done' && phase() !== 'card' && phase() !== 'result') {
+    <h1 class="visually-hidden">{{ title() | transloco }}</h1>
+  }
   @switch (phase()) {
     @case ('done') {
       <section class="drill__done">
-        <h1 class="drill__heading">{{ 'trainer.done' | transloco: { count: position() } }}</h1>
-        <a class="drill__primary drill__primary--card" [routerLink]="'/trainer' | appLink">{{
+        <h1 class="drill__heading">
+          {{
+            (position() === 0 ? 'trainer.nothingToDrill' : 'trainer.done')
+              | transloco: { count: position() }
+          }}
+        </h1>
+        <a class="drill__primary drill__primary--alone" [routerLink]="'/trainer' | appLink">{{
           'trainer.backToSets' | transloco
         }}</a>
       </section>
@@ -89,7 +97,7 @@
               <kbd class="drill__key">R</kbd>
             </button>
             <button class="drill__primary" type="button" (click)="finish(false)">
-              {{ 'trainer.nextCase' | transloco }}
+              {{ (caseId() === undefined ? 'trainer.nextCase' : 'trainer.again') | transloco }}
               <kbd class="drill__key">{{ 'trainer.keys.space' | transloco }}</kbd>
             </button>
           </div>

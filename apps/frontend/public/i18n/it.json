@@ -575,7 +575,16 @@
         }
       },
       "moves": "{count, plural, one {# mossa} other {# mosse}}"
-    }
+    },
+    "nothing": {
+      "known": "Nessun caso imparato per ora.",
+      "due": "Niente da ripassare per ora.",
+      "learning": "Nessun caso in studio.",
+      "new": "Nessun caso nuovo rimasto."
+    },
+    "allCases": "Vedi tutti i casi",
+    "nothingToDrill": "Niente da allenare per ora",
+    "again": "Ripeti"
   },
   "smartCube": {
     "open": "Cubo smart",

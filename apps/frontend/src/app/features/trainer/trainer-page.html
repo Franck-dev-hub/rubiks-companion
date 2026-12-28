@@ -12,7 +12,7 @@
       {{ 'trainer.setCount' | transloco: { count: shownCards().length } }}
     </h2>
     @if (shownCards().length === 0) {
-      <p class="trainer__empty">{{ 'trainer.noMatch' | transloco }}</p>
+      <app-no-match [(filter)]="filter" [label]="'trainer.path.allSets' | transloco" />
     }
     <ul class="trainer__list">
       @for (card of shownCards(); track card.set.id) {
