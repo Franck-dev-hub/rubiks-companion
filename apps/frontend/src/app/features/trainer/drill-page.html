@@ -22,6 +22,11 @@
   @if (phase() !== 'done' && phase() !== 'card' && phase() !== 'result') {
     <h1 class="visually-hidden">{{ title() | transloco }}</h1>
   }
+  <p class="visually-hidden" aria-live="polite">
+    @if (phase() === 'result' && item(); as item) {
+      {{ caseLabel(item.trainerCase) }}, {{ 'trainer.total' | transloco }} {{ time(elapsed()) }}
+    }
+  </p>
   @switch (phase()) {
     @case ('done') {
       <app-session-end

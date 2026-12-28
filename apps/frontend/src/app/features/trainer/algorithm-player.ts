@@ -59,6 +59,7 @@ export class AlgorithmPlayer {
   protected readonly playing = signal(false);
   // Twice as long, kept from one case to the next.
   protected readonly slow = signal(localStorage.getItem(SLOW_KEY) === 'true');
+  protected readonly speed = computed(() => (this.slow() ? '0.5×' : '1×'));
   private readonly stretch = computed(() => (this.slow() ? 2 : 1));
   protected readonly turn = signal<LayerTurn | null>(null);
   protected readonly angle = signal(0);

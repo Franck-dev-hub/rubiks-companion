@@ -49,12 +49,12 @@
       class="algorithm-player__control algorithm-player__control--speed"
       type="button"
       [class.algorithm-player__control--on]="slow()"
-      [attr.aria-label]="'trainer.player.slow' | transloco"
+      [attr.aria-label]="('trainer.player.slow' | transloco) + ', ' + speed()"
       [title]="'trainer.player.slow' | transloco"
       [attr.aria-pressed]="slow()"
       (click)="slow.set(!slow())"
     >
-      {{ slow() ? '0.5×' : '1×' }}
+      {{ speed() }}
     </button>
   </div>
   <ol class="algorithm-player__moves">
