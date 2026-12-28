@@ -95,11 +95,11 @@
             </button>
           </div>
           <details
-            #iconFold
+            name="cube-look"
             class="options-sheet__fold"
             [class.options-sheet__fold--open]="iconFoldOpen()"
             [open]="iconFoldOpen()"
-            (toggle)="iconFoldOpen.set(iconFold.open)"
+            (toggle)="iconFoldOpen.set($any($event.target).open)"
           >
             <summary class="options-sheet__fold-head">
               <span class="options-sheet__fold-title">{{ 'picker.icon' | transloco }}</span>
@@ -216,11 +216,11 @@
           </details>
 
           <details
-            #coloursFold
+            name="cube-look"
             class="options-sheet__fold options-sheet__fold--joined"
             [class.options-sheet__fold--open]="coloursFoldOpen()"
             [open]="coloursFoldOpen()"
-            (toggle)="coloursFoldOpen.set(coloursFold.open)"
+            (toggle)="coloursFoldOpen.set($any($event.target).open)"
           >
             <summary class="options-sheet__fold-head">
               <span class="options-sheet__fold-title">{{ 'picker.colours' | transloco }}</span>
