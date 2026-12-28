@@ -30,3 +30,9 @@ function e2e(#[AsRawTokens] array $arguments = []): void
         'node_modules/.bin/playwright', 'test', ...$arguments,
     ]);
 }
+
+#[AsTask(name: 'main', namespace: 'tests:e2e', description: 'Run the browser tests tagged @main, on a desktop screen only')]
+function main_e2e(): void
+{
+    e2e(['--grep', '@main', '--project=chromium']);
+}

@@ -8,6 +8,12 @@ description: "Seeds the base changed after a project was created: what to copy b
 An update never rewrites a seed: when the base changes one, the project copies the change itself.\
 New seeds, such as migrations, arrive alone.
 
+## playwright: the main browser tests
+
+`castor ci` runs only the browser tests tagged `@main`, and fails over 2 minutes.\
+Tag the few the app cannot live without: `test('…', { tag: '@main' }, async …)`.\
+In `AGENTS.md`, `castor ci` replaces `castor ci:all`.
+
 ## back-office: EasyAdmin is gone
 
 The easyadmin option is now `back-office`, with pages of its own: the update renames it by itself.

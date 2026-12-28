@@ -3,7 +3,7 @@ import { signIn } from './sign-in';
 
 test.beforeEach(async ({ page }) => signIn(page));
 
-test('learns a case, then drills it with the keyboard alone', async ({ page }) => {
+test('learns a case, then drills it with the keyboard alone', { tag: '@main' }, async ({ page }) => {
   await page.goto('/fr/trainer/pll');
   await page.locator('.set-page__tile').first().click();
   await expect(page).toHaveURL(/\/fr\/trainer\/pll\/case\?caseId=/);

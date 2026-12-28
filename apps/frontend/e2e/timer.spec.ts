@@ -17,7 +17,7 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-test('times a solve with the space bar and keeps it after a reload', async ({ page }) => {
+test('times a solve with the space bar and keeps it after a reload', { tag: '@main' }, async ({ page }) => {
   await solve(page);
   await expect(page.locator('.latest-solves__row')).toHaveCount(1);
   await page.reload();

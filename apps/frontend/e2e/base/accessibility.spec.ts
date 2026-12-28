@@ -92,7 +92,8 @@ async function unfold(page: Page): Promise<void> {
 }
 
 for (const scheme of ['light', 'dark'] as const) {
-  test(`the public pages pass the WCAG rules in the ${scheme} theme`, async ({ page }) => {
+  const tag = scheme === 'light' ? '@main' : [];
+  test(`the public pages pass the WCAG rules in the ${scheme} theme`, { tag }, async ({ page }) => {
     // Every public page in one test: the default 30 seconds are just short of it.
     test.slow();
     await page.emulateMedia({ colorScheme: scheme });
