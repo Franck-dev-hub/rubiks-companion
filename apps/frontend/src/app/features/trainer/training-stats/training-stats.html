@@ -1,0 +1,72 @@
+@if (set(); as set) {
+  <div class="training-stats">
+    @if (steps().length > 0) {
+      <app-chart-card
+        [heading]="'stats.training.where' | transloco"
+        [text]="'stats.training.whereText' | transloco"
+      >
+        <app-case-times-chart
+          [end]="end()"
+          [steps]="steps()"
+          [firstLabel]="firstLabel() | transloco"
+        />
+      </app-chart-card>
+
+      <app-chart-card
+        [heading]="'stats.training.slow' | transloco"
+        [text]="'stats.training.slowText' | transloco: { count: latest }"
+      >
+        <ol class="training-stats__ranks">
+          @for (each of slowest(); track each.caseId) {
+            <li class="training-stats__rank">
+              <app-case-picture
+                class="training-stats__picture"
+                aria-hidden="true"
+                [trainerCase]="each.trainerCase"
+                [set]="set"
+                [label]="caseLabel(each.trainerCase)"
+              />
+              <span class="training-stats__name">{{ caseLabel(each.trainerCase) }}</span>
+              <span class="training-stats__time">{{ time(each.totalMs) }}</span>
+              <span class="training-stats__bar" aria-hidden="true">
+                <span
+                  class="training-stats__part"
+                  [style.width.%]="each.share(each.recognitionMs)"
+                ></span>
+                <span
+                  class="training-stats__part training-stats__part--execution"
+                  [style.width.%]="each.share(each.executionMs)"
+                ></span>
+              </span>
+              <span class="training-stats__detail"
+                >{{ firstLabel() | transloco }} {{ time(each.recognitionMs) }},
+                {{ 'trainer.execution' | transloco }} {{ time(each.executionMs) }}</span
+              >
+            </li>
+          }
+        </ol>
+        <a
+          class="training-stats__train"
+          [routerLink]="['/trainer' | appLink, set.id, 'drill']"
+          [queryParams]="{ cases: slowestIds() }"
+          >{{ 'stats.training.train' | transloco: { count: slowest().length } }}</a
+        >
+      </app-chart-card>
+    } @else {
+      <p class="training-stats__empty training-stats__wide">
+        {{ 'stats.training.emptyPeriod' | transloco }}
+      </p>
+    }
+  </div>
+} @else if (loaded()) {
+  <app-stats-headline
+    [heading]="'stats.training.empty' | transloco"
+    [text]="'stats.training.emptyText' | transloco"
+  >
+    <a
+      class="training-stats__train training-stats__train--first"
+      [routerLink]="'/trainer' | appLink"
+      >{{ 'path.link' | transloco }}</a
+    >
+  </app-stats-headline>
+}

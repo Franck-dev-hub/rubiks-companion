@@ -1,0 +1,116 @@
+<app-chart-card [heading]="'stats.curve.title' | transloco" [text]="dates()">
+  @if (curve(); as curve) {
+    <div class="time-curve__plot" appChartPointer (pointed)="point($event)">
+      <svg
+        class="time-curve__drawing"
+        role="img"
+        [attr.viewBox]="'0 0 ' + width() + ' ' + height"
+        [attr.height]="height"
+        [attr.aria-label]="'stats.curve.label' | transloco: { count: curve.points.length }"
+      >
+        @for (tick of curve.ticks; track tick.time) {
+          <line
+            class="time-curve__line"
+            [attr.x1]="curve.left"
+            [attr.x2]="width()"
+            [attr.y1]="tick.y"
+            [attr.y2]="tick.y"
+          />
+          <text class="time-curve__label" x="0" [attr.y]="tick.y + 4">
+            {{ tickLabel(tick.time) }}
+          </text>
+        }
+        @for (each of curve.dates; track each.at) {
+          <text
+            class="time-curve__label"
+            [attr.x]="each.x"
+            [attr.y]="height - 4"
+            [attr.text-anchor]="each.anchor"
+          >
+            {{ date(each.at) }}
+          </text>
+        }
+        <text class="time-curve__label" text-anchor="end" [attr.x]="width()" [attr.y]="height - 4">
+          {{ isToday(curve.end) ? ('stats.today' | transloco) : date(curve.end) }}
+        </text>
+        @if (isShown('solve')) {
+          <path class="time-curve__solves" [attr.d]="curve.dots" />
+        }
+        @for (line of lines(); track line.kind) {
+          <path
+            class="time-curve__average"
+            [class]="'time-curve__average--' + line.kind"
+            [attr.d]="line.path"
+          />
+        }
+        @if (near(); as near) {
+          <line
+            class="time-curve__cursor"
+            y1="8"
+            [attr.x1]="near.x"
+            [attr.x2]="near.x"
+            [attr.y2]="curve.bottom"
+          />
+        }
+        @for (line of lines(); track line.kind) {
+          @for (record of line.records; track $index) {
+            <circle
+              class="time-curve__best"
+              r="4"
+              [class]="'time-curve__best--' + line.kind"
+              [attr.cx]="record.x"
+              [attr.cy]="record.y"
+            />
+          }
+        }
+        @if (lastBest(); as best) {
+          <text
+            class="time-curve__record"
+            text-anchor="middle"
+            [attr.x]="best.x < 60 ? 60 : best.x > width() - 24 ? width() - 24 : best.x"
+            [attr.y]="best.y + 18"
+          >
+            {{ time(best.time) }}
+          </text>
+        }
+      </svg>
+      @if (near(); as near) {
+        <app-chart-tip [x]="near.x" [width]="width()">
+          {{ fullDate(near.at) }}
+          @if (isShown('solve')) {
+            , {{ time(near.time) }}
+          }
+          @if (near.averages) {
+            <br />{{ near.averages }}
+          }
+        </app-chart-tip>
+      }
+    </div>
+    <div class="time-curve__key" role="group" [attr.aria-label]="'stats.curve.key' | transloco">
+      <button
+        type="button"
+        class="time-curve__toggle"
+        [attr.aria-pressed]="isShown('solve')"
+        (click)="toggle('solve')"
+      >
+        <span class="time-curve__badge time-curve__badge--solve">{{
+          'stats.curve.solve' | transloco
+        }}</span>
+      </button>
+      @for (line of curve.lines; track line.kind) {
+        <button
+          type="button"
+          class="time-curve__toggle"
+          [attr.aria-pressed]="isShown(line.kind)"
+          (click)="toggle(line.kind)"
+        >
+          <span class="time-curve__badge" [class]="'time-curve__badge--' + line.kind">{{
+            line.kind === 'pb' ? 'PB' : line.kind
+          }}</span>
+        </button>
+      }
+    </div>
+  } @else {
+    <p class="time-curve__empty">{{ 'stats.curve.empty' | transloco }}</p>
+  }
+</app-chart-card>

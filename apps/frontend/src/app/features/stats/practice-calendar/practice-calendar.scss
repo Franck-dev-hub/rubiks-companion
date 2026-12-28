@@ -1,0 +1,30 @@
+@use '../../../../styles/chart';
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.practice-calendar {
+  &__plot {
+    position: relative;
+  }
+
+  &__drawing {
+    display: block;
+    width: 100%;
+  }
+
+  &__label {
+    @include chart.axis;
+  }
+
+  &__day {
+    transition: opacity 150ms ease;
+  }
+
+  // Before the period: still there, but not what the page is about.
+  &__day--outside {
+    opacity: 0.35;
+  }
+}

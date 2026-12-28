@@ -270,8 +270,63 @@
   },
   "stats": {
     "title": "Stats",
-    "soon": "The chart of your times and your records will come here.",
-    "link": "See my times"
+    "today": "today",
+    "record": "Record {time}",
+    "current": "now {time}",
+    "view": {
+      "label": "What the stats show",
+      "solves": "Solves",
+      "training": "Training"
+    },
+    "period": {
+      "label": "Period",
+      "day": "24 h",
+      "week": "7 d",
+      "month": "30 d",
+      "year": "1 yr",
+      "all": "All",
+      "dates": "Dates",
+      "to": "To",
+      "from": "From",
+      "ask": "Which period?",
+      "long": {
+        "day": "24 hours",
+        "week": "7 days",
+        "month": "30 days",
+        "year": "1 year"
+      },
+      "always": "since the start"
+    },
+    "curve": {
+      "title": "Progress",
+      "label": "{count, plural, one {# solve} other {# solves}} over time, with their average and the records",
+      "key": "Lines shown",
+      "solve": "Solves",
+      "empty": "No solve over this period.",
+      "until": "to"
+    },
+    "distribution": {
+      "title": "Consistency",
+      "half": "Over this period, half of your times fall between {low} and {high}.",
+      "between": "From {from} to {to}",
+      "above": "{from} and over",
+      "middle": "Half of your times"
+    },
+    "calendar": {
+      "title": "History",
+      "text": "{count, plural, one {# day} other {# days}} out of the last {days}, all cubes and training included.",
+      "drills": "{count, plural, one {# drill} other {# drills}}"
+    },
+    "training": {
+      "where": "Progress",
+      "whereText": "Average time per case.",
+      "slow": "Slowest cases",
+      "slowText": "The slowest, on average over their last {count} drills.",
+      "train": "{count, plural, one {Train this case} other {Train these # cases}}",
+      "empty": "No timed case yet",
+      "emptyText": "Train on a set: you will see here what slows you down.",
+      "emptyPeriod": "No drill over this period."
+    }
   },
   "trainer": {
     "title": "Training",

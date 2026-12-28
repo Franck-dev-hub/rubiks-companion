@@ -78,6 +78,15 @@ export class TrainingSessionService {
     return [...due, ...fresh, ...shuffle(free)].map((trainerCase) => ({ trainerCase, set }));
   }
 
+  // The cases an address names, separated by commas.
+  named(set: AlgorithmSet | null, ids: string | undefined): SessionItem[] {
+    const wanted = new Set(ids?.split(','));
+
+    return (set?.cases ?? [])
+      .filter(({ id }) => wanted.has(id))
+      .map((trainerCase) => ({ trainerCase, set: set as AlgorithmSet }));
+  }
+
   // To go on after a session: the least known first, the cases already seen in it last.
   more(
     set: AlgorithmSet | null,

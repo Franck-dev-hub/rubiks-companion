@@ -270,8 +270,63 @@
   },
   "stats": {
     "title": "Statistiche",
-    "soon": "Il grafico dei tuoi tempi e i tuoi record arriveranno qui.",
-    "link": "Vedi i miei tempi"
+    "today": "oggi",
+    "record": "Record {time}",
+    "current": "attuale {time}",
+    "view": {
+      "label": "Cosa mostrano le statistiche",
+      "solves": "Risoluzioni",
+      "training": "Allenamento"
+    },
+    "period": {
+      "label": "Periodo",
+      "day": "24 h",
+      "week": "7 g",
+      "month": "30 g",
+      "year": "1 anno",
+      "all": "Tutto",
+      "dates": "Date",
+      "to": "Al",
+      "from": "Dal",
+      "ask": "Quale periodo?",
+      "long": {
+        "day": "24 ore",
+        "week": "7 giorni",
+        "month": "30 giorni",
+        "year": "1 anno"
+      },
+      "always": "dall'inizio"
+    },
+    "curve": {
+      "title": "Progressi",
+      "label": "{count, plural, one {# risoluzione} other {# risoluzioni}} nel tempo, con la loro media e i record",
+      "key": "Curve visibili",
+      "solve": "Risoluzioni",
+      "empty": "Nessuna risoluzione in questo periodo.",
+      "until": "al"
+    },
+    "distribution": {
+      "title": "Regolarità",
+      "half": "In questo periodo, metà dei tuoi tempi sta tra {low} e {high}.",
+      "between": "Da {from} a {to}",
+      "above": "{from} e oltre",
+      "middle": "La metà dei tuoi tempi"
+    },
+    "calendar": {
+      "title": "Cronologia",
+      "text": "{count, plural, one {# giorno} other {# giorni}} negli ultimi {days}, tutti i cubi e gli allenamenti compresi.",
+      "drills": "{count, plural, one {# esercizio} other {# esercizi}}"
+    },
+    "training": {
+      "where": "Progressi",
+      "whereText": "Tempo medio per caso.",
+      "slow": "Casi più lenti",
+      "slowText": "I più lenti, in media sui loro ultimi {count} tentativi.",
+      "train": "{count, plural, one {Allena questo caso} other {Allena questi # casi}}",
+      "empty": "Nessun caso cronometrato per ora",
+      "emptyText": "Allenati su un set: qui vedrai cosa ti rallenta.",
+      "emptyPeriod": "Nessun esercizio in questo periodo."
+    }
   },
   "trainer": {
     "title": "Allenamento",

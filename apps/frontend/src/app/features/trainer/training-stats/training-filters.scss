@@ -1,0 +1,17 @@
+@use '../../../../styles/sheet';
+
+:host {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+
+  @include sheet.phone-only {
+    flex: 1;
+  }
+}
+
+.training-filters__path {
+  @include sheet.phone-only {
+    flex: 1;
+  }
+}

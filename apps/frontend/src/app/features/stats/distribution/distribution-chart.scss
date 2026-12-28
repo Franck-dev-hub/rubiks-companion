@@ -1,0 +1,42 @@
+@use '../../../../styles/chart';
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.distribution-chart {
+  &__plot {
+    position: relative;
+  }
+
+  &__drawing {
+    display: block;
+    width: 100%;
+  }
+
+  &__bar {
+    fill: var(--chart-level-1);
+
+    &--middle {
+      fill: var(--chart-line);
+    }
+  }
+
+  &__label {
+    @include chart.axis;
+  }
+
+  &__base {
+    stroke: var(--color-line-soft);
+  }
+
+  &__key {
+    @include chart.key;
+    @include chart.key-item;
+  }
+
+  &__key-mark {
+    @include chart.key-dot(var(--chart-line));
+  }
+}

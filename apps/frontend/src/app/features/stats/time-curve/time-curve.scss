@@ -1,0 +1,174 @@
+@use '../../../../styles/chart';
+@use '../../../../styles/record';
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.time-curve {
+  &__plot {
+    position: relative;
+  }
+
+  &__drawing {
+    display: block;
+    width: 100%;
+  }
+
+  &__line {
+    stroke: var(--color-line-soft);
+  }
+
+  &__label {
+    @include chart.axis;
+  }
+
+  // Dots of no length: only their round ends show.
+  &__solves {
+    fill: none;
+    stroke: var(--chart-solve);
+    stroke-width: 3.6;
+    stroke-linecap: round;
+    opacity: 0.55;
+  }
+
+  // The shorter the average, the more it moves: the thinner its line.
+  &__average {
+    fill: none;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+
+    &--mo3,
+    &--ao5 {
+      stroke: var(--color-ao5);
+      stroke-width: 1.25;
+      opacity: 0.8;
+    }
+
+    &--ao12 {
+      stroke: var(--color-ao12);
+      stroke-width: 1.75;
+    }
+
+    &--ao100 {
+      stroke: var(--color-ao100);
+      stroke-width: 2.75;
+    }
+  }
+
+  &__cursor {
+    stroke: var(--color-muted);
+  }
+
+  &__best {
+    stroke: var(--color-surface);
+    stroke-width: 1.5;
+
+    &--pb {
+      fill: var(--color-best);
+    }
+
+    &--mo3,
+    &--ao5 {
+      fill: var(--color-ao5);
+    }
+
+    &--ao12 {
+      fill: var(--color-ao12);
+    }
+
+    &--ao100 {
+      fill: var(--color-ao100);
+    }
+  }
+
+  &__record {
+    fill: var(--color-ink);
+    stroke: var(--color-surface);
+    stroke-width: 4;
+    paint-order: stroke;
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__key {
+    @include chart.key;
+
+    align-items: center;
+    gap: 0 4px;
+  }
+
+  &__toggle {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: none;
+    cursor: pointer;
+
+    // The badge answers, not the box around it.
+    @media (hover: hover) {
+      &:hover .time-curve__badge {
+        background: color-mix(in srgb, var(--badge) 65%, var(--color-ink));
+      }
+
+      &[aria-pressed='false']:hover .time-curve__badge {
+        background: transparent;
+        box-shadow: inset 0 0 0 1px var(--badge);
+        color: var(--badge);
+      }
+    }
+
+    // Struck through: a faded colour alone would not say it.
+    &[aria-pressed='false'] .time-curve__badge {
+      background: transparent;
+      color: var(--color-muted);
+      box-shadow: inset 0 0 0 1px var(--color-line);
+      text-decoration: line-through;
+    }
+  }
+
+  &__badge {
+    @include record.badge;
+
+    background: var(--badge);
+    transition: background var(--duration);
+
+    // One width for all: the gaps between them then look even.
+    min-width: 48px;
+    box-sizing: border-box;
+    text-align: center;
+
+    &--solve {
+      --badge: var(--color-muted);
+    }
+
+    &--pb {
+      --badge: var(--color-best);
+    }
+
+    &--mo3,
+    &--ao5 {
+      --badge: var(--color-ao5);
+    }
+
+    &--ao12 {
+      --badge: var(--color-ao12);
+    }
+
+    &--ao100 {
+      --badge: var(--color-ao100);
+    }
+  }
+
+  &__empty {
+    margin: 0;
+    padding: 24px 0;
+    color: var(--color-muted);
+    text-align: center;
+  }
+}

@@ -13,7 +13,7 @@ describe('DrillPage', () => {
 
   beforeEach(() => localStorage.clear());
 
-  async function render(set: string, caseId?: string, drilled: string[] = []) {
+  async function render(set: string, caseId?: string, drilled: string[] = [], cases?: string) {
     store = openLocalStore(`drill-${Math.random()}`);
     await (await store).putAll('drills', drilled.map(dueDrill));
     TestBed.configureTestingModule({
@@ -29,6 +29,9 @@ describe('DrillPage', () => {
     (fixture.componentRef as ComponentRef<DrillPage>).setInput('set', set);
     if (caseId !== undefined) {
       (fixture.componentRef as ComponentRef<DrillPage>).setInput('caseId', caseId);
+    }
+    if (cases !== undefined) {
+      (fixture.componentRef as ComponentRef<DrillPage>).setInput('cases', cases);
     }
     const element = fixture.nativeElement as HTMLElement;
     await settle(
@@ -152,6 +155,12 @@ describe('DrillPage', () => {
     space(8_000);
     await setup();
     expect(element.querySelector('.drill__progress')?.textContent?.trim()).toBe('4 / 5');
+  });
+
+  it('drills only the cases named in the address, each once', async () => {
+    const { element } = await render('pll', undefined, [], 'pll/t,pll/y,pll/t,pll/unknown');
+
+    expect(element.querySelector('.drill__progress')?.textContent?.trim()).toBe('1 / 2');
   });
 
   it('drills one case again and again from its page', async () => {

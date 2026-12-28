@@ -270,8 +270,63 @@
   },
   "stats": {
     "title": "Stats",
-    "soon": "La courbe de vos temps et vos records arriveront ici.",
-    "link": "Voir mes temps"
+    "today": "aujourd'hui",
+    "record": "Record {time}",
+    "current": "actuel {time}",
+    "view": {
+      "label": "Ce que montrent les stats",
+      "solves": "Résolutions",
+      "training": "Entraînement"
+    },
+    "period": {
+      "label": "Période",
+      "day": "24 h",
+      "week": "7 j",
+      "month": "30 j",
+      "year": "1 an",
+      "all": "Tout",
+      "dates": "Dates",
+      "to": "Au",
+      "from": "Du",
+      "ask": "Quelle période ?",
+      "long": {
+        "day": "24 heures",
+        "week": "7 jours",
+        "month": "30 jours",
+        "year": "1 an"
+      },
+      "always": "depuis le début"
+    },
+    "curve": {
+      "title": "Progression",
+      "label": "{count, plural, one {# résolution} other {# résolutions}} dans le temps, avec leur moyenne et les records",
+      "key": "Courbes affichées",
+      "solve": "Résolutions",
+      "empty": "Aucune résolution sur cette période.",
+      "until": "au"
+    },
+    "distribution": {
+      "title": "Régularité",
+      "half": "Sur cette période, un temps sur deux tombe entre {low} et {high}.",
+      "between": "De {from} à {to}",
+      "above": "{from} et plus",
+      "middle": "La moitié de vos temps"
+    },
+    "calendar": {
+      "title": "Historique",
+      "text": "{count, plural, one {# jour} other {# jours}} sur les {days} derniers, tous cubes et entraînements compris.",
+      "drills": "{count, plural, one {# exercice} other {# exercices}}"
+    },
+    "training": {
+      "where": "Progression",
+      "whereText": "Temps moyen par cas.",
+      "slow": "Cas les plus lents",
+      "slowText": "Les plus lents, en moyenne sur leurs {count} derniers essais.",
+      "train": "{count, plural, one {Travailler ce cas} other {Travailler ces # cas}}",
+      "empty": "Aucun cas chronométré pour l'instant",
+      "emptyText": "Entraînez-vous sur une série : vous verrez ici ce qui vous ralentit.",
+      "emptyPeriod": "Aucun exercice sur cette période."
+    }
   },
   "trainer": {
     "title": "Entraînement",

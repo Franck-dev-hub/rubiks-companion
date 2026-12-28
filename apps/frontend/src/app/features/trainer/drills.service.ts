@@ -55,6 +55,7 @@ export class DrillsService {
   private readonly drills = signal<Drill[]>([]);
   private readonly states = signal<readonly CaseState[]>([]);
 
+  readonly live = computed(() => this.drills().filter((drill) => drill.deletedAt === null));
   readonly progress = computed(() => progressByCase(this.drills(), this.now(), this.states()));
 
   async load(): Promise<void> {

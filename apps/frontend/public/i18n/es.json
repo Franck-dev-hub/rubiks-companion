@@ -270,8 +270,63 @@
   },
   "stats": {
     "title": "Estadísticas",
-    "soon": "La gráfica de tus tiempos y tus récords llegarán aquí.",
-    "link": "Ver mis tiempos"
+    "today": "hoy",
+    "record": "Récord {time}",
+    "current": "actual {time}",
+    "view": {
+      "label": "Lo que muestran las estadísticas",
+      "solves": "Resoluciones",
+      "training": "Entrenamiento"
+    },
+    "period": {
+      "label": "Periodo",
+      "day": "24 h",
+      "week": "7 d",
+      "month": "30 d",
+      "year": "1 año",
+      "all": "Todo",
+      "dates": "Fechas",
+      "to": "Al",
+      "from": "Del",
+      "ask": "¿Qué periodo?",
+      "long": {
+        "day": "24 horas",
+        "week": "7 días",
+        "month": "30 días",
+        "year": "1 año"
+      },
+      "always": "desde el principio"
+    },
+    "curve": {
+      "title": "Progreso",
+      "label": "{count, plural, one {# resolución} other {# resoluciones}} en el tiempo, con su media y los récords",
+      "key": "Curvas visibles",
+      "solve": "Resoluciones",
+      "empty": "Ninguna resolución en este periodo.",
+      "until": "al"
+    },
+    "distribution": {
+      "title": "Regularidad",
+      "half": "En este periodo, la mitad de tus tiempos está entre {low} y {high}.",
+      "between": "De {from} a {to}",
+      "above": "{from} y más",
+      "middle": "La mitad de tus tiempos"
+    },
+    "calendar": {
+      "title": "Historial",
+      "text": "{count, plural, one {# día} other {# días}} de los últimos {days}, con todos los cubos y entrenamientos.",
+      "drills": "{count, plural, one {# ejercicio} other {# ejercicios}}"
+    },
+    "training": {
+      "where": "Progreso",
+      "whereText": "Tiempo medio por caso.",
+      "slow": "Casos más lentos",
+      "slowText": "Los más lentos, de media en sus últimos {count} intentos.",
+      "train": "{count, plural, one {Trabajar este caso} other {Trabajar estos # casos}}",
+      "empty": "Ningún caso cronometrado por ahora",
+      "emptyText": "Entrena un conjunto: aquí verás lo que te frena.",
+      "emptyPeriod": "Ningún ejercicio en este periodo."
+    }
   },
   "trainer": {
     "title": "Entrenamiento",

@@ -1,7 +1,8 @@
+import { rollingAverages, trimOf } from './averages';
 import { Solve } from './solve';
 import { Result, resultOf } from './solve-time';
 
-export type Record = 'pb' | 'ao5' | 'ao12';
+export type Record = 'pb' | 'ao5' | 'ao12' | 'ao100';
 
 export function bestSingle(solves: readonly Solve[]): number | null {
   const times = solves
@@ -28,15 +29,20 @@ export function personalBests(newestFirst: readonly Solve[]): Set<string> {
 
 // The solves that closed an average of `count` better than every earlier one.
 export function averageBests(count: number, newestFirst: readonly Solve[]): Set<string> {
+  const oldestFirst = [...newestFirst].reverse();
+  const averages = rollingAverages(
+    count,
+    trimOf(count),
+    oldestFirst.map((solve) => resultOf(solve.timeMs, solve.penalty)),
+  );
   const bests = new Set<string>();
   let best = Number.POSITIVE_INFINITY;
-  for (let index = newestFirst.length - count; index >= 0; index--) {
-    const average = averageOf(count, newestFirst.slice(index));
+  averages.forEach((average, index) => {
     if (typeof average === 'number' && average < best) {
       best = average;
-      bests.add(newestFirst[index].id);
+      bests.add(oldestFirst[index].id);
     }
-  }
+  });
 
   return bests;
 }
