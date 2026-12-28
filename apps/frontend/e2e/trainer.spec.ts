@@ -155,19 +155,40 @@ test('folds the chosen level without moving its name', async ({ page }) => {
   await signIn(page);
   await page.goto('/en-GB/trainer');
   await page.locator('.trainer-path__part').nth(1).click();
-  const places = await page.locator('.trainer-tree__option').nth(1).evaluate(async (option) => {
-    const seen = new Set<string>();
-    const start = performance.now();
-    (option as HTMLElement).click();
-    while (performance.now() - start < 500) {
-      await new Promise(requestAnimationFrame);
-      const name = document.querySelectorAll('.trainer-tree__fold-name')[1]?.getBoundingClientRect();
-      if (name) {
-        seen.add(`${Math.round(name.x)} ${Math.round(name.y)}`);
+  const places = await page
+    .locator('.trainer-tree__option')
+    .nth(1)
+    .evaluate(async (option) => {
+      const seen = new Set<string>();
+      const start = performance.now();
+      (option as HTMLElement).click();
+      while (performance.now() - start < 500) {
+        await new Promise(requestAnimationFrame);
+        const name = document
+          .querySelectorAll('.trainer-tree__fold-name')[1]
+          ?.getBoundingClientRect();
+        if (name) {
+          seen.add(`${Math.round(name.x)} ${Math.round(name.y)}`);
+        }
       }
-    }
 
-    return [...seen];
-  });
+      return [...seen];
+    });
   expect(places).toHaveLength(1);
+});
+
+test('opens the search of a phone from its magnifier, over the title', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await signIn(page);
+  await page.goto('/fr/trainer');
+  const box = page.locator('.trainer-search__box');
+  const width = async () => (await box.boundingBox())!.width;
+  await expect(page.locator('.trainer__title')).toBeVisible();
+  expect(await width()).toBeLessThan(60);
+
+  await box.click();
+  await page.keyboard.type('T perm');
+  expect(await width()).toBeGreaterThan(300);
+  await page.locator('.trainer-search__list a[href*="case"]').first().click();
+  await expect(page).toHaveURL(/caseId=pll/);
 });
