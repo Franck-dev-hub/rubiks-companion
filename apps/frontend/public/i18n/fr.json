@@ -17,8 +17,11 @@
     "scrambleFailed": "Aucun mélange n'a pu être généré.",
     "retry": "Réessayer",
     "newScramble": "Nouveau mélange",
-    "hint": "Maintenez l'écran ou la barre d'espace, relâchez pour lancer",
-    "stopHint": "Touchez l'écran ou une touche pour arrêter",
+    "hint": {
+      "touch": "Maintenez l'écran, relâchez pour lancer",
+      "keys": "Maintenez Espace, relâchez pour lancer",
+      "release": "Relâchez pour lancer"
+    },
     "best": "Meilleur",
     "noSolves": "Aucune résolution",
     "plusTwo": "+2",
@@ -28,7 +31,6 @@
       "inspecting": "Inspection",
       "plus-two": "Plus de 15 secondes",
       "dnf": "Plus de 17 secondes",
-      "inspectingHint": "Maintenez l'écran ou la barre d'espace, relâchez pour lancer",
       "plus-twoHint": "Lancez vite : 2 secondes sont ajoutées à ce temps.",
       "dnfHint": "L'inspection est écoulée : ce temps compte comme un DNF.",
       "call": "{seconds} secondes"
@@ -339,9 +341,16 @@
     "recognise": "Reconnaître",
     "execute": "Exécuter",
     "tapHint": {
-      "ready": "Une fois le cas en place, touchez l'écran ou appuyez sur Espace pour lancer",
-      "recognising": "Touchez quand vous reconnaissez le cas",
-      "executing": "Touchez quand il est résolu"
+      "touch": {
+        "ready": "Une fois le cas en place, touchez l'écran pour lancer",
+        "recognising": "Touchez quand vous reconnaissez le cas",
+        "executing": "Touchez quand il est résolu"
+      },
+      "keys": {
+        "ready": "Une fois le cas en place, appuyez sur Espace pour lancer",
+        "recognising": "Espace quand vous reconnaissez le cas",
+        "executing": "Espace quand il est résolu"
+      }
     },
     "drillCount": "{count, plural, one {# essai} other {# essais}}",
     "allMethods": "Toutes les méthodes",
@@ -554,9 +563,16 @@
       "advice": "Conseil",
       "example": "Autre exemple",
       "tapHint": {
-        "ready": "Une fois le cube mélangé, touchez l'écran ou appuyez sur Espace pour lancer",
-        "recognising": "Touchez quand votre plan est prêt",
-        "executing": "Touchez quand la croix est faite"
+        "touch": {
+          "ready": "Une fois le cube mélangé, touchez l'écran pour lancer",
+          "recognising": "Touchez quand votre plan est prêt",
+          "executing": "Touchez quand la croix est faite"
+        },
+        "keys": {
+          "ready": "Une fois le cube mélangé, appuyez sur Espace pour lancer",
+          "recognising": "Espace quand votre plan est prêt",
+          "executing": "Espace quand la croix est faite"
+        }
       },
       "moves": "{count} mouv."
     }

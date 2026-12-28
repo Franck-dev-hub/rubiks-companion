@@ -13,6 +13,7 @@ import { LucideCalendarDays, LucideEye, LucideX } from '@lucide/angular';
 import { FocusModeService } from '../../core/focus-mode.service';
 import { AppLinkPipe } from '../../core/i18n/app-link.pipe';
 import { LanguageService } from '../../core/i18n/language.service';
+import { TOUCH_SCREEN } from '../../core/touch-screen';
 import { formatCentiseconds } from '../../shared/solves/solve-time';
 import { Icon } from '../../shared/ui/icon/icon';
 import { ALGORITHM_SETS, AlgorithmSet, TrainerCase } from './algorithm-sets';
@@ -68,6 +69,7 @@ export class DrillPage {
   // A cross is planned, not recognised, and its solution is new at each drill.
   protected readonly isCross = computed(() => this.item()?.set.id === 'cross');
   protected readonly drilled = signal<TrainerCase | null>(null);
+  protected readonly driver = inject(TOUCH_SCREEN) ? 'touch' : 'keys';
   protected readonly caseLabel = inject(CaseNames).label;
   protected readonly target = computed(() => {
     const item = this.item();

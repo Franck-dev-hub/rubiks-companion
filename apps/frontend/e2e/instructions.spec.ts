@@ -1,0 +1,22 @@
+import { expect, test } from '@playwright/test';
+import { signIn } from './sign-in';
+
+test('speaks of the screen to a finger and of the keyboard to the rest', async ({ page }, info) => {
+  await signIn(page);
+  await page.goto('/en-GB/timer');
+  const hint = page.locator('.timer-pad__hint');
+  // Space starts nothing before the scramble is there.
+  await expect(page.locator('.scramble-bar__scramble')).toHaveText(/[RLUDFB].*[RLUDFB]/, {
+    timeout: 20_000,
+  });
+  await expect(hint).toHaveText(
+    info.project.name === 'mobile'
+      ? 'Hold anywhere, release to start'
+      : 'Hold Space, release to start',
+  );
+
+  await page.keyboard.down('Space');
+  await expect(hint).toHaveText('Release to start');
+  await page.keyboard.up('Space');
+  await expect(hint).toHaveText('');
+});

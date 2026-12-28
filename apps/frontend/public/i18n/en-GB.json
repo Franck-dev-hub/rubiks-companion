@@ -17,8 +17,11 @@
     "scrambleFailed": "No scramble could be generated.",
     "retry": "Retry",
     "newScramble": "New scramble",
-    "hint": "Hold anywhere or the space bar, release to start",
-    "stopHint": "Tap anywhere or press a key to stop",
+    "hint": {
+      "touch": "Hold anywhere, release to start",
+      "keys": "Hold Space, release to start",
+      "release": "Release to start"
+    },
     "best": "Best",
     "noSolves": "No solves yet",
     "plusTwo": "+2",
@@ -28,7 +31,6 @@
       "inspecting": "Inspection",
       "plus-two": "Over 15 seconds",
       "dnf": "Over 17 seconds",
-      "inspectingHint": "Hold anywhere or the space bar, release to start",
       "plus-twoHint": "Start now: 2 seconds are added to this solve.",
       "dnfHint": "Inspection ran out: this solve counts as a DNF.",
       "call": "{seconds} seconds"
@@ -339,9 +341,16 @@
     "recognise": "Recognise",
     "execute": "Execute",
     "tapHint": {
-      "ready": "Once the case is set up, tap or press Space to start",
-      "recognising": "Tap when you know the case",
-      "executing": "Tap when it is solved"
+      "touch": {
+        "ready": "Once the case is set up, tap to start",
+        "recognising": "Tap when you know the case",
+        "executing": "Tap when it is solved"
+      },
+      "keys": {
+        "ready": "Once the case is set up, press Space to start",
+        "recognising": "Space when you know the case",
+        "executing": "Space when it is solved"
+      }
     },
     "drillCount": "{count, plural, one {# drill} other {# drills}}",
     "allMethods": "All methods",
@@ -554,9 +563,16 @@
       "advice": "Advice",
       "example": "Another example",
       "tapHint": {
-        "ready": "Once the cube is scrambled, tap the screen or press Space to start",
-        "recognising": "Tap when your plan is ready",
-        "executing": "Tap when the cross is done"
+        "touch": {
+          "ready": "Once the cube is scrambled, tap the screen to start",
+          "recognising": "Tap when your plan is ready",
+          "executing": "Tap when the cross is done"
+        },
+        "keys": {
+          "ready": "Once the cube is scrambled, press Space to start",
+          "recognising": "Space when your plan is ready",
+          "executing": "Space when the cross is done"
+        }
       },
       "moves": "{count, plural, one {# move} other {# moves}}"
     }

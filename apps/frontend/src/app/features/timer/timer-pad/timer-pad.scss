@@ -150,6 +150,8 @@
 
   &__hint {
     max-width: 22.5rem;
+    // Kept while solving, when it is empty: the time would move.
+    min-height: 1.2em;
     padding: 0 20px;
     color: var(--color-muted);
     font-size: 15px;

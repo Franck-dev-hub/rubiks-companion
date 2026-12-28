@@ -17,8 +17,11 @@
     "scrambleFailed": "No se ha podido generar ninguna mezcla.",
     "retry": "Reintentar",
     "newScramble": "Nueva mezcla",
-    "hint": "Mantén pulsada la pantalla o la barra espaciadora, suelta para empezar",
-    "stopHint": "Toca la pantalla o pulsa una tecla para parar",
+    "hint": {
+      "touch": "Mantén pulsada la pantalla, suelta para empezar",
+      "keys": "Mantén pulsado Espacio, suelta para empezar",
+      "release": "Suelta para empezar"
+    },
     "best": "Mejor",
     "noSolves": "Ninguna resolución",
     "plusTwo": "+2",
@@ -28,7 +31,6 @@
       "inspecting": "Inspección",
       "plus-two": "Más de 15 segundos",
       "dnf": "Más de 17 segundos",
-      "inspectingHint": "Mantén pulsada la pantalla o la barra espaciadora, suelta para empezar",
       "plus-twoHint": "Empieza ya: se suman 2 segundos a este tiempo.",
       "dnfHint": "La inspección ha terminado: este tiempo cuenta como DNF.",
       "call": "{seconds} segundos"
@@ -339,9 +341,16 @@
     "recognise": "Reconocer",
     "execute": "Ejecutar",
     "tapHint": {
-      "ready": "Con el caso preparado, toca o pulsa Espacio para empezar",
-      "recognising": "Toca cuando reconozcas el caso",
-      "executing": "Toca cuando esté resuelto"
+      "touch": {
+        "ready": "Con el caso preparado, toca para empezar",
+        "recognising": "Toca cuando reconozcas el caso",
+        "executing": "Toca cuando esté resuelto"
+      },
+      "keys": {
+        "ready": "Con el caso preparado, pulsa Espacio para empezar",
+        "recognising": "Espacio cuando reconozcas el caso",
+        "executing": "Espacio cuando esté resuelto"
+      }
     },
     "drillCount": "{count, plural, one {# intento} other {# intentos}}",
     "allMethods": "Todos los métodos",
@@ -554,9 +563,16 @@
       "advice": "Consejo",
       "example": "Otro ejemplo",
       "tapHint": {
-        "ready": "Con el cubo mezclado, toca la pantalla o pulsa Espacio para empezar",
-        "recognising": "Toca cuando tengas tu plan",
-        "executing": "Toca cuando la cruz esté hecha"
+        "touch": {
+          "ready": "Con el cubo mezclado, toca la pantalla para empezar",
+          "recognising": "Toca cuando tengas tu plan",
+          "executing": "Toca cuando la cruz esté hecha"
+        },
+        "keys": {
+          "ready": "Con el cubo mezclado, pulsa Espacio para empezar",
+          "recognising": "Espacio cuando tengas tu plan",
+          "executing": "Espacio cuando la cruz esté hecha"
+        }
       },
       "moves": "{count} mov."
     }

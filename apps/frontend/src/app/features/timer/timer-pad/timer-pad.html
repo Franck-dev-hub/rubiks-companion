@@ -30,7 +30,12 @@
       </span>
     }
     <span class="timer-pad__hint">
-      {{ 'timer.inspection.' + view.stage + 'Hint' | transloco }}
+      {{
+        (view.stage === 'inspecting' || clock.armed()
+          ? hint()
+          : 'timer.inspection.' + view.stage + 'Hint'
+        ) | transloco
+      }}
     </span>
     @if (settings.countdown()) {
       <div class="timer-pad__countdown" aria-hidden="true">
@@ -64,13 +69,15 @@
       >{{ display() }}</span
     >
     <span class="timer-pad__hint">
-      {{ (clock.phase() === 'running' ? 'timer.stopHint' : 'timer.hint') | transloco }}
+      @if (clock.phase() !== 'running') {
+        {{ hint() | transloco }}
+      }
     </span>
   }
 </div>
 <!-- Keys built at run time, for the key check. -->
 <!--
   t(timer.inspection.inspecting, timer.inspection.plus-two, timer.inspection.dnf,
-  timer.inspection.inspectingHint, timer.inspection.plus-twoHint, timer.inspection.dnfHint,
-  timer.inspection.call)
+  timer.inspection.plus-twoHint, timer.inspection.dnfHint, timer.inspection.call,
+  timer.hint.touch, timer.hint.keys, timer.hint.release)
 -->

@@ -17,8 +17,11 @@
     "scrambleFailed": "Impossibile generare una mescolata.",
     "retry": "Riprova",
     "newScramble": "Nuova mescolata",
-    "hint": "Tieni premuto lo schermo o la barra spaziatrice, rilascia per iniziare",
-    "stopHint": "Tocca lo schermo o premi un tasto per fermare",
+    "hint": {
+      "touch": "Tieni premuto lo schermo, rilascia per iniziare",
+      "keys": "Tieni premuto Spazio, rilascia per iniziare",
+      "release": "Rilascia per iniziare"
+    },
     "best": "Migliore",
     "noSolves": "Nessuna risoluzione",
     "plusTwo": "+2",
@@ -28,7 +31,6 @@
       "inspecting": "Ispezione",
       "plus-two": "Oltre 15 secondi",
       "dnf": "Oltre 17 secondi",
-      "inspectingHint": "Tieni premuto lo schermo o la barra spaziatrice, rilascia per iniziare",
       "plus-twoHint": "Parti ora: a questo tempo si aggiungono 2 secondi.",
       "dnfHint": "L'ispezione è scaduta: questo tempo conta come DNF.",
       "call": "{seconds} secondi"
@@ -339,9 +341,16 @@
     "recognise": "Riconosci",
     "execute": "Esegui",
     "tapHint": {
-      "ready": "Con il caso pronto, tocca o premi Spazio per partire",
-      "recognising": "Tocca quando riconosci il caso",
-      "executing": "Tocca quando è risolto"
+      "touch": {
+        "ready": "Con il caso pronto, tocca per iniziare",
+        "recognising": "Tocca quando riconosci il caso",
+        "executing": "Tocca quando è risolto"
+      },
+      "keys": {
+        "ready": "Con il caso pronto, premi Spazio per iniziare",
+        "recognising": "Spazio quando riconosci il caso",
+        "executing": "Spazio quando è risolto"
+      }
     },
     "drillCount": "{count, plural, one {# prova} other {# prove}}",
     "allMethods": "Tutti i metodi",
@@ -554,9 +563,16 @@
       "advice": "Consiglio",
       "example": "Altro esempio",
       "tapHint": {
-        "ready": "Con il cubo mescolato, tocca lo schermo o premi Spazio per iniziare",
-        "recognising": "Tocca quando il piano è pronto",
-        "executing": "Tocca quando la croce è fatta"
+        "touch": {
+          "ready": "Con il cubo mescolato, tocca lo schermo per iniziare",
+          "recognising": "Tocca quando il piano è pronto",
+          "executing": "Tocca quando la croce è fatta"
+        },
+        "keys": {
+          "ready": "Con il cubo mescolato, premi Spazio per iniziare",
+          "recognising": "Spazio quando il piano è pronto",
+          "executing": "Spazio quando la croce è fatta"
+        }
       },
       "moves": "{count, plural, one {# mossa} other {# mosse}}"
     }

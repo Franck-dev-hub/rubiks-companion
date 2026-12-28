@@ -119,7 +119,10 @@
             </li>
           </ol>
           <p class="drill__hint">
-            {{ (isCross() ? 'trainer.cross.tapHint.' : 'trainer.tapHint.') + phase() | transloco }}
+            {{
+              (isCross() ? 'trainer.cross.tapHint.' : 'trainer.tapHint.') + driver + '.' + phase()
+                | transloco
+            }}
           </p>
         }
       </div>
@@ -135,7 +138,17 @@
 </div>
 <!-- Keys built at run time, for the key check. -->
 <!--
-  t(trainer.tapHint.ready, trainer.tapHint.recognising, trainer.tapHint.executing,
-  trainer.cross.tapHint.ready, trainer.cross.tapHint.recognising,
-  trainer.cross.tapHint.executing, trainer.review)
+  t(trainer.tapHint.touch.ready,
+  trainer.tapHint.touch.recognising,
+  trainer.tapHint.touch.executing,
+  trainer.tapHint.keys.ready,
+  trainer.tapHint.keys.recognising,
+  trainer.tapHint.keys.executing,
+  trainer.cross.tapHint.touch.ready,
+  trainer.cross.tapHint.touch.recognising,
+  trainer.cross.tapHint.touch.executing,
+  trainer.cross.tapHint.keys.ready,
+  trainer.cross.tapHint.keys.recognising,
+  trainer.cross.tapHint.keys.executing,
+  trainer.review)
 -->
