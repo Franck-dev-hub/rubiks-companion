@@ -12,7 +12,7 @@
   </header>
   @if (algorithmSet(); as algorithmSet) {
     <div class="set-page__bar">
-      <app-progress-filter class="set-page__filters" [(value)]="filter" />
+      <app-progress-filter class="set-page__filters" [(value)]="filter" [counts]="counts()" />
       @let edit = (editing() ? 'trainer.states.done' : 'trainer.states.edit') | transloco;
       <button
         class="set-page__tool set-page__tool--edit"

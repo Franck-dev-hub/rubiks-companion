@@ -6,7 +6,7 @@
   </header>
 
   <div class="trainer__main">
-    <app-progress-filter [(value)]="filter" />
+    <app-progress-filter [(value)]="filter" [counts]="counts()" />
 
     <h2 class="trainer__heading">
       {{ 'trainer.setCount' | transloco: { count: shownCards().length } }}

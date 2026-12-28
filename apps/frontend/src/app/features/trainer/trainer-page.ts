@@ -11,7 +11,7 @@ import { DrillsService } from './drills.service';
 import { NoMatch } from './no-match';
 import { LevelName } from './level-name';
 import { LearningMark } from './learning-mark';
-import { ProgressFilter as Filter, matchesFilter } from './library';
+import { ProgressFilter as Filter, countByFilter, matchesFilter } from './library';
 import { ProgressFilter } from './progress-filter';
 import { LEARNING_STATES } from './state-choice';
 import { TrainerMethodService } from './trainer-method.service';
@@ -71,7 +71,15 @@ export class TrainerPage {
       (card) => card.shown && (method === null || card.set.methods.includes(method)),
     );
   });
-  // Each case once, though a case may sit in two sets.
+  // The cases of the method, each once though it may sit in two sets.
+  protected readonly counts = computed(() => {
+    const method = this.method();
+    const ids = ALGORITHM_SETS.filter(
+      (set) => method === null || set.methods.includes(method),
+    ).flatMap((set) => set.cases.map((each) => each.id));
+
+    return countByFilter([...new Set(ids)].map((id) => this.drills.progressOf(id)));
+  });
   protected readonly dueCount = computed(
     () => [...this.drills.progress().values()].filter((each) => each.due).length,
   );

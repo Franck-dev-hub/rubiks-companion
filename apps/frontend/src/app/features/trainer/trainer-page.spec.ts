@@ -145,9 +145,10 @@ describe('TrainerPage', () => {
 
   it('hides the sets with nothing due', async () => {
     const { fixture, element, names } = await render();
-    const due = [...element.querySelectorAll('button')].find(
-      (each) => each.textContent?.trim() === 'Due',
+    const due = [...element.querySelectorAll<HTMLElement>('.progress-filter__option')].find(
+      (each) => each.textContent?.includes('Due'),
     )!;
+    expect(due.querySelector('.progress-filter__count')?.textContent).toBe('0');
     due.click();
     fixture.detectChanges();
 

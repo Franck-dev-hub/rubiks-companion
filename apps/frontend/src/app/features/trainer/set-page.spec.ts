@@ -97,7 +97,9 @@ describe('SetPage', () => {
   it('marks the chosen cases by hand, then undoes it', async () => {
     const { element, settle } = await render();
     const button = (text: string) =>
-      [...element.querySelectorAll('button')].find((each) => each.textContent?.trim() === text)!;
+      [...element.querySelectorAll('button')].find((each) =>
+        each.textContent?.trim().startsWith(text),
+      )!;
     const known = () => {
       button('Known').click();
       return settle();
@@ -111,6 +113,9 @@ describe('SetPage', () => {
 
     await known();
     expect(element.querySelectorAll('.set-page__tile')).toHaveLength(1);
+    expect(
+      [...element.querySelectorAll('.progress-filter__count')].map((each) => each.textContent),
+    ).toEqual(['21', '1', '0', '0', '20']);
 
     TestBed.inject(ToastService).toasts()[0].action!.run();
     await settle();

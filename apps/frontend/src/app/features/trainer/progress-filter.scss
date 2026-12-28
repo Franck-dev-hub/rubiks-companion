@@ -30,11 +30,32 @@
     white-space: nowrap;
     cursor: pointer;
 
+    // The number under its icon says what the icon stands for.
+    @container (width < 35rem) {
+      flex-direction: column;
+      gap: 2px;
+      min-height: 52px;
+    }
+
     &--on {
       background: var(--color-ground);
     }
 
     @include interaction.hover;
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+
+  &__count {
+    color: var(--color-muted);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
   }
 
   // Where five names are too tight, only the chosen filter shows its own.

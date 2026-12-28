@@ -13,7 +13,7 @@ import { DrillsService } from './drills.service';
 import { LearningMark } from './learning-mark';
 import { CaseNames } from './case-names.service';
 import { NoMatch } from './no-match';
-import { ProgressFilter as Filter, matchesFilter } from './library';
+import { ProgressFilter as Filter, countByFilter, matchesFilter } from './library';
 import { ProgressFilter } from './progress-filter';
 import { SessionPlan } from './session-plan';
 import { SetLevel } from './set-level';
@@ -61,6 +61,11 @@ export class SetPage {
     (this.algorithmSet()?.cases ?? [])
       .map((trainerCase) => ({ trainerCase, progress: this.drills.progressOf(trainerCase.id) }))
       .filter((tile) => matchesFilter(tile.progress, this.filter())),
+  );
+  protected readonly counts = computed(() =>
+    countByFilter(
+      (this.algorithmSet()?.cases ?? []).map((each) => this.drills.progressOf(each.id)),
+    ),
   );
 
   // Only what is on screen: a case hidden by the filter is never changed unseen.

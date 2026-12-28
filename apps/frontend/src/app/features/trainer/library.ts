@@ -57,6 +57,17 @@ export function matchesFilter(progress: CaseProgress, filter: ProgressFilter): b
   }
 }
 
+export type FilterCounts = Record<ProgressFilter, number>;
+
+export function countByFilter(progress: readonly CaseProgress[]): FilterCounts {
+  return Object.fromEntries(
+    PROGRESS_FILTERS.map((filter) => [
+      filter,
+      progress.filter((each) => matchesFilter(each, filter)).length,
+    ]),
+  ) as FilterCounts;
+}
+
 export function findCases(
   query: string,
   labelOf: (trainerCase: TrainerCase) => string,

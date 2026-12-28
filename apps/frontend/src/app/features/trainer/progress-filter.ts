@@ -1,10 +1,10 @@
-import { ChangeDetectionStrategy, Component, model } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { LucideHistory, LucideLayoutGrid } from '@lucide/angular';
 import { LearningState } from '../../core/case-state';
 import { Icon } from '../../shared/ui/icon/icon';
 import { LearningMark } from './learning-mark';
-import { PROGRESS_FILTERS, ProgressFilter as Filter } from './library';
+import { FilterCounts, PROGRESS_FILTERS, ProgressFilter as Filter } from './library';
 
 @Component({
   selector: 'app-progress-filter',
@@ -22,16 +22,19 @@ import { PROGRESS_FILTERS, ProgressFilter as Filter } from './library';
           [title]="name"
           (click)="value.set(each.filter)"
         >
-          @if (each.icon) {
-            <app-icon
-              class="progress-filter__icon"
-              [class.progress-filter__icon--due]="each.filter === 'due'"
-              [icon]="each.icon"
-            />
-          } @else {
-            <app-learning-mark class="progress-filter__mark" [state]="each.state" />
-          }
-          <span class="progress-filter__name">{{ name }}</span>
+          <span class="progress-filter__head">
+            @if (each.icon) {
+              <app-icon
+                class="progress-filter__icon"
+                [class.progress-filter__icon--due]="each.filter === 'due'"
+                [icon]="each.icon"
+              />
+            } @else {
+              <app-learning-mark class="progress-filter__mark" [state]="each.state" />
+            }
+            <span class="progress-filter__name">{{ name }}</span>
+          </span>
+          <span class="progress-filter__count">{{ counts()[each.filter] }}</span>
         </button>
       }
     </div>
@@ -40,6 +43,7 @@ import { PROGRESS_FILTERS, ProgressFilter as Filter } from './library';
 })
 export class ProgressFilter {
   readonly value = model.required<Filter>();
+  readonly counts = input.required<FilterCounts>();
 
   // A state wears the mark its cases wear.
   protected readonly filters = PROGRESS_FILTERS.map((filter) => ({
