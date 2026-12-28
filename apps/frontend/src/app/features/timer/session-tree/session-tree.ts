@@ -1,6 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
+  ChangeDetectorRef,
   Component,
   computed,
   ElementRef,
@@ -22,6 +23,7 @@ import { EventIcon } from '../../../shared/cubes/event-icon';
 import { EventId, eventsOf } from '../../../shared/cubes/events';
 import { formatResult } from '../../../shared/solves/solve-time';
 import { SolvesService } from '../../../shared/solves/solves.service';
+import { focusChoice } from '../../../shared/ui/focus-choice';
 import { Icon } from '../../../shared/ui/icon/icon';
 
 export type TreeLevel = 'cube' | 'event' | 'session';
@@ -49,6 +51,7 @@ const LEVELS: readonly TreeLevel[] = ['cube', 'event', 'session'];
 export class SessionTree {
   protected readonly cubes = inject(CubesService);
   private readonly solves = inject(SolvesService);
+  private readonly changes = inject(ChangeDetectorRef);
   private readonly injector = inject(Injector);
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 
@@ -87,6 +90,8 @@ export class SessionTree {
 
   open(level: TreeLevel): void {
     this.show(level);
+    // Drawn before it shows: the panel opens on its level instead of folding down to it.
+    this.changes.detectChanges();
     this.dialog().nativeElement.showModal();
   }
 
@@ -118,9 +123,11 @@ export class SessionTree {
     // The tapped button is gone with its level: the keyboard goes on from the choice in the next one.
     afterNextRender(
       () =>
-        this.dialog()
-          .nativeElement.querySelector<HTMLElement>('.session-tree__option[aria-pressed="true"]')
-          ?.focus(),
+        focusChoice(
+          this.dialog().nativeElement.querySelector(
+            '.session-tree__level--open .session-tree__list',
+          ),
+        ),
       { injector: this.injector },
     );
   }

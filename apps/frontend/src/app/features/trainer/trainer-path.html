@@ -67,7 +67,7 @@
             <span class="trainer-tree__fold-name">3x3</span>
           </button>
         } @else {
-          <div class="trainer-tree__list">
+          <div class="trainer-tree__list" animate.leave="trainer-tree__list--leaving">
             <button
               type="button"
               class="trainer-tree__option trainer-tree__option--current"
@@ -96,7 +96,7 @@
             }}</span>
           </button>
         } @else if (level() === 'method') {
-          <div class="trainer-tree__list">
+          <div class="trainer-tree__list" animate.leave="trainer-tree__list--leaving">
             <button
               type="button"
               class="trainer-tree__option"
@@ -152,7 +152,7 @@
 
       <div class="trainer-tree__level" [class.trainer-tree__level--open]="level() === 'set'">
         @if (level() === 'set') {
-          <div class="trainer-tree__list">
+          <div class="trainer-tree__list" animate.leave="trainer-tree__list--leaving">
             <button
               type="button"
               class="trainer-tree__option"

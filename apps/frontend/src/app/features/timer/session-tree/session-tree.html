@@ -33,7 +33,7 @@
               }}</span>
             </button>
           } @else {
-            <div class="session-tree__list">
+            <div class="session-tree__list" animate.leave="session-tree__list--leaving">
               @for (entry of tallied(); track entry.cube.id) {
                 @let cube = entry.cube;
                 <button
@@ -81,7 +81,7 @@
                 }}</span>
               </button>
             } @else if (level() === 'event') {
-              <div class="session-tree__list">
+              <div class="session-tree__list" animate.leave="session-tree__list--leaving">
                 @for (event of events(); track event.id) {
                   <button
                     type="button"
@@ -115,7 +115,7 @@
 
         <div class="session-tree__level" [class.session-tree__level--open]="level() === 'session'">
           @if (level() === 'session') {
-            <div class="session-tree__list">
+            <div class="session-tree__list" animate.leave="session-tree__list--leaving">
               @for (entry of sessions(); track entry.session.id) {
                 <button
                   type="button"

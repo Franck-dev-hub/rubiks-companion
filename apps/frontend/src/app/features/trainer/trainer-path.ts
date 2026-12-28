@@ -1,5 +1,6 @@
 import {
   ChangeDetectionStrategy,
+  ChangeDetectorRef,
   Component,
   ElementRef,
   Injector,
@@ -16,6 +17,7 @@ import { LucideCheck, LucideChevronLeft, LucideX } from '@lucide/angular';
 import { AppLinkPipe } from '../../core/i18n/app-link.pipe';
 import { LanguageService } from '../../core/i18n/language.service';
 import { SheetHandle } from '../../core/sheet-handle';
+import { focusChoice } from '../../shared/ui/focus-choice';
 import { Icon } from '../../shared/ui/icon/icon';
 import { ALGORITHM_SETS, AlgorithmSet, METHOD_LEVEL, Method } from './algorithm-sets';
 import { CasePicture } from './case-picture';
@@ -49,6 +51,7 @@ const LEVELS: readonly PathLevel[] = ['puzzle', 'method', 'set'];
 export class TrainerPath {
   private readonly router = inject(Router);
   private readonly language = inject(LanguageService);
+  private readonly changes = inject(ChangeDetectorRef);
   private readonly injector = inject(Injector);
   private readonly drills = inject(DrillsService);
   private readonly favourites = inject(TrainerFavouritesService);
@@ -88,6 +91,8 @@ export class TrainerPath {
 
   protected open(level: PathLevel): void {
     this.show(level);
+    // Drawn before it shows: the panel opens on its level instead of folding down to it.
+    this.changes.detectChanges();
     this.dialog().nativeElement.showModal();
   }
 
@@ -101,9 +106,11 @@ export class TrainerPath {
     // The tapped button is gone with its level: the keyboard goes on from the choice in the next one.
     afterNextRender(
       () =>
-        this.dialog()
-          .nativeElement.querySelector<HTMLElement>('.trainer-tree__option[aria-pressed="true"]')
-          ?.focus(),
+        focusChoice(
+          this.dialog().nativeElement.querySelector(
+            '.trainer-tree__level--open .trainer-tree__list',
+          ),
+        ),
       { injector: this.injector },
     );
   }
