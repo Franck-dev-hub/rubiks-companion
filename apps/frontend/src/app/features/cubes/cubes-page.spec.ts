@@ -57,14 +57,61 @@ describe('CubesPage', () => {
     fixture.detectChanges();
   });
 
-  it('shows the cubes, the events of the picked cube and its sessions', () => {
-    expect(texts('.cubes-page__option .cubes-page__name')).toEqual(['3x3x3', 'Session 1']);
-    expect(texts('.cubes-page__segment')).toEqual(['Standard', 'One-handed', 'Blindfolded']);
-    expect(texts('.cubes-page__option .cubes-page__detail')).toContain('0 solves');
+  const onTimer = (): string[] => texts('[aria-current="true"] .cube-card__session-name');
+  const opened = (): string[] => texts('.cube-card__fold[aria-expanded="true"] .cube-card__name');
+
+  it('unfolds the cube in hand on the session of the timer, with no text before the first solve', () => {
+    expect(opened()).toEqual(['3x3x3']);
+    expect(texts('.cube-card__event')).toHaveLength(3);
+    expect(texts('.cube-card__event[aria-pressed="true"]')[0]).toContain('Standard');
+    expect(onTimer()).toEqual(['Session 1']);
+    expect(texts('.cube-card__detail')).toEqual([]);
+  });
+
+  it('counts every solve of a cube, with the best of its main event', async () => {
+    const solves = TestBed.inject(SolvesService);
+    const add = (timeMs: number) =>
+      solves.add({ scramble: null, timeMs, penalty: 'none', source: 'manual' });
+    await add(15_000);
+    await add(14_320);
+    cubes.selectEvent(cubes.cube()!.id, '333oh');
+    await add(12_500);
+    fixture.detectChanges();
+
+    const details = () => texts('.cube-card__detail').map((text) => text.replace(/\s+/g, ' '));
+    expect(details()).toEqual(['3 solves PB 14.32', '1 solve PB 12.50']);
+    click('.cube-card__event', 'Standard');
+    expect(details()).toEqual(['3 solves PB 14.32', '2 solves PB 14.32']);
+  });
+
+  it('shows an event without changing the timer, until a session is picked', () => {
+    const first = cubes.session()!;
+    click('.cube-card__event', 'Blindfolded');
+
+    expect(onTimer()).toEqual([]);
+    expect(cubes.session()?.id).toBe(first.id);
+    click('.cube-card__session');
+    expect(cubes.session()?.event).toBe('333bf');
+    expect(onTimer()).toEqual(['Session 1']);
+  });
+
+  it('unfolds a cube without changing the one on the timer, framed even when folded', async () => {
+    const first = cubes.session()!;
+    await cubes.addCube('QiYi', 'pyram', false);
+    cubes.select(first.id);
+    fixture.detectChanges();
+    click('.cube-card__fold', 'QiYi');
+    click('.cube-card__fold', '3x3x3');
+
+    expect(opened()).toEqual(['QiYi']);
+    expect(cubes.session()?.id).toBe(first.id);
+    expect(texts('.cubes-page__card--current .cube-card__name')).toEqual(['3x3x3']);
+    expect(texts('.cube-card__fold[aria-current="true"] .cube-card__name')).toEqual(['3x3x3']);
   });
 
   it('creates a named session in the first colour no other session wears', async () => {
-    click('.cubes-page__add', 'New session');
+    click('.cube-card__event', 'One-handed');
+    click('.cube-card__add', 'New session');
     expect(
       texts('.options-sheet__colour[aria-checked="true"] .options-sheet__colour-name'),
     ).toEqual(['Orange']);
@@ -74,10 +121,10 @@ describe('CubesPage', () => {
     click('.options-sheet__primary');
 
     await vi.waitFor(() => expect(cubes.session()?.name).toBe('Roux'));
-    expect(cubes.session()).toMatchObject({ event: '333', colour: 'orange' });
+    expect(cubes.session()).toMatchObject({ event: '333oh', colour: 'orange' });
     fixture.detectChanges();
     expect(element.querySelector('dialog')?.hasAttribute('open')).toBe(false);
-    expect(texts('.cubes-page__option[aria-current="true"] .cubes-page__name')).toEqual(['Roux']);
+    expect(onTimer()).toEqual(['Roux']);
   });
 
   it('adds a cube, then comes back with it picked', async () => {
@@ -90,56 +137,29 @@ describe('CubesPage', () => {
 
     await vi.waitFor(() => {
       fixture.detectChanges();
-      expect(texts('.cubes-page__option[aria-pressed="true"] .cubes-page__name')).toEqual(['QiYi']);
-      expect(texts('.cubes-page__option[aria-current="true"] .cubes-page__name')).toEqual([
-        'Session 1',
-      ]);
+      expect(opened()).toEqual(['3x3x3', 'QiYi']);
+      expect(onTimer()).toEqual(['Session 1']);
     });
-    expect(texts('.cubes-page__detail')[0]).toBe('Pyraminx');
-    expect(element.querySelector('.cubes-page__smart')?.getAttribute('aria-label')).toBe(
+    expect(cubes.cube()?.name).toBe('QiYi');
+    expect(texts('.cube-card__detail')).toEqual(['Pyraminx']);
+    expect(element.querySelector('.cube-card__smart')?.getAttribute('aria-label')).toBe(
       'Smart cube',
     );
-    expect(texts('.cubes-page__segment')).toEqual(['Standard', 'One-handed', 'Blindfolded']);
-    expect(texts('.cubes-page__detail')).not.toContain('Not a WCA event.');
-    click('.cubes-page__segment', 'One-handed');
-    expect(texts('.cubes-page__detail')).toContain('Not a WCA event.');
-  });
-
-  it('loads the session last used on a picked cube and event at once', async () => {
-    const first = cubes.session()!;
-    const qiyi = await cubes.addCube('QiYi', 'pyram', false);
-    const training = await cubes.addSession(qiyi.id, 'pyram', 'Training', 'green');
-    const blind = cubes.sessionsOf(qiyi.id, 'pyrambf')[0];
-    cubes.select(training.id);
-    cubes.select(first.id);
+    expect(texts('.cube-card__detail')).not.toContain('Not a WCA event.');
+    cubes.selectEvent(cubes.cube()!.id, 'pyramoh');
     fixture.detectChanges();
-
-    click('.cubes-page__option', 'QiYi');
-    expect(cubes.session()?.id).toBe(training.id);
-
-    click('.cubes-page__segment', 'Blindfolded');
-    expect(cubes.session()?.id).toBe(blind.id);
-
-    click('.cubes-page__option', '3x3x3');
-    click('.cubes-page__option', 'QiYi');
-    expect(cubes.session()?.id).toBe(blind.id);
-
-    click('.cubes-page__segment', 'Standard');
-    expect(cubes.session()?.id).toBe(training.id);
-
-    click('.cubes-page__segment', 'One-handed');
-    expect(cubes.session()).toMatchObject({ event: 'pyramoh', name: null });
+    expect(texts('.cube-card__detail')).toContain('Not a WCA event.');
   });
 
   it('loads a session on a tap', async () => {
     const other = await cubes.addSession(cubes.cubes()[0].id, '333', 'Roux', 'green');
     fixture.detectChanges();
 
-    click('.cubes-page__option', 'Roux');
+    click('.cube-card__session', 'Roux');
 
     expect(cubes.session()?.id).toBe(other.id);
     expect(element.querySelector('dialog')?.hasAttribute('open')).toBe(false);
-    expect(texts('.cubes-page__option[aria-current="true"] .cubes-page__name')).toEqual(['Roux']);
+    expect(onTimer()).toEqual(['Roux']);
   });
 
   it('renames a session', async () => {
@@ -240,19 +260,32 @@ describe('CubesPage', () => {
     cubes.select(defaultSession.id);
     fixture.detectChanges();
 
-    expect(element.querySelector('.cubes-page__handle')).toBeNull();
+    expect(element.querySelector('.cube-card__handle')).toBeNull();
     click('.cubes-page__arrange');
-    expect(element.querySelector('.cubes-page__row')?.firstElementChild?.className).toContain(
-      'cubes-page__handle',
-    );
-    click('[aria-label="Move down"]');
+    expect(element.querySelector('.cube-card__handle')).not.toBeNull();
+    click('[aria-label="Move 3x3x3 down"]');
     await vi.waitFor(() => expect(cubes.cubes().map((c) => c.name)).toEqual(['QiYi', null]));
     fixture.detectChanges();
 
-    [...element.querySelectorAll<HTMLButtonElement>('[aria-label="Move up"]')].at(-1)!.click();
+    click('[aria-label="Move Roux up"]');
 
     await vi.waitFor(() =>
       expect(cubes.sessionsOf(first.id, '333').map((s) => s.name)).toEqual(['Roux', null]),
     );
+  });
+
+  it('keeps the cube in hand folded when it moves', async () => {
+    const first = cubes.session()!;
+    await cubes.addCube('QiYi', 'pyram', false);
+    cubes.select(first.id);
+    fixture.detectChanges();
+    click('.cube-card__fold', '3x3x3');
+    expect(opened()).toEqual([]);
+
+    await cubes.reorderCubes(1, 0);
+    fixture.detectChanges();
+
+    expect(texts('.cube-card__name')).toEqual(['QiYi', '3x3x3']);
+    expect(opened()).toEqual([]);
   });
 });

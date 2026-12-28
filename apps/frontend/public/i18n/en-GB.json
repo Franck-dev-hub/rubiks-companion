@@ -152,7 +152,6 @@
     "smartCube": "Smart cube",
     "addCube": "Add a cube",
     "event": "Event",
-    "sessions": "Sessions on this cube",
     "newSession": "New session",
     "back": "Back",
     "on": "On {cube}, {event}",
@@ -170,8 +169,6 @@
     "deleteSession": "Delete the session",
     "cubeOptions": "Options for {name}",
     "reorder": "Arrange",
-    "moveUp": "Move up",
-    "moveDown": "Move down",
     "unofficial": "Not a WCA event.",
     "deleteWhat": "Its sessions and solves go with it.",
     "sessionCount": "{count, plural, one {# session} other {# sessions}}",
@@ -254,7 +251,8 @@
   "cubes": {
     "title": "My cubes",
     "done": "Done",
-    "time": "Start timing"
+    "moveUp": "Move {name} up",
+    "moveDown": "Move {name} down"
   },
   "path": {
     "title": "Path",

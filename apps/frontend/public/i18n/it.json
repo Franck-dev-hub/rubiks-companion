@@ -152,7 +152,6 @@
     "smartCube": "Cubo smart",
     "addCube": "Aggiungi un cubo",
     "event": "Gara",
-    "sessions": "Sessioni su questo cubo",
     "newSession": "Nuova sessione",
     "back": "Indietro",
     "on": "Su {cube}, {event}",
@@ -170,8 +169,6 @@
     "deleteSession": "Elimina la sessione",
     "cubeOptions": "Opzioni di {name}",
     "reorder": "Organizza",
-    "moveUp": "Sposta su",
-    "moveDown": "Sposta giù",
     "unofficial": "Non è una gara WCA.",
     "deleteWhat": "Le sue sessioni e risoluzioni vanno con lui.",
     "sessionCount": "{count, plural, one {# sessione} other {# sessioni}}",
@@ -254,7 +251,8 @@
   "cubes": {
     "title": "I miei cubi",
     "done": "Fatto",
-    "time": "Cronometra"
+    "moveUp": "Sposta {name} in alto",
+    "moveDown": "Sposta {name} in basso"
   },
   "path": {
     "title": "Percorso",

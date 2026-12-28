@@ -98,6 +98,23 @@ describe('CubesService', () => {
     expect(reloaded.sessionsOf(cube.id, '333oh').map((each) => each.name)).toEqual([null, 'OH']);
   });
 
+  it('comes back on the session last used on a cube, and on each of its events', async () => {
+    const service = await createService();
+    const first = service.session()!;
+    const qiyi = await service.addCube('QiYi', 'pyram', false);
+    const training = await service.addSession(qiyi.id, 'pyram', 'Training', 'green');
+    const blind = service.sessionsOf(qiyi.id, 'pyrambf')[0];
+    service.select(training.id);
+    service.select(blind.id);
+    service.select(first.id);
+
+    service.selectCube(qiyi.id);
+    expect(service.session()?.id).toBe(blind.id);
+
+    service.selectEvent(qiyi.id, 'pyram');
+    expect(service.session()?.id).toBe(training.id);
+  });
+
   it('gives a new cube a default session on each event, each in its colour', async () => {
     const service = await createService();
 

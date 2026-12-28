@@ -152,7 +152,6 @@
     "smartCube": "Cube connecté",
     "addCube": "Ajouter un cube",
     "event": "Épreuve",
-    "sessions": "Sessions sur ce cube",
     "newSession": "Nouvelle session",
     "back": "Retour",
     "on": "Sur {cube}, {event}",
@@ -170,8 +169,6 @@
     "deleteSession": "Supprimer la session",
     "cubeOptions": "Options de {name}",
     "reorder": "Organiser",
-    "moveUp": "Monter",
-    "moveDown": "Descendre",
     "unofficial": "Hors épreuves WCA.",
     "deleteWhat": "Ses sessions et ses résolutions partent avec lui.",
     "sessionCount": "{count, plural, one {# session} other {# sessions}}",
@@ -254,7 +251,8 @@
   "cubes": {
     "title": "Mes cubes",
     "done": "Terminé",
-    "time": "Chronométrer"
+    "moveUp": "Monter {name}",
+    "moveDown": "Descendre {name}"
   },
   "path": {
     "title": "Parcours",

@@ -152,7 +152,6 @@
     "smartCube": "Cubo inteligente",
     "addCube": "Añadir un cubo",
     "event": "Prueba",
-    "sessions": "Sesiones de este cubo",
     "newSession": "Nueva sesión",
     "back": "Volver",
     "on": "En {cube}, {event}",
@@ -170,8 +169,6 @@
     "deleteSession": "Eliminar la sesión",
     "cubeOptions": "Opciones de {name}",
     "reorder": "Organizar",
-    "moveUp": "Subir",
-    "moveDown": "Bajar",
     "unofficial": "No es una prueba WCA.",
     "deleteWhat": "Sus sesiones y resoluciones se van con él.",
     "sessionCount": "{count, plural, one {# sesión} other {# sesiones}}",
@@ -254,7 +251,8 @@
   "cubes": {
     "title": "Mis cubos",
     "done": "Listo",
-    "time": "Cronometrar"
+    "moveUp": "Subir {name}",
+    "moveDown": "Bajar {name}"
   },
   "path": {
     "title": "Ruta",
