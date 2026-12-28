@@ -1,0 +1,66 @@
+@use '../../../styles/page';
+@use '../../../styles/sheet';
+
+.stats-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  @include page.page;
+  @include page.full-height;
+
+  &__bar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  // As high for the training without a time yet: the menu below stays under the finger.
+  &__filters {
+    display: flex;
+    gap: 8px;
+    min-height: 44px;
+
+    @include sheet.phone-only {
+      min-height: 54px;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 740;
+    font-stretch: 85%;
+  }
+
+  // As wide as its host, which it compares its names with.
+  &__path {
+    flex: 1;
+    min-width: 0;
+  }
+
+  @media (min-width: 56rem) {
+    gap: 16px;
+
+    // The period follows the names instead of standing at the far end.
+    &__path {
+      flex: 0 1 auto;
+    }
+
+    // One line when the names leave the room, two otherwise.
+    &__bar {
+      flex-flow: row wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    &__filters {
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    &__views {
+      width: 17rem;
+    }
+  }
+}

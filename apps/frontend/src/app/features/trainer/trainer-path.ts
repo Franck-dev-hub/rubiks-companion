@@ -1,23 +1,21 @@
 import {
   ChangeDetectionStrategy,
-  ChangeDetectorRef,
   Component,
-  ElementRef,
   Injector,
   afterNextRender,
   computed,
   inject,
   input,
-  signal,
+  output,
   viewChild,
+  signal,
 } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
-import { TranslocoPipe } from '@jsverse/transloco';
-import { LucideCheck, LucideChevronLeft, LucideX } from '@lucide/angular';
-import { AppLinkPipe } from '../../core/i18n/app-link.pipe';
+import { Router } from '@angular/router';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { LucideIcon, LucideCheck, LucideGrid3x3, LucideRoute, LucideShapes } from '@lucide/angular';
 import { LanguageService } from '../../core/i18n/language.service';
-import { SheetHandle } from '../../core/sheet-handle';
-import { focusChoice } from '../../shared/ui/focus-choice';
+import { FilterBar } from '../../shared/filters/filter-bar';
+import { FilterField, FilterSheet } from '../../shared/filters/filter-sheet';
 import { Icon } from '../../shared/ui/icon/icon';
 import { ALGORITHM_SETS, AlgorithmSet, METHOD_LEVEL, Method, stepOf } from './algorithm-sets';
 import { CasePicture } from './case-picture';
@@ -27,23 +25,12 @@ import { TrainerFavouritesService } from './trainer-favourites.service';
 import { TrainerPin } from './trainer-pin';
 import { DRILLED_METHODS, TrainerMethodService } from './trainer-method.service';
 
-type PathLevel = 'puzzle' | 'method' | 'set';
+type TrainerField = 'puzzle' | 'method' | 'set';
 
-const LEVELS: readonly PathLevel[] = ['puzzle', 'method', 'set'];
-
-// Where the user is in the trainer: the puzzle, the method, the set. Each part opens its level of the tree.
+// Where the user is in the trainer: the puzzle, the method, the set. Each part opens its choices.
 @Component({
   selector: 'app-trainer-path',
-  imports: [
-    AppLinkPipe,
-    CasePicture,
-    Icon,
-    LevelName,
-    RouterLink,
-    SheetHandle,
-    TrainerPin,
-    TranslocoPipe,
-  ],
+  imports: [CasePicture, FilterBar, FilterSheet, Icon, LevelName, TrainerPin, TranslocoPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './trainer-path.html',
   styleUrl: './trainer-path.scss',
@@ -51,69 +38,99 @@ const LEVELS: readonly PathLevel[] = ['puzzle', 'method', 'set'];
 export class TrainerPath {
   private readonly router = inject(Router);
   private readonly language = inject(LanguageService);
-  private readonly changes = inject(ChangeDetectorRef);
   private readonly injector = inject(Injector);
   private readonly drills = inject(DrillsService);
   private readonly favourites = inject(TrainerFavouritesService);
-  private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
-  protected readonly choice = inject(TrainerMethodService);
+  private readonly sheet = viewChild.required(FilterSheet);
+  private readonly transloco = inject(TranslocoService);
+  private readonly choice = inject(TrainerMethodService);
 
   readonly set = input<AlgorithmSet | null>(null);
-  // The page above, from /trainer: null on the trainer's own page.
-  readonly back = input<readonly string[] | null>(null);
+  // The sets to pick from, given back by `picked`: null for all of them, each opening its page.
+  readonly offered = input<readonly AlgorithmSet[] | null>(null);
+  // What else the page shows a choice of, for the bar of a phone.
+  readonly extra = input<string | null>(null);
+  // What the page shows with these choices, as "12 sets".
+  readonly result = input<string | null>(null);
+  readonly picked = output<AlgorithmSet>();
 
-  protected readonly icons = { back: LucideChevronLeft, check: LucideCheck, close: LucideX };
-  protected readonly level = signal<PathLevel>('puzzle');
+  // Its own when it only picks: the method of the trainer stays as the user left it.
+  private readonly ownMethod = signal<Method | null>(null);
+  protected readonly chosenMethod = computed(() =>
+    this.offered() === null ? this.choice.method() : this.ownMethod(),
+  );
+
+  protected readonly checkIcon = LucideCheck;
+  protected readonly fieldIcons = {
+    puzzle: LucideGrid3x3,
+    method: LucideRoute,
+    set: LucideShapes,
+  };
   // The set on screen may belong to other methods than the one chosen before.
   protected readonly method = computed(() => {
-    const [method, set] = [this.choice.method(), this.set()];
+    const [method, set] = [this.chosenMethod(), this.set()];
 
     return set === null || method === null || set.methods.includes(method) ? method : null;
   });
-  protected readonly setCount = ALGORITHM_SETS.length;
+  protected readonly fields = computed<FilterField[]>(() => {
+    // Read for its change: the names below follow the language.
+    this.language.language();
+    const [method, set] = [this.chosenMethod(), this.set()];
+    const text = (key: string): string => this.transloco.translate(key);
+    const field = (id: TrainerField, value: string): FilterField => ({
+      id,
+      label: text(`trainer.field.${id}`),
+      value,
+      ask: text(`trainer.path.${id}`),
+    });
+
+    return [
+      field('puzzle', '3x3'),
+      field('method', text(method === null ? 'trainer.field.all' : `trainer.method.${method}`)),
+      field('set', text(set === null ? 'trainer.field.all' : `trainer.sets.${set.id}.name`)),
+    ];
+  });
+  protected readonly detail = computed(() => {
+    const [method, extra] = [this.method(), this.extra()];
+    if (method !== null) {
+      return ['3x3', this.transloco.translate(`trainer.method.${method}`), extra]
+        .filter(Boolean)
+        .join(', ');
+    }
+
+    // Two dates leave no room for "every method", which narrows nothing down.
+    return `3x3, ${extra ?? this.transloco.translate('trainer.allMethods').toLocaleLowerCase(this.language.language())}`;
+  });
   protected readonly methods = computed(() =>
     this.favourites
       .pinned(DRILLED_METHODS, (method) => method)
       .map((method) => ({
         method,
         level: METHOD_LEVEL[method],
-        sets: setsOf(method),
-      })),
+        sets: this.setsOf(method),
+      }))
+      .filter(({ sets }) => sets.length > 0),
   );
   protected readonly sets = computed(() =>
     this.favourites
-      .pinned(setsOf(this.choice.method()), (set) => set.id)
+      .pinned(this.setsOf(this.chosenMethod()), (set) => set.id)
       .map((set) => ({
         set,
-        step: stepOf(set, this.choice.method()),
+        step: stepOf(set, this.chosenMethod()),
         known: set.cases.filter((each) => this.drills.progressOf(each.id).state === 'known').length,
       })),
   );
 
-  protected open(level: PathLevel): void {
-    this.show(level);
-    // Drawn before it shows: the panel opens on its level instead of folding down to it.
-    this.changes.detectChanges();
-    this.dialog().nativeElement.showModal();
+  protected open(field: TrainerField | null): void {
+    this.sheet().open(field);
   }
 
-  // Before the open level: folded to the side. After it: not shown yet.
-  protected folded(level: PathLevel): boolean {
-    return LEVELS.indexOf(level) < LEVELS.indexOf(this.level());
+  protected iconOf(field: string): LucideIcon {
+    return this.fieldIcons[field as TrainerField];
   }
 
-  protected show(level: PathLevel): void {
-    this.level.set(level);
-    // The tapped button is gone with its level: the keyboard goes on from the choice in the next one.
-    afterNextRender(
-      () =>
-        focusChoice(
-          this.dialog().nativeElement.querySelector(
-            '.trainer-tree__level--open .trainer-tree__list',
-          ),
-        ),
-      { injector: this.injector },
-    );
+  protected pickPuzzle(): void {
+    this.sheet().done();
   }
 
   // The line moves to its new place, which takes the focus away.
@@ -122,12 +139,20 @@ export class TrainerPath {
   }
 
   protected pickMethod(method: Method | null): void {
-    this.choice.method.set(method);
-    this.show('set');
+    (this.offered() === null ? this.choice.method : this.ownMethod).set(method);
+    this.sheet().done();
   }
 
   protected pickSet(set: AlgorithmSet | null): void {
-    this.close();
+    if (this.offered() !== null) {
+      if (set !== null) {
+        this.picked.emit(set);
+      }
+      this.sheet().done();
+
+      return;
+    }
+    this.sheet().close();
     void this.router.navigate([
       '/',
       this.language.language(),
@@ -136,18 +161,9 @@ export class TrainerPath {
     ]);
   }
 
-  protected close(): void {
-    this.dialog().nativeElement.close();
+  private setsOf(method: Method | null): AlgorithmSet[] {
+    return (this.offered() ?? ALGORITHM_SETS).filter(
+      (set) => method === null || set.methods.includes(method),
+    );
   }
-
-  // A tap on the backdrop lands on the dialog itself, not on its content.
-  protected onDialogClick(event: MouseEvent): void {
-    if (event.target === this.dialog().nativeElement) {
-      this.close();
-    }
-  }
-}
-
-function setsOf(method: Method | null): AlgorithmSet[] {
-  return ALGORITHM_SETS.filter((set) => method === null || set.methods.includes(method));
 }

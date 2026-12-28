@@ -48,6 +48,8 @@ export class DrillPage {
   readonly set = input.required<string>();
   // From a case's page: that case alone, again and again.
   readonly caseId = input<string>();
+  // From the stats: a few cases, each once.
+  readonly cases = input<string>();
   readonly filter = input<string>();
 
   protected readonly icons = { calendar: LucideCalendarDays, card: LucideEye, quit: LucideX };
@@ -245,9 +247,9 @@ export class DrillPage {
 
   private buildQueue(): SessionItem[] {
     const set = this.algorithmSet();
-    const single = set?.cases.find((each) => each.id === this.caseId());
-    if (set !== null && single !== undefined) {
-      return [{ trainerCase: single, set }];
+    const named = this.session.named(set, this.caseId() ?? this.cases());
+    if (named.length > 0) {
+      return named;
     }
 
     return set === null && this.set() !== 'due' ? [] : this.session.queue(set, this.shown());

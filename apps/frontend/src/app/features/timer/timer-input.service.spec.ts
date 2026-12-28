@@ -26,7 +26,7 @@ describe('TimerInput', () => {
       key('keydown', 13_840, 'KeyA');
       key('keyup', 13_900);
 
-      await expectText('.latest-solves__solve-time', '12.34');
+      await expectText('.solve-result__time', '12.34');
       expect(element.querySelector('.timer-pad__time')?.textContent).toBe('12.34');
       expect(element.querySelector('.latest-solves__number')?.textContent).toBe('1');
     });
@@ -43,7 +43,7 @@ describe('TimerInput', () => {
       fixture.detectChanges();
 
       expect(element.querySelector('.timer-pad__time')?.textContent).toBe('0.00');
-      expect(element.querySelector('.latest-solves__solve-time')).toBeNull();
+      expect(element.querySelector('.solve-result__time')).toBeNull();
     });
 
     it('does not arm a hold cut by a pointer cancel', () => {
@@ -65,7 +65,7 @@ describe('TimerInput', () => {
     key('keyup', 1_500);
     key('keydown', 3_000, 'KeyA');
     key('keyup', 3_100, 'KeyA');
-    await expectText('.latest-solves__solve-time', '1.50');
+    await expectText('.solve-result__time', '1.50');
 
     key('keydown', 4_000);
     fixture.detectChanges();
@@ -116,9 +116,9 @@ describe('TimerInput', () => {
       await page.solveTimes(10_000);
 
       key('keydown', 20_000, 'Digit2');
-      await expectText('.latest-solves__solve-time', '12.00+');
+      await expectText('.solve-result__time', '12.00+');
       key('keydown', 21_000, 'Digit3');
-      await expectText('.latest-solves__solve-time', 'DNF');
+      await expectText('.solve-result__time', 'DNF');
     });
   });
 });

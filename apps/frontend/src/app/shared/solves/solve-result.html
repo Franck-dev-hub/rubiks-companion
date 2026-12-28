@@ -1,0 +1,28 @@
+@if (records().length === 0) {
+  <span class="solve-result__time" [class]="look()">{{ text() }}</span>
+} @else if (still()) {
+  <span class="solve-result__record">
+    <span class="solve-result__time" [class]="look()">{{ text() }}</span>
+    <app-record-badges class="solve-result__badges" [solveId]="solve().id" />
+  </span>
+} @else {
+  <button
+    #button
+    type="button"
+    class="solve-result__record solve-result__record--button"
+    [attr.popovertarget]="'record-' + solve().id"
+  >
+    <span class="solve-result__time" [class]="look()">{{ text() }}</span>
+    <app-record-badges class="solve-result__badges" [solveId]="solve().id" />
+  </button>
+  <div
+    #tip
+    class="solve-result__tip"
+    popover
+    [id]="'record-' + solve().id"
+    (beforetoggle)="place($event)"
+  >
+    <app-record-badges [solveId]="solve().id" />
+    {{ 'history.recordSet' | transloco: { count: records().length } }}
+  </div>
+}

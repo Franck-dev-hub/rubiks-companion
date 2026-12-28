@@ -1,0 +1,85 @@
+@use '../../../../styles/interaction';
+@use '../../../../styles/option';
+@use '../../../../styles/sheet';
+
+:host {
+  display: block;
+}
+
+.session-path {
+  display: flex;
+  align-items: center;
+  // Its natural width, compared with the room it is given.
+  width: max-content;
+  gap: 8px;
+
+  // The filter bar says it all there.
+  @include sheet.phone-only {
+    display: none;
+  }
+
+  &--cut {
+    width: 100%;
+  }
+
+  &--cut &__part {
+    flex: none;
+
+    &:has(.session-path__name:not(.session-path__name--hidden)) {
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+  }
+
+  &--cut &__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__part {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    cursor: pointer;
+
+    @include interaction.hover;
+  }
+
+  &__cube {
+    --cube-icon-size: 28px;
+  }
+
+  &__swatch {
+    @include option.swatch;
+
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+  }
+
+  &__all {
+    width: 18px;
+    height: 18px;
+  }
+
+  &__name {
+    font-size: 15px;
+    font-weight: 650;
+    white-space: nowrap;
+
+    // Still read out by a screen reader.
+    &--hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+}

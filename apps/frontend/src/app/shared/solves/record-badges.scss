@@ -7,6 +7,14 @@
   min-width: 0;
   max-height: 18px;
   overflow: hidden;
+
+  // Holds the first line: a badge too wide for it wraps under, out of sight, instead of being cut.
+  &::before {
+    width: 0;
+    height: 18px;
+    margin-right: -4px;
+    content: '';
+  }
 }
 
 .record-badges__badge {
@@ -22,5 +30,9 @@
 
   &--ao12 {
     background: var(--color-ao12);
+  }
+
+  &--ao100 {
+    background: var(--color-ao100);
   }
 }

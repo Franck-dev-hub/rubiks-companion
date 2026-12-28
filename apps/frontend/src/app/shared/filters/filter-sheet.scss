@@ -1,0 +1,148 @@
+@use '../../../styles/chart';
+@use '../../../styles/interaction';
+@use '../../../styles/sheet';
+
+.filter-sheet {
+  width: 100%;
+  max-width: 30rem;
+  max-height: 92dvh;
+  overflow-y: auto;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 26px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+
+  &::backdrop {
+    background: var(--color-scrim);
+    opacity: 0.7;
+  }
+
+  @include sheet.phone-only {
+    max-width: none;
+    margin: auto 0 0;
+    border-radius: 26px 26px 0 0;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 14px calc(14px + env(safe-area-inset-bottom));
+  }
+
+  &__head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+  }
+
+  &__title {
+    flex: 1;
+    margin: 0;
+    padding-left: 6px;
+    font-size: 22px;
+    font-weight: 700;
+    font-stretch: 88%;
+  }
+
+  &__button {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--color-ground);
+    color: inherit;
+    cursor: pointer;
+
+    @include interaction.hover;
+
+    &--close {
+      @include sheet.wide-only;
+    }
+  }
+
+  &__fields {
+    padding: 2px 0;
+    border-radius: 18px;
+    background: var(--color-ground);
+  }
+
+  &__field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 12px 0 14px;
+    border: 0;
+    border-radius: 16px;
+    background: transparent;
+    color: inherit;
+    font-size: 16px;
+    cursor: pointer;
+
+    @include interaction.hover;
+  }
+
+  // One width for all, so the names line up.
+  &__icon {
+    --cube-icon-size: 26px;
+
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+  }
+
+  &__label {
+    flex-shrink: 0;
+    color: var(--color-muted);
+    font-size: 15px;
+  }
+
+  &__value {
+    flex: 1;
+    overflow: hidden;
+    font-weight: 620;
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__chevron {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    color: var(--color-muted);
+  }
+
+  // Round here and not on the list: Chrome squares the sheet's corners around a round list that scrolls.
+  &__panel {
+    padding: 8px;
+    border-radius: 18px;
+    background: var(--color-ground);
+  }
+
+  &__choices {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    // The current choice is brought to the middle from its place in here.
+    position: relative;
+    max-height: min(34rem, 64dvh);
+    overflow-y: auto;
+  }
+
+  &__action {
+    @include chart.action;
+
+    margin-top: 0;
+  }
+}

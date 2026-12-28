@@ -1,52 +1,48 @@
 @use '../../../styles/interaction';
-@use '../../../styles/tree';
+@use '../../../styles/sheet';
+@use '../../../styles/choices';
 
 // Never wider than the page: its names are cut instead.
 :host {
+  display: block;
   min-width: 0;
   max-width: 100%;
 }
 
 .trainer-path {
   display: flex;
-  align-items: center;
   gap: 8px;
-  min-width: 0;
 
-  &__back {
-    display: grid;
-    flex-shrink: 0;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
-    background: var(--color-surface);
-    color: inherit;
-
-    @include interaction.hover;
+  // The filter bar says it all there.
+  @include sheet.phone-only {
+    display: none;
   }
 
-  &__glyph {
+  &__icon {
+    flex-shrink: 0;
     width: 20px;
     height: 20px;
   }
 
-  &__parts {
-    display: flex;
-    align-items: center;
-    min-width: 0;
-    padding: 2px;
-    border-radius: 14px;
-    background: var(--color-surface);
+  &__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   &__part {
+    display: flex;
+    align-items: center;
+    gap: 6px;
     min-width: 0;
     min-height: 44px;
-    padding: 0 8px;
+    padding: 0 12px;
     border: 0;
-    border-radius: 12px;
-    background: transparent;
+    border-radius: 14px;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-size: 15px;
+    font-weight: 650;
+    white-space: nowrap;
     cursor: pointer;
 
     @include interaction.hover;
@@ -60,23 +56,10 @@
       flex-shrink: 4;
     }
   }
-
-  &__name {
-    display: block;
-    overflow: hidden;
-    font-size: 15px;
-    font-weight: 650;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  &__arrow {
-    color: var(--color-muted);
-  }
 }
 
-.trainer-tree {
-  @include tree.tree;
+.trainer-choices {
+  @include choices.choices;
 
   &__picture {
     flex-shrink: 0;
@@ -90,7 +73,7 @@
     gap: 2px;
 
     // The choice takes the width the star leaves.
-    > .trainer-tree__option {
+    > .trainer-choices__option {
       flex: 1;
       min-width: 0;
     }

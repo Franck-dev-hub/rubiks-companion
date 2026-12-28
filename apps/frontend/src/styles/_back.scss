@@ -1,0 +1,21 @@
+@use 'interaction';
+
+// The way back to the page above, the same everywhere: a chevron and the name of that page.
+@mixin link {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 4px;
+  min-height: 44px;
+  color: var(--color-accent);
+  font-size: 1rem;
+  font-weight: 620;
+  text-decoration: none;
+
+  @include interaction.hover-link;
+}
+
+@mixin icon {
+  width: 18px;
+  height: 18px;
+}

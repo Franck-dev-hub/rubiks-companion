@@ -1,0 +1,35 @@
+@use 'option';
+
+// The choices of one filter, in the sheet that lists them.
+@mixin choices {
+  &__option {
+    @include option.option;
+
+    flex: none;
+    gap: 12px;
+    width: 100%;
+    padding: 6px 12px;
+
+    &--current {
+      @include option.current;
+    }
+  }
+
+  &__text {
+    @include option.text;
+  }
+
+  &__name {
+    @include option.name;
+  }
+
+  &__detail {
+    @include option.detail;
+  }
+
+  &__glyph {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+  }
+}

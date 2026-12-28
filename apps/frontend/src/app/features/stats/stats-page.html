@@ -1,0 +1,39 @@
+<div class="stats-page">
+  <h1 class="stats-page__title">{{ 'stats.title' | transloco }}</h1>
+  @if (loaded()) {
+    <div class="stats-page__bar">
+      <div class="stats-page__filters">
+        @if (solving()) {
+          <app-session-path
+            class="stats-page__path"
+            [extra]="periodName()"
+            (opened)="openFilters($event)"
+          />
+          <app-period-filter [oldest]="oldest()" [newest]="newest()" />
+        } @else {
+          <ng-container [ngComponentOutlet]="training()?.filters ?? null" />
+        }
+      </div>
+      <app-segments
+        class="stats-page__views"
+        [label]="'stats.view.label' | transloco"
+        [options]="[
+          { value: views[0], label: 'stats.view.solves' | transloco },
+          { value: views[1], label: 'stats.view.training' | transloco },
+        ]"
+        [(value)]="view"
+      />
+    </div>
+    @if (solving()) {
+      <app-solve-stats />
+    } @else {
+      <ng-container [ngComponentOutlet]="training()?.stats ?? null" />
+    }
+  }
+</div>
+<app-session-sheet
+  [heading]="'filters.title' | transloco"
+  [result]="'timer.solveCount' | transloco: { count: count() }"
+>
+  <app-period-fields [oldest]="oldest()" [newest]="newest()" />
+</app-session-sheet>

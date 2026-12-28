@@ -1,0 +1,70 @@
+@use '../../../../styles/chart';
+
+.training-stats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+
+  @media (min-width: 56rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+
+    &__wide {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__ranks {
+    @include chart.ranks;
+  }
+
+  &__rank {
+    --rank-picture: 40px;
+
+    @include chart.rank;
+  }
+
+  &__picture {
+    @include chart.rank-picture;
+  }
+
+  &__name {
+    @include chart.rank-name;
+  }
+
+  &__time {
+    @include chart.rank-time;
+  }
+
+  &__bar {
+    @include chart.rank-bar;
+  }
+
+  &__part {
+    background: var(--chart-line);
+
+    &--execution {
+      border-radius: 0 4px 4px 0;
+      background: var(--chart-execution);
+    }
+  }
+
+  &__detail {
+    @include chart.rank-detail;
+  }
+
+  &__empty {
+    margin: 0;
+    padding: 24px 0;
+    color: var(--color-muted);
+    text-align: center;
+  }
+
+  &__train {
+    @include chart.action;
+
+    &--first {
+      max-width: 22rem;
+    }
+  }
+}

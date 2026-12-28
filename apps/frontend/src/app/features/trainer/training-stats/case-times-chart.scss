@@ -1,0 +1,71 @@
+@use '../../../../styles/chart';
+
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.case-times-chart {
+  position: relative;
+
+  &__drawing {
+    display: block;
+    width: 100%;
+  }
+
+  &__line {
+    stroke: var(--color-line-soft);
+  }
+
+  &__label {
+    @include chart.axis;
+  }
+
+  &__cursor {
+    stroke: var(--color-muted);
+  }
+
+  &__curve {
+    fill: none;
+    stroke: var(--chart-line);
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+
+    &--execution {
+      stroke: var(--chart-execution);
+    }
+  }
+
+  &__dot {
+    fill: var(--chart-line);
+    stroke: var(--color-surface);
+    stroke-width: 2;
+
+    &--execution {
+      fill: var(--chart-execution);
+    }
+  }
+
+  &__value {
+    fill: var(--color-ink);
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__key {
+    @include chart.key;
+  }
+
+  &__key-item {
+    @include chart.key-item;
+  }
+
+  &__key-mark {
+    @include chart.key-line(var(--chart-line));
+
+    &--execution {
+      background: var(--chart-execution);
+    }
+  }
+}

@@ -1,0 +1,43 @@
+@let text = 'stats.calendar.text' | transloco: { count: practised(), days: monthDays };
+<app-chart-card [heading]="'stats.calendar.title' | transloco">
+  <div class="practice-calendar__plot" appChartPointer (pointed)="point($event)">
+    <svg
+      class="practice-calendar__drawing"
+      role="img"
+      [attr.viewBox]="'0 0 ' + width() + ' ' + height"
+      [attr.height]="height"
+      [attr.aria-label]="text"
+    >
+      @for (day of weekdays(); track day.y) {
+        <text class="practice-calendar__label" x="0" [attr.y]="day.y + 16">{{ day.name }}</text>
+      }
+      @for (month of months(); track month.x) {
+        <text class="practice-calendar__label" [attr.x]="month.x" [attr.y]="height - 4">
+          {{ month.name }}
+        </text>
+      }
+      @for (day of cells(); track day.start) {
+        <rect
+          class="practice-calendar__day"
+          [class.practice-calendar__day--outside]="day.outside"
+          rx="4"
+          [style.fill]="'var(--chart-level-' + day.level + ')'"
+          [attr.x]="day.x"
+          [attr.y]="day.y"
+          [attr.width]="cell - 3"
+          [attr.height]="cell - 3"
+        />
+      }
+    </svg>
+    @if (near(); as near) {
+      <app-chart-tip [x]="near.x + cell / 2" [width]="width()">
+        {{ date(near.start) }}, {{ 'timer.solveCount' | transloco: { count: near.solves }
+        }}{{
+          near.drills === 0
+            ? ''
+            : ', ' + ('stats.calendar.drills' | transloco: { count: near.drills })
+        }}
+      </app-chart-tip>
+    }
+  </div>
+</app-chart-card>

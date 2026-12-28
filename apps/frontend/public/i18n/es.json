@@ -52,7 +52,12 @@
     "preview": "Puzle mezclado",
     "collapsePanel": "Plegar las resoluciones",
     "expandPanel": "Desplegar las resoluciones",
-    "statsHandle": "Desliza hacia arriba para ver más tiempos"
+    "statsHandle": "Desliza hacia arriba para ver más tiempos",
+    "scrambleHistory": {
+      "title": "Mezclas ya vistas",
+      "previous": "Anterior",
+      "next": "Siguiente"
+    }
   },
   "settings": {
     "title": "Ajustes",
@@ -111,7 +116,8 @@
     "move": "Mover",
     "delete": "Eliminar",
     "selectAll": "Seleccionar todo",
-    "deselectAll": "Deseleccionar todo"
+    "deselectAll": "Deseleccionar todo",
+    "recordSet": "{count, plural, one {Récord batido} other {Récords batidos}}"
   },
   "puzzles": {
     "222": "2x2x2",
@@ -152,6 +158,8 @@
     "smartCube": "Cubo inteligente",
     "addCube": "Añadir un cubo",
     "event": "Prueba",
+    "all": "Todas",
+    "allSessions": "Todas las sesiones",
     "newSession": "Nueva sesión",
     "back": "Volver",
     "on": "En {cube}, {event}",
@@ -198,7 +206,7 @@
       "event": "¿Qué prueba?",
       "session": "¿Qué sesión?"
     },
-    "best": "mejor {time}"
+    "title": "Cubo y sesión"
   },
   "faces": {
     "U": "Cara superior",
@@ -246,7 +254,8 @@
     "penalty": "Última resolución: OK, +2, DNF",
     "undo": "Deshacer el último borrado",
     "help": "Mostrar estos atajos",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "steps": "Mezcla anterior, siguiente"
   },
   "cubes": {
     "title": "Mis cubos",
@@ -261,8 +270,63 @@
   },
   "stats": {
     "title": "Estadísticas",
-    "soon": "La gráfica de tus tiempos y tus récords llegarán aquí.",
-    "link": "Ver mis tiempos"
+    "today": "hoy",
+    "record": "Récord {time}",
+    "current": "actual {time}",
+    "view": {
+      "label": "Lo que muestran las estadísticas",
+      "solves": "Resoluciones",
+      "training": "Entrenamiento"
+    },
+    "period": {
+      "label": "Periodo",
+      "day": "24 h",
+      "week": "7 d",
+      "month": "30 d",
+      "year": "1 año",
+      "all": "Todo",
+      "dates": "Fechas",
+      "to": "Al",
+      "from": "Del",
+      "ask": "¿Qué periodo?",
+      "long": {
+        "day": "24 horas",
+        "week": "7 días",
+        "month": "30 días",
+        "year": "1 año"
+      },
+      "always": "desde el principio"
+    },
+    "curve": {
+      "title": "Progreso",
+      "label": "{count, plural, one {# resolución} other {# resoluciones}} en el tiempo, con su media y los récords",
+      "key": "Curvas visibles",
+      "solve": "Resoluciones",
+      "empty": "Ninguna resolución en este periodo.",
+      "until": "al"
+    },
+    "distribution": {
+      "title": "Regularidad",
+      "half": "En este periodo, la mitad de tus tiempos está entre {low} y {high}.",
+      "between": "De {from} a {to}",
+      "above": "{from} y más",
+      "middle": "La mitad de tus tiempos"
+    },
+    "calendar": {
+      "title": "Historial",
+      "text": "{count, plural, one {# día} other {# días}} de los últimos {days}, con todos los cubos y entrenamientos.",
+      "drills": "{count, plural, one {# ejercicio} other {# ejercicios}}"
+    },
+    "training": {
+      "where": "Progreso",
+      "whereText": "Tiempo medio por caso.",
+      "slow": "Casos más lentos",
+      "slowText": "Los más lentos, de media en sus últimos {count} intentos.",
+      "train": "{count, plural, one {Trabajar este caso} other {Trabajar estos # casos}}",
+      "empty": "Ningún caso cronometrado por ahora",
+      "emptyText": "Entrena un conjunto: aquí verás lo que te frena.",
+      "emptyPeriod": "Ningún ejercicio en este periodo."
+    }
   },
   "trainer": {
     "title": "Entrenamiento",
@@ -296,51 +360,51 @@
     "sets": {
       "cross": {
         "name": "Cruz",
-        "description": "Las cuatro aristas blancas, en pocos movimientos"
+        "description": "4 aristas blancas"
       },
       "lbl-first-layer": {
         "name": "Primera capa",
-        "description": "Colocar las esquinas blancas bajo la cruz"
+        "description": "4 esquinas blancas"
       },
       "lbl-second-layer": {
         "name": "Segunda capa",
-        "description": "Colocar las cuatro aristas del medio"
+        "description": "4 aristas del medio"
       },
       "lbl-yellow-cross": {
         "name": "Cruz amarilla",
-        "description": "Formar la cruz amarilla arriba"
+        "description": "Aristas, amarillo arriba"
       },
       "lbl-yellow-edges": {
         "name": "Aristas amarillas",
-        "description": "Poner cada arista frente a su centro"
+        "description": "Frente a su centro"
       },
       "lbl-corners-placed": {
         "name": "Esquinas amarillas colocadas",
-        "description": "Poner cada esquina en su sitio, aunque esté mal girada"
+        "description": "Aunque estén mal giradas"
       },
       "lbl-corners-turned": {
         "name": "Esquinas amarillas giradas",
-        "description": "Girar cada esquina, con el amarillo arriba"
+        "description": "Amarillo arriba"
       },
       "f2l": {
         "name": "F2L",
-        "description": "Una esquina y su arista de una sola vez"
+        "description": "Esquina y arista juntas"
       },
       "oll-2look": {
         "name": "OLL en 2 pasos",
-        "description": "Orientar la última capa en dos pasos"
+        "description": "Amarillo arriba en 2 pasos"
       },
       "pll-2look": {
         "name": "PLL en 2 pasos",
-        "description": "Permutar la última capa en dos pasos"
+        "description": "Capa en su sitio en 2 pasos"
       },
       "oll": {
         "name": "OLL",
-        "description": "Orientar la última capa en un paso"
+        "description": "Amarillo arriba en 1 paso"
       },
       "pll": {
         "name": "PLL",
-        "description": "Permutar la última capa en un paso"
+        "description": "Capa en su sitio en 1 paso"
       }
     },
     "step": "Paso {number} de {count}",
@@ -386,7 +450,7 @@
       "expert": "Experto"
     },
     "method": {
-      "lbl": "Capa por capa (LBL)",
+      "lbl": "LBL",
       "cfop-4look": "CFOP en 4 pasos",
       "cfop": "CFOP en 2 pasos",
       "zz": "ZZ",
@@ -466,7 +530,6 @@
     },
     "path": {
       "open": "Cambiar de método o de conjunto",
-      "back": "Volver",
       "puzzle": "¿Qué puzle?",
       "method": "¿Qué método?",
       "set": "¿Qué conjunto?",
@@ -625,6 +688,16 @@
       "slower": "{time} más lento que la última vez",
       "same": "El mismo tiempo que la última vez",
       "more": "{count} más"
+    },
+    "field": {
+      "puzzle": "Puzle",
+      "method": "Método",
+      "set": "Conjunto",
+      "all": "Todos"
+    },
+    "does": {
+      "orient": "orientar la última capa",
+      "permute": "permutar la última capa"
     }
   },
   "smartCube": {
@@ -685,6 +758,7 @@
     "casual": "Aficionado",
     "regular": "Habitual",
     "pro": "Pro",
+    "expert": "0 a héroe",
     "cube": "Demo {profile}",
     "remove": "Quitar los datos de demostración"
   },
@@ -698,5 +772,10 @@
     "restored": "{count, plural, =0 {Copia cargada, ningún tiempo nuevo.} one {Copia cargada, # tiempo añadido.} other {Copia cargada, # tiempos añadidos.}}",
     "invalid": "Este archivo no es una copia de Rubik's Companion.",
     "failed": "No se pudo cargar la copia. Inténtalo de nuevo."
+  },
+  "filters": {
+    "title": "Filtros",
+    "show": "Ver {what}",
+    "done": "Listo"
   }
 }

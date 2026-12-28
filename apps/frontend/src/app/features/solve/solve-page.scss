@@ -1,3 +1,4 @@
+@use '../../../styles/back';
 @use '../../../styles/interaction';
 @use '../../../styles/page';
 
@@ -9,22 +10,14 @@
   @include page.page;
 
   &__back {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    align-self: flex-start;
-    min-height: 44px;
-    margin-bottom: -10px;
-    color: var(--color-accent);
-    font-weight: 620;
-    text-decoration: none;
+    @include back.link;
 
-    @include interaction.hover-link;
+    margin-bottom: -10px;
   }
 
   &__back-icon {
-    width: 18px;
-    height: 18px;
+    @include back.icon;
+
     fill: none;
     stroke: currentColor;
     stroke-width: 1.8;

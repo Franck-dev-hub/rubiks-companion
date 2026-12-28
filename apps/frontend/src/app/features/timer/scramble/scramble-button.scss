@@ -1,0 +1,60 @@
+@use '../../../../styles/interaction';
+@use '../../../../styles/tool';
+
+.scramble-button {
+  @include tool.button;
+
+  // A hold would select text or open the phone's own menu.
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-touch-callout: none;
+
+  &__icon {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+  }
+
+  &__menu {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    padding: 6px;
+    border: 0;
+    border-radius: 16px;
+    background: var(--color-surface-raised);
+    box-shadow: var(--shadow-overlay);
+    color: var(--color-ink);
+
+    // Not on the element itself: it would show it while closed.
+    &:popover-open {
+      display: flex;
+      gap: 6px;
+    }
+  }
+
+  &__step {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 11px;
+    background: var(--color-ground);
+    color: inherit;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 620;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    &:not(:disabled) {
+      @include interaction.hover;
+    }
+  }
+}

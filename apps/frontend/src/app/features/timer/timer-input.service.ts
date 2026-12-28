@@ -81,6 +81,11 @@ export class TimerInput {
 
   // Pointer down, not up: the time must stop when the hand leaves the cube.
   onPointerDown(event: PointerEvent): void {
+    // The tap that closes the scramble menu.
+    if (this.page.sheetOpen()) {
+      return;
+    }
+
     (event.target as Element).setPointerCapture?.(event.pointerId);
     this.press(event.timeStamp);
   }
@@ -132,6 +137,16 @@ export class TimerInput {
       case 'KeyN':
         if (this.settings.scrambles() === 'generated') {
           void this.scramble.nextScramble();
+        }
+        return true;
+      case 'ArrowLeft':
+      case 'ArrowRight':
+        if (this.settings.scrambles() === 'generated') {
+          if (event.code === 'ArrowLeft') {
+            this.scramble.previousScramble();
+          } else {
+            this.scramble.followingScramble();
+          }
         }
         return true;
       case 'KeyC':

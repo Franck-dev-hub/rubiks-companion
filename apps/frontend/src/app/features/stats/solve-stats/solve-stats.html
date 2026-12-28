@@ -1,0 +1,32 @@
+<div class="solve-stats">
+  <dl class="solve-stats__figures solve-stats__wide">
+    @for (figure of figures(); track figure.kind) {
+      <div class="solve-stats__figure">
+        <dt class="solve-stats__name">
+          <span class="solve-stats__badge" [class]="'solve-stats__badge--' + figure.kind">{{
+            figure.kind === 'pb' ? 'PB' : figure.kind
+          }}</span>
+        </dt>
+        <dd class="solve-stats__value">{{ formatResult(figure.best) }}</dd>
+        @if (figure.record; as record) {
+          <dd class="solve-stats__detail">
+            &ngsp; <span class="solve-stats__fact">{{ since(figure) }}</span>&ngsp;
+            @if (figure.kind !== 'pb') {
+              <span class="solve-stats__fact">{{
+                'stats.current' | transloco: { time: formatResult(figure.latest) }
+              }}</span>
+            }
+          </dd>
+        }
+      </div>
+    }
+    <div class="solve-stats__figure solve-stats__figure--count">
+      <dt class="solve-stats__name">{{ 'stats.view.solves' | transloco }}</dt>
+      <dd class="solve-stats__value">{{ count() }}</dd>
+    </div>
+  </dl>
+
+  <app-time-curve class="solve-stats__wide" [solved]="solved()" [series]="series()" [now]="now" />
+  <app-distribution-chart class="solve-stats__half" [times]="times()" />
+  <app-practice-calendar class="solve-stats__half" [now]="now" />
+</div>

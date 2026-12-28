@@ -1,0 +1,33 @@
+<button type="button" class="period-filter__chip" aria-haspopup="dialog" (click)="open()">
+  <app-icon class="period-filter__calendar" [icon]="icons.dates" />
+  <span class="visually-hidden">{{ 'stats.period.label' | transloco }}&ngsp;</span>
+  {{ 'stats.period.' + stats.period() | transloco }}
+  <app-icon class="period-filter__chevron" [icon]="icons.open" />
+</button>
+
+<!-- The keyboard closes it with Escape, natively: the backdrop tap is only a pointer shortcut. -->
+<!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+<dialog
+  #dialog
+  class="period-filter__sheet"
+  aria-labelledby="period-title"
+  (click)="onDialogClick($event)"
+>
+  <div class="period-filter__body">
+    <app-sheet-handle />
+    <div class="period-filter__head">
+      <h2 id="period-title" class="period-filter__title">{{ 'stats.period.ask' | transloco }}</h2>
+      <button
+        type="button"
+        class="period-filter__close"
+        [attr.aria-label]="'picker.close' | transloco"
+        (click)="close()"
+      >
+        <app-icon [icon]="icons.close" />
+      </button>
+    </div>
+    <app-period-fields [oldest]="oldest()" [newest]="newest()" (picked)="close()" />
+  </div>
+</dialog>
+<!-- Keys built at run time, for the key check. -->
+<!-- t(stats.period.dates) -->

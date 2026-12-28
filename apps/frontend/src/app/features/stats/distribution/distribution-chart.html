@@ -1,0 +1,52 @@
+@if (distribution(); as distribution) {
+  @let half =
+    'stats.distribution.half'
+      | transloco: { low: time(distribution.low), high: time(distribution.high) };
+  <app-chart-card [heading]="'stats.distribution.title' | transloco">
+    <div class="distribution-chart__plot" appChartPointer (pointed)="point($event)">
+      <svg
+        class="distribution-chart__drawing"
+        role="img"
+        [attr.viewBox]="'0 0 ' + width() + ' ' + height"
+        [attr.height]="height"
+        [attr.aria-label]="half"
+      >
+        @for (bar of bars(); track bar.from) {
+          <rect
+            class="distribution-chart__bar"
+            [class.distribution-chart__bar--middle]="bar.middle"
+            [attr.x]="bar.x"
+            [attr.y]="bar.y"
+            [attr.width]="bar.width"
+            [attr.height]="bar.height"
+            [attr.rx]="bar.round"
+          />
+          @if (bar.label) {
+            <text class="distribution-chart__label" [attr.x]="bar.x" [attr.y]="height - 4">
+              {{ tickLabel(bar.from) }}
+            </text>
+          }
+        }
+        <line
+          class="distribution-chart__base"
+          x1="0"
+          [attr.x2]="width()"
+          [attr.y1]="base"
+          [attr.y2]="base"
+        />
+      </svg>
+      @if (near(); as near) {
+        <app-chart-tip [x]="near.x + near.width / 2" [width]="width()">
+          {{
+            (near.open ? 'stats.distribution.above' : 'stats.distribution.between')
+              | transloco: { from: time(near.from), to: time(near.to) }
+          }}, {{ 'timer.solveCount' | transloco: { count: near.count } }}
+        </app-chart-tip>
+      }
+    </div>
+    <p class="distribution-chart__key">
+      <span class="distribution-chart__key-mark"></span>
+      {{ 'stats.distribution.middle' | transloco }}
+    </p>
+  </app-chart-card>
+}

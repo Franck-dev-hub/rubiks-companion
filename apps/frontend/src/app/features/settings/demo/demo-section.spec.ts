@@ -25,7 +25,7 @@ describe('DemoSection', () => {
     return { store, demo: TestBed.inject(DemoDataService) };
   }
 
-  it('offers the four profiles', () => {
+  it('offers the five profiles', () => {
     setUp();
     const fixture = TestBed.createComponent(DemoSection);
     fixture.detectChanges();
@@ -38,6 +38,7 @@ describe('DemoSection', () => {
       'Casual',
       'Regular',
       'Pro',
+      '0 to hero',
     ]);
   });
 

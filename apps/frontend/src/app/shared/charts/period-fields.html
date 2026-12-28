@@ -1,0 +1,33 @@
+<div class="period-fields" role="group" [attr.aria-label]="'stats.period.label' | transloco">
+  <div class="period-fields__presets">
+    @for (each of periods; track each) {
+      <button
+        type="button"
+        class="period-fields__preset"
+        [attr.aria-pressed]="each === stats.period()"
+        (click)="pick(each)"
+      >
+        {{ 'stats.period.' + each | transloco }}
+      </button>
+    }
+  </div>
+  @for (side of sides; track side) {
+    <label
+      class="period-fields__date"
+      [class.period-fields__date--current]="stats.period() === 'dates'"
+    >
+      {{ 'stats.period.' + side | transloco }}
+      <input
+        type="date"
+        class="period-fields__input"
+        [value]="days()[side]"
+        (change)="change(side, $event)"
+      />
+    </label>
+  }
+</div>
+<!-- Keys built at run time, for the key check. -->
+<!-- t(stats.period.day, stats.period.week, stats.period.month, stats.period.year, stats.period.all) -->
+<!-- t(stats.period.from, stats.period.to) -->
+<!-- Said by PeriodName. -->
+<!-- t(stats.period.long.day, stats.period.long.week, stats.period.long.month, stats.period.long.year) -->

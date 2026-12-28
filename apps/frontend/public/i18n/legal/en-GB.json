@@ -118,6 +118,13 @@
         "paragraphs": [
           "In Settings, open the danger zone. The deletion waits 30 days, a login cancels it."
         ]
+      },
+      {
+        "heading": "I lost my data",
+        "paragraphs": [
+          "Your account: contact us, we keep backups of it.",
+          "Your times: they are only on your device. Remember to back them up in Settings."
+        ]
       }
     ]
   },

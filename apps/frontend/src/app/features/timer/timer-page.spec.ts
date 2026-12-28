@@ -30,7 +30,7 @@ describe('TimerPage', () => {
 
     const rows = () =>
       [...element.querySelectorAll('.latest-solves__row')].map((row) =>
-        [...row.querySelectorAll('.latest-solves__number, .latest-solves__solve-time')]
+        [...row.querySelectorAll('.latest-solves__number, .solve-result__time')]
           .map((cell) => cell.textContent?.trim())
           .join(' '),
       );
@@ -75,7 +75,7 @@ describe('TimerPage', () => {
       fixture.detectChanges();
 
       expect(element.querySelector('.timer-page__shortcuts')?.hasAttribute('open')).toBe(true);
-      expect(element.querySelectorAll('.timer-page__shortcut').length).toBe(8);
+      expect(element.querySelectorAll('.timer-page__shortcut').length).toBe(9);
     });
 
     it('shows the time, date and scramble of a solve in its options', async () => {

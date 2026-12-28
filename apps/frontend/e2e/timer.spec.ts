@@ -81,3 +81,20 @@ test('shows the scramble in 3D, and fits it on a phone on its side', async ({ pa
   await sheet.getByRole('button', { name: 'Fermer' }).click();
   await expect(sheet).toBeHidden();
 });
+
+test('goes back to the scramble left behind', async ({ page }) => {
+  await signIn(page);
+  await page.goto('/fr/timer');
+  const scramble = page.locator('.scramble-bar__scramble');
+  await expect(scramble).toHaveText(/^\s*[RLUDFB]/, { timeout: 30_000 });
+  const first = await scramble.innerText();
+  const button = page.getByRole('button', { name: 'Nouveau mélange' });
+  await button.click();
+  await expect(scramble).toHaveText(/^\s*[RLUDFB]/, { timeout: 30_000 });
+  await expect(scramble).not.toHaveText(first);
+
+  await button.click({ delay: 600 });
+  await page.getByRole('button', { name: 'Précédent' }).click();
+  await expect(scramble).toHaveText(first);
+  await expect(page.getByRole('button', { name: 'Précédent' })).toBeDisabled();
+});

@@ -190,8 +190,6 @@
     <span>{{ 'timer.solveCount' | transloco: { count: tally.count } }}</span>&ngsp;
   }
   @if (tally.best !== null) {
-    <span class="cube-card__best"
-      ><span class="cube-card__pb">PB</span> {{ time(tally.best) }}</span
-    >
+    <span class="cube-card__best">PB {{ time(tally.best) }}</span>
   }
 </ng-template>

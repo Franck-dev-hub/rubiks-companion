@@ -52,7 +52,12 @@
     "preview": "Scrambled puzzle",
     "collapsePanel": "Fold the solves",
     "expandPanel": "Unfold the solves",
-    "statsHandle": "Swipe up for more solves"
+    "statsHandle": "Swipe up for more solves",
+    "scrambleHistory": {
+      "title": "Scrambles already shown",
+      "previous": "Previous",
+      "next": "Next"
+    }
   },
   "settings": {
     "title": "Settings",
@@ -111,7 +116,8 @@
     "move": "Move",
     "delete": "Delete",
     "selectAll": "Select all",
-    "deselectAll": "Deselect all"
+    "deselectAll": "Deselect all",
+    "recordSet": "{count, plural, one {Record broken} other {Records broken}}"
   },
   "puzzles": {
     "222": "2x2x2",
@@ -152,6 +158,8 @@
     "smartCube": "Smart cube",
     "addCube": "Add a cube",
     "event": "Event",
+    "all": "All",
+    "allSessions": "All sessions",
     "newSession": "New session",
     "back": "Back",
     "on": "On {cube}, {event}",
@@ -198,7 +206,7 @@
       "event": "Which event?",
       "session": "Which session?"
     },
-    "best": "best {time}"
+    "title": "Cube and session"
   },
   "faces": {
     "U": "Up face",
@@ -246,7 +254,8 @@
     "penalty": "Last solve: OK, +2, DNF",
     "undo": "Undo the last deletion",
     "help": "Show these shortcuts",
-    "close": "Close"
+    "close": "Close",
+    "steps": "Previous, next scramble"
   },
   "cubes": {
     "title": "My cubes",
@@ -261,8 +270,63 @@
   },
   "stats": {
     "title": "Stats",
-    "soon": "The chart of your times and your records will come here.",
-    "link": "See my times"
+    "today": "today",
+    "record": "Record {time}",
+    "current": "now {time}",
+    "view": {
+      "label": "What the stats show",
+      "solves": "Solves",
+      "training": "Training"
+    },
+    "period": {
+      "label": "Period",
+      "day": "24 h",
+      "week": "7 d",
+      "month": "30 d",
+      "year": "1 yr",
+      "all": "All",
+      "dates": "Dates",
+      "to": "To",
+      "from": "From",
+      "ask": "Which period?",
+      "long": {
+        "day": "24 hours",
+        "week": "7 days",
+        "month": "30 days",
+        "year": "1 year"
+      },
+      "always": "since the start"
+    },
+    "curve": {
+      "title": "Progress",
+      "label": "{count, plural, one {# solve} other {# solves}} over time, with their average and the records",
+      "key": "Lines shown",
+      "solve": "Solves",
+      "empty": "No solve over this period.",
+      "until": "to"
+    },
+    "distribution": {
+      "title": "Consistency",
+      "half": "Over this period, half of your times fall between {low} and {high}.",
+      "between": "From {from} to {to}",
+      "above": "{from} and over",
+      "middle": "Half of your times"
+    },
+    "calendar": {
+      "title": "History",
+      "text": "{count, plural, one {# day} other {# days}} out of the last {days}, all cubes and training included.",
+      "drills": "{count, plural, one {# drill} other {# drills}}"
+    },
+    "training": {
+      "where": "Progress",
+      "whereText": "Average time per case.",
+      "slow": "Slowest cases",
+      "slowText": "The slowest, on average over their last {count} drills.",
+      "train": "{count, plural, one {Train this case} other {Train these # cases}}",
+      "empty": "No timed case yet",
+      "emptyText": "Train on a set: you will see here what slows you down.",
+      "emptyPeriod": "No drill over this period."
+    }
   },
   "trainer": {
     "title": "Training",
@@ -296,51 +360,51 @@
     "sets": {
       "cross": {
         "name": "Cross",
-        "description": "The four white edges, in few moves"
+        "description": "4 white edges"
       },
       "lbl-first-layer": {
         "name": "First layer",
-        "description": "Place the white corners under the cross"
+        "description": "4 white corners"
       },
       "lbl-second-layer": {
         "name": "Second layer",
-        "description": "Place the four edges of the middle"
+        "description": "4 middle edges"
       },
       "lbl-yellow-cross": {
         "name": "Yellow cross",
-        "description": "Make the yellow cross on top"
+        "description": "Edges, yellow on top"
       },
       "lbl-yellow-edges": {
         "name": "Yellow edges",
-        "description": "Match each edge with its centre"
+        "description": "Matched to their centres"
       },
       "lbl-corners-placed": {
         "name": "Yellow corners placed",
-        "description": "Put each corner in its place, even turned wrong"
+        "description": "Even if turned wrong"
       },
       "lbl-corners-turned": {
         "name": "Yellow corners turned",
-        "description": "Turn each corner, yellow on top"
+        "description": "Yellow on top"
       },
       "f2l": {
         "name": "F2L",
-        "description": "A corner and its edge in one go"
+        "description": "Corner and edge together"
       },
       "oll-2look": {
         "name": "2-look OLL",
-        "description": "Orient the last layer in two steps"
+        "description": "Yellow top in 2 steps"
       },
       "pll-2look": {
         "name": "2-look PLL",
-        "description": "Permute the last layer in two steps"
+        "description": "Top in place in 2 steps"
       },
       "oll": {
         "name": "OLL",
-        "description": "Orient the last layer in one step"
+        "description": "Yellow top in 1 step"
       },
       "pll": {
         "name": "PLL",
-        "description": "Permute the last layer in one step"
+        "description": "Top in place in 1 step"
       }
     },
     "step": "Step {number} of {count}",
@@ -386,7 +450,7 @@
       "expert": "Expert"
     },
     "method": {
-      "lbl": "Layer by layer (LBL)",
+      "lbl": "LBL",
       "cfop-4look": "CFOP, last layer in 4 steps",
       "cfop": "CFOP, last layer in 2 steps",
       "zz": "ZZ",
@@ -466,7 +530,6 @@
     },
     "path": {
       "open": "Change method or set",
-      "back": "Back",
       "puzzle": "Which puzzle?",
       "method": "Which method?",
       "set": "Which set?",
@@ -625,6 +688,16 @@
       "slower": "{time} slower than last time",
       "same": "Same time as last time",
       "more": "{count} more"
+    },
+    "field": {
+      "puzzle": "Puzzle",
+      "method": "Method",
+      "set": "Set",
+      "all": "All"
+    },
+    "does": {
+      "orient": "orient the last layer",
+      "permute": "permute the last layer"
     }
   },
   "smartCube": {
@@ -685,6 +758,7 @@
     "casual": "Casual",
     "regular": "Regular",
     "pro": "Pro",
+    "expert": "0 to hero",
     "cube": "Demo {profile}",
     "remove": "Remove the demo data"
   },
@@ -698,5 +772,10 @@
     "restored": "{count, plural, =0 {Backup loaded, no new time.} one {Backup loaded, # time added.} other {Backup loaded, # times added.}}",
     "invalid": "This file is not a Rubik's Companion backup.",
     "failed": "The backup could not be loaded. Try again."
+  },
+  "filters": {
+    "title": "Filters",
+    "show": "Show {what}",
+    "done": "Done"
   }
 }

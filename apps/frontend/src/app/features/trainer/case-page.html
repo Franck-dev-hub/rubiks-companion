@@ -2,7 +2,7 @@
   @if (shown(); as shown) {
     <div class="case-page__bar">
       <a class="case-page__back" [routerLink]="['/trainer' | appLink, shown.set.id]">
-        <app-icon class="case-page__icon" [icon]="previousIcon" />
+        <app-icon class="case-page__back-icon" [icon]="previousIcon" />
         {{ 'trainer.sets.' + shown.set.id + '.name' | transloco }}
       </a>
       <nav class="case-page__pager" [attr.aria-label]="'trainer.otherCases' | transloco">

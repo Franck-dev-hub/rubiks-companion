@@ -22,6 +22,7 @@
                 [class.solve-sheet__time--best]="topRecord() === 'pb'"
                 [class.solve-sheet__time--ao5]="topRecord() === 'ao5'"
                 [class.solve-sheet__time--ao12]="topRecord() === 'ao12'"
+                [class.solve-sheet__time--ao100]="topRecord() === 'ao100'"
                 [class.solve-sheet__time--plus-two]="numbered.solve.penalty === '+2'"
                 [class.solve-sheet__time--dnf]="numbered.solve.penalty === 'DNF'"
                 >{{ formatSolve(numbered.solve) }}</span

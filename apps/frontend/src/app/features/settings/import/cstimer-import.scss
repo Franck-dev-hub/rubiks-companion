@@ -1,3 +1,4 @@
+@use '../../../../styles/back';
 @use '../../../../styles/interaction';
 
 .cstimer-import {
@@ -11,22 +12,9 @@
   line-height: normal;
 
   &__back {
-    display: flex;
-    align-self: flex-start;
-    align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-    font-size: 15px;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
+    @include back.link;
 
-    @include interaction.hover;
+    margin-bottom: -14px;
   }
 
   &__title {

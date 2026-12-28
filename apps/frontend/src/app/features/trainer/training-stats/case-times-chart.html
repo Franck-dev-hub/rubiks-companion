@@ -1,0 +1,91 @@
+@let drawn = chart();
+<div class="case-times-chart" appChartPointer (pointed)="point($event)">
+  <svg
+    class="case-times-chart__drawing"
+    role="img"
+    [attr.viewBox]="'0 0 ' + width() + ' ' + height"
+    [attr.height]="height"
+    [attr.aria-label]="
+      firstLabel() +
+      ' ' +
+      time(drawn.last.recognitionMs) +
+      ', ' +
+      ('trainer.execution' | transloco) +
+      ' ' +
+      time(drawn.last.executionMs)
+    "
+  >
+    @for (tick of drawn.ticks; track tick.text) {
+      <line
+        class="case-times-chart__line"
+        [attr.x1]="left - 4"
+        [attr.x2]="width()"
+        [attr.y1]="tick.y"
+        [attr.y2]="tick.y"
+      />
+      <text class="case-times-chart__label" x="0" [attr.y]="tick.y + 4">{{ tick.text }}</text>
+    }
+    @if (near(); as near) {
+      <line
+        class="case-times-chart__cursor"
+        y1="8"
+        [attr.x1]="near.x"
+        [attr.x2]="near.x"
+        [attr.y2]="bottom"
+      />
+    }
+    <path class="case-times-chart__curve" [attr.d]="lines().first" />
+    <path
+      class="case-times-chart__curve case-times-chart__curve--execution"
+      [attr.d]="lines().second"
+    />
+    @for (each of drawn.points; track each.daysAgo) {
+      <circle class="case-times-chart__dot" r="4" [attr.cx]="each.x" [attr.cy]="each.first" />
+      <circle
+        class="case-times-chart__dot case-times-chart__dot--execution"
+        r="4"
+        [attr.cx]="each.x"
+        [attr.cy]="each.second"
+      />
+    }
+    <text class="case-times-chart__value" [attr.x]="drawn.last.x + 9" [attr.y]="drawn.labels.first">
+      {{ time(drawn.last.recognitionMs) }}
+    </text>
+    <text
+      class="case-times-chart__value"
+      [attr.x]="drawn.last.x + 9"
+      [attr.y]="drawn.labels.second"
+    >
+      {{ time(drawn.last.executionMs) }}
+    </text>
+    @if (drawn.start) {
+      <text class="case-times-chart__label" [attr.x]="left - 4" [attr.y]="height - 4">
+        {{ drawn.start }}
+      </text>
+    }
+    <text
+      class="case-times-chart__label"
+      text-anchor="end"
+      [attr.x]="width() - right + 8"
+      [attr.y]="height - 4"
+    >
+      {{ drawn.end ?? ('stats.today' | transloco) }}
+    </text>
+  </svg>
+  @if (near(); as near) {
+    <app-chart-tip [x]="near.x" [width]="width()">
+      {{ near.daysAgo === 0 && endsToday() ? ('stats.today' | transloco) : date(near.daysAgo) }},
+      {{ firstLabel() }} {{ time(near.recognitionMs) }}, {{ 'trainer.execution' | transloco }}
+      {{ time(near.executionMs) }}
+    </app-chart-tip>
+  }
+</div>
+<ul class="case-times-chart__key">
+  <li class="case-times-chart__key-item">
+    <span class="case-times-chart__key-mark"></span>{{ firstLabel() }}
+  </li>
+  <li class="case-times-chart__key-item">
+    <span class="case-times-chart__key-mark case-times-chart__key-mark--execution"></span
+    >{{ 'trainer.execution' | transloco }}
+  </li>
+</ul>

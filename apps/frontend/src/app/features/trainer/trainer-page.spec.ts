@@ -106,7 +106,7 @@ describe('TrainerPage', () => {
     const { fixture, element, names } = await render();
     element.querySelectorAll<HTMLElement>('.trainer-path__part')[1].click();
     fixture.detectChanges();
-    [...element.querySelectorAll<HTMLElement>('.trainer-tree__option')]
+    [...element.querySelectorAll<HTMLElement>('.trainer-choices__option')]
       .find((each) => each.textContent?.trim().startsWith('ZZ'))!
       .click();
     fixture.detectChanges();
@@ -139,7 +139,7 @@ describe('TrainerPage', () => {
     element.querySelectorAll<HTMLElement>('.trainer-path__part')[1].click();
     fixture.detectChanges();
     const options = () =>
-      [...element.querySelectorAll('.trainer-tree__option .trainer-tree__name')].map((each) =>
+      [...element.querySelectorAll('.trainer-choices__option .trainer-choices__name')].map((each) =>
         nameIn(each),
       );
     const first = options()[1];

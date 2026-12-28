@@ -1,3 +1,4 @@
+import { midnight } from './practice-days';
 import { NumberedSolve } from './solve-sheet';
 import { Solve } from './solve';
 import { resultOf } from './solve-time';
@@ -20,12 +21,6 @@ export type ScrubberMark =
 // Recent days get a mark each, older ones one per month, so the scrubber fits on a phone.
 const RECENT_DAYS = 4;
 const MAX_MARKS = 10;
-
-function midnight(time: number): number {
-  const date = new Date(time);
-
-  return new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
-}
 
 function keyOf(time: number): string {
   const date = new Date(time);

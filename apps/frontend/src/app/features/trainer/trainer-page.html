@@ -1,7 +1,10 @@
 <div class="trainer">
   <header class="trainer__header">
     <h1 class="trainer__title">{{ 'trainer.title' | transloco }}</h1>
-    <app-trainer-path class="trainer__path" />
+    <app-trainer-path
+      class="trainer__path"
+      [result]="'trainer.setCount' | transloco: { count: shownCards().length }"
+    />
     <app-trainer-search class="trainer__search" />
   </header>
 

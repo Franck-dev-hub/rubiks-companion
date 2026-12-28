@@ -29,12 +29,16 @@ export class SolvesService {
   private readonly allSolves = signal<Solve[]>([]);
   private loading: Promise<void> | null = null;
 
+  // Every session together, newest first.
+  readonly live = computed(() =>
+    this.allSolves()
+      .filter((solve) => solve.deletedAt === null)
+      .sort((a, b) => b.createdAt - a.createdAt),
+  );
   readonly solves = computed(() => {
     const sessionId = this.cubes.session()?.id;
 
-    return this.allSolves()
-      .filter((solve) => solve.deletedAt === null && solve.sessionId === sessionId)
-      .sort((a, b) => b.createdAt - a.createdAt);
+    return this.live().filter((solve) => solve.sessionId === sessionId);
   });
   // Live solves per session, for every cube: a move target shows its count.
   readonly counts = computed(() => {
@@ -48,12 +52,10 @@ export class SolvesService {
     return counts;
   });
   readonly bests = computed(() => {
-    const live = this.allSolves().filter((solve) => solve.deletedAt === null);
-
     return new Map(
       [...this.counts().keys()].map((id) => [
         id,
-        bestSingle(live.filter((solve) => solve.sessionId === id)),
+        bestSingle(this.live().filter((solve) => solve.sessionId === id)),
       ]),
     );
   });
@@ -66,6 +68,7 @@ export class SolvesService {
       ['pb', this.personalBests()],
       ['ao5', averageBests(5, solves)],
       ['ao12', averageBests(12, solves)],
+      ['ao100', averageBests(100, solves)],
     ];
     const records = new Map<string, Record[]>();
     for (const [kind, ids] of kinds) {

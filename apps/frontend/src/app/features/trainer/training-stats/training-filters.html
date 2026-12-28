@@ -1,0 +1,13 @@
+@if (scope.set(); as set) {
+  <app-trainer-path
+    class="training-filters__path"
+    [set]="set"
+    [offered]="scope.sets()"
+    [extra]="periodName()"
+    [result]="'trainer.drillCount' | transloco: { count: count() }"
+    (picked)="scope.set.set($event)"
+  >
+    <app-period-fields [oldest]="scope.dates().oldest" [newest]="scope.dates().newest" />
+  </app-trainer-path>
+  <app-period-filter [oldest]="scope.dates().oldest" [newest]="scope.dates().newest" />
+}
