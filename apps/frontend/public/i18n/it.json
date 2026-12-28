@@ -660,8 +660,7 @@
     "reset": "Torna alla vista iniziale"
   },
   "demo": {
-    "title": "Dati demo",
-    "hint": "Riempie questo browser con un anno di risoluzioni e allenamento. I tuoi cubi non cambiano. Visibile solo in dev e preprod.",
+    "title": "Dati demo (dev)",
     "occasional": "Occasionale",
     "casual": "Amatore",
     "regular": "Assiduo",

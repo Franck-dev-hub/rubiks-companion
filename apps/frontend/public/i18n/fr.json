@@ -660,8 +660,7 @@
     "reset": "Remettre la vue de départ"
   },
   "demo": {
-    "title": "Données de démo",
-    "hint": "Remplit ce navigateur avec un an de résolutions et d'entraînement. Vos propres cubes ne changent pas. Visible en dev et en préprod seulement.",
+    "title": "Données de démo (dev)",
     "occasional": "Occasionnel",
     "casual": "Amateur",
     "regular": "Régulier",

@@ -1,7 +1,6 @@
 @if (demo.available()) {
   <app-settings-section [heading]="'demo.title' | transloco" anchor="demo">
     <div class="settings-section__row settings-section__row--stack demo-section__row">
-      <p class="demo-section__hint">{{ 'demo.hint' | transloco }}</p>
       <div class="demo-section__profiles">
         @for (profile of profiles; track profile) {
           <button

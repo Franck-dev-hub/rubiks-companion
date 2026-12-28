@@ -660,8 +660,7 @@
     "reset": "Back to the first view"
   },
   "demo": {
-    "title": "Demo data",
-    "hint": "Fills this browser with a year of solves and training. Your own cubes do not change. Shown in dev and preprod only.",
+    "title": "Demo data (dev)",
     "occasional": "Occasional",
     "casual": "Casual",
     "regular": "Regular",

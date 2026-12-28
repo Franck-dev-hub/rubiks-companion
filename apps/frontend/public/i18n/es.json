@@ -660,8 +660,7 @@
     "reset": "Volver a la vista inicial"
   },
   "demo": {
-    "title": "Datos de demostración",
-    "hint": "Llena este navegador con un año de resoluciones y entrenamiento. Tus cubos no cambian. Visible solo en dev y preprod.",
+    "title": "Datos de demostración (dev)",
     "occasional": "Ocasional",
     "casual": "Aficionado",
     "regular": "Habitual",
