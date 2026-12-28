@@ -14,29 +14,24 @@ import { FocusModeService } from '../../core/focus-mode.service';
 import { AppLinkPipe } from '../../core/i18n/app-link.pipe';
 import { LanguageService } from '../../core/i18n/language.service';
 import { TOUCH_SCREEN } from '../../core/touch-screen';
-import { formatCentiseconds } from '../../shared/solves/solve-time';
 import { Icon } from '../../shared/ui/icon/icon';
-import { ALGORITHM_SETS, AlgorithmSet, TrainerCase } from './algorithm-sets';
+import { ALGORITHM_SETS, TrainerCase } from './algorithm-sets';
 import { CaseCard } from './case-card';
 import { CasePicture } from './case-picture';
 import { randomCross, randomRest } from './cross-solver';
 import { DrillsService, NewDrill, SETUP_GENERATOR } from './drills.service';
 import { BOX_DELAYS_DAYS, CaseProgress } from './leitner';
 import { CaseNames } from './case-names.service';
-import { PROGRESS_FILTERS, homeSet } from './library';
-import { TrainingSessionService } from './training-session.service';
+import { filterNamed } from './library';
+import { CaseResult, SessionEnd, time } from './session-end';
+import { SessionItem, TrainingSessionService } from './training-session.service';
 
 // 'card' shows the case itself: before the first drill of a new one, or when the user asks.
 type Phase = 'card' | 'loading' | 'ready' | 'recognising' | 'executing' | 'result' | 'done';
 
-interface Item {
-  trainerCase: TrainerCase;
-  set: AlgorithmSet;
-}
-
 @Component({
   selector: 'app-drill-page',
-  imports: [AppLinkPipe, CaseCard, CasePicture, Icon, RouterLink, TranslocoPipe],
+  imports: [AppLinkPipe, CaseCard, CasePicture, Icon, RouterLink, SessionEnd, TranslocoPipe],
   templateUrl: './drill-page.html',
   styleUrl: './drill-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -57,7 +52,7 @@ export class DrillPage {
 
   protected readonly icons = { calendar: LucideCalendarDays, card: LucideEye, quit: LucideX };
   protected readonly phase = signal<Phase>('loading');
-  protected readonly queue = signal<Item[]>([]);
+  protected readonly queue = signal<SessionItem[]>([]);
   protected readonly position = signal(0);
   protected readonly total = signal(0);
   protected readonly setup = signal('');
@@ -70,6 +65,7 @@ export class DrillPage {
   protected readonly isCross = computed(() => this.item()?.set.id === 'cross');
   protected readonly drilled = signal<TrainerCase | null>(null);
   protected readonly driver = inject(TOUCH_SCREEN) ? 'touch' : 'keys';
+  protected readonly time = time;
   protected readonly caseLabel = inject(CaseNames).label;
   protected readonly target = computed(() => {
     const item = this.item();
@@ -95,11 +91,26 @@ export class DrillPage {
     this.set() === 'due' ? 'trainer.review' : `trainer.sets.${this.set()}.name`,
   );
 
+  protected readonly results = signal<readonly CaseResult[]>([]);
+  protected readonly more = computed(() =>
+    this.phase() === 'done' && this.caseId() === undefined
+      ? this.session.more(
+          this.algorithmSet(),
+          new Set(this.results().map((each) => each.trainerCase.id)),
+          this.shown(),
+        )
+      : [],
+  );
+  private readonly algorithmSet = computed(
+    () => ALGORITHM_SETS.find((each) => each.id === this.set()) ?? null,
+  );
+  private readonly shown = computed(() => filterNamed(this.filter()));
+
   private startedAt = 0;
   private recognisedAt = 0;
   private frame = 0;
-  // A failed or slow case comes back once at the end of the review.
-  private readonly retried = new Set<string>();
+  // The first drill of a case counts. Failed or slow, the case comes back once at the end.
+  private readonly attempted = new Set<string>();
 
   constructor() {
     const focusMode = inject(FocusModeService);
@@ -139,6 +150,9 @@ export class DrillPage {
         break;
       case 'result':
         void this.finish(false);
+        break;
+      case 'done':
+        void this.goOn();
         break;
       default:
         this.tap(at);
@@ -189,20 +203,32 @@ export class DrillPage {
     }
     this.phase.set('loading');
     const item = this.item()!;
-    const slow = this.target() !== null && !this.underTarget();
+    const { id } = item.trainerCase;
+    const passed = !failed && (this.target() === null || this.underTarget());
+    const previousMs = this.drills.lastTimeOf(id);
     await this.drills.add(this.newDrill(failed));
     if (this.caseId() !== undefined) {
       this.queue.update((queue) => [...queue, item]);
-    } else if ((failed || slow) && !this.retried.has(item.trainerCase.id)) {
-      this.retried.add(item.trainerCase.id);
-      this.queue.update((queue) => [...queue, item]);
+    } else if (!this.attempted.has(id)) {
+      this.attempted.add(id);
+      const result = { ...item, passed, timeMs: failed ? null : this.elapsed(), previousMs };
+      this.results.update((all) => [...all.filter((each) => each.trainerCase.id !== id), result]);
+      if (!passed) {
+        this.queue.update((queue) => [...queue, item]);
+      }
     }
     this.position.update((position) => position + 1);
     await this.prepare();
   }
 
-  protected time(ms: number | null): string {
-    return ms === null ? '-' : formatCentiseconds(Math.floor(ms / 10));
+  protected async goOn(): Promise<void> {
+    const more = this.more();
+    if (more.length === 0) {
+      return;
+    }
+    this.attempted.clear();
+    this.queue.update((queue) => [...queue, ...more]);
+    await this.prepare();
   }
 
   protected backIn(progress: CaseProgress): number {
@@ -217,29 +243,14 @@ export class DrillPage {
     await this.prepare();
   }
 
-  private buildQueue(): Item[] {
-    if (this.set() === 'due') {
-      return [...this.drills.progress()]
-        .filter(([, progress]) => progress.due)
-        .sort(([, a], [, b]) => a.dueAt! - b.dueAt!)
-        .map(([caseId]) => {
-          const set = homeSet(caseId);
-
-          return { set, trainerCase: set.cases.find((each) => each.id === caseId)! };
-        });
-    }
-    const set = ALGORITHM_SETS.find((each) => each.id === this.set());
-    if (set === undefined) {
-      return [];
-    }
-    const single = set.cases.find((each) => each.id === this.caseId());
-    if (single !== undefined) {
+  private buildQueue(): SessionItem[] {
+    const set = this.algorithmSet();
+    const single = set?.cases.find((each) => each.id === this.caseId());
+    if (set !== null && single !== undefined) {
       return [{ trainerCase: single, set }];
     }
 
-    const filter = PROGRESS_FILTERS.find((each) => each === this.filter());
-
-    return this.session.queue(set, filter).map((trainerCase) => ({ trainerCase, set }));
+    return set === null && this.set() !== 'due' ? [] : this.session.queue(set, this.shown());
   }
 
   private async prepare(): Promise<void> {

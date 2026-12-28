@@ -24,17 +24,12 @@
   }
   @switch (phase()) {
     @case ('done') {
-      <section class="drill__done">
-        <h1 class="drill__heading">
-          {{
-            (position() === 0 ? 'trainer.nothingToDrill' : 'trainer.done')
-              | transloco: { count: position() }
-          }}
-        </h1>
-        <a class="drill__primary drill__primary--alone" [routerLink]="'/trainer' | appLink">{{
-          'trainer.backToSets' | transloco
-        }}</a>
-      </section>
+      <app-session-end
+        class="drill__done"
+        [results]="results()"
+        [more]="more().length"
+        (goOn)="goOn()"
+      />
     }
     @case ('card') {
       @if (item(); as item) {

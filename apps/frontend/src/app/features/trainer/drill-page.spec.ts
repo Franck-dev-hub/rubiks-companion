@@ -33,7 +33,7 @@ describe('DrillPage', () => {
     const element = fixture.nativeElement as HTMLElement;
     await settle(
       fixture,
-      () => element.querySelector('.drill__setup, .case-card, .drill__done') !== null,
+      () => element.querySelector('.drill__setup, .case-card, .session-end') !== null,
     );
     const space = (timeStamp: number) => {
       const event = new KeyboardEvent('keydown', { code: 'Space', cancelable: true });
@@ -118,6 +118,40 @@ describe('DrillPage', () => {
 
     expect((await (await store).all('drills'))[1].failed).toBe(true);
     expect(element.querySelector('.drill__progress')?.textContent?.trim()).toBe('2 / 5');
+  });
+
+  it('ends on what was passed, what was not, and the way to go on', async () => {
+    const { fixture, element, space, key } = await render('due', undefined, ['pll/t', 'pll/y']);
+    const texts = (selector: string) =>
+      [...element.querySelectorAll(selector)].map((each) => each.textContent?.trim());
+    const setup = () => settle(fixture, () => element.querySelector('.drill__setup') !== null);
+    // Two seconds, one less than the last time.
+    space(1_000);
+    space(1_500);
+    space(3_000);
+    space(3_100);
+    await setup();
+    // Failed, then right when it comes back: it is still to work on.
+    space(4_000);
+    space(4_500);
+    space(5_000);
+    await key('r');
+    await setup();
+    space(6_000);
+    space(6_500);
+    space(7_000);
+    space(7_100);
+    await settle(fixture, () => element.querySelector('.session-end') !== null);
+
+    expect(texts('.session-end__value')).toEqual(['1', '1', '2.00']);
+    expect(texts('.session-end__change')).toEqual(['1.00 faster than last time']);
+    expect(texts('.session-end__case')).toEqual(['Y-perm']);
+
+    // Every case met was seen: they come back.
+    expect(element.querySelector('.session-end__more')?.textContent).toContain('2 more');
+    space(8_000);
+    await setup();
+    expect(element.querySelector('.drill__progress')?.textContent?.trim()).toBe('4 / 5');
   });
 
   it('drills one case again and again from its page', async () => {

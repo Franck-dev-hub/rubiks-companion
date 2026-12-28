@@ -595,6 +595,15 @@
       "line": "Line",
       "angle": "L shape",
       "dot": "Dot"
+    },
+    "end": {
+      "passed": "Passed",
+      "toRework": "To work on",
+      "average": "Average time",
+      "faster": "{time} faster than last time",
+      "slower": "{time} slower than last time",
+      "same": "Same time as last time",
+      "more": "{count} more"
     }
   },
   "smartCube": {

@@ -113,8 +113,7 @@
     }
   }
 
-  &__result,
-  &__done {
+  &__result {
     display: flex;
     flex: 1;
     flex-direction: column;
@@ -126,8 +125,8 @@
   }
 
   &__done {
-    justify-content: center;
-    gap: 20px;
+    display: flex;
+    flex: 1;
   }
 
   &__picture {
@@ -218,10 +217,6 @@
       flex: none;
       margin-left: auto;
     }
-  }
-
-  &__primary--alone {
-    flex: none;
   }
 
   &__secondary {

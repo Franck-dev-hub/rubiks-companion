@@ -4,7 +4,7 @@ import { CaseState, LearningState } from '../../core/case-state';
 import { NOW } from '../../core/clock';
 import { LOCAL_STORE } from '../../core/local-store';
 import { AlgorithmSet, TrainerCase } from './algorithm-sets';
-import { AlgorithmSetId, Drill } from '../../core/drill';
+import { AlgorithmSetId, Drill, drillTime } from '../../core/drill';
 import { CaseProgress, NEW_CASE, caseAverages, progressByCase, targetMs } from './leitner';
 
 export type SetupGenerator = (
@@ -81,6 +81,15 @@ export class DrillsService {
 
   newCases(set: AlgorithmSet): TrainerCase[] {
     return set.cases.filter((each) => this.progressOf(each.id).state === 'new');
+  }
+
+  // The last drill of the case that went well.
+  lastTimeOf(caseId: string): number | null {
+    const timed = this.drills()
+      .filter((drill) => drill.deletedAt === null && drill.caseId === caseId && !drill.failed)
+      .sort((a, b) => b.createdAt - a.createdAt);
+
+    return timed.length === 0 ? null : drillTime(timed[0]);
   }
 
   // Null until a drill of the case went well.

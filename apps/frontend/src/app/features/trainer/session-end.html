@@ -1,0 +1,73 @@
+<section class="session-end">
+  <div class="session-end__body">
+    <h1 class="session-end__heading">
+      {{
+        (results().length === 0 ? 'trainer.nothingToDrill' : 'trainer.done')
+          | transloco: { count: results().length }
+      }}
+    </h1>
+    @if (results().length > 0) {
+      <dl class="session-end__figures">
+        <div class="session-end__figure">
+          <dt class="session-end__name">{{ 'trainer.end.passed' | transloco }}</dt>
+          <dd class="session-end__value session-end__value--passed">{{ passed().length }}</dd>
+        </div>
+        <div class="session-end__figure">
+          <dt class="session-end__name">{{ 'trainer.end.toRework' | transloco }}</dt>
+          <dd class="session-end__value" [class.session-end__value--rework]="toRework().length > 0">
+            {{ toRework().length }}
+          </dd>
+        </div>
+        <div class="session-end__figure">
+          <dt class="session-end__name">{{ 'trainer.end.average' | transloco }}</dt>
+          <dd class="session-end__value">{{ average() }}</dd>
+        </div>
+      </dl>
+      @if (change(); as change) {
+        <p
+          class="session-end__change"
+          [class.session-end__change--faster]="change.way === 'faster'"
+        >
+          {{ 'trainer.end.' + change.way | transloco: { time: change.time } }}
+        </p>
+      }
+      @if (toRework().length > 0) {
+        <h2 class="session-end__subheading">{{ 'trainer.end.toRework' | transloco }}</h2>
+        <ul class="session-end__cases">
+          @for (result of toRework(); track result.trainerCase.id) {
+            <li>
+              <a
+                class="session-end__case"
+                [routerLink]="['/trainer' | appLink, result.set.id, 'case']"
+                [queryParams]="{ caseId: result.trainerCase.id }"
+              >
+                <span class="session-end__picture">
+                  <app-case-picture
+                    aria-hidden="true"
+                    [trainerCase]="result.trainerCase"
+                    [set]="result.set"
+                    label=""
+                  />
+                </span>
+                {{ caseLabel(result.trainerCase) }}
+              </a>
+            </li>
+          }
+        </ul>
+      }
+    }
+  </div>
+  <div class="session-end__actions">
+    <a class="session-end__back" [routerLink]="'/trainer' | appLink">{{
+      'trainer.backToSets' | transloco
+    }}</a>
+    @if (more() > 0) {
+      <button class="session-end__more" type="button" (click)="goOn.emit()">
+        {{ 'trainer.end.more' | transloco: { count: more() } }}
+        <kbd class="session-end__key">{{ 'trainer.keys.space' | transloco }}</kbd>
+      </button>
+    }
+  </div>
+</section>
+<!-- Keys built at run time, for the key check. -->
+<!-- t(trainer.end.faster, trainer.end.slower, trainer.end.same) -->

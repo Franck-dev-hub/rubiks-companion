@@ -595,6 +595,15 @@
       "line": "Línea",
       "angle": "L",
       "dot": "Punto"
+    },
+    "end": {
+      "passed": "Superados",
+      "toRework": "Por repasar",
+      "average": "Tiempo medio",
+      "faster": "{time} más rápido que la última vez",
+      "slower": "{time} más lento que la última vez",
+      "same": "El mismo tiempo que la última vez",
+      "more": "{count} más"
     }
   },
   "smartCube": {

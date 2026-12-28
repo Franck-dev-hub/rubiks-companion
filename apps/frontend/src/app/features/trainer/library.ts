@@ -11,6 +11,11 @@ export const PROGRESS_FILTERS: readonly ProgressFilter[] = [
   'new',
 ];
 
+// From an address, where anything can be written.
+export function filterNamed(name: string | undefined): ProgressFilter {
+  return PROGRESS_FILTERS.find((each) => each === name) ?? 'all';
+}
+
 export interface FoundCase {
   trainerCase: TrainerCase;
   sets: AlgorithmSet[];

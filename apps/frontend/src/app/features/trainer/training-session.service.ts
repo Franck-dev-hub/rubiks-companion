@@ -1,7 +1,7 @@
 import { Injectable, effect, inject, signal } from '@angular/core';
-import { AlgorithmSet, TrainerCase } from './algorithm-sets';
+import { ALGORITHM_SETS, AlgorithmSet, TrainerCase } from './algorithm-sets';
 import { DrillsService } from './drills.service';
-import { ProgressFilter, matchesFilter } from './library';
+import { ProgressFilter, homeSet, matchesFilter } from './library';
 
 // Null takes every new case.
 export type NewCases = number | null;
@@ -9,6 +9,12 @@ export type NewCases = number | null;
 export const NEW_CASES_CHOICES: readonly NewCases[] = [0, 3, 5, null];
 const STORAGE_KEY = 'trainer-new-cases';
 const DEFAULT = 3;
+const MORE_CASES = 5;
+
+export interface SessionItem {
+  trainerCase: TrainerCase;
+  set: AlgorithmSet;
+}
 
 // What a session on a set holds: the cases due first, then a few new ones.
 @Injectable({ providedIn: 'root' })
@@ -60,10 +66,55 @@ export class TrainingSessionService {
     };
   }
 
-  queue(set: AlgorithmSet, filter: ProgressFilter = 'all'): TrainerCase[] {
+  // Without a set, the due cases of all of them.
+  queue(set: AlgorithmSet | null, filter: ProgressFilter = 'all'): SessionItem[] {
+    if (set === null) {
+      return this.everyCase()
+        .filter(({ trainerCase }) => this.drills.progressOf(trainerCase.id).due)
+        .sort((a, b) => this.dueAt(a) - this.dueAt(b));
+    }
     const { due, fresh, free } = this.plan(set, filter);
 
-    return [...due, ...fresh, ...shuffle(free)];
+    return [...due, ...fresh, ...shuffle(free)].map((trainerCase) => ({ trainerCase, set }));
+  }
+
+  // To go on after a session: the least known first, the cases already seen in it last.
+  more(
+    set: AlgorithmSet | null,
+    seen: ReadonlySet<string>,
+    filter: ProgressFilter = 'all',
+  ): SessionItem[] {
+    const takesNew = set !== null && this.newCasesOf(set, filter) !== 0;
+    const items = set?.cases.map((trainerCase) => ({ trainerCase, set })) ?? this.everyCase();
+    const rank = ({ trainerCase }: SessionItem): number => {
+      const { due, box } = this.drills.progressOf(trainerCase.id);
+
+      return due ? -1 : box;
+    };
+    const known = items
+      .filter((each) => takesNew || this.drills.progressOf(each.trainerCase.id).state !== 'new')
+      .sort((a, b) => rank(a) - rank(b));
+    const unseen = known.filter(({ trainerCase }) => !seen.has(trainerCase.id));
+    const matching = unseen.filter(({ trainerCase }) =>
+      matchesFilter(this.drills.progressOf(trainerCase.id), filter),
+    );
+
+    return [matching, unseen, known].find((each) => each.length > 0)?.slice(0, MORE_CASES) ?? [];
+  }
+
+  private everyCase(): SessionItem[] {
+    const cases = new Map(
+      ALGORITHM_SETS.flatMap((set) => set.cases).map((each) => [each.id, each]),
+    );
+
+    return [...cases.values()].map((trainerCase) => ({
+      trainerCase,
+      set: homeSet(trainerCase.id),
+    }));
+  }
+
+  private dueAt({ trainerCase }: SessionItem): number {
+    return this.drills.progressOf(trainerCase.id).dueAt ?? 0;
   }
 }
 
