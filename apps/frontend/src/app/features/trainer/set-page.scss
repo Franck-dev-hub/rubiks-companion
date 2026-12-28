@@ -1,3 +1,4 @@
+@use '../../../styles/foot-bar';
 @use '../../../styles/interaction';
 @use '../../../styles/page';
 
@@ -78,13 +79,9 @@
     height: 16px;
   }
 
-  // In sight whatever the scroll, above the phone's menu.
   &__session,
   &__mark {
-    position: sticky;
-    bottom: calc(var(--nav-height) + 12px);
-    z-index: 2;
-    margin-top: auto;
+    @include foot-bar.stick;
 
     // It would hide a third of a phone on its side.
     @media (max-height: 30rem) {

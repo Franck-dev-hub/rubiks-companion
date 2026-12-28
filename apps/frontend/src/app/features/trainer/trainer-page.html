@@ -6,18 +6,6 @@
   </header>
 
   <div class="trainer__main">
-    <section class="trainer__due" [attr.aria-label]="'trainer.dueTitle' | transloco">
-      <p class="trainer__due-text">
-        <span class="trainer__due-count">{{ dueCount() }}</span>
-        {{ 'trainer.dueToday' | transloco: { count: dueCount() } }}
-      </p>
-      @if (dueCount() > 0) {
-        <a class="trainer__start" [routerLink]="'/trainer/due/drill' | appLink">{{
-          'trainer.startReview' | transloco
-        }}</a>
-      }
-    </section>
-
     <app-progress-filter [(value)]="filter" />
 
     <h2 class="trainer__heading">
@@ -84,6 +72,18 @@
       }
     </ul>
   </div>
+  @if (dueCount() > 0) {
+    <section class="trainer__due" [attr.aria-label]="'trainer.dueTitle' | transloco">
+      <p class="trainer__due-text">
+        <app-icon class="trainer__due-icon" [icon]="dueIcon" />
+        <span class="trainer__due-count">{{ dueCount() }}</span>
+        {{ 'trainer.dueToday' | transloco: { count: dueCount() } }}
+      </p>
+      <a class="trainer__start" [routerLink]="'/trainer/due/drill' | appLink">{{
+        'trainer.startReview' | transloco
+      }}</a>
+    </section>
+  }
 </div>
 <!-- Keys built at run time, for the key check. -->
 <!--

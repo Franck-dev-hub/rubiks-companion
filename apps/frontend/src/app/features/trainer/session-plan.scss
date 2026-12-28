@@ -1,3 +1,4 @@
+@use '../../../styles/foot-bar';
 @use '../../../styles/interaction';
 @use './action';
 
@@ -7,14 +8,9 @@
 
 // One line, or two on a phone: what to pick above, what it makes and the start below.
 .session-plan {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  @include foot-bar.look;
+
   gap: 8px 20px;
-  padding: 10px 12px;
-  border-radius: 18px;
-  background: var(--color-surface);
-  box-shadow: var(--shadow-overlay);
 
   @media (max-width: 39.99rem) {
     &__title {

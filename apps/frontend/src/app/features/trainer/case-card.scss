@@ -1,3 +1,4 @@
+@use '../../../styles/foot-bar';
 @use '../../../styles/interaction';
 @use '../../../styles/landscape';
 
@@ -71,20 +72,12 @@
     grid-area: hint;
   }
 
-  // The state, the times and the action, in sight whatever the scroll, above the phone's menu.
+  // The state, the times and the action.
   &__foot {
-    position: sticky;
-    bottom: calc(var(--nav-height) + 12px);
-    z-index: 2;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    @include foot-bar.stick;
+    @include foot-bar.look;
+
     gap: 8px 12px;
-    margin-top: auto;
-    padding: 10px 12px;
-    border-radius: 18px;
-    background: var(--color-surface);
-    box-shadow: var(--shadow-overlay);
 
     // Out of the way of the note being written.
     .case-card:has(textarea) & {

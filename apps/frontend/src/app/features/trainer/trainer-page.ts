@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { LucideHistory } from '@lucide/angular';
 import { LearningState } from '../../core/case-state';
 import { AppLinkPipe } from '../../core/i18n/app-link.pipe';
+import { Icon } from '../../shared/ui/icon/icon';
 import { ALGORITHM_SETS } from './algorithm-sets';
 import { CasePicture } from './case-picture';
 import { DrillsService } from './drills.service';
@@ -20,6 +22,7 @@ import { TrainerSearch } from './trainer-search';
   imports: [
     AppLinkPipe,
     CasePicture,
+    Icon,
     LearningMark,
     LevelName,
     ProgressFilter,
@@ -38,6 +41,7 @@ export class TrainerPage {
   protected readonly filter = signal<Filter>('all');
   private readonly method = inject(TrainerMethodService).method;
   protected readonly states = LEARNING_STATES;
+  protected readonly dueIcon = LucideHistory;
 
   protected readonly cards = computed(() =>
     ALGORITHM_SETS.map((set) => {

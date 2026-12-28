@@ -60,6 +60,7 @@ describe('TrainerPage', () => {
     ]);
     expect(element.querySelector('.trainer__states')?.textContent).toContain('7 new');
     expect(element.querySelectorAll('.trainer__card--new')).toHaveLength(9);
+    expect(element.querySelector('.trainer__due')).toBeNull();
   });
 
   it('lists what it finds under the field, and leaves the page as it was', async () => {
