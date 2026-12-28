@@ -12,7 +12,8 @@
   gap: 14px;
   align-items: center;
   justify-content: center;
-  min-height: 14rem;
+  // The digits and their hint, no more: a short phone still shows the latest solves whole.
+  min-height: 9rem;
   // The browser must not scroll or zoom on a hold.
   touch-action: none;
   user-select: none;
@@ -159,6 +160,15 @@
 
     @include landscape.phone {
       max-width: none;
+    }
+  }
+
+  // The digits give way, so that the solves stay above the tab bar.
+  @media (orientation: portrait) and (max-width: 55.99rem) and (max-height: 42.5rem) {
+    min-height: 6.5rem;
+
+    &:not(&--focused) &__time {
+      font-size: 4.5rem;
     }
   }
 

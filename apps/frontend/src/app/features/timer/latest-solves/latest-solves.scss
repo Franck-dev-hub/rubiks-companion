@@ -114,6 +114,13 @@
     }
   }
 
+  // Too short a phone for three: the last one would be under the tab bar.
+  @media (orientation: portrait) and (max-width: 55.99rem) and (max-height: 45.5rem) {
+    &__row:nth-child(n + 3) {
+      display: none;
+    }
+  }
+
   // The column is at its narrowest: the badges get the room the buttons can spare.
   @media (min-width: 56rem) and (max-width: 75rem) {
     &__row {
