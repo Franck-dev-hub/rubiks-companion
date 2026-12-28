@@ -9,12 +9,21 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
+import { AlgorithmSetId } from '../../core/drill';
 import { AppLinkPipe } from '../../core/i18n/app-link.pipe';
 import { ALGORITHM_SETS, AlgorithmSet } from './algorithm-sets';
 import { CaseNames } from './case-names.service';
 import { CasePicture } from './case-picture';
 import { findCases, normalise } from './library';
 import { LevelName } from './level-name';
+
+// What the sets of the last layer do, searched though not shown: their names do not say it.
+const DOES: Partial<Record<AlgorithmSetId, 'orient' | 'permute'>> = {
+  'oll-2look': 'orient',
+  oll: 'orient',
+  'pll-2look': 'permute',
+  pll: 'permute',
+};
 
 // Finds a set or a case, listed right under the field: the page below stays as it was.
 @Component({
@@ -43,7 +52,9 @@ export class TrainerSearch {
     return wanted === ''
       ? []
       : ALGORITHM_SETS.filter((set) =>
-          normalise(this.setText(set, 'name') + this.setText(set, 'description')).includes(wanted),
+          normalise(
+            this.setText(set, 'name') + this.setText(set, 'description') + this.purposeOf(set),
+          ).includes(wanted),
         );
   });
   protected readonly count = computed(() => this.sets().length + this.cases().length);
@@ -56,6 +67,12 @@ export class TrainerSearch {
 
   private setText(set: AlgorithmSet, part: 'name' | 'description'): string {
     return this.transloco.translate(`trainer.sets.${set.id}.${part}`);
+  }
+
+  private purposeOf({ id }: AlgorithmSet): string {
+    const purpose = DOES[id];
+
+    return purpose === undefined ? '' : this.transloco.translate(`trainer.does.${purpose}`);
   }
 
   protected onFocusOut(event: FocusEvent): void {

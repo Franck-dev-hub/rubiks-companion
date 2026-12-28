@@ -296,51 +296,51 @@
     "sets": {
       "cross": {
         "name": "Cruz",
-        "description": "Las cuatro aristas blancas, en pocos movimientos"
+        "description": "4 aristas blancas"
       },
       "lbl-first-layer": {
         "name": "Primera capa",
-        "description": "Colocar las esquinas blancas bajo la cruz"
+        "description": "4 esquinas blancas"
       },
       "lbl-second-layer": {
         "name": "Segunda capa",
-        "description": "Colocar las cuatro aristas del medio"
+        "description": "4 aristas del medio"
       },
       "lbl-yellow-cross": {
         "name": "Cruz amarilla",
-        "description": "Formar la cruz amarilla arriba"
+        "description": "Aristas, amarillo arriba"
       },
       "lbl-yellow-edges": {
         "name": "Aristas amarillas",
-        "description": "Poner cada arista frente a su centro"
+        "description": "Frente a su centro"
       },
       "lbl-corners-placed": {
         "name": "Esquinas amarillas colocadas",
-        "description": "Poner cada esquina en su sitio, aunque esté mal girada"
+        "description": "Aunque estén mal giradas"
       },
       "lbl-corners-turned": {
         "name": "Esquinas amarillas giradas",
-        "description": "Girar cada esquina, con el amarillo arriba"
+        "description": "Amarillo arriba"
       },
       "f2l": {
         "name": "F2L",
-        "description": "Una esquina y su arista de una sola vez"
+        "description": "Esquina y arista juntas"
       },
       "oll-2look": {
         "name": "OLL en 2 pasos",
-        "description": "Orientar la última capa en dos pasos"
+        "description": "Amarillo arriba en 2 pasos"
       },
       "pll-2look": {
         "name": "PLL en 2 pasos",
-        "description": "Permutar la última capa en dos pasos"
+        "description": "Capa en su sitio en 2 pasos"
       },
       "oll": {
         "name": "OLL",
-        "description": "Orientar la última capa en un paso"
+        "description": "Amarillo arriba en 1 paso"
       },
       "pll": {
         "name": "PLL",
-        "description": "Permutar la última capa en un paso"
+        "description": "Capa en su sitio en 1 paso"
       }
     },
     "step": "Paso {number} de {count}",
@@ -625,6 +625,10 @@
       "slower": "{time} más lento que la última vez",
       "same": "El mismo tiempo que la última vez",
       "more": "{count} más"
+    },
+    "does": {
+      "orient": "orientar la última capa",
+      "permute": "permutar la última capa"
     }
   },
   "smartCube": {

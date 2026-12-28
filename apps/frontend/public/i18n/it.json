@@ -296,51 +296,51 @@
     "sets": {
       "cross": {
         "name": "Croce",
-        "description": "I quattro spigoli bianchi, in poche mosse"
+        "description": "4 spigoli bianchi"
       },
       "lbl-first-layer": {
         "name": "Primo strato",
-        "description": "Mettere gli angoli bianchi sotto la croce"
+        "description": "4 angoli bianchi"
       },
       "lbl-second-layer": {
         "name": "Secondo strato",
-        "description": "Mettere i quattro spigoli centrali"
+        "description": "4 spigoli centrali"
       },
       "lbl-yellow-cross": {
         "name": "Croce gialla",
-        "description": "Formare la croce gialla in alto"
+        "description": "Spigoli, giallo in alto"
       },
       "lbl-yellow-edges": {
         "name": "Spigoli gialli",
-        "description": "Mettere ogni spigolo di fronte al suo centro"
+        "description": "Di fronte al loro centro"
       },
       "lbl-corners-placed": {
         "name": "Angoli gialli a posto",
-        "description": "Mettere ogni angolo al suo posto, anche se girato male"
+        "description": "Anche se girati male"
       },
       "lbl-corners-turned": {
         "name": "Angoli gialli girati",
-        "description": "Girare ogni angolo, con il giallo in alto"
+        "description": "Giallo in alto"
       },
       "f2l": {
         "name": "F2L",
-        "description": "Un angolo e il suo spigolo in una volta sola"
+        "description": "Angolo e spigolo insieme"
       },
       "oll-2look": {
         "name": "OLL in 2 fasi",
-        "description": "Orientare l'ultimo strato in due fasi"
+        "description": "Giallo in alto in 2 fasi"
       },
       "pll-2look": {
         "name": "PLL in 2 fasi",
-        "description": "Permutare l'ultimo strato in due fasi"
+        "description": "Strato a posto in 2 fasi"
       },
       "oll": {
         "name": "OLL",
-        "description": "Orientare l'ultimo strato in un passo"
+        "description": "Giallo in alto in 1 fase"
       },
       "pll": {
         "name": "PLL",
-        "description": "Permutare l'ultimo strato in una fase"
+        "description": "Strato a posto in 1 fase"
       }
     },
     "step": "Passo {number} di {count}",
@@ -625,6 +625,10 @@
       "slower": "{time} più lento dell'ultima volta",
       "same": "Stesso tempo dell'ultima volta",
       "more": "Altri {count}"
+    },
+    "does": {
+      "orient": "orientare l'ultimo strato",
+      "permute": "permutare l'ultimo strato"
     }
   },
   "smartCube": {

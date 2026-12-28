@@ -296,51 +296,51 @@
     "sets": {
       "cross": {
         "name": "Cross",
-        "description": "The four white edges, in few moves"
+        "description": "4 white edges"
       },
       "lbl-first-layer": {
         "name": "First layer",
-        "description": "Place the white corners under the cross"
+        "description": "4 white corners"
       },
       "lbl-second-layer": {
         "name": "Second layer",
-        "description": "Place the four edges of the middle"
+        "description": "4 middle edges"
       },
       "lbl-yellow-cross": {
         "name": "Yellow cross",
-        "description": "Make the yellow cross on top"
+        "description": "Edges, yellow on top"
       },
       "lbl-yellow-edges": {
         "name": "Yellow edges",
-        "description": "Match each edge with its centre"
+        "description": "Matched to their centres"
       },
       "lbl-corners-placed": {
         "name": "Yellow corners placed",
-        "description": "Put each corner in its place, even turned wrong"
+        "description": "Even if turned wrong"
       },
       "lbl-corners-turned": {
         "name": "Yellow corners turned",
-        "description": "Turn each corner, yellow on top"
+        "description": "Yellow on top"
       },
       "f2l": {
         "name": "F2L",
-        "description": "A corner and its edge in one go"
+        "description": "Corner and edge together"
       },
       "oll-2look": {
         "name": "2-look OLL",
-        "description": "Orient the last layer in two steps"
+        "description": "Yellow top in 2 steps"
       },
       "pll-2look": {
         "name": "2-look PLL",
-        "description": "Permute the last layer in two steps"
+        "description": "Top in place in 2 steps"
       },
       "oll": {
         "name": "OLL",
-        "description": "Orient the last layer in one step"
+        "description": "Yellow top in 1 step"
       },
       "pll": {
         "name": "PLL",
-        "description": "Permute the last layer in one step"
+        "description": "Top in place in 1 step"
       }
     },
     "step": "Step {number} of {count}",
@@ -625,6 +625,10 @@
       "slower": "{time} slower than last time",
       "same": "Same time as last time",
       "more": "{count} more"
+    },
+    "does": {
+      "orient": "orient the last layer",
+      "permute": "permute the last layer"
     }
   },
   "smartCube": {

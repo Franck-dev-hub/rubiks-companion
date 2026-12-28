@@ -296,51 +296,51 @@
     "sets": {
       "cross": {
         "name": "Croix",
-        "description": "Les quatre arêtes blanches, en peu de mouvements"
+        "description": "4 arêtes blanches"
       },
       "lbl-first-layer": {
         "name": "Première couche",
-        "description": "Placer les coins blancs sous la croix"
+        "description": "4 coins blancs"
       },
       "lbl-second-layer": {
         "name": "Deuxième couche",
-        "description": "Placer les quatre arêtes du milieu"
+        "description": "4 arêtes du milieu"
       },
       "lbl-yellow-cross": {
         "name": "Croix jaune",
-        "description": "Former la croix jaune en haut"
+        "description": "Arêtes, jaune en haut"
       },
       "lbl-yellow-edges": {
         "name": "Arêtes jaunes",
-        "description": "Mettre chaque arête face à son centre"
+        "description": "Face à leur centre"
       },
       "lbl-corners-placed": {
         "name": "Coins jaunes placés",
-        "description": "Mettre chaque coin à sa place, même mal tourné"
+        "description": "Même mal tournés"
       },
       "lbl-corners-turned": {
         "name": "Coins jaunes tournés",
-        "description": "Tourner chaque coin, le jaune en haut"
+        "description": "Jaune en haut"
       },
       "f2l": {
         "name": "F2L",
-        "description": "Un coin et son arête en une seule fois"
+        "description": "Coin et arête ensemble"
       },
       "oll-2look": {
         "name": "OLL en 2 temps",
-        "description": "Orienter la dernière couche en deux étapes"
+        "description": "Haut jaune en 2 étapes"
       },
       "pll-2look": {
         "name": "PLL en 2 temps",
-        "description": "Permuter la dernière couche en deux étapes"
+        "description": "Haut à sa place en 2 étapes"
       },
       "oll": {
         "name": "OLL",
-        "description": "Orienter la dernière couche en une étape"
+        "description": "Haut jaune en 1 étape"
       },
       "pll": {
         "name": "PLL",
-        "description": "Permuter la dernière couche en une étape"
+        "description": "Haut à sa place en 1 étape"
       }
     },
     "step": "Étape {number} sur {count}",
@@ -625,6 +625,10 @@
       "slower": "{time} plus lent que la dernière fois",
       "same": "Même temps que la dernière fois",
       "more": "Encore {count}"
+    },
+    "does": {
+      "orient": "orienter la dernière couche",
+      "permute": "permuter la dernière couche"
     }
   },
   "smartCube": {
