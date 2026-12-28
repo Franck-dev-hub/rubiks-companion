@@ -668,5 +668,16 @@
     "pro": "Pro",
     "cube": "Demo {profile}",
     "remove": "Rimuovi i dati demo"
+  },
+  "backup": {
+    "save": "Salva i tuoi tempi",
+    "saveHint": "I tuoi cubi, tempi e allenamento, in un file.",
+    "download": "Scarica",
+    "restore": "Carica un backup",
+    "restoreHint": "Si aggiunge a ciò che c'è già su questo dispositivo.",
+    "choose": "Scegli",
+    "restored": "{count, plural, =0 {Backup caricato, nessun tempo nuovo.} one {Backup caricato, # tempo aggiunto.} other {Backup caricato, # tempi aggiunti.}}",
+    "invalid": "Questo file non è un backup di Rubik's Companion.",
+    "failed": "Caricamento non riuscito. Riprova."
   }
 }

@@ -668,5 +668,16 @@
     "pro": "Pro",
     "cube": "Demo {profile}",
     "remove": "Remove the demo data"
+  },
+  "backup": {
+    "save": "Back up your times",
+    "saveHint": "Your cubes, times and training, in one file.",
+    "download": "Download",
+    "restore": "Load a backup",
+    "restoreHint": "It is added to what this device already holds.",
+    "choose": "Choose",
+    "restored": "{count, plural, =0 {Backup loaded, no new time.} one {Backup loaded, # time added.} other {Backup loaded, # times added.}}",
+    "invalid": "This file is not a Rubik's Companion backup.",
+    "failed": "The backup could not be loaded. Try again."
   }
 }

@@ -20,7 +20,7 @@ export interface CompanionDatabase extends DBSchema {
   caseStates: { key: string; value: CaseState };
 }
 
-interface Records {
+export interface Records {
   solves: Solve;
   cubes: Cube;
   sessions: Session;

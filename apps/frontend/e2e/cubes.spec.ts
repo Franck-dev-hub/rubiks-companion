@@ -58,3 +58,29 @@ test('goes to the timer with the picked cube, from the foot of the cubes page', 
   await page.getByRole('link', { name: 'Chronométrer' }).press('Enter');
   await expect(page).toHaveURL(/\/fr\/timer$/);
 });
+
+test('takes the data out as a file, then brings it back to an empty browser', async ({
+  page,
+  browser,
+}) => {
+  await signIn(page);
+  await page.goto('/fr/cubes');
+  await page.getByRole('button', { name: 'Ajouter un cube' }).click();
+  await page.getByRole('dialog').getByRole('textbox').fill('Mon GAN');
+  await page.locator('.options-sheet__primary').click();
+  await expect(page.locator('.cubes-foot__bar')).toContainText('Mon GAN');
+
+  await page.goto('/fr/settings');
+  const saved = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Télécharger' }).click();
+  const file = await (await saved).path();
+
+  const other = await (await browser.newContext({ locale: 'fr-FR' })).newPage();
+  await signIn(other);
+  await other.goto('/fr/settings');
+  await other.locator('app-backup-rows input').setInputFiles(file);
+  await expect(other.getByText('Sauvegarde rechargée')).toBeVisible();
+  await other.goto('/fr/cubes');
+  await expect(other.locator('.cubes-page__option').filter({ hasText: 'Mon GAN' })).toBeVisible();
+  await other.context().close();
+});
