@@ -728,11 +728,11 @@
     "cancel": "Cancelar",
     "live": "Tu cubo",
     "liveOpen": "Ampliar tu cubo",
-    "scrambled": "¡Mezclado!",
+    "scrambled": "Mezclado",
     "recentre": "Recentrar",
     "solve": "Resolver",
     "about": "Sobre este cubo",
-    "solved": "¡Resuelto!",
+    "solved": "Resuelto",
     "movesLeft": "Movimientos restantes",
     "working": "Calculando los movimientos…",
     "follow": "Conecta tu cubo para seguir la solución, movimiento a movimiento."
