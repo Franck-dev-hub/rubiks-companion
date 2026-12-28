@@ -72,7 +72,7 @@ html {
   scroll-padding-bottom: calc(var(--nav-height) + 1rem);
 }
 
-html:has(.trainer__due, .set-page__session, .set-page__mark, .case-card__foot) {
+html:has(.trainer__due, .set-page__session, .set-page__mark, .case-card__foot, .cubes-page__foot) {
   scroll-padding-bottom: calc(var(--nav-height) + 9rem);
 }
 

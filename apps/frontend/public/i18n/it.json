@@ -253,7 +253,8 @@
   },
   "cubes": {
     "title": "I miei cubi",
-    "done": "Fatto"
+    "done": "Fatto",
+    "time": "Cronometra"
   },
   "path": {
     "title": "Percorso",

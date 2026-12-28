@@ -253,7 +253,8 @@
   },
   "cubes": {
     "title": "Mes cubes",
-    "done": "Terminé"
+    "done": "Terminé",
+    "time": "Chronométrer"
   },
   "path": {
     "title": "Parcours",

@@ -253,7 +253,8 @@
   },
   "cubes": {
     "title": "My cubes",
-    "done": "Done"
+    "done": "Done",
+    "time": "Start timing"
   },
   "path": {
     "title": "Path",

@@ -253,7 +253,8 @@
   },
   "cubes": {
     "title": "Mis cubos",
-    "done": "Listo"
+    "done": "Listo",
+    "time": "Cronometrar"
   },
   "path": {
     "title": "Ruta",

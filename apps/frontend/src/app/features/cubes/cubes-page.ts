@@ -25,7 +25,6 @@ import {
   LucidePlus,
 } from '@lucide/angular';
 import { AppLinkPipe } from '../../core/i18n/app-link.pipe';
-import { UndoToast } from '../../core/undo-toast';
 import { Cube, Session } from '../../shared/cubes/cube';
 import { CubeIcon } from '../../shared/cubes/cube-icon';
 import { CubesService } from '../../shared/cubes/cubes.service';
@@ -33,6 +32,7 @@ import { EventIcon } from '../../shared/cubes/event-icon';
 import { EventId, eventsOf } from '../../shared/cubes/events';
 import { SolvesService } from '../../shared/solves/solves.service';
 import { Icon } from '../../shared/ui/icon/icon';
+import { CubesFoot } from './cubes-foot';
 import { OptionsSheet } from './options-sheet';
 
 // Where cubes and sessions are created and changed: the timer only picks them.
@@ -44,12 +44,12 @@ import { OptionsSheet } from './options-sheet';
     CdkDragHandle,
     CdkDropList,
     CubeIcon,
+    CubesFoot,
     EventIcon,
     Icon,
     OptionsSheet,
     RouterLink,
     TranslocoPipe,
-    UndoToast,
   ],
   templateUrl: './cubes-page.html',
   styleUrl: './cubes-page.scss',
