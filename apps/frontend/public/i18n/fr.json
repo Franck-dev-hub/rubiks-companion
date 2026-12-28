@@ -256,10 +256,14 @@
     "done": "Terminé"
   },
   "path": {
-    "title": "Parcours"
+    "title": "Parcours",
+    "soon": "Un programme pas à pas pour gagner du temps arrivera ici.",
+    "link": "Voir les entraînements"
   },
   "stats": {
-    "title": "Stats"
+    "title": "Stats",
+    "soon": "La courbe de vos temps et vos records arriveront ici.",
+    "link": "Voir mes temps"
   },
   "trainer": {
     "title": "Entraînement",
@@ -621,7 +625,7 @@
     "solved": "Résolu !",
     "movesLeft": "Mouvements restants",
     "working": "Calcul des mouvements…",
-    "notConnected": "Aucun cube connecté."
+    "follow": "Connectez votre cube pour suivre la solution, coup par coup."
   },
   "timerOptions": {
     "title": "Options du chrono",

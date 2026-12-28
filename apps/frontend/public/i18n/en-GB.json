@@ -256,10 +256,14 @@
     "done": "Done"
   },
   "path": {
-    "title": "Path"
+    "title": "Path",
+    "soon": "A step-by-step plan to get faster will come here.",
+    "link": "See the training sets"
   },
   "stats": {
-    "title": "Stats"
+    "title": "Stats",
+    "soon": "The chart of your times and your records will come here.",
+    "link": "See my times"
   },
   "trainer": {
     "title": "Training",
@@ -621,7 +625,7 @@
     "solved": "Solved!",
     "movesLeft": "Moves left",
     "working": "Working out the moves…",
-    "notConnected": "No cube connected."
+    "follow": "Connect your cube to follow the solution, move by move."
   },
   "timerOptions": {
     "title": "Timer options",

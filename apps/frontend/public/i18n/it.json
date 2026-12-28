@@ -256,10 +256,14 @@
     "done": "Fatto"
   },
   "path": {
-    "title": "Percorso"
+    "title": "Percorso",
+    "soon": "Un programma passo passo per migliorare arriverà qui.",
+    "link": "Vedi gli allenamenti"
   },
   "stats": {
-    "title": "Statistiche"
+    "title": "Statistiche",
+    "soon": "Il grafico dei tuoi tempi e i tuoi record arriveranno qui.",
+    "link": "Vedi i miei tempi"
   },
   "trainer": {
     "title": "Allenamento",
@@ -621,7 +625,7 @@
     "solved": "Risolto!",
     "movesLeft": "Mosse rimaste",
     "working": "Calcolo delle mosse…",
-    "notConnected": "Nessun cubo collegato."
+    "follow": "Collega il tuo cubo per seguire la soluzione, mossa dopo mossa."
   },
   "timerOptions": {
     "title": "Opzioni del timer",

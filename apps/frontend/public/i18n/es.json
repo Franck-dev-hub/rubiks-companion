@@ -256,10 +256,14 @@
     "done": "Listo"
   },
   "path": {
-    "title": "Ruta"
+    "title": "Ruta",
+    "soon": "Un programa paso a paso para ganar tiempo llegará aquí.",
+    "link": "Ver los entrenamientos"
   },
   "stats": {
-    "title": "Estadísticas"
+    "title": "Estadísticas",
+    "soon": "La gráfica de tus tiempos y tus récords llegarán aquí.",
+    "link": "Ver mis tiempos"
   },
   "trainer": {
     "title": "Entrenamiento",
@@ -621,7 +625,7 @@
     "solved": "¡Resuelto!",
     "movesLeft": "Movimientos restantes",
     "working": "Calculando los movimientos…",
-    "notConnected": "Ningún cubo conectado."
+    "follow": "Conecta tu cubo para seguir la solución, movimiento a movimiento."
   },
   "timerOptions": {
     "title": "Opciones del cronómetro",

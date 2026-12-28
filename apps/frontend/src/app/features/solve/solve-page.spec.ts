@@ -45,9 +45,12 @@ describe('SolvePage', () => {
     fixture.detectChanges();
   });
 
-  it('says when no cube is connected', () => {
+  it('offers to connect a cube when there is none', () => {
     expect(element.querySelector('.solve-page__working')?.textContent?.trim()).toBe(
-      'No cube connected.',
+      'Connect your cube to follow the solution, move by move.',
+    );
+    expect(element.querySelector('.solve-page__connect')?.textContent?.trim()).toBe(
+      'Connect a cube',
     );
   });
 

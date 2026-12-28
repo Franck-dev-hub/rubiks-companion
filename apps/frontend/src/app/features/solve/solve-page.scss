@@ -77,6 +77,21 @@
     font-weight: 700;
   }
 
+  &__connect {
+    align-self: flex-start;
+    min-height: 52px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    font-size: 16px;
+    font-weight: 680;
+    cursor: pointer;
+
+    @include interaction.hover-accent;
+  }
+
   &__working {
     margin: 0;
     color: var(--color-muted);
