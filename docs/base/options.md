@@ -16,6 +16,7 @@ description: "What each base option adds. The options of this project are in .ba
 | mailpit | Mailer, Mailpit in dev, error reports | Mails at `/_dev/mail/`; in prod set `MAILER_DSN`, `MAILER_FROM`, `ERROR_REPORT_TO` |
 | pgadmin | pgAdmin in dev | `/_dev/pgadmin/` |
 | redisinsight | RedisInsight in dev | `/_dev/redis/` |
+| profiler | Symfony profiler in dev, linked from the last API error of the environment toolbar. Twig comes along in prod too: its recipe registers it everywhere | `/_profiler/` |
 | meilisearch | Meilisearch, reached by the api | Inject `Meilisearch\Client` |
 | playwright | End-to-end tests, accessibility included | `castor tests:e2e`, tests in `apps/frontend/e2e/`. `e2e/base/` belongs to the base: WCAG 2.2 AA rules on the sitemap pages and the settings, reflow at 320px, text spacing, skip link, dialog focus |
 | matomo | Self-hosted Matomo at `/matomo/`, no cookie, opt-out on the cookies page | `proxy_uri_header = 1` in its config, site 1. In prod, its interface needs [an allowed address](deployment.md#back-office-addresses) |

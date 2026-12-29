@@ -50,9 +50,6 @@
     "500": "Errore del server",
     "503": "In manutenzione"
   },
-  "devRows": {
-    "styleguide": "Guida di stile"
-  },
   "about": {
     "title": "Informazioni",
     "home": "Pagina iniziale",
@@ -92,7 +89,23 @@
   "environment": {
     "dev": "Sviluppo",
     "preprod": "Preproduzione",
-    "fold": "Riduci",
-    "unfold": "Mostra l’ambiente"
+    "fold": "Chiudi gli strumenti",
+    "unfold": "Apri gli strumenti dell’ambiente",
+    "version": "Versione",
+    "lastError": "Ultimo errore dell’API",
+    "profiler": "Apri nel profiler",
+    "report": "Copia i dettagli di un problema",
+    "copied": "Dettagli copiati, incollateli nel messaggio.",
+    "copyFailed": "Copia non riuscita.",
+    "branch": "Ramo",
+    "detached": "nessuno",
+    "links": "Link",
+    "styleguide": "Guida di stile",
+    "account": "Account",
+    "visitor": "Visitatore",
+    "admin": "Diritti di amministratore",
+    "user": "Senza diritti di amministratore",
+    "switchFailed": "L’account non è cambiato.",
+    "actions": "Azioni"
   }
 }

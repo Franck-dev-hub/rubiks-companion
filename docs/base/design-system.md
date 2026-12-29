@@ -39,4 +39,8 @@ description: "Role tokens in tokens.css, the edition in project.css, components 
 - Classes follow BEM to the letter: no tag selector, a state is a modifier class.
   Styles read tokens only: no raw colour in a component.
 - Passwords: 16 to 100 characters, no class rule, leaked passwords refused.
+- Outside prod, a coloured strip on the left names the environment, and its corner opens a toolbar.
+  A button of the app's own, such as one that loads demo data, is an `EnvironmentTool` given to
+  `ENVIRONMENT_TOOLS` in `src/app/app.config.ts`. A link to a dev tool is a class in
+  `apps/api/src/Dev/` that implements `DevLink`.
 - `/<lang>/_styleguide` shows every token and component, in dev builds only.

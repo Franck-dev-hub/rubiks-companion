@@ -50,9 +50,6 @@
     "500": "Server error",
     "503": "Under maintenance"
   },
-  "devRows": {
-    "styleguide": "Styleguide"
-  },
   "about": {
     "title": "About",
     "home": "Home",
@@ -92,7 +89,23 @@
   "environment": {
     "dev": "Development",
     "preprod": "Preproduction",
-    "fold": "Fold",
-    "unfold": "Show the environment"
+    "fold": "Close the tools",
+    "unfold": "Open the environment tools",
+    "version": "Version",
+    "lastError": "Last API error",
+    "profiler": "Open in the profiler",
+    "report": "Copy the details of a problem",
+    "copied": "Details copied, paste them in your message.",
+    "copyFailed": "The copy failed.",
+    "branch": "Branch",
+    "detached": "none",
+    "links": "Links",
+    "styleguide": "Styleguide",
+    "account": "Account",
+    "visitor": "Visitor",
+    "admin": "Admin rights",
+    "user": "No admin rights",
+    "switchFailed": "The account did not change.",
+    "actions": "Actions"
   }
 }

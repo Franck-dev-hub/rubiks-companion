@@ -7,6 +7,7 @@ namespace App\Security\External;
 use App\Entity\User;
 use App\Http\ClientNetwork;
 use App\Repository\UserRepository;
+use App\Security\EmailProofs;
 use App\Security\IdentityCheck;
 use App\Security\MailDelivery;
 use App\Security\MailLanguage;
@@ -33,6 +34,7 @@ final readonly class ExternalLinkController
         private UserRepository $users,
         private EntityManagerInterface $entityManager,
         private IdentityCheck $identity,
+        private EmailProofs $proofs,
         private MailDelivery $delivery,
         private MailerInterface $mailer,
         private LoggerInterface $logger,
@@ -108,12 +110,14 @@ final readonly class ExternalLinkController
         }
 
         $this->store->forgetLink(IdentityCheck::text($body, 'token'));
-        if (!$user->isEmailVerified()) {
-            // Someone else may have opened it: their password must not stay a way in.
+        if (!$this->proofs->has($user)) {
+            // Someone else may have opened it: neither their password nor their outside accounts may stay a way in.
             $user->setPassword('');
             $user->endSessions();
-            $user->verifyEmail();
+            $this->proofs->record($user);
+            $removed = $this->logins->clear($user);
             $this->entityManager->flush();
+            $this->logins->announceRemoved($user, ...$removed);
         }
         $this->logins->add($user, $link->identity);
 

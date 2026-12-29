@@ -5,7 +5,6 @@ import {
   computed,
   inject,
   input,
-  isDevMode,
   viewChild,
   ViewEncapsulation,
 } from '@angular/core';
@@ -16,7 +15,6 @@ import {
   IconChevronRight,
   IconInfoCircle,
   IconLogout,
-  IconPalette,
   IconX,
 } from '@tabler/icons-angular';
 import { AccountService } from '../../../core/account/account.service';
@@ -56,10 +54,8 @@ export class AccountPanel {
     close: IconX,
     settings: IconAdjustmentsHorizontal,
     about: IconInfoCircle,
-    styleguide: IconPalette,
     signOut: IconLogout,
   };
-  protected readonly dev = isDevMode();
   protected readonly root = computed(() => ['/', this.language.language()]);
   // The auth option's settings open their Profile section on this fragment.
   private readonly profile = computed(() =>

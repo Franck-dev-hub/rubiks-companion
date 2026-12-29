@@ -12,6 +12,8 @@ export class AppVersionService {
   private readonly shell = inject(DOCUMENT).defaultView?.nativeShell;
 
   readonly version = signal(this.shell?.version ?? 'dev');
+  /** The commit of the image, empty in dev and in a native build. */
+  readonly commit = signal('');
   readonly major = computed(() => this.version().split('.')[0]);
   // ng serve has no /version.json, so a dev build names itself. A native build ships as prod.
   readonly environment = signal<AppEnvironment>(!this.shell && isDevMode() ? 'dev' : 'prod');
@@ -33,6 +35,9 @@ export class AppVersionService {
       if (isVersion(body)) {
         this.version.set(body.version);
       }
+      if (isCommit(body)) {
+        this.commit.set(body.commit.slice(0, 7));
+      }
       if (isEnvironment(body)) {
         this.environment.set(body.environment);
       }
@@ -49,6 +54,12 @@ function isVersion(body: unknown): body is { version: string } {
     'version' in body &&
     typeof body.version === 'string' &&
     body.version !== ''
+  );
+}
+
+function isCommit(body: unknown): body is { commit: string } {
+  return (
+    typeof body === 'object' && body !== null && 'commit' in body && typeof body.commit === 'string'
   );
 }
 

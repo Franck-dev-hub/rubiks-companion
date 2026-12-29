@@ -26,6 +26,8 @@ description: "Castor tasks of the dev stack: setup, run, test, lint, CI."
 The web app answers on `http://rubiks-companion.test`.\
 docker-gen-hosts writes that name in `/etc/hosts`, from the `DOMAIN_NAME` of the Caddy container.\
 Without it, use `http://localhost:8090`.\
+The coloured corner at the bottom left opens the environment toolbar: the branch served, the dev
+tools, the dev accounts to sign in as in one click, the theme and the language.\
 The styleguide is on `/<lang>/_styleguide`.\
 Commands run in containers: the host needs Docker and Castor only.\
 `.githooks/pre-push` runs `castor ci`.\
