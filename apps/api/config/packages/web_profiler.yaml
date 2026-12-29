@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=../schema.json
+when@dev:
+    web_profiler:
+        # Under the pages Symfony builds itself: the back office.
+        toolbar: true
+
+    framework:
+        profiler:
+            collect_serializer_data: true

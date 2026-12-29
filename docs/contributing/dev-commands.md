@@ -23,5 +23,5 @@ castor reset                   # wipe the dev database and replay every migratio
 ## Demo data
 
 Solves, cubes and training live in the browser, so the database fixtures never fill them.\
-In dev and preprod, Settings, "Demo data" loads a year of history for one of four cubers, from occasional to pro, and removes it.\
-A release candidate shows it, a release never does.
+In dev and preprod, the "Actions" menu of the environment toolbar loads the history of one of five cubers, from occasional to "0 to hero", and removes it.\
+Prod has no toolbar.

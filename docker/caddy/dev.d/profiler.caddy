@@ -1,0 +1,6 @@
+@profiler path /_profiler /_profiler/* /_wdt /_wdt/*
+handle @profiler {
+	reverse_proxy api:8000 {
+		header_up X-Forwarded-For {client_ip}
+	}
+}

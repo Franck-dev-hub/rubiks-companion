@@ -1,14 +1,9 @@
-import { Injectable, computed, inject, isDevMode } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { NOW } from '../../../core/clock';
 import { LOCAL_STORE } from '../../../core/local-store';
-import { AppVersionService } from '../../../core/version/app-version.service';
 import { CubesService } from '../../../shared/cubes/cubes.service';
 import { SolvesService } from '../../../shared/solves/solves.service';
 import { DEMO_PREFIX, DemoProfile, demoData } from './demo-data';
-
-export function isTestStage(devMode: boolean, version: string): boolean {
-  return devMode || /-rc\.\d+$/.test(version);
-}
 
 // Fixtures of the data the browser holds: the database's never reach it.
 @Injectable({ providedIn: 'root' })
@@ -17,11 +12,6 @@ export class DemoDataService {
   private readonly now = inject(NOW);
   private readonly cubes = inject(CubesService);
   private readonly solves = inject(SolvesService);
-  private readonly version = inject(AppVersionService).version;
-
-  // Preprod runs the release candidates, prod never does.
-  readonly available = computed(() => isTestStage(isDevMode(), this.version()));
-  readonly loaded = computed(() => this.cubes.cubes().some(({ id }) => id.startsWith(DEMO_PREFIX)));
 
   // In place of the profile before: two would mix their training.
   async load(profile: DemoProfile, name: string): Promise<void> {

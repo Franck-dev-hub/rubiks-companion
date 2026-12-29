@@ -752,16 +752,6 @@
     "down": "Girare il cubo verso il basso",
     "reset": "Torna alla vista iniziale"
   },
-  "demo": {
-    "title": "Dati demo (dev)",
-    "occasional": "Occasionale",
-    "casual": "Amatore",
-    "regular": "Assiduo",
-    "pro": "Pro",
-    "expert": "0 a eroe",
-    "cube": "Demo {profile}",
-    "remove": "Rimuovi i dati demo"
-  },
   "backup": {
     "save": "Salva i tuoi tempi",
     "saveHint": "I tuoi cubi, tempi e allenamento, in un file.",

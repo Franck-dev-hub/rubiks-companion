@@ -52,7 +52,8 @@ export class TimerPageHarness {
     this.element = this.fixture.nativeElement as HTMLElement;
     await this.fixture.whenStable();
     const cubes = TestBed.inject(CubesService);
-    await vi.waitFor(() => expect(cubes.session()).not.toBeNull());
+    // Saved after its session: a key pressed before it does nothing.
+    await vi.waitFor(() => expect(cubes.cube()).not.toBeNull());
     // The scramble comes once the session is read from IndexedDB, or fails.
     await vi.waitFor(() => {
       if (!waitForScramble) {

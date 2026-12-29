@@ -51,7 +51,7 @@ The words of `CONTEXT.md` win in code, docs and commits.
 No dump: the solves, cubes and training live in the browser.
 Apply the migrations with `$DC exec -T api bin/console doctrine:migrations:migrate --no-interaction --all-or-nothing --allow-no-migration`.
 Load the dev accounts with `$DC exec -T api bin/console doctrine:fixtures:load --append --no-interaction`: `apps/api/src/DataFixtures/DevAccountsFixtures.php` holds their emails, password and 2FA secret.
-In dev, Settings, "Demo data" fills the browser with the history of a cuber.
+In dev, the "Actions" menu of the environment toolbar fills the browser with the history of a cuber.
 Create the data a test needs in the test itself, with `fake-indexeddb` on the frontend.
 
 A smart cube needs Web Bluetooth and the real cube, which a sandbox has not.

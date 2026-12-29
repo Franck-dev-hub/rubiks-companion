@@ -752,16 +752,6 @@
     "down": "Turn the cube down",
     "reset": "Back to the first view"
   },
-  "demo": {
-    "title": "Demo data (dev)",
-    "occasional": "Occasional",
-    "casual": "Casual",
-    "regular": "Regular",
-    "pro": "Pro",
-    "expert": "0 to hero",
-    "cube": "Demo {profile}",
-    "remove": "Remove the demo data"
-  },
   "backup": {
     "save": "Back up your times",
     "saveHint": "Your cubes, times and training, in one file.",
