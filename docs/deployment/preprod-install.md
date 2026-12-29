@@ -10,7 +10,8 @@ related:
 
 # Install the preprod
 
-The preprod runs the last rc on `https://rubiks-preprod.home.tabularium.fr:8443`, behind a basic auth.\
+The preprod runs the last rc on `https://rubiks-preprod.tabularium.fr`, behind a basic auth.\
+From the home network, `https://rubiks-preprod.home.tabularium.fr:8443` opens it too, and `/admin` answers there only.\
 It is a second stack next to prod, the compose project `rubiks-preprod`, with its own clone, database, port 8092, secrets and deploy agent.
 
 Install it once an rc has pushed `:preprod`: before that, its agent logs one registry error, then waits.

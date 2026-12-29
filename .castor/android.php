@@ -22,7 +22,7 @@ function build(
     if (null !== $signing && !$rc) {
         $flavours['store'] = ['bundleRelease', ...$signing];
     }
-    package($rc ? 'https://rubiks-preprod.home.tabularium.fr:8443' : 'https://rubiks.home.tabularium.fr:8443', $appVersion, $flavours);
+    package($rc ? 'https://rubiks-preprod.tabularium.fr' : 'https://rubiks.home.tabularium.fr:8443', $appVersion, $flavours);
     io()->success(null === $signing ? 'Debug APK written to apps/android/release/: set ANDROID_KEYSTORE to sign a release.' : 'Signed build written to apps/android/release/.');
 }
 
