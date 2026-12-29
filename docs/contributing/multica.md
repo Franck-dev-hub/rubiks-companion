@@ -16,7 +16,7 @@ The tracker is Multica itself: no outside ticket to update.
 Monorepo, every version in `.env`:
 
 - `apps/frontend`: Angular and TypeScript, pnpm, Vitest. Solves, cubes and sessions live in IndexedDB, in the browser.
-- `apps/api`: Symfony and API Platform on FrankenPHP, PostgreSQL and Redis. Accounts, sign-in and the back office.
+- `apps/api`: Symfony and API Platform on FrankenPHP, MariaDB and Redis. Accounts, sign-in and the back office.
 - `apps/desktop` and `apps/android`: the Electron and Capacitor wrappers of the frontend.
 
 The infrastructure, the shell and the accounts come from tabularium-starter: read `docs/base/index.md`.
@@ -49,7 +49,10 @@ The words of `CONTEXT.md` win in code, docs and commits.
 ## Data
 
 No dump: the solves, cubes and training live in the browser.
-Apply the migrations with `$DC exec -T api bin/console doctrine:migrations:migrate --no-interaction --all-or-nothing --allow-no-migration`.
+The app's account cannot change a table: run each migration command as the owner, with
+`OWNER='export DATABASE_URL="$DATABASE_OWNER_URL";'`.
+Apply the migrations with `$DC exec -T api sh -c "$OWNER bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration"`.
+In SQL written by hand, use a named parameter only once per query.
 Load the dev accounts with `$DC exec -T api bin/console doctrine:fixtures:load --append --no-interaction`: `apps/api/src/DataFixtures/DevAccountsFixtures.php` holds their emails, password and 2FA secret.
 In dev, the "Actions" menu of the environment toolbar fills the browser with the history of a cuber.
 Create the data a test needs in the test itself, with `fake-indexeddb` on the frontend.
@@ -60,10 +63,10 @@ Test the code around it with a fake cube driver, and list what only the owner ca
 ## Quality
 
 - API, in `api`: `composer validate --no-check-publish`, `vendor/bin/rector process --dry-run`, `vendor/bin/php-cs-fixer fix --dry-run --diff`, `vendor/bin/phpstan analyse --no-progress --memory-limit=1G`, `bin/console lint:container`, `bin/console doctrine:schema:validate --skip-sync`, `composer audit`.
-- API tests, in `api`: `bin/console doctrine:database:create --if-not-exists --env=test`, `bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration --env=test`, then `php bin/phpunit`.
+- API tests, in `api`: as the owner, `bin/console doctrine:database:create --if-not-exists --env=test` and `bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration --env=test`, then `php bin/phpunit` as the app.
 - Frontend, in `frontend`: `pnpm exec ng lint`, `pnpm exec prettier --check src public/i18n`, `pnpm exec tsc --noEmit -p tsconfig.app.json`, `pnpm exec transloco-keys-manager find --emit-error-on-extra-keys`, `pnpm audit`, `pnpm exec ng test --watch=false`.
 - A source file stays under 300 lines, tests included: `docs/contributing/file-size.md`.
-- Migration: `bin/console doctrine:migrations:diff`, then read it and keep it.
+- Migration: `bin/console doctrine:migrations:diff` as the owner, then read it and keep it.
 - Stylesheets follow `docs/contributing/css-bem.md`.
 - Every shown text is a translation key, in the four languages of the app.
 

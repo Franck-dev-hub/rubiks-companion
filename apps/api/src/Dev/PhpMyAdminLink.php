@@ -4,16 +4,16 @@ declare(strict_types=1);
 
 namespace App\Dev;
 
-final class PgAdminLink implements DevLink
+final class PhpMyAdminLink implements DevLink
 {
     public function label(): string
     {
-        return 'pgAdmin';
+        return 'phpMyAdmin';
     }
 
     public function path(): string
     {
-        return '/_dev/pgadmin/';
+        return '/_dev/phpmyadmin/';
     }
 
     public function icon(): DevLinkIcon

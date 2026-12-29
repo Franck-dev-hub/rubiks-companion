@@ -22,10 +22,10 @@ final class DevToolsControllerTest extends WebTestCase
                 return [new DevAccount('admin', true), new DevAccount('user', false)];
             }
         };
-        $answer = (new DevToolsController(new GitCheckout('/nowhere'), [self::link('pgAdmin', '/b'), self::link('Mailpit', '/a')], [$accounts, $accounts]))();
+        $answer = (new DevToolsController(new GitCheckout('/nowhere'), [self::link('phpMyAdmin', '/b'), self::link('Mailpit', '/a')], [$accounts, $accounts]))();
 
         self::assertJsonStringEqualsJsonString(
-            '{"branch":null,"commit":null,"links":[{"label":"Mailpit","path":"/a","icon":"link"},{"label":"pgAdmin","path":"/b","icon":"link"}],"accounts":[{"username":"admin","admin":true},{"username":"user","admin":false},{"username":"admin","admin":true},{"username":"user","admin":false}]}',
+            '{"branch":null,"commit":null,"links":[{"label":"Mailpit","path":"/a","icon":"link"},{"label":"phpMyAdmin","path":"/b","icon":"link"}],"accounts":[{"username":"admin","admin":true},{"username":"user","admin":false},{"username":"admin","admin":true},{"username":"user","admin":false}]}',
             (string) $answer->getContent(),
         );
     }

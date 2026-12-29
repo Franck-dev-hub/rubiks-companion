@@ -12,9 +12,9 @@ description: "What each base option adds. The options of this project are in .ba
 | auth | Sign-up, login, remember me, password reset, 2FA, `User` entity, bearer token for native builds | `castor backend:console app:user:create <email> <username>`, `app:user:promote <email>`, guards `signedIn` and `visitor` |
 | google | A "Continue with Google" button on the login and sign-up pages, and in Settings. Needs auth | Set its two keys, see [manual-steps](manual-steps.md#8-google-sign-in). Without them, no button and nothing sent to Google |
 | interest | "I'm interested" buttons on the features not built yet, counted per account and page. Needs auth | See [back-office](back-office.md#feature-interest) |
-| messenger | Async transport in Postgres, a worker | Route messages in `config/packages/messenger.yaml` |
+| messenger | Async transport in the database, a worker | Route messages in `config/packages/messenger.yaml` |
 | mailpit | Mailer, Mailpit in dev, error reports | Mails at `/_dev/mail/`; in prod set `MAILER_DSN`, `MAILER_FROM`, `ERROR_REPORT_TO` |
-| pgadmin | pgAdmin in dev | `/_dev/pgadmin/` |
+| phpmyadmin | phpMyAdmin in dev, signed in as the owner of the tables | `/_dev/phpmyadmin/` |
 | redisinsight | RedisInsight in dev | `/_dev/redis/` |
 | profiler | Symfony profiler in dev, linked from the last API error of the environment toolbar. Twig comes along in prod too: its recipe registers it everywhere | `/_profiler/` |
 | meilisearch | Meilisearch, reached by the api | Inject `Meilisearch\Client` |

@@ -30,7 +30,6 @@ final readonly class PasswordResetController
         private RateLimiterFactoryInterface $passwordResetLimiter,
         private SecurityMails $mails,
         private Security $security,
-        private EmailProofs $proofs,
         private ExternalLogins $logins,
     ) {
     }
@@ -82,7 +81,7 @@ final readonly class PasswordResetController
         // A new hash also ends the other sessions and remember-me cookies: both are tied to it.
         $user->setPassword($this->hasher->hashPassword($user, $password));
         // The link came by mail: the owner takes back an account opened by someone else.
-        $this->proofs->record($user);
+        $user->verifyEmail();
         $this->entityManager->flush();
         $this->log->record(SecurityLog::RESET_DONE, $user->getEmail());
         $this->logins->announceRemoved($user, ...$removed);

@@ -12,7 +12,7 @@ related:
 |------------|----------------------------------------------------------|
 | API        | Symfony 8.2, API Platform, Doctrine, FrankenPHP          |
 | Web app    | Angular, TypeScript, Vitest, ESLint                      |
-| Data       | PostgreSQL in prod, IndexedDB on each device             |
+| Data       | MariaDB on the server, IndexedDB on each device          |
 | Hosting    | Docker Compose, Caddy, nginx of the server              |
 | Tooling    | Castor, GitHub Actions, Renovate                         |
 | PHP checks | PHPUnit, PHPStan, PHP CS Fixer, Rector, Infection        |

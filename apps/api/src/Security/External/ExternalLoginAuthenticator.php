@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Security\External;
 
 use App\Entity\User;
-use App\Security\EmailProofs;
 use App\Security\IdentityCheck;
 use App\Security\JsonAuthenticationFailure;
 use App\Security\NativeLoginSuccess;
@@ -32,7 +31,6 @@ final class ExternalLoginAuthenticator extends AbstractAuthenticator
         private readonly ExternalLogins $logins,
         private readonly NativeLoginSuccess $native,
         private readonly JsonAuthenticationFailure $failure,
-        private readonly EmailProofs $proofs,
     ) {
     }
 
@@ -79,7 +77,7 @@ final class ExternalLoginAuthenticator extends AbstractAuthenticator
         $user = $passport->getUser();
         if ($user instanceof User && $passport->hasBadge(PasswordCredentials::class)) {
             // The provider verified this very address.
-            $this->proofs->record($user);
+            $user->verifyEmail();
         }
 
         return parent::createToken($passport, $firewallName);

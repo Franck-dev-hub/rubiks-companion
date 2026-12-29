@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Security\External;
 
+use App\Security\External\ExternalIdentity;
+use App\Security\External\ExternalLogins;
 use App\Security\TwoFactor\TwoFactorCodes;
 use Doctrine\ORM\EntityManagerInterface;
 use OTPHP\TOTP;
@@ -32,14 +34,16 @@ final class ExternalMailTest extends ExternalTestCase
         self::assertSame('ada', $this->enter('sub-1')['username'] ?? null);
     }
 
-    public function testAnAccountNeverConfirmedLosesThePasswordSomeoneElseChose(): void
+    public function testAnAccountNeverConfirmedLosesEveryWayInOfSomeoneElse(): void
     {
         self::getContainer()->get(EntityManagerInterface::class)->getConnection()->executeStatement('UPDATE app_user SET email_verified_at = NULL');
+        self::getContainer()->get(ExternalLogins::class)->add($this->account(), new ExternalIdentity('other', 'thief', null, 'Mallory'));
 
         $this->json('POST', '/api/auth/external/mail/confirm', ['token' => $this->askLink()]);
 
         self::assertResponseStatusCodeSame(204);
         self::assertSame(['error' => 'invalid_credentials'], $this->json('POST', '/api/auth/login', ['login' => self::EMAIL, 'password' => self::PASSWORD]));
+        self::assertSame(1, $this->logins(), 'Only the one the owner just linked.');
         self::assertFalse($this->enter('sub-1')['hasPassword'] ?? null);
     }
 

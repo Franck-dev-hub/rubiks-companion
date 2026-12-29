@@ -15,7 +15,7 @@ The infrastructure of card-vault, without what this project does not need yet.
 
 - Symfony with API Platform and Doctrine, a `/health` route.
 - Angular, one empty page.
-- Dev stack in Docker: Caddy, FrankenPHP, Angular dev server, PostgreSQL.
+- Dev stack in Docker: Caddy, FrankenPHP, Angular dev server, MariaDB.
 - Castor tasks for setup, lint, tests and CI.
 - GitHub Actions: checks on each pull request, images on each rc tag, `:prod` on each final tag.
 - Pull deploy agent for the server, as for card-vault.

@@ -33,6 +33,14 @@ Commands run in containers: the host needs Docker and Castor only.\
 `.githooks/pre-push` runs `castor ci`.\
 A browser test joins it with the tag `@main`: keep it for what the app cannot live without.
 
+## Database
+
+MariaDB has two accounts: the app's reads and writes rows, the owner's changes the tables.\
+Castor runs the migrations as the owner. `backend:console` runs as the app: a command that creates
+or drops a table fails there.\
+In SQL written by hand, use a named parameter only once per query: MariaDB prepares it itself.\
+Text compares exactly, case and accents included. A search adds `COLLATE utf8mb4_unicode_ci`.
+
 ## Dev accounts
 
 With the auth option, `castor setup` and `castor reset` create two accounts, in dev only:

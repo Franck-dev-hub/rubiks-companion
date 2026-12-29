@@ -14,11 +14,11 @@ set_target() {
     case "$DEPLOY_TARGET" in
         prod)
             readonly NAME=$SLUG
-            readonly SECRET_KEYS="APP_SECRET POSTGRES_PASSWORD"
+            readonly SECRET_KEYS="APP_SECRET DATABASE_PASSWORD DATABASE_OWNER_PASSWORD"
             ;;
         preprod)
             readonly NAME=$SLUG-preprod
-            readonly SECRET_KEYS="APP_SECRET POSTGRES_PASSWORD PREPROD_AUTH_USER PREPROD_AUTH_HASH"
+            readonly SECRET_KEYS="APP_SECRET DATABASE_PASSWORD DATABASE_OWNER_PASSWORD PREPROD_AUTH_USER PREPROD_AUTH_HASH"
             ;;
         *)
             err "DEPLOY_TARGET must be prod or preprod, not ${DEPLOY_TARGET}"

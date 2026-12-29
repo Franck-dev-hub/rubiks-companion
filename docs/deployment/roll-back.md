@@ -21,8 +21,8 @@ When the release changed the schema, restore the dump on the server, in `~/Serve
 compose() { PROJECT_IMAGE_TAG=prod docker compose -f docker/compose.yaml -f docker/compose.prod.yaml \
   --env-file .env --env-file .env.prod --env-file .env.prod.local "$@"; }
 compose stop api
-compose exec -T database sh -c 'pg_restore --clean --if-exists -U "$POSTGRES_USER" -d "$POSTGRES_DB"' \
-  < ~/Server/backups/rubiks-companion/<dump>
+gunzip -c ~/Server/backups/rubiks-companion/<dump>.sql.gz | compose exec -T database \
+  sh -c 'MYSQL_PWD="$MARIADB_PASSWORD" mariadb --user="$MARIADB_USER" "$MARIADB_DATABASE"'
 ```
 
 Then run the roll back: the server deploys the earlier version and starts `api` again.

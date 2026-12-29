@@ -30,12 +30,12 @@ final readonly class FeatureInterests
         $this->connection->executeStatement(
             <<<'SQL'
                 INSERT INTO feature_interest (user_id, feature, page, views)
-                SELECT CAST(:user AS INT), CAST(:feature AS VARCHAR), CAST(:page AS VARCHAR), 1
-                WHERE (SELECT COUNT(*) FROM feature_interest WHERE user_id = :user AND (feature, page) <> (:feature, :page)) < :max
-                ON CONFLICT (user_id, feature, page) DO UPDATE SET views = feature_interest.views + 1
+                SELECT :user, :feature, :page, 1 FROM DUAL
+                WHERE (SELECT COUNT(*) FROM feature_interest f WHERE f.user_id = :owner AND (f.feature, f.page) <> (:other_feature, :other_page)) < :max
+                ON DUPLICATE KEY UPDATE views = feature_interest.views + 1
                 SQL,
-            ['user' => $user->getId(), 'feature' => $feature, 'page' => $page, 'max' => self::MAX_ROWS],
-            ['user' => Types::INTEGER, 'max' => Types::INTEGER],
+            ['user' => $user->getId(), 'feature' => $feature, 'page' => $page, 'owner' => $user->getId(), 'other_feature' => $feature, 'other_page' => $page, 'max' => self::MAX_ROWS],
+            ['user' => Types::INTEGER, 'owner' => Types::INTEGER, 'max' => Types::INTEGER],
         );
 
         return $this->hasAnswered($user, $feature);
@@ -72,16 +72,16 @@ final readonly class FeatureInterests
     {
         // An account counts once per feature, however many pages showed it.
         $counts = 'SUM(views) AS views, COUNT(DISTINCT user_id) AS users,
-            COUNT(DISTINCT user_id) FILTER (WHERE interested) AS interested,
-            COUNT(DISTINCT user_id) FILTER (WHERE NOT interested) AS not_interested';
+            COUNT(DISTINCT CASE WHEN interested THEN user_id END) AS wanted,
+            COUNT(DISTINCT CASE WHEN NOT interested THEN user_id END) AS unwanted';
 
         $summary = [];
-        foreach ($this->connection->iterateAssociative('SELECT feature, '.$counts.' FROM feature_interest GROUP BY feature ORDER BY interested DESC, feature') as $row) {
+        foreach ($this->connection->iterateAssociative('SELECT feature, '.$counts.' FROM feature_interest GROUP BY feature ORDER BY wanted DESC, feature') as $row) {
             if (\is_string($row['feature'])) {
                 $summary[$row['feature']] = [...self::counts($row), 'pages' => []];
             }
         }
-        foreach ($this->connection->iterateAssociative('SELECT feature, page, '.$counts.' FROM feature_interest GROUP BY feature, page ORDER BY interested DESC, page') as $row) {
+        foreach ($this->connection->iterateAssociative('SELECT feature, page, '.$counts.' FROM feature_interest GROUP BY feature, page ORDER BY wanted DESC, page') as $row) {
             ['feature' => $feature, 'page' => $page] = $row;
             if (\is_string($feature) && \is_string($page) && isset($summary[$feature])) {
                 $summary[$feature]['pages'][$page] = self::counts($row);
@@ -108,16 +108,16 @@ final readonly class FeatureInterests
     private static function counts(array $row): array
     {
         $int = static fn (string $key): int => is_numeric($row[$key] ?? null) ? (int) $row[$key] : 0;
-        $answers = $int('interested') + $int('not_interested');
+        $answers = $int('wanted') + $int('unwanted');
 
         return [
             'views' => $int('views'),
             'users' => $int('users'),
-            'interested' => $int('interested'),
-            'notInterested' => $int('not_interested'),
-            'rate' => (float) ($int('interested') / max(1, $int('users'))),
+            'interested' => $int('wanted'),
+            'notInterested' => $int('unwanted'),
+            'rate' => (float) ($int('wanted') / max(1, $int('users'))),
             // Among the answers only: silence is neither a yes nor a no.
-            'approval' => 0 === $answers ? null : (float) ($int('interested') / $answers),
+            'approval' => 0 === $answers ? null : (float) ($int('wanted') / $answers),
         ];
     }
 }

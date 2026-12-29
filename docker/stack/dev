@@ -6,6 +6,6 @@ docker/options/desktop.dev.yaml
 docker/options/google.yaml
 docker/options/mailer.yaml
 docker/options/mailpit.dev.yaml
-docker/options/pgadmin.dev.yaml
+docker/options/phpmyadmin.dev.yaml
 docker/options/redis.yaml
 docker/compose.project.yaml
