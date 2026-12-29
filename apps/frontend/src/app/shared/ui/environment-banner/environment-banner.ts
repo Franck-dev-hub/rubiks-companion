@@ -9,7 +9,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
-import { LucideChevronDown } from '@lucide/angular';
+import { IconChevronDown } from '@tabler/icons-angular';
 import { AppVersionService } from '../../../core/version/app-version.service';
 import { Icon } from '../icon/icon';
 
@@ -30,7 +30,7 @@ export class EnvironmentBanner {
   private readonly environment = inject(AppVersionService).environment;
   private readonly app = inject(ApplicationRef);
   private readonly tab = viewChild<ElementRef<HTMLElement>>('tab');
-  protected readonly icons = { unfold: LucideChevronDown };
+  protected readonly icons = { unfold: IconChevronDown };
   // Folded for this tab only: a new tab shows the name again.
   protected readonly folded = signal(sessionStorage.getItem(FOLDED) !== null);
 

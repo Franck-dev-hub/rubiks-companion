@@ -10,7 +10,7 @@
   min-height: 52px;
   padding: 4px 14px;
   border: 2px solid var(--option-border, var(--color-ground));
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   background: var(--color-surface);
   text-align: left;
   cursor: pointer;
@@ -19,8 +19,8 @@
 }
 
 @mixin current {
-  border-color: var(--option-border, var(--color-ink));
-  background: var(--color-surface-raised);
+  border-color: var(--option-border, var(--color-accent));
+  background: var(--selected);
 }
 
 @mixin text {

@@ -14,7 +14,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LucideChevronLeft, LucideChevronRight, LucideX } from '@lucide/angular';
+import { IconChevronLeft, IconChevronRight, IconX } from '@tabler/icons-angular';
 import { SheetHandle } from '../../core/sheet-handle';
 import { focusChoice } from '../ui/focus-choice';
 import { Icon } from '../ui/icon/icon';
@@ -51,9 +51,9 @@ export class FilterSheet {
   readonly result = input<string | null>(null);
 
   protected readonly icons = {
-    back: LucideChevronLeft,
-    open: LucideChevronRight,
-    close: LucideX,
+    back: IconChevronLeft,
+    open: IconChevronRight,
+    close: IconX,
   };
   private readonly fieldId = signal<string | null>(null);
   protected readonly field = computed(

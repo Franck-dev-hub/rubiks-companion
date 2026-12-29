@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe, provideTranslocoScope, translateObjectSignal } from '@jsverse/transloco';
-import { LucideChevronLeft } from '@lucide/angular';
+import { IconChevronLeft } from '@tabler/icons-angular';
 import { AccountService } from '../../core/account/account.service';
 import { AudienceSection } from '../../core/legal/audience-section';
 import { LanguageService } from '../../core/i18n/language.service';
@@ -102,7 +102,7 @@ export class LegalPage {
   readonly page = input.required<string>();
 
   protected readonly language = inject(LanguageService).language;
-  protected readonly back = LucideChevronLeft;
+  protected readonly back = IconChevronLeft;
   // A visitor came from the landing's footer: About has no menus for them to leave by.
   protected readonly admitted = inject(AccountService).admitted;
   // The scope prefixes the key itself: `legal.` here would look up legal.legal.<page>.

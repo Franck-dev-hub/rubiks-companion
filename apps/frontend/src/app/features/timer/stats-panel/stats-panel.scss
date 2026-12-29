@@ -13,7 +13,7 @@
   flex-direction: column;
   gap: 10px;
   padding: 20px 20px calc(12px + env(safe-area-inset-bottom));
-  border-radius: 26px 26px 0 0;
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
   background: var(--color-surface);
   view-transition-name: stats-panel;
 
@@ -156,7 +156,7 @@
   &__empty {
     margin: 0;
     padding: 14px 16px;
-    border-radius: 14px;
+    border-radius: var(--radius-control);
     background: var(--color-ground);
     font-size: 15px;
     line-height: 1.45;
@@ -257,7 +257,7 @@
 
     &__stat {
       padding: 12px 14px;
-      border-radius: 14px;
+      border-radius: var(--radius-control);
       background: var(--color-ground);
     }
 

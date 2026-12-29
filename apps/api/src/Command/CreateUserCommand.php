@@ -58,6 +58,8 @@ final readonly class CreateUserCommand
         $password = self::randomPassword();
         $user = new User($email, $username);
         $user->setPassword($this->hasher->hashPassword($user, $password));
+        // The admin who runs this answers for the address: no link is mailed.
+        $user->verifyEmail();
         $this->entityManager->persist($user);
         $this->entityManager->flush();
 

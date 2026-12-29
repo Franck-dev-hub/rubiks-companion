@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { LucideCheck, LucideLayers } from '@lucide/angular';
+import { IconCheck, IconStack2 } from '@tabler/icons-angular';
 import { AppLinkPipe } from '../../../core/i18n/app-link.pipe';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { CubeIcon } from '../../cubes/cube-icon';
@@ -52,7 +52,7 @@ export class SessionSheet {
   readonly heading = input.required<string>();
   readonly result = input<string | null>(null);
 
-  protected readonly icons = { check: LucideCheck, all: LucideLayers };
+  protected readonly icons = { check: IconCheck, all: IconStack2 };
   protected readonly time = formatResult;
   protected readonly fields = computed<FilterField[]>(() => {
     // Read for its change: the names below follow the language.

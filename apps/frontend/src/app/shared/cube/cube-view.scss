@@ -9,7 +9,7 @@
   margin: auto auto 0;
   padding: 0;
   border: 0;
-  border-radius: 26px 26px 0 0;
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
   background: var(--color-surface);
   color: var(--color-ink);
 
@@ -20,7 +20,7 @@
 
   @media (min-width: 40rem) {
     margin: auto;
-    border-radius: 26px;
+    border-radius: var(--radius-sheet);
   }
 
   &__body {
@@ -62,7 +62,7 @@
   &__primary {
     min-height: 52px;
     border: 0;
-    border-radius: 14px;
+    border-radius: var(--radius-control);
     background: var(--color-accent);
     color: var(--color-on-accent);
     font: inherit;

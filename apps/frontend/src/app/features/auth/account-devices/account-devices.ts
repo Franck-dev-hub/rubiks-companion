@@ -7,7 +7,7 @@ import {
   signal,
 } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { LucideMonitor, LucideSmartphone } from '@lucide/angular';
+import { IconDeviceDesktop, IconDeviceMobile } from '@tabler/icons-angular';
 import { AccountDataService, Device } from '../../../core/auth/account-data.service';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { Button } from '../../../shared/ui/button/button';
@@ -30,7 +30,7 @@ export class AccountDevices {
   private readonly transloco = inject(TranslocoService);
   private readonly language = inject(LanguageService).language;
 
-  protected readonly icons = { web: LucideMonitor, app: LucideSmartphone };
+  protected readonly icons = { web: IconDeviceDesktop, app: IconDeviceMobile };
   protected readonly devices = resource({ loader: () => this.data.devices() });
   protected readonly all = signal(false);
   // This device first, then the last seen: the API sorts them.

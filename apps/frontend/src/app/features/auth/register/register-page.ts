@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
-import { LucideLock, LucideMail, LucideUserRound } from '@lucide/angular';
+import { IconLock, IconMail, IconUser } from '@tabler/icons-angular';
 import { AuthService, FieldErrors } from '../../../core/auth/auth.service';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { Button } from '../../../shared/ui/button/button';
@@ -10,28 +10,40 @@ import { Field } from '../../../shared/ui/field/field';
 import { AuthCard } from '../auth-card/auth-card';
 import { passwordError } from '../auth-card/password';
 import { PasswordChecklist } from '../auth-card/password-checklist';
+import { ExternalButtons } from '../external-buttons/external-buttons';
+import { ResendLink } from '../resend-link/resend-link';
 
 const USERNAME = /^[a-z0-9._-]{3,30}$/i;
 
 @Component({
   selector: 'app-register-page',
-  imports: [FormsModule, RouterLink, TranslocoPipe, AuthCard, Field, Button, PasswordChecklist],
+  imports: [
+    FormsModule,
+    RouterLink,
+    TranslocoPipe,
+    AuthCard,
+    Field,
+    Button,
+    PasswordChecklist,
+    ExternalButtons,
+    ResendLink,
+  ],
   providers: [provideTranslocoScope('auth')],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './register-page.html',
 })
 export class RegisterPage {
   private readonly auth = inject(AuthService);
-  private readonly router = inject(Router);
 
   protected readonly language = inject(LanguageService).language;
-  protected readonly icons = { user: LucideUserRound, mail: LucideMail, lock: LucideLock };
+  protected readonly icons = { user: IconUser, mail: IconMail, lock: IconLock };
   protected readonly username = signal('');
   protected readonly email = signal('');
   protected readonly password = signal('');
   protected readonly confirmation = signal('');
   protected readonly pending = signal(false);
   protected readonly failure = signal<string | null>(null);
+  protected readonly sentTo = signal<string | null>(null);
 
   // Errors show once a field is left or the form is sent, and go as soon as the value changes.
   protected readonly sent = signal(false);
@@ -101,10 +113,10 @@ export class RegisterPage {
       email: this.email().trim(),
       password: this.password(),
     };
-    const outcome = await this.auth.register(values);
+    const outcome = await this.auth.register({ ...values, language: this.language() });
     this.pending.set(false);
     if (outcome.ok) {
-      await this.router.navigate(['/', this.language()]);
+      this.sentTo.set(values.email);
 
       return;
     }

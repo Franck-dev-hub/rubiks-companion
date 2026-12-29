@@ -46,6 +46,18 @@ final class UserListTest extends AdminTestCase
         self::assertSelectorTextContains('.pages__count', '1 to 2 of 2');
     }
 
+    public function testAnUnverifiedAccountIsNotShownActive(): void
+    {
+        $this->entityManager->persist(new User('grace@example.com', 'grace'));
+        $this->entityManager->flush();
+        $names = fn (string $status): array => $this->client->request('GET', '/admin/user?status='.$status)
+            ->filter('.account__name')->each(static fn (Crawler $name): string => $name->text());
+
+        self::assertSame(['ada', 'bob'], $names('active'));
+        self::assertSame(['grace'], $names('unverified'));
+        self::assertSelectorTextContains('.layout__badges', 'Unverified');
+    }
+
     public function testTheListShowsADeletionTheOwnerScheduled(): void
     {
         $deletion = new AccountDeletion($this->bob);

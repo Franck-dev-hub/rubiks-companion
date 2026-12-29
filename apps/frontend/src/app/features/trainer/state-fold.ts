@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LucideChevronDown } from '@lucide/angular';
+import { IconChevronDown } from '@tabler/icons-angular';
 import { LearningState } from '../../core/case-state';
 import { Icon } from '../../shared/ui/icon/icon';
 import { LearningMark } from './learning-mark';
@@ -32,5 +32,5 @@ export class StateFold {
   readonly state = input.required<LearningState>();
   readonly chosen = output<LearningState>();
 
-  protected readonly chevron = LucideChevronDown;
+  protected readonly chevron = IconChevronDown;
 }

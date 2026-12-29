@@ -66,22 +66,26 @@
           "Journaux de sécurité : l'e-mail saisi et l'adresse IP des connexions échouées, des réinitialisations de mot de passe et des changements de compte, pour bloquer les attaques.",
           "Journal d'accès : l'adresse IP, la page demandée et la date de chaque requête, pour retracer une attaque.",
           "Mesure d'usage : les jours où chaque compte a ouvert l'app, pour compter les comptes actifs. Elle n'est jamais partagée ni utilisée pour de la publicité.",
-          "Appareils : noms du navigateur et du système, dernière utilisation. Jamais l'adresse IP."
+          "Appareils : noms du navigateur et du système, dernière utilisation. Jamais l'adresse IP.",
+          "Connexion avec Google : l'identifiant de votre compte Google et son adresse e-mail, seulement si vous l'utilisez. Google sait alors que vous vous connectez à Rubik's Companion."
         ]
       },
       {
         "heading": "Utilisation",
         "paragraphs": [
           "Ces données servent seulement à faire fonctionner votre compte. Elles ne sont ni vendues ni cédées.",
-          "Un mail vous prévient d'un nouvel appareil, d'un nouveau mot de passe, de la double authentification coupée ou d'une suppression."
+          "Un mail vous prévient d'un nouvel appareil, d'un nouveau mot de passe, de la double authentification coupée ou d'une suppression.",
+          "Google Ireland Limited gère la connexion avec Google, selon ses propres règles : policies.google.com/privacy. Vos données peuvent y être traitées hors de l'Union européenne.",
+          "Un mail vous prévient d'une connexion avec Google ajoutée ou retirée."
         ]
       },
       {
         "heading": "Durée de conservation",
         "paragraphs": [
-          "Les données sont gardées tant que le compte existe, puis supprimées. La base est sauvegardée avant chaque mise à jour, et les 7 dernières sauvegardes sont gardées : vos données peuvent y rester après leur suppression.",
+          "Les données sont gardées tant que le compte existe, puis supprimées. Un compte dont l'adresse n'est jamais confirmée est supprimé après 7 jours. La base est sauvegardée avant chaque mise à jour, et les 7 dernières sauvegardes sont gardées : vos données peuvent y rester après leur suppression.",
           "Journal d'accès : 6 mois. Journaux de sécurité : 90 jours. Mesure d'usage : 13 mois. Changements faits par les admins : 1 an. Ensuite, ils sont supprimés.",
-          "Appareils : 30 jours après leur dernière utilisation. Un compte inutilisé 2 ans : mis en pause, une connexion le réveille. Inutilisé 10 ans : supprimé un mois après un mail."
+          "Appareils : 30 jours après leur dernière utilisation. Un compte inutilisé 2 ans : mis en pause, une connexion le réveille. Inutilisé 10 ans : supprimé un mois après un mail.",
+          "Connexion avec Google : jusqu'à ce que vous la retiriez dans les Réglages, ou que le compte soit supprimé."
         ]
       },
       {
@@ -99,7 +103,8 @@
       {
         "heading": "Cookies nécessaires",
         "paragraphs": [
-          "Un cookie de session garde votre connexion ouverte. Un second cookie, posé seulement si vous cochez « Rester connecté », la garde 30 jours. Ils sont nécessaires au service et ne demandent pas de consentement."
+          "Un cookie de session garde votre connexion ouverte. Un second cookie, posé seulement si vous cochez « Rester connecté », la garde 30 jours. Ils sont nécessaires au service et ne demandent pas de consentement.",
+          "Un cookie de 20 minutes vérifie que vous revenez de Google dans le même navigateur. Il n'est posé que si vous choisissez cette connexion."
         ]
       }
     ]

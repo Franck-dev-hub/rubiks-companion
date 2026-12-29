@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { LucideEyeOff, LucideHand, LucideZap } from '@lucide/angular';
+import { IconEyeOff, IconHandStop, IconBolt } from '@tabler/icons-angular';
 import { Icon } from '../ui/icon/icon';
 import { EventKind } from './events';
 
-const ICONS = { standard: LucideZap, oh: LucideHand, bf: LucideEyeOff };
+const ICONS = { standard: IconBolt, oh: IconHandStop, bf: IconEyeOff };
 
 // How the puzzle is solved: for speed, one-handed or blindfolded. Its button carries the words.
 @Component({

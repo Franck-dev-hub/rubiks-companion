@@ -1,14 +1,8 @@
-/* Out of the shell's side padding, so the header and the tint reach the edges of the content area. */
 .auth-card {
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
-  margin: 0 calc(var(--space-4) * -1) calc(var(--space-6) * -1);
-  background: radial-gradient(
-    ellipse 90% 70% at 50% 0%,
-    color-mix(in oklch, var(--accent) 16%, transparent),
-    transparent 70%
-  );
+  background: radial-gradient(ellipse 90% 70% at 50% 0%, var(--glow), transparent 70%);
 }
 
 /* Pinned from the top, never centred: a card that grows as errors show would move every field up,
@@ -74,6 +68,8 @@
   margin: 0;
   color: var(--ink-soft);
   text-align: center;
+  /* One sentence per line: the texts break with \n. */
+  white-space: pre-line;
 }
 
 .auth-card__link {

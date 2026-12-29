@@ -66,22 +66,26 @@
           "Registri di sicurezza: l'e-mail inserita e l'indirizzo IP degli accessi falliti, dei cambi di password e delle modifiche all'account, per fermare gli attacchi.",
           "Registro degli accessi: l'indirizzo IP, la pagina richiesta e la data di ogni richiesta, per risalire a un attacco.",
           "Conteggio d'uso: i giorni in cui ogni account ha aperto l'app, per contare gli account attivi. Non è mai condiviso né usato per la pubblicità.",
-          "Dispositivi: nome del browser e del sistema, ultimo uso. Mai l'indirizzo IP."
+          "Dispositivi: nome del browser e del sistema, ultimo uso. Mai l'indirizzo IP.",
+          "Accesso con Google: l'identificativo del tuo account Google e il suo indirizzo e-mail, solo se lo usi. Google sa allora che accedi a Rubik's Companion."
         ]
       },
       {
         "heading": "Uso",
         "paragraphs": [
           "Questi dati servono solo a gestire il tuo account. Non sono venduti né condivisi.",
-          "Un'e-mail ti avvisa di un nuovo dispositivo, di una nuova password, della verifica in due passaggi disattivata o di un'eliminazione."
+          "Un'e-mail ti avvisa di un nuovo dispositivo, di una nuova password, della verifica in due passaggi disattivata o di un'eliminazione.",
+          "Google Ireland Limited gestisce l'accesso con Google, secondo le proprie regole: policies.google.com/privacy. I tuoi dati possono esservi trattati fuori dall'Unione europea.",
+          "Un'e-mail ti avvisa quando un accesso con Google viene aggiunto o rimosso."
         ]
       },
       {
         "heading": "Conservazione",
         "paragraphs": [
-          "I dati sono conservati finché esiste l'account, poi eliminati. Il database è salvato prima di ogni aggiornamento e si conservano gli ultimi 7 backup: i tuoi dati possono restarvi dopo la loro eliminazione.",
+          "I dati sono conservati finché esiste l'account, poi eliminati. Un account il cui indirizzo non viene mai confermato è eliminato dopo 7 giorni. Il database è salvato prima di ogni aggiornamento e si conservano gli ultimi 7 backup: i tuoi dati possono restarvi dopo la loro eliminazione.",
           "Registro degli accessi: 6 mesi. Registri di sicurezza: 90 giorni. Conteggio d'uso: 13 mesi. Modifiche fatte dagli amministratori: 1 anno. Poi vengono eliminati.",
-          "Dispositivi: 30 giorni dopo l'ultimo uso. Un account inutilizzato per 2 anni: in pausa, un accesso lo riattiva. Inutilizzato per 10 anni: eliminato un mese dopo un'e-mail."
+          "Dispositivi: 30 giorni dopo l'ultimo uso. Un account inutilizzato per 2 anni: in pausa, un accesso lo riattiva. Inutilizzato per 10 anni: eliminato un mese dopo un'e-mail.",
+          "Accesso con Google: finché non lo rimuovi nelle Impostazioni o l'account non viene eliminato."
         ]
       },
       {
@@ -99,7 +103,8 @@
       {
         "heading": "Cookie necessari",
         "paragraphs": [
-          "Un cookie di sessione ti mantiene connesso. Un altro, solo se spunti \"Resta connesso\", ti mantiene connesso per 30 giorni. Servono al servizio e non richiedono consenso."
+          "Un cookie di sessione ti mantiene connesso. Un altro, solo se spunti \"Resta connesso\", ti mantiene connesso per 30 giorni. Servono al servizio e non richiedono consenso.",
+          "Un cookie di 20 minuti verifica che torni da Google nello stesso browser. Viene creato solo se scegli questo accesso."
         ]
       }
     ]

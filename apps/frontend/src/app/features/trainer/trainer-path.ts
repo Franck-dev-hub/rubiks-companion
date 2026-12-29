@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { LucideIcon, LucideCheck, LucideGrid3x3, LucideRoute, LucideShapes } from '@lucide/angular';
+import { TablerIcon, IconCheck, IconGrid3x3, IconRoute, IconIcons } from '@tabler/icons-angular';
 import { LanguageService } from '../../core/i18n/language.service';
 import { FilterBar } from '../../shared/filters/filter-bar';
 import { FilterField, FilterSheet } from '../../shared/filters/filter-sheet';
@@ -60,11 +60,11 @@ export class TrainerPath {
     this.offered() === null ? this.choice.method() : this.ownMethod(),
   );
 
-  protected readonly checkIcon = LucideCheck;
+  protected readonly checkIcon = IconCheck;
   protected readonly fieldIcons = {
-    puzzle: LucideGrid3x3,
-    method: LucideRoute,
-    set: LucideShapes,
+    puzzle: IconGrid3x3,
+    method: IconRoute,
+    set: IconIcons,
   };
   // The set on screen may belong to other methods than the one chosen before.
   protected readonly method = computed(() => {
@@ -125,7 +125,7 @@ export class TrainerPath {
     this.sheet().open(field);
   }
 
-  protected iconOf(field: string): LucideIcon {
+  protected iconOf(field: string): TablerIcon {
     return this.fieldIcons[field as TrainerField];
   }
 

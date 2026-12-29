@@ -10,7 +10,7 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
 // The app runs it once a day on its own, see PurgeTrigger: this is for a run by hand or from a timer.
-#[AsCommand('app:accounts:purge', 'Delete the accounts due for deletion, pause, warn or delete the unused ones')]
+#[AsCommand('app:accounts:purge', 'Delete the accounts due for deletion or never verified, pause, warn or delete the unused ones')]
 final readonly class PurgeAccountsCommand
 {
     public function __construct(private AccountPurge $purge)

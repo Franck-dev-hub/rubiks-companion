@@ -10,7 +10,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LucideRotateCcw, LucideX } from '@lucide/angular';
+import { IconRotate, IconX } from '@tabler/icons-angular';
 import { TimerSettingsService } from '../../../core/timer-settings.service';
 import { scrambledFacelets } from '../../../shared/cube/cube-pattern';
 import { CubeArrows } from '../../../shared/cube/cube-arrows';
@@ -19,11 +19,12 @@ import { FaceColours } from '../../../shared/cubes/cube';
 import { Icon } from '../../../shared/ui/icon/icon';
 import { ScrambleState } from '../scramble/scramble-state.service';
 import { ScramblePreview } from '../scramble-preview';
+import { Thumb } from '../../../shared/thumb/thumb';
 
 // The scrambled puzzle shown large: flat, or in 3D for a 3x3x3.
 @Component({
   selector: 'app-preview-sheet',
-  imports: [CubeArrows, CubeTurntable, Icon, ScramblePreview, TranslocoPipe],
+  imports: [CubeArrows, CubeTurntable, Icon, ScramblePreview, Thumb, TranslocoPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './preview-sheet.html',
   styleUrl: './preview-sheet.scss',
@@ -35,7 +36,7 @@ export class PreviewSheet {
   protected readonly turntable = viewChild(CubeTurntable);
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 
-  protected readonly icons = { close: LucideX, reset: LucideRotateCcw };
+  protected readonly icons = { close: IconX, reset: IconRotate };
   protected readonly views = ['flat', '3d'] as const;
   readonly isOpen = signal(false);
   protected readonly solid = computed(() => this.scramble.previewed()?.puzzle === '333');

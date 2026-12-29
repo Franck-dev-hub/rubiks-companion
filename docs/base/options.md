@@ -10,6 +10,7 @@ description: "What each base option adds. The options of this project are in .ba
 | preprod | Preprod stack behind basic auth | Deployed from rc tags, see [deployment](deployment.md) |
 | redis | Cache and session Redis instances | Nothing to do: cache and sessions use them |
 | auth | Sign-up, login, remember me, password reset, 2FA, `User` entity, bearer token for native builds | `castor backend:console app:user:create <email> <username>`, `app:user:promote <email>`, guards `signedIn` and `visitor` |
+| google | A "Continue with Google" button on the login and sign-up pages, and in Settings. Needs auth | Set its two keys, see [manual-steps](manual-steps.md#8-google-sign-in). Without them, no button and nothing sent to Google |
 | interest | "I'm interested" buttons on the features not built yet, counted per account and page. Needs auth | See [back-office](back-office.md#feature-interest) |
 | messenger | Async transport in Postgres, a worker | Route messages in `config/packages/messenger.yaml` |
 | mailpit | Mailer, Mailpit in dev, error reports | Mails at `/_dev/mail/`; in prod set `MAILER_DSN`, `MAILER_FROM`, `ERROR_REPORT_TO` |
@@ -27,6 +28,13 @@ The deploy refuses to start while one is still `change-me` on the server.
 
 ## Traps
 
+- `castor setup:env` does not fill `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, and the deploy
+  does
+  not ask for them: both come from Google, and empty means off.
+- An outside login of the project's own is one class that implements `ExternalProvider`, in the api,
+  and `provideExternalProvider()` in `app.config.ts`, with a logo in `public/external/`.
+- With auth, no one can sign up until `MAILER_DSN` names a real mail server: the account opens
+  from a mailed link, and sign-up refuses with a clear message meanwhile.
 - The cookies page promises a truncated IP and 25 months of data: Matomo keeps everything until
   [manual-steps](manual-steps.md) sets it.
 - The messenger worker gets the env of `docker/compose.yaml` only.

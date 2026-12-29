@@ -77,6 +77,7 @@
   },
   "placeholders": {
     "lead": "Texts to complete before going live:",
+    "landing": "Home page",
     "fold": "Fold the banner",
     "unfold": "Unfold the banner"
   },

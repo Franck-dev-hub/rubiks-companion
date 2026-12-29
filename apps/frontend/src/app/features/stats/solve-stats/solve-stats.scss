@@ -30,7 +30,7 @@
     gap: 1px;
     margin: 0;
     overflow: hidden;
-    border-radius: 20px;
+    border-radius: var(--radius-panel);
     background: var(--color-line-soft);
 
     @media (min-width: 56rem) {

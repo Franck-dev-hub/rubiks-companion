@@ -8,7 +8,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LucideCircle, LucideCircleCheck } from '@lucide/angular';
+import { IconCircle, IconCircleCheck } from '@tabler/icons-angular';
 import { Icon } from '../../../shared/ui/icon/icon';
 import {
   containsIdentity,
@@ -168,7 +168,7 @@ export class PasswordChecklist {
   /** Set once the form was sent: the rules still unmet turn red. */
   readonly checked = input(false);
 
-  protected readonly icons = { met: LucideCircleCheck, todo: LucideCircle };
+  protected readonly icons = { met: IconCircleCheck, todo: IconCircle };
   protected readonly steps = [1, 2, 3, 4];
   protected readonly unsupported = computed(() => unsupportedCharacters(this.password()));
   private readonly estimator = signal<Estimator | null>(null);

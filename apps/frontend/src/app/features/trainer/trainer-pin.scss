@@ -7,7 +7,7 @@
   height: 100%;
   min-height: 44px;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--color-muted);
   cursor: pointer;

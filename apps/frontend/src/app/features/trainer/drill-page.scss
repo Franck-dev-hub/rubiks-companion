@@ -28,7 +28,7 @@
     min-height: 44px;
     margin-left: -8px;
     padding: 0 12px 0 8px;
-    border-radius: 12px;
+    border-radius: var(--radius-control);
     color: var(--color-accent);
     font-weight: 600;
     text-decoration: none;
@@ -102,7 +102,7 @@
 
   &__step {
     padding: 6px 12px;
-    border-radius: 10px;
+    border-radius: var(--radius-inner);
     background: var(--color-surface);
     color: var(--color-muted);
 
@@ -159,7 +159,7 @@
 
   &__figure {
     padding: 10px 12px;
-    border-radius: 14px;
+    border-radius: var(--radius-control);
     background: var(--color-surface);
   }
 
@@ -243,7 +243,7 @@
     min-height: 44px;
     padding: 0 16px;
     border: 0;
-    border-radius: 12px;
+    border-radius: var(--radius-control);
     background: var(--color-surface);
     font-weight: 600;
     cursor: pointer;

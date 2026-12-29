@@ -1,0 +1,6 @@
+# Both empty: no Google button, and nothing is ever sent to Google.
+services:
+  api:
+    environment:
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}

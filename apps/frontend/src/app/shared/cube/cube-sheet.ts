@@ -4,10 +4,11 @@ import { SheetHandle } from '../../core/sheet-handle';
 import { platformOf } from './platform';
 import { CubeViewMode, TimerSettingsService } from '../../core/timer-settings.service';
 import { SmartCubeService, bluetoothAddress } from './smart-cube.service';
+import { Thumb } from '../thumb/thumb';
 
 @Component({
   selector: 'app-cube-sheet',
-  imports: [SheetHandle, TranslocoPipe],
+  imports: [SheetHandle, Thumb, TranslocoPipe],
   templateUrl: './cube-sheet.html',
   styleUrl: './cube-sheet.scss',
 })

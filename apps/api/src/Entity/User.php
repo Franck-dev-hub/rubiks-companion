@@ -44,6 +44,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
     #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $pausedAt = null;
 
+    // While null, the login refuses the account and the purge ends up deleting it.
+    #[ORM\Column(type: Types::DATETIME_IMMUTABLE, nullable: true)]
+    private ?\DateTimeImmutable $emailVerifiedAt = null;
+
     // Null keeps the accent: the front end holds the list of hues.
     #[ORM\Column(length: 16, nullable: true)]
     private ?string $avatarHue = null;
@@ -73,6 +77,21 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
     {
         $this->email = $email;
         $this->endSessions();
+    }
+
+    public function getEmailVerifiedAt(): ?\DateTimeImmutable
+    {
+        return $this->emailVerifiedAt;
+    }
+
+    public function isEmailVerified(): bool
+    {
+        return $this->emailVerifiedAt instanceof \DateTimeImmutable;
+    }
+
+    public function verifyEmail(): void
+    {
+        $this->emailVerifiedAt ??= new \DateTimeImmutable();
     }
 
     public function getUsername(): string

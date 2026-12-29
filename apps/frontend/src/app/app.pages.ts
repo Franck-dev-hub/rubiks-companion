@@ -1,18 +1,18 @@
 import { Type } from '@angular/core';
 import {
-  LucideBox,
-  LucideChartLine,
-  LucideIcon,
-  LucideRoute,
-  LucideTarget,
-  LucideTimer,
-} from '@lucide/angular';
+  IconCube,
+  IconChartLine,
+  TablerIcon,
+  IconRoute,
+  IconTarget,
+  IconStopwatch,
+} from '@tabler/icons-angular';
 
 export interface AppPage {
   /** The path under /:lang/. The key names its label. */
   readonly path: string;
   readonly key: 'timer' | 'path' | 'trainer' | 'cubes' | 'stats';
-  readonly icon: LucideIcon;
+  readonly icon: TablerIcon;
   readonly load: () => Promise<Type<unknown>>;
 }
 
@@ -21,31 +21,31 @@ export const APP_PAGES: readonly AppPage[] = [
   {
     path: 'timer',
     key: 'timer',
-    icon: LucideTimer,
+    icon: IconStopwatch,
     load: () => import('./features/timer/timer-page').then((page) => page.TimerPage),
   },
   {
     path: 'path',
     key: 'path',
-    icon: LucideRoute,
+    icon: IconRoute,
     load: () => import('./features/path/path-page').then((page) => page.PathPage),
   },
   {
     path: 'trainer',
     key: 'trainer',
-    icon: LucideTarget,
+    icon: IconTarget,
     load: () => import('./features/trainer/trainer-page').then((page) => page.TrainerPage),
   },
   {
     path: 'cubes',
     key: 'cubes',
-    icon: LucideBox,
+    icon: IconCube,
     load: () => import('./features/cubes/cubes-page').then((page) => page.CubesPage),
   },
   {
     path: 'stats',
     key: 'stats',
-    icon: LucideChartLine,
+    icon: IconChartLine,
     load: () => import('./features/stats/stats-page').then((page) => page.StatsPage),
   },
 ];

@@ -1,5 +1,6 @@
 @use '../../../styles/foot-bar';
 @use '../../../styles/interaction';
+@use '../../../styles/thumb';
 @use './action';
 
 :host {
@@ -93,10 +94,12 @@
   }
 
   &__sizes {
+    @include thumb.track;
+
     display: flex;
     gap: 2px;
     padding: 4px;
-    border-radius: 12px;
+    border-radius: var(--radius-control);
     background: var(--color-ground);
   }
 
@@ -105,7 +108,7 @@
     min-height: 44px;
     padding: 0 8px;
     border: 0;
-    border-radius: 9px;
+    border-radius: var(--radius-inner);
     background: transparent;
     color: var(--color-ink);
     font-size: 15px;
@@ -121,10 +124,7 @@
     }
 
     &--on {
-      background: var(--color-accent);
-      color: var(--color-on-accent);
-
-      @include interaction.hover-accent;
+      color: var(--on-selected);
     }
   }
 

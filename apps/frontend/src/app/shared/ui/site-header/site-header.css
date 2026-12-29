@@ -56,8 +56,8 @@
 }
 
 .site-header__action--primary {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--action);
+  color: var(--on-action);
 }
 
 .site-header__action--ghost {

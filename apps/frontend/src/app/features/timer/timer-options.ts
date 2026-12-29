@@ -8,11 +8,12 @@ import {
   ScrambleMode,
   TimerSettingsService,
 } from '../../core/timer-settings.service';
+import { Thumb } from '../../shared/thumb/thumb';
 
 // The timer's own options, opened from the gear in its bar.
 @Component({
   selector: 'app-timer-options',
-  imports: [AppLinkPipe, SheetHandle, RouterLink, TranslocoPipe],
+  imports: [AppLinkPipe, RouterLink, SheetHandle, Thumb, TranslocoPipe],
   templateUrl: './timer-options.html',
   styleUrl: './timer-options.scss',
 })

@@ -79,13 +79,29 @@ final class AccountLifecycleTest extends KernelTestCase
         self::assertInstanceOf(User::class, $this->find('root'), 'Admins are never purged for inactivity.');
     }
 
+    public function testASignUpNeverVerifiedGoesAfterAWeek(): void
+    {
+        $this->account('ada', created: '-8 days', verified: false);
+        $this->account('new', created: '-6 days', verified: false);
+        $this->account('bob', created: '-8 days');
+
+        self::assertSame(['deleted' => 1, 'paused' => 0, 'warned' => 0], $this->purge());
+
+        self::assertNull($this->find('ada'));
+        self::assertInstanceOf(User::class, $this->find('new'));
+        self::assertInstanceOf(User::class, $this->find('bob'));
+    }
+
     /**
      * @param list<string> $roles
      */
-    private function account(string $name, array $roles = [], string $created = 'now'): User
+    private function account(string $name, array $roles = [], string $created = 'now', bool $verified = true): User
     {
         $user = new User($name.'@example.com', $name);
         $user->setRoles($roles);
+        if ($verified) {
+            $user->verifyEmail();
+        }
         $this->entityManager->persist($user);
         $this->entityManager->flush();
         $this->entityManager->getConnection()->executeStatement('UPDATE app_user SET created_at = ? WHERE id = ?', [(new \DateTimeImmutable($created))->format('Y-m-d H:i:s'), $user->getId()]);

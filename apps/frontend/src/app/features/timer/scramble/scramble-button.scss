@@ -21,7 +21,7 @@
     margin: 0;
     padding: 6px;
     border: 0;
-    border-radius: 16px;
+    border-radius: var(--radius-panel);
     background: var(--color-surface-raised);
     box-shadow: var(--shadow-overlay);
     color: var(--color-ink);

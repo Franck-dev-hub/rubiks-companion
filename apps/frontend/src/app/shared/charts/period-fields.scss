@@ -5,7 +5,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
   padding: 8px;
-  border-radius: 18px;
+  border-radius: var(--radius-panel);
   background: var(--color-ground);
 
   &__presets {
@@ -21,7 +21,7 @@
     min-width: 0;
     min-height: 44px;
     border: 2px solid transparent;
-    border-radius: 12px;
+    border-radius: var(--radius-control);
     background: var(--color-surface);
     color: var(--color-ink);
   }
@@ -38,8 +38,8 @@
 
   &__preset[aria-pressed='true'],
   &__date--current {
-    border-color: var(--color-ink);
-    background: var(--color-surface-raised);
+    border-color: var(--color-accent);
+    background: var(--selected);
   }
 
   &__date {
@@ -57,7 +57,7 @@
     min-height: 44px;
     padding: 0 6px 0 0;
     border: 0;
-    border-radius: 10px;
+    border-radius: var(--radius-inner);
     background: transparent;
     color: var(--color-ink);
     font: inherit;

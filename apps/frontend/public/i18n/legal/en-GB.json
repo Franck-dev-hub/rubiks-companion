@@ -66,22 +66,26 @@
           "Security logs: the email typed and the IP address of failed logins, password resets and account changes, to stop attacks.",
           "Access log: the IP address, the page asked for and the date of each request, to trace an attack.",
           "Use counts: the days each account opened the app, to count active accounts. They are never shared nor used for advertising.",
-          "Devices: browser and system names, last use. Never the IP address."
+          "Devices: browser and system names, last use. Never the IP address.",
+          "Sign-in with Google: the id of your Google account and its email address, only if you use it. Google then knows that you sign in to Rubik's Companion."
         ]
       },
       {
         "heading": "Use",
         "paragraphs": [
           "This data only serves to run your account. It is neither sold nor shared.",
-          "A mail warns you of a new device, a new password, two-factor turned off or a deletion."
+          "A mail warns you of a new device, a new password, two-factor turned off or a deletion.",
+          "Google Ireland Limited runs the sign-in with Google, under its own rules: policies.google.com/privacy. Your data may be processed there outside the European Union.",
+          "A mail warns you when a sign-in with Google is added or removed."
         ]
       },
       {
         "heading": "Retention",
         "paragraphs": [
-          "Data is kept while the account exists, then deleted. The database is backed up before each update, and the last 7 backups are kept: your data may stay in them after its deletion.",
+          "Data is kept while the account exists, then deleted. An account whose email is never confirmed is deleted after 7 days. The database is backed up before each update, and the last 7 backups are kept: your data may stay in them after its deletion.",
           "Access log: 6 months. Security logs: 90 days. Use counts: 13 months. Changes made by admins: 1 year. Then they are deleted.",
-          "Devices: 30 days after their last use. An account unused for 2 years: paused, a login wakes it. Unused for 10 years: deleted a month after a mail."
+          "Devices: 30 days after their last use. An account unused for 2 years: paused, a login wakes it. Unused for 10 years: deleted a month after a mail.",
+          "Sign-in with Google: until you remove it in Settings, or the account is deleted."
         ]
       },
       {
@@ -99,7 +103,8 @@
       {
         "heading": "Necessary cookies",
         "paragraphs": [
-          "A session cookie keeps you logged in. A second one, set only if you tick \"Stay logged in\", keeps you logged in for 30 days. They are needed by the service and require no consent."
+          "A session cookie keeps you logged in. A second one, set only if you tick \"Stay logged in\", keeps you logged in for 30 days. They are needed by the service and require no consent.",
+          "A 20-minute cookie checks that you come back from Google in the same browser. It is set only if you choose this sign-in."
         ]
       }
     ]

@@ -1,4 +1,5 @@
 @use '../../../styles/interaction';
+@use '../../../styles/thumb';
 
 // Still read out by a screen reader.
 @mixin name-read-only {
@@ -15,10 +16,12 @@
 }
 
 .progress-filter {
+  @include thumb.track;
+
   display: flex;
   gap: 2px;
   padding: 4px;
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   background: var(--color-surface);
 
   &__option {
@@ -31,7 +34,7 @@
     min-height: 44px;
     padding: 0 8px;
     border: 0;
-    border-radius: 10px;
+    border-radius: var(--radius-inner);
     background: transparent;
     font-size: 14px;
     font-stretch: 90%;
@@ -45,7 +48,7 @@
     }
 
     &--on {
-      background: var(--color-ground);
+      color: var(--on-selected);
     }
 
     @include interaction.hover;

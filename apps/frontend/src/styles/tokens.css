@@ -23,7 +23,16 @@
   /* Mixed from the accent, so an app that changes only --accent keeps matching tints. */
   --accent-soft: color-mix(in oklch, var(--accent) 12%, var(--surface));
   --on-accent-soft: color-mix(in oklch, var(--accent) 75%, var(--ink));
+  /* The chosen option of a group of segments. */
+  --selected: var(--surface);
+  --on-selected: var(--ink);
+  /* What sits behind an icon: in a row of cards, then alone on an empty screen. */
+  --tile: var(--accent-soft);
+  --tile-size: 2.5rem;
+  --tile-lone: var(--raised);
   --focus: var(--accent);
+  /* The tint behind the sign-in card and the landing: transparent turns it off. */
+  --glow: color-mix(in oklch, var(--accent) 16%, transparent);
   --knob: #ffffff;
   --success: #0f7a43;
   --success-soft: #e2f2e9;
@@ -71,6 +80,13 @@
   /* 44px: WCAG 2.5.5 (AAA), above the 24px of 2.5.8. */
   --target-min: 2.75rem;
   --control-height: 3rem;
+  /* The rows of a ledger: airy, the panel reads as a few calm choices. */
+  --row-height: 5.25rem;
+  /* The rows of the settings: their least height, their inset, then the buttons and segments in them. */
+  --setting-height: 4rem;
+  --setting-inset: var(--space-3);
+  --setting-control: var(--control-height);
+  --setting-segment: var(--target-min);
   --tab-bar-height: 4rem;
   --rail-width: 4.5rem;
   --sidebar-width: 14.5rem;

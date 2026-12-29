@@ -18,7 +18,7 @@ final class EmailChangeLinkTest extends AccountTestCase
         self::assertResponseStatusCodeSame(204);
 
         $this->json('POST', '/api/auth/register', ['username' => 'victim', 'email' => self::EMAIL, 'password' => self::NEW_PASSWORD]);
-        self::assertResponseStatusCodeSame(201);
+        self::assertResponseStatusCodeSame(204);
         $this->client->getCookieJar()->clear();
         $this->json('POST', '/api/auth/email/confirm', $kept);
 

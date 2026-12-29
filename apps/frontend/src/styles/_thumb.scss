@@ -1,0 +1,26 @@
+// The background of the pressed choice, on a group that carries the appThumb directive.
+@mixin track {
+  position: relative;
+  // Keeps the thumb above the track and under the labels.
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 4px;
+    bottom: 4px;
+    left: 0;
+    width: var(--thumb-width, 0);
+    border-radius: var(--radius-inner);
+    background: var(--selected);
+    transform: translateX(var(--thumb-x, 0));
+    transition:
+      transform var(--duration) cubic-bezier(0.2, 0.8, 0.2, 1),
+      width var(--duration) cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  &.thumb-still::before {
+    transition: none;
+  }
+}

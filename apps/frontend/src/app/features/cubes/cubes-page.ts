@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LucidePlus } from '@lucide/angular';
+import { IconPlus } from '@tabler/icons-angular';
 import { AppLinkPipe } from '../../core/i18n/app-link.pipe';
 import { UndoToast } from '../../core/undo-toast';
 import { CubesService } from '../../shared/cubes/cubes.service';
@@ -40,7 +40,7 @@ import { OptionsSheet } from './options-sheet';
 export class CubesPage {
   protected readonly cubes = inject(CubesService);
 
-  protected readonly addIcon = LucidePlus;
+  protected readonly addIcon = IconPlus;
   protected readonly arranging = signal(false);
   // A card is being dragged, so the others slide out of its way.
   protected readonly dragging = signal(false);

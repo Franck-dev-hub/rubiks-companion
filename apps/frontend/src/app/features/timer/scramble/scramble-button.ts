@@ -1,6 +1,6 @@
 import { Component, DestroyRef, ElementRef, inject, viewChild } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LucideChevronLeft, LucideChevronRight, LucideRotateCw } from '@lucide/angular';
+import { IconChevronLeft, IconChevronRight, IconRotateClockwise } from '@tabler/icons-angular';
 import { Icon } from '../../../shared/ui/icon/icon';
 import { ScrambleState } from './scramble-state.service';
 
@@ -16,9 +16,9 @@ const HOLD_MS = 450;
 export class ScrambleButton {
   protected readonly scramble = inject(ScrambleState);
   protected readonly icons = {
-    renew: LucideRotateCw,
-    previous: LucideChevronLeft,
-    next: LucideChevronRight,
+    renew: IconRotateClockwise,
+    previous: IconChevronLeft,
+    next: IconChevronRight,
   };
   private readonly button = viewChild.required<ElementRef<HTMLElement>>('button');
   private readonly menu = viewChild.required<ElementRef<HTMLElement>>('menu');

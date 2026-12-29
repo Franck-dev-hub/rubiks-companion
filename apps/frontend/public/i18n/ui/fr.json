@@ -77,6 +77,7 @@
   },
   "placeholders": {
     "lead": "Textes à compléter avant la mise en ligne :",
+    "landing": "Page d'accueil",
     "fold": "Replier le bandeau",
     "unfold": "Déplier le bandeau"
   },

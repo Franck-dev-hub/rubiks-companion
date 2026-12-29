@@ -17,7 +17,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
       z-index: 2;
       bottom: calc(100% + 4px);
       padding: 6px 10px;
-      border-radius: 8px;
+      border-radius: var(--radius-inner);
       background: var(--color-ink);
       color: var(--color-surface);
       font-size: 13px;

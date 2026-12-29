@@ -8,7 +8,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LucideSettings } from '@lucide/angular';
+import { IconSettings } from '@tabler/icons-angular';
 import { CubeNet } from '../../shared/cube/cube-net';
 import { ScrambleGuide } from '../../shared/cube/scramble-guide';
 import { CubeView } from '../../shared/cube/cube-view';
@@ -68,7 +68,7 @@ import { TimerSettingsService } from '../../core/timer-settings.service';
   },
 })
 export class TimerPage {
-  protected readonly settingsIcon = LucideSettings;
+  protected readonly settingsIcon = IconSettings;
   protected readonly cubes = inject(CubesService);
   protected readonly settings = inject(TimerSettingsService);
   protected readonly smartCube = inject(SmartCubeService);

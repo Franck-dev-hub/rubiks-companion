@@ -20,8 +20,8 @@ description: "Role tokens in tokens.css, the edition in project.css, components 
   office shows the dark one, and takes its colours from
   `apps/api/public/admin-assets/project.css` (yours): repeat a dark `--accent` there.
   Check each colour you add: 4.5:1 for text, 3:1 for lines and icons.
-- `src/app/shared/ui/` holds the shared components; icons come from Lucide:
-  `<app-icon [icon]="LucideHouse" />`, see https://lucide.dev/icons.
+- `src/app/shared/ui/` holds the shared components; icons come from Tabler Icons:
+  `<app-icon [icon]="IconHome" />`, see https://tabler.io/icons.
 - The menu shows 3 or 5 pages, listed in `src/app/app.pages.ts`: a bottom bar on phones, a
   folding side menu from 56rem. A page without its screen shows "Bientôt disponible".
 - The texts of À propos (legal notice, terms, privacy, cookies, FAQ, contact) are in
