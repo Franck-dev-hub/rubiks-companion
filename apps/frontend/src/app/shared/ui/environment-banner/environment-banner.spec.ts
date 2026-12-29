@@ -1,76 +1,76 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import en from '../../../../../public/i18n/ui/en-GB.json';
 import { translocoTesting, translocoTestingProviders } from '../../../../testing/transloco-testing';
 import { AppEnvironment, AppVersionService } from '../../../core/version/app-version.service';
 import { EnvironmentBanner } from './environment-banner';
 
 describe('EnvironmentBanner', () => {
-  // jsdom has no Web Animations: each test says whether motion is allowed.
-  const allowMotion = (allowed: boolean) => {
-    vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: !allowed } as MediaQueryList);
-    const animate = vi.fn();
-    HTMLElement.prototype.animate = animate;
-
-    return animate;
-  };
-
-  afterEach(() => {
-    sessionStorage.clear();
-    vi.restoreAllMocks();
-    // The test files share one jsdom: a fake left here would break the next one.
-    Reflect.deleteProperty(HTMLElement.prototype, 'animate');
-  });
-
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: translocoTesting({ 'en-GB': {}, 'ui/en-GB': en }),
-      providers: [translocoTestingProviders],
+      providers: [translocoTestingProviders, provideRouter([])],
     });
   });
+
+  afterEach(() => sessionStorage.clear());
 
   const render = (environment: AppEnvironment) => {
     TestBed.inject(AppVersionService).environment.set(environment);
     const fixture = TestBed.createComponent(EnvironmentBanner);
     fixture.detectChanges();
+    const element = fixture.nativeElement as HTMLElement;
 
-    return { fixture, element: fixture.nativeElement as HTMLElement };
+    return { fixture, element, tab: () => element.querySelector<HTMLButtonElement>('button') };
   };
+  const toolbar = (element: HTMLElement) =>
+    vi.waitFor(() => {
+      const found = element.querySelector('app-environment-toolbar');
+      expect(found).not.toBeNull();
+    });
+  const escape = () =>
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
 
-  it('names the environment in dev and in preprod', () => {
-    const label = (environment: AppEnvironment) =>
-      render(environment)
-        .element.querySelector(`.environment-banner--${environment}`)
-        ?.textContent?.trim();
+  it('starts folded, its corner named for screen readers', () => {
+    const { element, tab } = render('preprod');
 
-    expect(label('dev')).toBe(en.environment.dev);
-    expect(label('preprod')).toBe(en.environment.preprod);
-  });
-
-  it('folds to an arrow on a click, keeps the name for screen readers, and unfolds on the next', async () => {
-    allowMotion(false);
-    const { fixture, element } = render('preprod');
-    const tab = () => element.querySelector<HTMLButtonElement>('.environment-banner__tab');
-
-    tab()?.click();
-    await fixture.whenStable();
-    expect(element.querySelector('.environment-banner--folded')).not.toBeNull();
+    expect(element.querySelector('.environment-banner--preprod')).not.toBeNull();
     expect(tab()?.textContent?.trim()).toBe('');
     expect(tab()?.getAttribute('aria-label')).toBe(en.environment.preprod);
     expect(tab()?.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('opens on a click, stays open after a reload, and folds on the next click', async () => {
+    const { element, fixture, tab } = render('preprod');
+    tab()?.click();
+    await toolbar(element);
+    expect(tab()?.textContent?.trim()).toBe(en.environment.preprod);
+
+    const reloaded = TestBed.createComponent(EnvironmentBanner);
+    reloaded.detectChanges();
+    await toolbar(reloaded.nativeElement as HTMLElement);
+    reloaded.destroy();
 
     tab()?.click();
     await fixture.whenStable();
-    expect(element.querySelector('.environment-banner--folded')).toBeNull();
-    expect(tab()?.textContent?.trim()).toBe(en.environment.preprod);
+    expect(element.querySelector('app-environment-toolbar')).toBeNull();
   });
 
-  it('slides between the centre and the corner, unless motion is reduced', async () => {
-    const animate = allowMotion(true);
-    const { fixture, element } = render('dev');
+  it('closes the open menu on Escape, then the bar', async () => {
+    const { element, fixture, tab } = render('preprod');
+    tab()?.click();
+    await toolbar(element);
+    const menu = element.querySelector('details') as HTMLDetailsElement;
+    menu.open = true;
 
-    element.querySelector<HTMLButtonElement>('.environment-banner__tab')?.click();
+    escape();
     await fixture.whenStable();
-    expect(animate).toHaveBeenCalledOnce();
+    expect(menu.open).toBe(false);
+    expect(element.querySelector('app-environment-toolbar')).not.toBeNull();
+
+    escape();
+    await fixture.whenStable();
+    expect(element.querySelector('app-environment-toolbar')).toBeNull();
   });
 
   it('shows nothing in prod', () => {

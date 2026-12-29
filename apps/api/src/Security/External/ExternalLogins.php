@@ -64,10 +64,32 @@ final readonly class ExternalLogins
             return true;
         });
         if ($removed) {
-            $this->log->record(SecurityLog::EXTERNAL_LOGIN_REMOVED, $user->getEmail());
-            $this->mails->externalLoginRemoved($user, $this->providers->label($provider));
+            $this->announceRemoved($user, $provider);
         }
 
         return $removed;
+    }
+
+    /**
+     * Every one of them, for a password chosen by the owner to replace: the caller flushes, then announces each.
+     *
+     * @return list<string> their providers
+     */
+    public function clear(User $user): array
+    {
+        $logins = $this->of($user);
+        foreach ($logins as $login) {
+            $this->entityManager->remove($login);
+        }
+
+        return array_keys($logins);
+    }
+
+    public function announceRemoved(User $user, string ...$providers): void
+    {
+        foreach ($providers as $provider) {
+            $this->log->record(SecurityLog::EXTERNAL_LOGIN_REMOVED, $user->getEmail());
+            $this->mails->externalLoginRemoved($user, $this->providers->label($provider));
+        }
     }
 }

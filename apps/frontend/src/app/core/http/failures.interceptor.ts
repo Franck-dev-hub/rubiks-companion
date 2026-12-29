@@ -22,12 +22,14 @@ export const failuresInterceptor: HttpInterceptorFn = (request, next) => {
   return next(request).pipe(
     catchError((error: unknown) => {
       if (error instanceof HttpErrorResponse && error.status !== 401) {
+        const token = error.headers.get('X-Debug-Token');
         last.failure.set({
           method: request.method,
           // The path only: a query may carry a reset link's hash.
           path: request.url.split('?')[0],
           status: error.status,
           at: new Date().toISOString(),
+          ...(token === null ? {} : { profiler: `/_profiler/${token}` }),
         });
       }
       // The API is down or restarting: the maintenance page shows in place, so a reload tries the same URL.

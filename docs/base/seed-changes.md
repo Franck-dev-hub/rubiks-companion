@@ -165,9 +165,9 @@ Apps installed before this update still sign up: they open signed out, without s
 2. An account may now have an empty password: code of the project that asks for the password itself
    calls `IdentityCheck::refusal()` instead, which takes a mailed code from those accounts.
 3. A test of the project that compares the whole answer of `/api/auth/me` finds `hasPassword` in it.
-4. Linking by mail erases the password of an account never confirmed. The accounts older than
-   `Version20260110000000` all count as confirmed: theirs is kept, even if no one proved the
-   address.
+4. Linking by mail erases the password of an account whose address no one proved.
+   `Version20260112000000` arrives alone and lists the accounts that `Version20260110000000` took
+   as confirmed: they still log in, and leave the list at their first proof by mail.
 5. The `main` firewall now loads accounts with the `logins` provider: a project that copied
    `security.yaml` copies it again.
 
@@ -188,3 +188,14 @@ Nothing to do: a project keeps its own landing. To take the new one, copy
 `apps/frontend/src/app/features/landing/`, `public/i18n/landing/`, `public/images/landing/` and
 `tools/section-pictures/` from the base's `core/seed/`, with the `--brand-*` colours of its
 `project.css`, then write its texts, its preview and its drawings.
+
+## Environment toolbar
+
+The banner of dev and preprod is now a strip on the left, with a toolbar behind its corner.\
+Run `castor up` once after the update: the api container then sees the git folder, and the toolbar
+the branch.
+
+## Logger silent in tests
+
+`config/packages/logger.yaml` silences the logger in the test environment, or mutation testing would
+not start. A project that did it in its own `services.yaml` can remove it there.

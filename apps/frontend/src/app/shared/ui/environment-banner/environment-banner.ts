@@ -1,38 +1,35 @@
+import { NgComponentOutlet } from '@angular/common';
 import {
-  ApplicationRef,
   ChangeDetectionStrategy,
   Component,
   ElementRef,
+  Type,
   computed,
   inject,
   signal,
-  viewChild,
 } from '@angular/core';
 import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
-import { IconChevronDown } from '@tabler/icons-angular';
 import { AppVersionService } from '../../../core/version/app-version.service';
-import { Icon } from '../icon/icon';
+import { EnvironmentChevron } from './environment-chevron';
 
-const FOLDED = 'environment-banner-folded';
-// As --duration in tokens.css.
-const SLIDE_MS = 200;
+const OPEN = 'environment-banner-open';
 
-/** A strip along the top of every page outside prod, so a test copy is never taken for the real one. */
+/** A strip down the left of every page outside prod, so a test copy is never taken for the real one. Its corner opens the toolbar. */
 @Component({
   selector: 'app-environment-banner',
-  imports: [TranslocoPipe, Icon],
+  imports: [NgComponentOutlet, TranslocoPipe, EnvironmentChevron],
   providers: [provideTranslocoScope('ui')],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '(document:keydown.escape)': 'escape()' },
   templateUrl: './environment-banner.html',
   styleUrl: './environment-banner.css',
 })
 export class EnvironmentBanner {
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly environment = inject(AppVersionService).environment;
-  private readonly app = inject(ApplicationRef);
-  private readonly tab = viewChild<ElementRef<HTMLElement>>('tab');
-  protected readonly icons = { unfold: IconChevronDown };
-  // Folded for this tab only: a new tab shows the name again.
-  protected readonly folded = signal(sessionStorage.getItem(FOLDED) !== null);
+  // For this tab only: it survives a reload, not a new tab.
+  protected readonly open = signal(sessionStorage.getItem(OPEN) !== null);
+  protected readonly toolbar = signal<Type<unknown> | null>(null);
 
   protected readonly shown = computed(() => {
     const environment = this.environment();
@@ -40,37 +37,34 @@ export class EnvironmentBanner {
     return environment === 'prod' ? null : environment;
   });
 
-  protected toggle(): void {
-    const folded = !this.folded();
-    if (folded) {
-      sessionStorage.setItem(FOLDED, '1');
-    } else {
-      sessionStorage.removeItem(FOLDED);
+  constructor() {
+    if (this.open()) {
+      void this.load();
     }
-    const tab = this.tab()?.nativeElement;
-    const from = tab && frame(tab);
-    this.folded.set(folded);
-    if (!tab || !from || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return;
-    }
-    // The tab travels between the centre and the corner as one box: its content swaps at the start.
-    this.app.tick();
-    tab.animate([from, frame(tab)], { duration: SLIDE_MS, easing: 'ease' });
   }
-}
 
-// Where the tab sits in the strip, in pixels: left, top and size animate, where auto and 50% would jump.
-function frame(tab: HTMLElement): Keyframe {
-  const strip = tab.offsetParent ?? document.body;
-  const box = tab.getBoundingClientRect();
-  const origin = strip.getBoundingClientRect();
+  protected toggle(open: boolean): void {
+    this.open.set(open);
+    if (open) {
+      sessionStorage.setItem(OPEN, '1');
+      void this.load();
+    } else {
+      sessionStorage.removeItem(OPEN);
+    }
+  }
 
-  return {
-    left: `${box.left - origin.left - strip.clientLeft}px`,
-    top: `${box.top - origin.top - strip.clientTop}px`,
-    width: `${box.width}px`,
-    height: `${box.height}px`,
-    translate: 'none',
-    borderRadius: getComputedStyle(tab).borderRadius,
-  };
+  // An open menu closes first, then the bar.
+  protected escape(): void {
+    const menu = this.host.nativeElement.querySelector<HTMLDetailsElement>('details[open]');
+    if (menu) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    } else if (this.open()) {
+      this.toggle(false);
+    }
+  }
+
+  private async load(): Promise<void> {
+    this.toolbar.set((await import('./environment-toolbar')).EnvironmentToolbar);
+  }
 }

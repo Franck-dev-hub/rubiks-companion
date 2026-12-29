@@ -24,6 +24,8 @@ services:
     volumes: !override
       - ../apps:/home/${PROJECT_NAME:?error}/sources
       - ./caddy/api.Caddyfile:/etc/frankenphp/Caddyfile:ro
+      # The branch the environment toolbar shows. Castor names the folder: a worktree has its own.
+      - ${PROJECT_GIT_DIR:-/dev/null}:/run/project-git:ro
     extra_hosts:
       - "host.docker.internal:host-gateway"
 

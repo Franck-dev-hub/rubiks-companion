@@ -7,6 +7,7 @@ namespace App\Security;
 use App\Entity\User;
 use App\Http\ClientNetwork;
 use App\Repository\UserRepository;
+use App\Security\External\ExternalLogins;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -29,6 +30,8 @@ final readonly class PasswordResetController
         private RateLimiterFactoryInterface $passwordResetLimiter,
         private SecurityMails $mails,
         private Security $security,
+        private EmailProofs $proofs,
+        private ExternalLogins $logins,
     ) {
     }
 
@@ -74,12 +77,15 @@ final readonly class PasswordResetController
             return new JsonResponse(['errors' => ['password' => $error]], Response::HTTP_UNPROCESSABLE_ENTITY);
         }
 
+        // Whoever stole the old password may have linked an outside account of theirs. A first password replaces none.
+        $removed = IdentityCheck::hasPassword($user) ? $this->logins->clear($user) : [];
         // A new hash also ends the other sessions and remember-me cookies: both are tied to it.
         $user->setPassword($this->hasher->hashPassword($user, $password));
         // The link came by mail: the owner takes back an account opened by someone else.
-        $user->verifyEmail();
+        $this->proofs->record($user);
         $this->entityManager->flush();
         $this->log->record(SecurityLog::RESET_DONE, $user->getEmail());
+        $this->logins->announceRemoved($user, ...$removed);
         $this->mails->passwordChanged($user);
         // This session is saved again with the new hash: it would outlive the others.
         if ($this->security->getUser() === $user) {

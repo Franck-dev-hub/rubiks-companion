@@ -16,7 +16,7 @@ server {
     location = /version.json {
         default_type application/json;
         add_header Cache-Control "no-store";
-        return 200 '{"version":"${APP_VERSION}","environment":"${PROJECT_ENV}"}';
+        return 200 '{"version":"${APP_VERSION}","commit":"${APP_COMMIT}","environment":"${PROJECT_ENV}"}';
     }
 
     # SPA fallback: everything that is not a file -> index.html

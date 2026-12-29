@@ -38,6 +38,7 @@ A token of the desktop or Android build never opens it.
 - An admin whose 2FA goes off, by any way, loses the role: 2FA on again first, then the role.
   A lone admin locked out runs `bin/console app:two-factor:remove <email>` in the api container, logs
   in, turns 2FA on, then runs `bin/console app:user:promote <email>`.
+- A visitor who opens `/admin` gets the app's login page, an account without the rights its 403 page.
 - An admin can neither suspend, delete, change the roles nor turn off the 2FA of their own account.
 - The changes logged keep `hidden` in place of a password, a secret, a token, a code, a hash or a
   stamp.

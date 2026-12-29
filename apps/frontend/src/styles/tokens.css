@@ -42,9 +42,9 @@
   /* GitHub's danger zone red: the edge of what cannot be undone. */
   --danger-edge: #d1242f;
   --danger-soft: #fae3e4;
-  /* Apart from the accent, which a project recolours: the dev strip must never pass for the brand. */
-  --environment-dev: #7c3aed;
-  --environment-preprod: #c2410c;
+  /* Violet, apart from the accent on purpose: the dev strip must never pass for the brand. */
+  --environment-dev: #734dac;
+  --environment-preprod: var(--warning);
   --scrim: rgb(27 34 48 / 0.48);
   --shadow-overlay: 0 12px 32px rgb(17 19 24 / 0.16);
 
@@ -132,8 +132,7 @@
   --danger: #ff7a7f;
   --danger-edge: #da3633;
   --danger-soft: #3d1f24;
-  --environment-dev: #b794f6;
-  --environment-preprod: #fb923c;
+  --environment-dev: #a082d5;
   --scrim: rgb(5 7 10 / 0.72);
   --shadow-overlay: 0 12px 32px rgb(0 0 0 / 0.5);
 }

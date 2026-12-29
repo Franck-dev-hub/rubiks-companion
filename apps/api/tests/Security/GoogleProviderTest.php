@@ -30,8 +30,10 @@ final class GoogleProviderTest extends WebTestCase
 
     public function testItAsksGoogleForTheAddressOnlyWithEveryCheckOn(): void
     {
-        parse_str((string) parse_url($this->google()->authorizationUrl(self::BACK, 'the-state', 'the-nonce', 'the-challenge'), \PHP_URL_QUERY), $query);
+        $url = $this->google()->authorizationUrl(self::BACK, 'the-state', 'the-nonce', 'the-challenge');
+        parse_str((string) parse_url($url, \PHP_URL_QUERY), $query);
 
+        self::assertStringStartsWith('https://accounts.google.com/o/oauth2/v2/auth?', $url);
         self::assertSame([
             'client_id' => 'client-id',
             'redirect_uri' => self::BACK,
@@ -52,7 +54,9 @@ final class GoogleProviderTest extends WebTestCase
 
         self::assertSame(['google', '1122334455', 'ada@example.com', 'ada@example.com'], [$identity->provider, $identity->subject, $identity->verifiedEmail, $identity->name]);
         self::assertSame(['POST', 'https://oauth2.googleapis.com/token'], [$answer->getRequestMethod(), $answer->getRequestUrl()]);
-        parse_str((string) $answer->getRequestOptions()['body'], $sent);
+        $options = $answer->getRequestOptions();
+        self::assertEquals([10, 15, 0], [$options['timeout'], $options['max_duration'], $options['max_redirects']], 'It neither waits forever nor follows a redirect.');
+        parse_str((string) $options['body'], $sent);
         self::assertSame(['authorization_code', 'the-code', 'client-id', 'client-secret', self::BACK, 'the-verifier'], array_values($sent));
     }
 
@@ -88,6 +92,21 @@ final class GoogleProviderTest extends WebTestCase
         yield 'another nonce' => [['nonce' => 'replayed']];
         yield 'no nonce' => [['nonce' => null]];
         yield 'no subject' => [['sub' => '']];
+        yield 'a subject longer than its column' => [['sub' => str_repeat('1', 256)]];
+    }
+
+    public function testASubjectMayFillItsColumn(): void
+    {
+        $subject = str_repeat('1', 255);
+
+        self::assertSame($subject, $this->google(new MockResponse(self::answer(['sub' => $subject])))->identify('the-code', self::BACK, 'the-nonce', 'the-verifier')->subject);
+    }
+
+    public function testItSaysWhyGoogleRefused(): void
+    {
+        $this->expectExceptionObject(new ExternalProviderFailed('Google refused the code: 400 invalid_grant.'));
+
+        $this->google(new MockResponse('{"error": "invalid_grant"}', ['http_code' => 400]))->identify('the-code', self::BACK, 'the-nonce', 'the-verifier');
     }
 
     #[DataProvider('failures')]
