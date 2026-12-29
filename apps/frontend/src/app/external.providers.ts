@@ -1,4 +1,6 @@
 import { ExternalProvider } from './core/auth/external-provider';
 
-// An option that adds an external login replaces this file.
-export const OPTION_EXTERNAL_PROVIDERS: readonly ExternalProvider[] = [];
+// Written by the google option: replaces the empty file of the auth option.
+export const OPTION_EXTERNAL_PROVIDERS: readonly ExternalProvider[] = [
+  { name: 'google', label: 'Google', logo: '/external/google.svg' },
+];

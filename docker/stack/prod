@@ -4,6 +4,7 @@ docker/options/android.prod.yaml
 docker/options/auth.yaml
 docker/options/back-office.prod.yaml
 docker/options/desktop.prod.yaml
+docker/options/google.yaml
 docker/options/mailer.yaml
 docker/options/redis.yaml
 docker/compose.project.yaml
