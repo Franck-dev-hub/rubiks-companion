@@ -18,10 +18,22 @@ import { Button } from '../../../shared/ui/button/button';
 import { Checkbox } from '../../../shared/ui/checkbox/checkbox';
 import { Field } from '../../../shared/ui/field/field';
 import { AuthCard } from '../auth-card/auth-card';
+import { ExternalButtons } from '../external-buttons/external-buttons';
+import { ResendLink } from '../resend-link/resend-link';
 
 @Component({
   selector: 'app-login-page',
-  imports: [FormsModule, RouterLink, TranslocoPipe, AuthCard, Field, Button, Checkbox],
+  imports: [
+    FormsModule,
+    RouterLink,
+    TranslocoPipe,
+    AuthCard,
+    Field,
+    Button,
+    Checkbox,
+    ExternalButtons,
+    ResendLink,
+  ],
   providers: [provideTranslocoScope('auth')],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './login-page.html',

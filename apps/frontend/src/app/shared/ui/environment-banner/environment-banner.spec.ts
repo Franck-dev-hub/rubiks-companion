@@ -17,6 +17,8 @@ describe('EnvironmentBanner', () => {
   afterEach(() => {
     sessionStorage.clear();
     vi.restoreAllMocks();
+    // The test files share one jsdom: a fake left here would break the next one.
+    Reflect.deleteProperty(HTMLElement.prototype, 'animate');
   });
 
   beforeEach(() => {

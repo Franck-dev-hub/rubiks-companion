@@ -5,10 +5,10 @@ import {
   LucideCircleCheck,
   LucideCircleX,
   LucideKeyRound,
-  LucideLock,
   LucideTriangleAlert,
 } from '@lucide/angular';
 import { AuthService } from '../../../core/auth/auth.service';
+import { NO_PROOF } from '../../../core/auth/identity-proof';
 import {
   TwoFactorFailure,
   TwoFactorService,
@@ -19,11 +19,12 @@ import { Button } from '../../../shared/ui/button/button';
 import { Dialog } from '../../../shared/ui/dialog/dialog';
 import { Field } from '../../../shared/ui/field/field';
 import { Icon } from '../../../shared/ui/icon/icon';
+import { IdentityFields } from '../identity-fields/identity-fields';
 
 // The 2FA rows of the Security section, and their dialogs.
 @Component({
   selector: 'app-two-factor-settings',
-  imports: [FormsModule, TranslocoPipe, Field, Button, Dialog, Icon],
+  imports: [FormsModule, TranslocoPipe, Field, Button, Dialog, Icon, IdentityFields],
   providers: [provideTranslocoScope('auth')],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './two-factor-settings.html',
@@ -35,7 +36,6 @@ export class TwoFactorSettings {
 
   protected readonly icons = {
     code: LucideKeyRound,
-    lock: LucideLock,
     on: LucideCircleCheck,
     off: LucideCircleX,
     warning: LucideTriangleAlert,
@@ -48,18 +48,11 @@ export class TwoFactorSettings {
   /** The key stays hidden until asked: anyone glancing at the screen could copy it. */
   protected readonly showKey = signal(false);
   protected readonly code = signal('');
-  protected readonly password = signal('');
+  protected readonly proof = signal(NO_PROOF);
   protected readonly failure = signal<TwoFactorFailure | null>(null);
   protected readonly pending = signal(false);
   /** The open dialog: each step asks for a code, so only one at a time. */
   protected readonly dialog = signal<'start' | 'setup' | 'renew' | 'disable' | null>(null);
-  /** Every failure but the password belongs to the code field. */
-  protected readonly codeError = computed(() => {
-    const failure = this.failure();
-
-    return failure !== null && failure !== 'invalid_password';
-  });
-
   protected readonly admin = computed(() => this.user()?.roles.includes('ROLE_ADMIN') ?? false);
 
   constructor() {
@@ -68,9 +61,9 @@ export class TwoFactorSettings {
 
   protected async start(): Promise<void> {
     await this.run(async () => {
-      const answer = await this.twoFactor.start(this.password());
+      const answer = await this.twoFactor.start(this.proof());
       if (answer.ok) {
-        this.password.set('');
+        this.proof.set(NO_PROOF);
         this.setup.set(answer.value);
         this.dialog.set('setup');
       }
@@ -89,7 +82,7 @@ export class TwoFactorSettings {
 
   protected async disable(): Promise<void> {
     await this.run(async () => {
-      const answer = await this.twoFactor.disable(this.password(), this.code().trim());
+      const answer = await this.twoFactor.disable(this.proof());
       if (answer.ok) {
         this.close();
       }
@@ -115,7 +108,7 @@ export class TwoFactorSettings {
     this.setup.set(null);
     this.backupCodes.set(null);
     this.showKey.set(false);
-    this.password.set('');
+    this.proof.set(NO_PROOF);
     this.code.set('');
     this.failure.set(null);
     if (changed) {

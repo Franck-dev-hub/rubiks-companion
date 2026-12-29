@@ -28,6 +28,7 @@ final readonly class AccountPurge
         private Admins $admins,
         private SecurityLog $log,
         private SecurityMails $mails,
+        #[Autowire(param: 'app.unverified_deleted_after')] private string $unverifiedDeletedAfter,
         #[Autowire(param: 'app.paused_after')] private string $pausedAfter,
         #[Autowire(param: 'app.deleted_after')] private string $deletedAfter,
     ) {
@@ -46,6 +47,12 @@ final readonly class AccountPurge
         foreach ($due as $deletion) {
             $deleted += (int) $this->delete($deletion->getUser());
         }
+
+        // No batch: a flood of fake sign-ups would hold addresses and usernames for days.
+        $deleted += (int) $this->entityManager->getConnection()->executeStatement(
+            'DELETE FROM app_user WHERE email_verified_at IS NULL AND created_at < :limit AND roles::text NOT LIKE :admin',
+            ['limit' => $now->modify('-'.$this->unverifiedDeletedAfter)->format(self::SQL_DATE), 'admin' => '%"ROLE_ADMIN"%'],
+        );
 
         $paused = 0;
         foreach ($this->unused($now->modify('-'.$this->pausedAfter), 'u.paused_at IS NULL AND u.suspended_at IS NULL') as $user) {

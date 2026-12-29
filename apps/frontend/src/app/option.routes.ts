@@ -29,6 +29,23 @@ export const OPTION_ROUTES: Routes = [
       ),
   },
   {
+    path: 'verify-email',
+    loadComponent: () =>
+      import('./features/auth/verify-email/verify-email-page').then((page) => page.VerifyEmailPage),
+  },
+  {
+    path: 'external-login',
+    loadComponent: () =>
+      import('./features/auth/external-login/external-login-page').then(
+        (page) => page.ExternalLoginPage,
+      ),
+  },
+  {
+    path: 'link-login',
+    loadComponent: () =>
+      import('./features/auth/link-login/link-login-page').then((page) => page.LinkLoginPage),
+  },
+  {
     path: 'confirm-email',
     loadComponent: () =>
       import('./features/auth/confirm-email/confirm-email-page').then(

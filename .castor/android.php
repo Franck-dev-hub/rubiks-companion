@@ -98,6 +98,7 @@ function package(string $apiOrigin, string $version, array $flavours): void
         io()->section('Gradle: '.$flavour.' build');
         $direct = 'direct' === $flavour;
         shell_config($android.'/android/app/src/main/assets/public', $apiOrigin, $version, $direct);
+        return_filter($android.'/android/app/src/main/AndroidManifest.xml', return_scheme($version));
         install_permission($android.'/android/app/src/main/AndroidManifest.xml', $direct);
         gradle($android, $tasks);
         $output = $direct ? ['apk', 'rubiks-companion.apk'] : ['aab', 'rubiks-companion.aab'];
@@ -114,8 +115,32 @@ function package(string $apiOrigin, string $version, array $flavours): void
 function shell_config(string $folder, string $apiOrigin, string $version, bool $updates): void
 {
     $script = \root().'/apps/android/native-shell.js';
-    $config = json_encode(['apiOrigin' => $apiOrigin, 'version' => $version, 'versionCode' => version_code($version), 'updates' => $updates], \JSON_UNESCAPED_SLASHES);
+    $config = json_encode(['apiOrigin' => $apiOrigin, 'version' => $version, 'versionCode' => version_code($version), 'scheme' => return_scheme($version), 'updates' => $updates], \JSON_UNESCAPED_SLASHES);
     file_put_contents($folder.'/native-shell.js', preg_replace('/^  var config = .*;$/m', '  var config = '.$config.';', (string) file_get_contents($script), 1));
+}
+
+// Not the app ID: a URL scheme may hold no underscore.
+function return_scheme(string $version): string
+{
+    return 'fr.tabularium.rubiks-companion'.(str_contains($version, '-rc.') ? '.preprod' : '');
+}
+
+// Lets the browser come back to the app after an external login.
+function return_filter(string $manifest, string $scheme): void
+{
+    $filter = <<<XML
+                <intent-filter>
+                    <action android:name="android.intent.action.VIEW" />
+                    <category android:name="android.intent.category.DEFAULT" />
+                    <category android:name="android.intent.category.BROWSABLE" />
+                    <data android:scheme="{$scheme}" android:host="external-login" />
+                </intent-filter>
+
+        XML;
+    $xml = (string) file_get_contents($manifest);
+    if (!str_contains($xml, $filter)) {
+        file_put_contents($manifest, preg_replace('#^ *</activity>#m', $filter.'$0', $xml, 1));
+    }
 }
 
 // Only the direct build may install its own updates.

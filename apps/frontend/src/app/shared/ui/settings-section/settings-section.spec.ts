@@ -15,6 +15,11 @@ import { SettingsSection } from './settings-section';
 class Host {}
 
 describe('SettingsSection', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    Reflect.deleteProperty(Element.prototype, 'scrollIntoView');
+  });
+
   it('opens by default and folds each section on its own, keeping folded rows out of reach', () => {
     const fixture = TestBed.createComponent(Host);
     fixture.detectChanges();
@@ -56,7 +61,5 @@ describe('SettingsSection', () => {
     await vi.waitFor(() => expect(flashing()).toEqual(['Appearance']));
     await router.navigate([], { fragment: 'security' });
     await vi.waitFor(() => expect(flashing()).toEqual(['Security']));
-
-    vi.unstubAllGlobals();
   });
 });

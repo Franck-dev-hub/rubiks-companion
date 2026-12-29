@@ -79,7 +79,7 @@
       {
         "heading": "Retention",
         "paragraphs": [
-          "Data is kept while the account exists, then deleted. The database is backed up before each update, and the last 7 backups are kept: your data may stay in them after its deletion.",
+          "Data is kept while the account exists, then deleted. An account whose email is never confirmed is deleted after 7 days. The database is backed up before each update, and the last 7 backups are kept: your data may stay in them after its deletion.",
           "Access log: 6 months. Security logs: 90 days. Use counts: 13 months. Changes made by admins: 1 year. Then they are deleted.",
           "Devices: 30 days after their last use. An account unused for 2 years: paused, a login wakes it. Unused for 10 years: deleted a month after a mail."
         ]

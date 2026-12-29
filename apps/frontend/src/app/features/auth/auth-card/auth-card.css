@@ -74,6 +74,8 @@
   margin: 0;
   color: var(--ink-soft);
   text-align: center;
+  /* One sentence per line: the texts break with \n. */
+  white-space: pre-line;
 }
 
 .auth-card__link {

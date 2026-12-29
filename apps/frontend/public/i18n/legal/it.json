@@ -79,7 +79,7 @@
       {
         "heading": "Conservazione",
         "paragraphs": [
-          "I dati sono conservati finché esiste l'account, poi eliminati. Il database è salvato prima di ogni aggiornamento e si conservano gli ultimi 7 backup: i tuoi dati possono restarvi dopo la loro eliminazione.",
+          "I dati sono conservati finché esiste l'account, poi eliminati. Un account il cui indirizzo non viene mai confermato viene eliminato dopo 7 giorni. Il database è salvato prima di ogni aggiornamento e si conservano gli ultimi 7 backup: i tuoi dati possono restarvi dopo la loro eliminazione.",
           "Registro degli accessi: 6 mesi. Registri di sicurezza: 90 giorni. Conteggio d'uso: 13 mesi. Modifiche fatte dagli amministratori: 1 anno. Poi vengono eliminati.",
           "Dispositivi: 30 giorni dopo l'ultimo uso. Un account inutilizzato per 2 anni: in pausa, un accesso lo riattiva. Inutilizzato per 10 anni: eliminato un mese dopo un'e-mail."
         ]

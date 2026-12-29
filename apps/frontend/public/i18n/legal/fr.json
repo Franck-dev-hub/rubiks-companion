@@ -79,7 +79,7 @@
       {
         "heading": "Durée de conservation",
         "paragraphs": [
-          "Les données sont gardées tant que le compte existe, puis supprimées. La base est sauvegardée avant chaque mise à jour, et les 7 dernières sauvegardes sont gardées : vos données peuvent y rester après leur suppression.",
+          "Les données sont gardées tant que le compte existe, puis supprimées. Un compte dont l'adresse n'est jamais confirmée est supprimé après 7 jours. La base est sauvegardée avant chaque mise à jour, et les 7 dernières sauvegardes sont gardées : vos données peuvent y rester après leur suppression.",
           "Journal d'accès : 6 mois. Journaux de sécurité : 90 jours. Mesure d'usage : 13 mois. Changements faits par les admins : 1 an. Ensuite, ils sont supprimés.",
           "Appareils : 30 jours après leur dernière utilisation. Un compte inutilisé 2 ans : mis en pause, une connexion le réveille. Inutilisé 10 ans : supprimé un mois après un mail."
         ]

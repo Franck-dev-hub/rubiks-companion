@@ -44,6 +44,7 @@ final class DevAccountsFixtures extends Fixture
                 $user = new User($email, $username);
                 $user->setRoles($roles);
                 $user->setPassword($this->hasher->hashPassword($user, self::PASSWORD));
+                $user->verifyEmail();
                 $manager->persist($user);
                 $manager->flush();
             }

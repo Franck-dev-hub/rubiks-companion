@@ -9,7 +9,8 @@
   "password": {
     "label": "Contraseña",
     "example": "••••••••••••••••",
-    "confirmation": "Confirmar la contraseña"
+    "confirmation": "Confirmar la contraseña",
+    "create": "Crear"
   },
   "code": {
     "label": "Código de verificación",
@@ -22,14 +23,38 @@
     "invalid_code": "Código incorrecto, espera el siguiente o usa un código de respaldo",
     "unknown": "Algo ha fallado, prueba de nuevo",
     "account_paused": "Cuenta en pausa",
-    "account_deleting": "Eliminación prevista"
+    "account_deleting": "Eliminación prevista",
+    "email_unverified": "Confirma tu dirección con el enlace recibido por correo",
+    "mail_off": "Registro imposible, este sitio no envía correos",
+    "mail_failed": "Correo no enviado, prueba de nuevo",
+    "expired": "Conexión caducada, vuelve a empezar",
+    "cancelled": "Conexión cancelada",
+    "provider": "Servicio no disponible, inténtalo de nuevo",
+    "no_verified_email": "Correo no verificado por este servicio",
+    "already_linked": "Tu cuenta ya está vinculada a este servicio",
+    "taken": "Ya vinculada a otra cuenta",
+    "last_login": "Crea primero una contraseña",
+    "invalid_link": "Este enlace ya no funciona"
   },
   "register": {
     "title": "Crear una cuenta",
     "username": "Nombre de usuario",
     "submit": "Crear mi cuenta",
     "hasAccount": "¿Ya tienes cuenta?",
-    "usernameExample": "Ado"
+    "usernameExample": "Ado",
+    "sent": "Abre el enlace enviado a {email}, válido 24 horas."
+  },
+  "verifyEmail": {
+    "title": "Confirmar tu dirección",
+    "account": "Cuenta por activar:",
+    "warning": "No confirmes nada si no has creado esta cuenta.",
+    "submit": "Confirmar mi dirección",
+    "done": "Dirección confirmada. Inicia sesión.",
+    "invalid": "Este enlace ya no es válido."
+  },
+  "resend": {
+    "submit": "Reenviar el enlace",
+    "sent": "Nuevo enlace enviado si una cuenta lo espera."
   },
   "errors": {
     "missing": "Rellena este campo",
@@ -119,7 +144,8 @@
       "invalid_password": "Contraseña incorrecta",
       "too_many_attempts": "Demasiados intentos, prueba de nuevo en 15 minutos",
       "already_on": "Ya activada",
-      "unknown": "Algo ha fallado, prueba de nuevo"
+      "unknown": "Algo ha fallado, prueba de nuevo",
+      "invalid_mail_code": "Código del correo incorrecto"
     }
   },
   "account": {
@@ -226,5 +252,30 @@
     "submit": "Descargar"
   },
   "loginLabel": "Cuenta",
-  "emailExample": "nombre@ejemplo.com"
+  "emailExample": "nombre@ejemplo.com",
+  "mailCode": {
+    "label": "Código recibido por correo",
+    "send": "Recibir un código",
+    "again": "Reenviar el código",
+    "sent": "Código enviado, válido 10 minutos.",
+    "off": "Este sitio no envía correos"
+  },
+  "external": {
+    "or": "o",
+    "continue": "Continuar con {provider}",
+    "pending": "Conectando…",
+    "taken": "{email} ya tiene una cuenta.\nIntroduce su contraseña para vincularla.",
+    "mail": "Recibir un enlace por correo",
+    "mailed": "Enlace enviado a {email}, válido una hora.",
+    "link": "Vincular una cuenta",
+    "confirm": "{provider} abrirá la cuenta {username}.",
+    "done": "Cuenta vinculada. Inicia sesión.",
+    "linked": "Cuenta vinculada",
+    "removed": "Cuenta desvinculada",
+    "add": "Vincular",
+    "remove": "Quitar",
+    "addLabel": "Vincular {provider}",
+    "removeLabel": "Quitar {provider}",
+    "backToApp": "Puedes volver a la aplicación."
+  }
 }

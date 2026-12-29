@@ -8,6 +8,7 @@ use App\Entity\User;
 use App\Http\ClientNetwork;
 use App\Repository\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -27,6 +28,7 @@ final readonly class PasswordResetController
         private SecurityLog $log,
         private RateLimiterFactoryInterface $passwordResetLimiter,
         private SecurityMails $mails,
+        private Security $security,
     ) {
     }
 
@@ -40,7 +42,6 @@ final readonly class PasswordResetController
         if (false === filter_var($email, \FILTER_VALIDATE_EMAIL)) {
             return new JsonResponse(['errors' => ['email' => 'invalid']], Response::HTTP_UNPROCESSABLE_ENTITY);
         }
-        $language = \is_string($body['language'] ?? null) && 1 === preg_match('/^[a-z]{2}(-[A-Z]{2})?$/', $body['language']) ? $body['language'] : 'en-GB';
         foreach (['ip:'.ClientNetwork::of($request), 'email:'.$email] as $key) {
             if (!$this->passwordResetLimiter->create($key)->consume()->isAccepted()) {
                 return new JsonResponse(['error' => 'too_many_attempts'], Response::HTTP_TOO_MANY_REQUESTS);
@@ -51,7 +52,7 @@ final readonly class PasswordResetController
         $user = $this->users->findOneByEmail($email);
         // A suspended account gets no link: a new password would not lift the suspension anyway.
         if ($user instanceof User && !$user->isSuspended()) {
-            $this->links->send($user, $language);
+            $this->links->send($user, MailLanguage::of($body));
         }
 
         return new JsonResponse(null, Response::HTTP_NO_CONTENT);
@@ -75,9 +76,15 @@ final readonly class PasswordResetController
 
         // A new hash also ends the other sessions and remember-me cookies: both are tied to it.
         $user->setPassword($this->hasher->hashPassword($user, $password));
+        // The link came by mail: the owner takes back an account opened by someone else.
+        $user->verifyEmail();
         $this->entityManager->flush();
         $this->log->record(SecurityLog::RESET_DONE, $user->getEmail());
         $this->mails->passwordChanged($user);
+        // This session is saved again with the new hash: it would outlive the others.
+        if ($this->security->getUser() === $user) {
+            $this->security->logout(false);
+        }
 
         return new JsonResponse(null, Response::HTTP_NO_CONTENT);
     }

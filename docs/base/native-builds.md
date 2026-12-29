@@ -28,6 +28,11 @@ in `apps/frontend/`.
   Each feature handles its own calls failing: the starter keeps no data offline.
 - Matomo measures nothing in a native build: it has no `/matomo/` of its own.
 
+- An external login opens the system browser: Google refuses its page inside an app.
+  The browser comes back to `http://127.0.0.1:<free port>/external-login` on desktop, and to
+  `fr.tabularium.rubiks-companion://external-login` on Android, `….preprod` for an rc.
+  `android.php` writes that address into the generated manifest.
+
 ## Downloads and updates
 
 - The site serves the builds at `/downloads/desktop/` and `/downloads/android/`, each folder with a

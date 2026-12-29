@@ -27,6 +27,7 @@ export class PasswordChange {
 
   protected readonly language = inject(LanguageService).language;
   protected readonly lockIcon = LucideLock;
+  protected readonly hasPassword = computed(() => this.auth.user()?.hasPassword !== false);
   protected readonly opened = signal(false);
   protected readonly current = signal('');
   protected readonly password = signal('');
@@ -54,6 +55,22 @@ export class PasswordChange {
       ? 'auth.errors.confirmation.mismatch'
       : null,
   );
+
+  // Without a password yet, the reset link is what creates one.
+  protected async create(): Promise<void> {
+    const email = this.auth.user()?.email ?? '';
+    this.pending.set(true);
+    const outcome = await this.auth.forgot(email, this.language());
+    this.pending.set(false);
+    this.toasts.show(
+      this.transloco.translate(
+        outcome.ok ? 'changeEmail.sent' : 'failure.unknown',
+        { email },
+        'auth',
+      ),
+      { tone: outcome.ok ? 'success' : 'danger' },
+    );
+  }
 
   protected open(): void {
     this.opened.set(true);

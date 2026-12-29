@@ -141,3 +141,41 @@ shows its key. Fill its placeholders before going live.
 
 In `apps/frontend/src/app/app.css`, `.shell__main` takes its sides from `var(--page-gutter)`: replace
 its `--space-4` and `--space-8` sides, and drop any width or side padding a page of the app sets.
+
+## auth: the email is confirmed at sign-up
+
+Sign-up mails a link, and the login refuses the account until it is confirmed.
+
+1. Copy into `apps/api/src/Entity/User.php`, from the auth option's seed, the `emailVerifiedAt`
+   column and its three methods, before running the update's migrations: the owned code calls them.
+2. `Version20260110000000` arrives alone. It marks every account already there as confirmed.
+3. Call `verifyEmail()` wherever the project itself does `new User()`, fixtures and tests included:
+   such an account could not log in, and would be deleted 7 days later.
+4. A test of the project that signs up then expects a session breaks: sign-up now answers 204 and
+   opens nothing. Confirm through the mailed link, or log in with a verified account.
+5. Set a real `MAILER_DSN` on the server before deploying: at `null://null`, sign-up is refused.
+6. Copy the "never confirmed" sentence of the base's
+   `core/seed/apps/frontend/public/i18n/legal/*.json` into the project's privacy page.
+
+Apps installed before this update still sign up: they open signed out, without saying a link left.
+
+## auth: external logins, and accounts without a password
+
+1. `Version20260111000000` arrives alone and adds `external_login`: `User` does not change.
+2. An account may now have an empty password: code of the project that asks for the password itself
+   calls `IdentityCheck::refusal()` instead, which takes a mailed code from those accounts.
+3. A test of the project that compares the whole answer of `/api/auth/me` finds `hasPassword` in it.
+4. Linking by mail erases the password of an account never confirmed. The accounts older than
+   `Version20260110000000` all count as confirmed: theirs is kept, even if no one proved the
+   address.
+5. The `main` firewall now loads accounts with the `logins` provider: a project that copied
+   `security.yaml` copies it again.
+
+## google: sign in with Google
+
+Add `google` to the `options` of `.base.lock`, update, then follow
+[manual-steps](manual-steps.md#8-google-sign-in).\
+The legal texts are a seed, so an existing project keeps its own: copy into its
+`public/i18n/legal/*.json` every paragraph that names Google from the base's
+`options/google/seed/apps/frontend/public/i18n/legal/*.json`, before setting the keys.\
+Apps installed before this update show no Google button until they update.

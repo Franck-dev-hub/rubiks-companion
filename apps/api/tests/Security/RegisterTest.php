@@ -5,9 +5,16 @@ declare(strict_types=1);
 namespace App\Tests\Security;
 
 use App\Entity\User;
+use App\Security\EmailVerificationLinks;
+use App\Security\MailDelivery;
+use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\HttpFoundation\UriSigner;
+use Symfony\Component\Mailer\Exception\TransportException;
+use Symfony\Component\Mailer\MailerInterface;
+use Symfony\Component\Mime\Email;
 
 final class RegisterTest extends WebTestCase
 {
@@ -21,21 +28,49 @@ final class RegisterTest extends WebTestCase
         self::getContainer()->get(EntityManagerInterface::class)->createQuery('DELETE FROM '.User::class)->execute();
     }
 
-    public function testSignUpCreatesTheAccountAndLogsIn(): void
+    public function testSignUpMailsALinkAndSignsNoOneIn(): void
     {
-        $this->register(['username' => 'Ada', 'email' => 'Ada@Example.com', 'password' => self::PASSWORD]);
-        self::assertResponseStatusCodeSame(201);
+        $this->register(['username' => 'Ada', 'email' => 'Ada@Example.com', 'password' => self::PASSWORD, 'language' => 'fr']);
 
+        self::assertResponseStatusCodeSame(204);
+        self::assertSame('', $this->client->getResponse()->getContent());
+        self::assertEmailCount(1);
+        $mail = self::getMailerMessage();
+        self::assertInstanceOf(Email::class, $mail);
+        self::assertSame('ada@example.com', $mail->getTo()[0]->getAddress());
+        self::assertStringContainsString('Compte : ada', (string) $mail->getTextBody());
+        self::assertStringContainsString('/fr/verify-email?', (string) $mail->getTextBody());
         $this->client->request('GET', '/api/auth/me');
-        self::assertResponseIsSuccessful();
-        self::assertStringContainsString('"username":"ada"', (string) $this->client->getResponse()->getContent());
-        self::assertStringContainsString('"email":"ada@example.com"', (string) $this->client->getResponse()->getContent());
+        self::assertResponseStatusCodeSame(401);
+    }
+
+    public function testWithoutAMailerTheSignUpIsRefused(): void
+    {
+        self::getContainer()->set(MailDelivery::class, new MailDelivery('null://null'));
+
+        $this->register(['username' => 'ada', 'email' => 'ada@example.com', 'password' => self::PASSWORD]);
+
+        self::assertResponseStatusCodeSame(503);
+        self::assertSame(['error' => 'mail_off'], $this->json());
+        self::assertSame(0, $this->accounts());
+    }
+
+    public function testAMailThatFailsLeavesNoAccount(): void
+    {
+        $mailer = self::createStub(MailerInterface::class);
+        $mailer->method('send')->willThrowException(new TransportException('Connection refused'));
+        self::getContainer()->set(EmailVerificationLinks::class, new EmailVerificationLinks(self::getContainer()->get(UriSigner::class), $mailer, 'https://example.com', 'no-reply@example.com'));
+
+        $this->register(['username' => 'ada', 'email' => 'ada@example.com', 'password' => self::PASSWORD]);
+
+        self::assertResponseStatusCodeSame(503);
+        self::assertSame(['error' => 'mail_failed'], $this->json());
+        self::assertSame(0, $this->accounts());
     }
 
     public function testATakenEmailOrUsernameIsSaid(): void
     {
         $this->register(['username' => 'ada', 'email' => 'ada@example.com', 'password' => self::PASSWORD]);
-        $this->client->request('POST', '/api/auth/logout');
 
         $this->register(['username' => 'ADA', 'email' => 'ada@example.com', 'password' => self::PASSWORD]);
 
@@ -77,7 +112,7 @@ final class RegisterTest extends WebTestCase
     {
         $this->register(['username' => 'ada', 'email' => 'ada@example.com', 'password' => '4929173305816642']);
 
-        self::assertResponseStatusCodeSame(201);
+        self::assertResponseStatusCodeSame(204);
     }
 
     public function testRefusesAQuotedEmail(): void
@@ -85,6 +120,13 @@ final class RegisterTest extends WebTestCase
         $this->register(['username' => 'ada', 'email' => '"a;=1+1;b"@example.com', 'password' => self::PASSWORD]);
 
         self::assertSame(['errors' => ['email' => 'invalid']], $this->json());
+    }
+
+    private function accounts(): int
+    {
+        $count = self::getContainer()->get(Connection::class)->fetchOne('SELECT COUNT(*) FROM app_user');
+
+        return is_numeric($count) ? (int) $count : -1;
     }
 
     /**

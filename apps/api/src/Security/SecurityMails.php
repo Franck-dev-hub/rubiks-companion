@@ -44,6 +44,16 @@ final readonly class SecurityMails
         $this->send(SecurityMail::TWO_FACTOR_OFF, $user, $this->site);
     }
 
+    public function externalLoginAdded(User $user, string $provider): void
+    {
+        $this->send(SecurityMail::EXTERNAL_LOGIN_ADDED, $user, $provider);
+    }
+
+    public function externalLoginRemoved(User $user, string $provider): void
+    {
+        $this->send(SecurityMail::EXTERNAL_LOGIN_REMOVED, $user, $provider);
+    }
+
     public function deletionScheduled(User $user, \DateTimeImmutable $at): void
     {
         $this->send(SecurityMail::DELETION_SCHEDULED, $user, $at->format('Y-m-d'));

@@ -22,4 +22,12 @@ contextBridge.exposeInMainWorld('nativeShell', {
     },
     install: (): Promise<void> => ipcRenderer.invoke('shell:install-update'),
   },
+  externalLogin: {
+    returnUri: (message: string): Promise<string> =>
+      ipcRenderer.invoke('shell:external-return', message),
+    open: (url: string): Promise<void> => ipcRenderer.invoke('shell:external-open', url),
+    onReturn: (listener: (url: string) => void): void => {
+      ipcRenderer.on('shell:external-returned', (_event, url: string) => listener(url));
+    },
+  },
 });

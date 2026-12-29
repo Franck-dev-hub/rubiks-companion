@@ -7,6 +7,7 @@ import { AccountExport } from '../account-export/account-export';
 import { AccountPause } from '../account-pause/account-pause';
 import { AvatarChange } from '../avatar-change/avatar-change';
 import { EmailChange } from '../email-change/email-change';
+import { ExternalAccounts } from '../external-accounts/external-accounts';
 import { PasswordChange } from '../password-change/password-change';
 import { TwoFactorSettings } from '../two-factor/two-factor-settings';
 import { UsernameChange } from '../username-change/username-change';
@@ -21,6 +22,7 @@ import { UsernameChange } from '../username-change/username-change';
     UsernameChange,
     EmailChange,
     PasswordChange,
+    ExternalAccounts,
     TwoFactorSettings,
     AccountDevices,
     AccountExport,
@@ -38,6 +40,7 @@ import { UsernameChange } from '../username-change/username-change';
     </app-settings-section>
     <app-settings-section [heading]="'auth.twoFactor.section' | transloco" anchor="security">
       <app-password-change />
+      <app-external-accounts />
       <app-two-factor-settings />
     </app-settings-section>
     <app-settings-section [heading]="'auth.devices.section' | transloco" anchor="devices">
