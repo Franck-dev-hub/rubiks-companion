@@ -37,8 +37,7 @@ final readonly class Admins
 
     public function count(): int
     {
-        // Roles are a JSON list: its text holds the quoted role.
-        $count = $this->connection->fetchOne("SELECT COUNT(*) FROM app_user WHERE roles::text LIKE '%\"ROLE_ADMIN\"%'");
+        $count = $this->connection->fetchOne("SELECT COUNT(*) FROM app_user WHERE JSON_CONTAINS(roles, '\"ROLE_ADMIN\"')");
 
         return is_numeric($count) ? (int) $count : 0;
     }

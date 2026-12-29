@@ -150,7 +150,7 @@ To replace an older deploy of the same project, stop it first:
 launchctl bootout gui/$(id -u)/<old label>
 rm ~/Library/LaunchAgents/<old label>.plist
 docker rm -f $(docker ps -aq --filter label=com.docker.compose.project=rubiks-companion-preprod)
-docker volume rm rubiks-companion-preprod_database_data
+docker volume rm rubiks-companion-preprod_mariadb_data
 ```
 
 The new stack has the same Compose name: without the `volume rm`, it starts on the old database,

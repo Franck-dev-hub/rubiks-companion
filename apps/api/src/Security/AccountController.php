@@ -36,7 +36,6 @@ final readonly class AccountController
         private SecurityMails $mails,
         private SecurityLog $log,
         private RateLimiterFactoryInterface $usernameCheckLimiter,
-        private EmailProofs $proofs,
     ) {
     }
 
@@ -159,7 +158,6 @@ final readonly class AccountController
         }
 
         $user->changeEmail($email);
-        $this->proofs->record($user);
         try {
             $this->entityManager->flush();
         } catch (UniqueConstraintViolationException) {

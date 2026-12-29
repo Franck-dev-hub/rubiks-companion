@@ -91,6 +91,16 @@ function exec_in(App $app, array $command, array $environment = [], ?Context $co
 }
 
 /**
+ * Runs as the owner of the tables: the account of the app cannot change them. The CI has one account for both.
+ *
+ * @param list<string> $command
+ */
+function exec_as_owner(array $command): Process
+{
+    return exec_in(App::Backend, ['sh', '-c', 'DATABASE_URL="${DATABASE_OWNER_URL:-$DATABASE_URL}" exec "$@"', 'sh', ...$command]);
+}
+
+/**
  * @return array<string, string>
  */
 function dotenv(string $file = '.env'): array

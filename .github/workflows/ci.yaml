@@ -29,13 +29,15 @@ jobs:
       options: --user root
     services:
       database:
-        image: postgres:${{ fromJSON(needs.versions.outputs.env).POSTGRES_VERSION }}-alpine
+        image: mariadb:${{ fromJSON(needs.versions.outputs.env).MARIADB_VERSION }}
         env:
-          POSTGRES_DB: app
-          POSTGRES_USER: app
-          POSTGRES_PASSWORD: app
+          # A service cannot mount server.cnf nor accounts.sh: one account, on the database of the tests.
+          MARIADB_DATABASE: app_test
+          MARIADB_USER: app
+          MARIADB_PASSWORD: app
+          MARIADB_RANDOM_ROOT_PASSWORD: 1
         options: >-
-          --health-cmd "pg_isready -U app -d app"
+          --health-cmd "healthcheck.sh --connect --innodb_initialized"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
@@ -43,7 +45,7 @@ jobs:
       APP_ENV: test
       APP_DEBUG: 1
       DEFAULT_URI: http://localhost
-      DATABASE_URL: postgresql://app:app@database:5432/app?serverVersion=${{ fromJSON(needs.versions.outputs.env).POSTGRES_VERSION }}&charset=utf8
+      DATABASE_URL: mysql://app:app@database:3306/app?serverVersion=${{ fromJSON(needs.versions.outputs.env).MARIADB_VERSION }}.0-MariaDB&charset=utf8mb4
       COMPOSER_ALLOW_SUPERUSER: 1
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

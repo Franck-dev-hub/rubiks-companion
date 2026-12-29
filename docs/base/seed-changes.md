@@ -63,9 +63,6 @@ The owned code calls new members of `apps/api/src/Entity/User.php`: copy them fr
 - `changeEmail()`: the email change sets the new address and signs out every session.
 - `rename()`: the username change.
 - `avatarHue`, `getAvatarHue()`, `setAvatarHue()`: the avatar colour, null for the accent.
-  `Version20260105000000` adds its column.
-
-`Version20260103000000` adds their columns and fills the accounts already there.
 
 Before the first rc tag with this update:
 
@@ -81,7 +78,7 @@ never rewritten: a project made before writes them into its legal texts itself.
 
 ## back-office: dashboard activity
 
-`Version20260106000000` adds `account_activity`, the days each account opened the app, for the
+The option adds `account_activity`, the days each account opened the app, for the
 Logins chart.
 
 ## Privacy text
@@ -93,14 +90,12 @@ deletion from Settings: copy those paragraphs from the base's
 ## auth: pause and deletion
 
 The account can pause itself, or delete itself from the danger zone of Settings.
-Copy into the project's `src/Entity/User.php` the `pausedAt` column and its four methods, and the
-migration `Version20260107000000.php`, from the auth option's seed: `UserChecker` and the back
-office call `isPaused()`.
+Copy into the project's `src/Entity/User.php` the `pausedAt` column and its four methods, from the
+auth option's seed: `UserChecker` and the back office call `isPaused()`.
 
 ## auth: devices, delayed deletion, inactivity
 
-`Version20260108000000` adds `account_device`, `account_deletion` and `inactivity_notice`: copy it
-from the auth option's seed into `apps/api/src/Migrations/`.\
+The option adds `account_device`, `account_deletion` and `inactivity_notice`.\
 The privacy and its register name them: copy the new paragraphs of the base's
 `core/seed/apps/frontend/public/i18n/legal/*.json` into the project's.\
 `app.paused_after` in `config/packages/auth.yaml` sets when an unused account is paused, 2 years, and
@@ -148,27 +143,23 @@ Sign-up mails a link, and the login refuses the account until it is confirmed.
 
 1. Copy into `apps/api/src/Entity/User.php`, from the auth option's seed, the `emailVerifiedAt`
    column and its three methods, before running the update's migrations: the owned code calls them.
-2. `Version20260110000000` arrives alone. It marks every account already there as confirmed.
-3. Call `verifyEmail()` wherever the project itself does `new User()`, fixtures and tests included:
+2. Call `verifyEmail()` wherever the project itself does `new User()`, fixtures and tests included:
    such an account could not log in, and would be deleted 7 days later.
-4. A test of the project that signs up then expects a session breaks: sign-up now answers 204 and
+3. A test of the project that signs up then expects a session breaks: sign-up now answers 204 and
    opens nothing. Confirm through the mailed link, or log in with a verified account.
-5. Set a real `MAILER_DSN` on the server before deploying: at `null://null`, sign-up is refused.
-6. Copy the "never confirmed" sentence of the base's
+4. Set a real `MAILER_DSN` on the server before deploying: at `null://null`, sign-up is refused.
+5. Copy the "never confirmed" sentence of the base's
    `core/seed/apps/frontend/public/i18n/legal/*.json` into the project's privacy page.
 
 Apps installed before this update still sign up: they open signed out, without saying a link left.
 
 ## auth: external logins, and accounts without a password
 
-1. `Version20260111000000` arrives alone and adds `external_login`: `User` does not change.
+1. The option adds `external_login`: `User` does not change.
 2. An account may now have an empty password: code of the project that asks for the password itself
    calls `IdentityCheck::refusal()` instead, which takes a mailed code from those accounts.
 3. A test of the project that compares the whole answer of `/api/auth/me` finds `hasPassword` in it.
-4. Linking by mail erases the password of an account whose address no one proved.
-   `Version20260112000000` arrives alone and lists the accounts that `Version20260110000000` took
-   as confirmed: they still log in, and leave the list at their first proof by mail.
-5. The `main` firewall now loads accounts with the `logins` provider: a project that copied
+4. The `main` firewall now loads accounts with the `logins` provider: a project that copied
    `security.yaml` copies it again.
 
 ## google: sign in with Google
@@ -199,3 +190,10 @@ the branch.
 
 `config/packages/logger.yaml` silences the logger in the test environment, or mutation testing would
 not start. A project that did it in its own `services.yaml` can remove it there.
+
+## phpMyAdmin replaces pgAdmin
+
+1. In `.base.lock`, replace `pgadmin` by `phpmyadmin` in the `options`, before the update.
+2. In the root `.env`, replace `PGADMIN_VERSION` by `PHPMYADMIN_VERSION=5.2`.
+
+It opens at `/_dev/phpmyadmin/` and reads MariaDB only.

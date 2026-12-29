@@ -22,7 +22,7 @@ tag vX.Y.Z on the last rc commit --> Release to prod, no build --> <service>:pro
                                                                         |
      the server, every 5 minutes, one agent per stack: did the digest of api:prod, api:preprod change?
                                                                         |
-          pg_dump, git checkout, compose pull, up -d, /health, Telegram
+          database dump, git checkout, compose pull, up -d, /health, Telegram
 ```
 
 The app shows the deployed tag, not a version built in: the same image runs under the rc tag in preprod, then the final one in prod.\

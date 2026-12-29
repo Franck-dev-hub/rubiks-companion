@@ -24,8 +24,10 @@ logs the build in its state folder, `macos.log`.\
 ## Server install
 
 1. Clone the repository in `~/Server/rubiks-companion` (`~/Server/rubiks-companion-preprod` for the preprod).
-2. Write `.env.prod.local` (`.env.preprod.local`) with `APP_SECRET`, `POSTGRES_PASSWORD` and every
-   `change-me` key of `.env`, then `chmod 600` it.\
+2. Write `.env.prod.local` (`.env.preprod.local`) with `APP_SECRET`, `DATABASE_PASSWORD`,
+   `DATABASE_OWNER_PASSWORD` and every `change-me` key of `.env`, then `chmod 600` it.\
+   Make each database password with `openssl rand -hex 24`: it goes into a URL, and is set once, when
+   the volume is created.\
    The preprod also needs `PREPROD_AUTH_USER` and `PREPROD_AUTH_HASH`, from `caddy hash-password`,
    the hash in single quotes.
 3. Write `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` in `~/.config/rubiks-companion-deploy/env`, in
@@ -67,6 +69,27 @@ Without Castor on the server: `bash docker/deploy/isolate.sh on`, then `off`.
 
 The maintenance switch of the back office goes through the api: it cuts nothing when the api is down
 or compromised.
+
+## Database accounts
+
+| Account | May | Used by |
+|---|---|---|
+| `DATABASE_USER` | Read and write rows | The api, the worker |
+| `DATABASE_OWNER` | Everything on this database | The migrations, the backup |
+| `root` | Everything | A shell in the container only, `mariadb` with no password |
+
+The database sits on a network without Internet, which neither Caddy nor the web app join.
+
+## Restore a backup
+
+Each deploy leaves a `.sql.gz` in the backup folder of its log. In the checkout on the server:
+
+```sh
+gunzip -c <file>.sql.gz | docker exec -i rubiks_companion-database-1 \
+  sh -c 'MYSQL_PWD="$MARIADB_PASSWORD" mariadb --user="$MARIADB_USER" "$MARIADB_DATABASE"'
+```
+
+It replaces the tables of the backup and leaves those made since.
 
 ## Read the access log
 

@@ -37,7 +37,8 @@ Install it once an rc has pushed `:preprod`: before that, its agent logs one reg
 
    ```
    APP_SECRET=<random>
-   POSTGRES_PASSWORD=<random>
+   DATABASE_PASSWORD=<openssl rand -hex 24>
+   DATABASE_OWNER_PASSWORD=<openssl rand -hex 24>
    PREPROD_AUTH_USER=<user>
    PREPROD_AUTH_HASH='<hash of step 2>'
    ```

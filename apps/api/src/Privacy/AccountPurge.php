@@ -50,8 +50,8 @@ final readonly class AccountPurge
 
         // No batch: a flood of fake sign-ups would hold addresses and usernames for days.
         $deleted += (int) $this->entityManager->getConnection()->executeStatement(
-            'DELETE FROM app_user WHERE email_verified_at IS NULL AND created_at < :limit AND roles::text NOT LIKE :admin',
-            ['limit' => $now->modify('-'.$this->unverifiedDeletedAfter)->format(self::SQL_DATE), 'admin' => '%"ROLE_ADMIN"%'],
+            'DELETE FROM app_user WHERE email_verified_at IS NULL AND created_at < :limit AND NOT JSON_CONTAINS(roles, :admin)',
+            ['limit' => $now->modify('-'.$this->unverifiedDeletedAfter)->format(self::SQL_DATE), 'admin' => '"ROLE_ADMIN"'],
         );
 
         $paused = 0;
@@ -65,9 +65,9 @@ final readonly class AccountPurge
         $limit = $now->modify('-'.$this->deletedAfter);
         // Used since the limit: its old warning goes, so a later one starts over.
         $this->entityManager->getConnection()->executeStatement(
-            'DELETE FROM inactivity_notice n USING app_user u WHERE n.user_id = u.id AND (COALESCE(u.last_login_at, u.created_at) >= :limit'
-            .' OR EXISTS (SELECT 1 FROM account_device d WHERE d.user_id = u.id AND d.last_seen_at >= :limit))',
-            ['limit' => $limit->format(self::SQL_DATE)],
+            'DELETE n FROM inactivity_notice n JOIN app_user u ON u.id = n.user_id WHERE (COALESCE(u.last_login_at, u.created_at) >= :login'
+            .' OR EXISTS (SELECT 1 FROM account_device d WHERE d.user_id = u.id AND d.last_seen_at >= :seen))',
+            ['login' => $limit->format(self::SQL_DATE), 'seen' => $limit->format(self::SQL_DATE)],
         );
 
         $warned = 0;
@@ -100,10 +100,10 @@ final readonly class AccountPurge
     private function unused(\DateTimeImmutable $limit, string $condition, array $parameters = []): array
     {
         $ids = $this->entityManager->getConnection()->fetchFirstColumn(
-            'SELECT u.id FROM app_user u WHERE u.roles::text NOT LIKE :admin AND COALESCE(u.last_login_at, u.created_at) < :limit'
-            .' AND NOT EXISTS (SELECT 1 FROM account_device d WHERE d.user_id = u.id AND d.last_seen_at >= :limit)'
+            'SELECT u.id FROM app_user u WHERE NOT JSON_CONTAINS(u.roles, :admin) AND COALESCE(u.last_login_at, u.created_at) < :login'
+            .' AND NOT EXISTS (SELECT 1 FROM account_device d WHERE d.user_id = u.id AND d.last_seen_at >= :seen)'
             .' AND '.$condition.' ORDER BY u.id LIMIT '.self::BATCH,
-            ['admin' => '%"ROLE_ADMIN"%', 'limit' => $limit->format(self::SQL_DATE)] + $parameters,
+            ['admin' => '"ROLE_ADMIN"', 'login' => $limit->format(self::SQL_DATE), 'seen' => $limit->format(self::SQL_DATE)] + $parameters,
         );
 
         return [] === $ids ? [] : $this->entityManager->getRepository(User::class)->findBy(['id' => $ids]);

@@ -11,7 +11,7 @@ related:
 # Install on the server
 
 1. Clone the repository into `~/Server/rubiks-companion`.
-2. Create `.env.prod.local` there, with real values for `APP_SECRET` and `POSTGRES_PASSWORD`, and `HTTP_PORT` if 8090 is taken.\
+2. Create `.env.prod.local` there, with real values for `APP_SECRET`, `DATABASE_PASSWORD` and `DATABASE_OWNER_PASSWORD`, and `HTTP_PORT` if 8090 is taken.\
    The deploy refuses to run while a secret is still `change-me`.
 3. In the server's nginx, add `rubiks.home.tabularium.fr`, proxied to `http://host.docker.internal:<HTTP_PORT>`.\
    nginx runs in a container, where `127.0.0.1` is the container itself.\

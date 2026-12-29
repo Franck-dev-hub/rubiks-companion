@@ -50,7 +50,7 @@ final class DevAccountControllerTest extends WebTestCase
     {
         $this->load();
         $entityManager = self::getContainer()->get(EntityManagerInterface::class);
-        $entityManager->getConnection()->executeStatement("UPDATE app_user SET roles = CASE username WHEN 'user' THEN '[\"ROLE_ADMIN\"]' ELSE '[]' END::json");
+        $entityManager->getConnection()->executeStatement("UPDATE app_user SET roles = CASE username WHEN 'user' THEN '[\"ROLE_ADMIN\"]' ELSE '[]' END");
         $entityManager->clear();
 
         self::assertEquals([new DevAccount('admin', false), new DevAccount('user', true)], $this->controller()->all());

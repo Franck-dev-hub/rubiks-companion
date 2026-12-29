@@ -15,16 +15,17 @@ backup() {
 
     mkdir -p "$BACKUP_DIR" && chmod 700 "$BACKUP_DIR" || return 1
     ref=$(tag_at HEAD "$FINAL_TAG" || tag_at HEAD "$RC_TAG" || git rev-parse --short HEAD) || return 1
-    file="${BACKUP_DIR}/$(date '+%Y%m%d-%H%M%S')-${ref}.dump"
+    file="${BACKUP_DIR}/$(date '+%Y%m%d-%H%M%S')-${ref}.sql.gz"
     log "Backing up the database to ${file}"
     # Escaped dollars: the container expands its own variables, so no secret reaches the command line.
-    if ! (umask 077 && compose exec -T database sh -c "pg_dump -Fc -U \"\$POSTGRES_USER\" -d \"\$POSTGRES_DB\"" > "$file"); then
+    if ! (umask 077 && set -o pipefail && compose exec -T database sh -c "MYSQL_PWD=\"\$MARIADB_PASSWORD\" mariadb-dump \
+        --single-transaction --no-tablespaces --user=\"\$MARIADB_USER\" \"\$MARIADB_DATABASE\"" | gzip > "$file"); then
         rm -f "$file"
         err "database backup failed"
         return 1
     fi
 
-    find "$BACKUP_DIR" -maxdepth 1 -type f -name '*.dump' | sort -r | tail -n "+$((BACKUP_KEEP + 1))" \
+    find "$BACKUP_DIR" -maxdepth 1 -type f -name '*.sql.gz' | sort -r | tail -n "+$((BACKUP_KEEP + 1))" \
         | while IFS= read -r old; do rm -f "$old"; done
 }
 
