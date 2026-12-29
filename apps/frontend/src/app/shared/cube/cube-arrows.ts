@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LucideArrowDown, LucideArrowLeft, LucideArrowRight, LucideArrowUp } from '@lucide/angular';
+import { IconArrowDown, IconArrowLeft, IconArrowRight, IconArrowUp } from '@tabler/icons-angular';
 import { Icon } from '../ui/icon/icon';
 import { CubeTurntable } from './cube-turntable';
 
@@ -32,9 +32,9 @@ export class CubeArrows {
 
   // Each a quarter turn of the whole cube, as seen from the user.
   protected readonly views = [
-    { key: 'left', icon: LucideArrowLeft, axis: 'y', quarters: -1 },
-    { key: 'right', icon: LucideArrowRight, axis: 'y', quarters: 1 },
-    { key: 'up', icon: LucideArrowUp, axis: 'x', quarters: -1 },
-    { key: 'down', icon: LucideArrowDown, axis: 'x', quarters: 1 },
+    { key: 'left', icon: IconArrowLeft, axis: 'y', quarters: -1 },
+    { key: 'right', icon: IconArrowRight, axis: 'y', quarters: 1 },
+    { key: 'up', icon: IconArrowUp, axis: 'x', quarters: -1 },
+    { key: 'down', icon: IconArrowDown, axis: 'x', quarters: 1 },
   ] as const;
 }

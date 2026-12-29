@@ -20,7 +20,7 @@ use Twig\Attribute\AsTwigFunction;
 final readonly class Maintenance
 {
     // Admins keep the app, and the login stays open: an admin must reach the switch.
-    private const string OPEN = '#^/(admin|api/auth/(login|token|logout)$)#';
+    private const string OPEN = '#^/(admin|api/auth/(login|token|logout|external(/(login|token|[a-z]+/(start|open|callback)))?)$)#';
 
     private string $flag;
 

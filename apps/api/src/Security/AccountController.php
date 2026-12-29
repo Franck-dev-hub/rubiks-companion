@@ -135,8 +135,7 @@ final readonly class AccountController
             return new JsonResponse(['errors' => ['email' => $error]], Response::HTTP_UNPROCESSABLE_ENTITY);
         }
 
-        $language = IdentityCheck::text($body, 'language');
-        $this->links->send($user, $email, 1 === preg_match('/^[a-z]{2}(-[A-Z]{2})?$/', $language) ? $language : 'en-GB');
+        $this->links->send($user, $email, MailLanguage::of($body));
         $this->log->record(SecurityLog::EMAIL_CHANGE_ASKED, $user->getEmail());
 
         return new JsonResponse(null, Response::HTTP_ACCEPTED);

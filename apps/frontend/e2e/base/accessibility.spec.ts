@@ -7,7 +7,7 @@ const TEXT_SPACING = `* { line-height: 1.5 !important; letter-spacing: 0.12em !i
   word-spacing: 0.16em !important; } p { margin-bottom: 2em !important; }`;
 // The dev account of the auth option, loaded by "castor setup".
 const ACCOUNT = { login: 'user', password: 'tabula-dev-password' };
-const SIGN_IN = ['/login', '/register', '/forgot-password'];
+const SIGN_IN = ['/login', '/register', '/forgot-password', '/verify-email', '/external-login', '/link-login'];
 
 // From the page, not page.request: only Chrome maps the dev host to the caddy service.
 async function call(

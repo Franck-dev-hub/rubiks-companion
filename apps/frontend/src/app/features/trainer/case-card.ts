@@ -7,7 +7,7 @@ import {
   linkedSignal,
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LucideShuffle } from '@lucide/angular';
+import { IconArrowsShuffle } from '@tabler/icons-angular';
 import { LearningState } from '../../core/case-state';
 import { Icon } from '../../shared/ui/icon/icon';
 import { AlgorithmPlayer } from './algorithm-player';
@@ -57,7 +57,7 @@ export class CaseCard {
   readonly trainerCase = input.required<TrainerCase>();
   readonly set = input.required<AlgorithmSet>();
 
-  protected readonly shuffle = LucideShuffle;
+  protected readonly shuffle = IconArrowsShuffle;
   protected readonly algorithm = linkedSignal(() => this.trainerCase().algorithms[0]);
   protected readonly look = computed(() => lookOf(this.set(), this.trainerCase()));
   protected readonly caseLabel = inject(CaseNames).label;

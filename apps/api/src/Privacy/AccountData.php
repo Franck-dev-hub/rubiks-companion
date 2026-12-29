@@ -29,6 +29,7 @@ final readonly class AccountData implements PersonalData
             'username' => $user->getUsername(),
             'roles' => $user->getRoles(),
             'createdAt' => $user->getCreatedAt()->format(\DATE_ATOM),
+            'emailVerifiedAt' => $user->getEmailVerifiedAt()?->format(\DATE_ATOM),
             'lastLoginAt' => $user->getLastLoginAt()?->format(\DATE_ATOM),
             'suspendedAt' => $user->getSuspendedAt()?->format(\DATE_ATOM),
             'pausedAt' => $user->getPausedAt()?->format(\DATE_ATOM),

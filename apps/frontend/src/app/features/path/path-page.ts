@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LucideRoute } from '@lucide/angular';
+import { IconRoute } from '@tabler/icons-angular';
 import { SoonPage } from '../../shared/soon-page/soon-page';
 
 @Component({
@@ -16,5 +16,5 @@ import { SoonPage } from '../../shared/soon-page/soon-page';
   />`,
 })
 export class PathPage {
-  protected readonly icon = LucideRoute;
+  protected readonly icon = IconRoute;
 }

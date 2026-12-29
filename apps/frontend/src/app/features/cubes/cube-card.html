@@ -76,7 +76,12 @@
 </div>
 
 @if (open()) {
-  <div class="cube-card__events" role="group" [attr.aria-label]="'picker.event' | transloco">
+  <div
+    class="cube-card__events"
+    appThumb
+    role="group"
+    [attr.aria-label]="'picker.event' | transloco"
+  >
     @for (each of events(); track each.id) {
       <button
         type="button"

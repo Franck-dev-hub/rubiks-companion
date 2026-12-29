@@ -27,6 +27,7 @@ final class DevicesTest extends WebTestCase
         $entityManager->createQuery('DELETE FROM '.User::class)->execute();
         $user = new User('ada@example.com', 'ada');
         $user->setPassword($container->get(UserPasswordHasherInterface::class)->hashPassword($user, self::PASSWORD));
+        $user->verifyEmail();
         $entityManager->persist($user);
         $entityManager->flush();
     }

@@ -8,6 +8,8 @@ import { LastFailure } from './last-failure.service';
 import { MaintenanceNotice } from './maintenance-notice.service';
 
 const UNAVAILABLE = [502, 503, 504];
+// Where a login ends when it came back from an outside provider: see the auth option.
+const EXTERNAL_LOGIN = 'external-login';
 
 export const failuresInterceptor: HttpInterceptorFn = (request, next) => {
   const router = inject(Router);
@@ -32,8 +34,14 @@ export const failuresInterceptor: HttpInterceptorFn = (request, next) => {
       // Except on the sign-in page, in maintenance: an admin logs in there, and keeps the app.
       // Read at the error: the auth option's AccountService needs HttpClient, which needs this.
       const signIn = injector.get(AccountService).signInPath;
-      const signingIn = signIn !== null && location.pathname.split('/')[2] === signIn;
-      if (error instanceof HttpErrorResponse && UNAVAILABLE.includes(error.status) && !signingIn) {
+      const signingIn =
+        signIn !== null && [signIn, EXTERNAL_LOGIN].includes(location.pathname.split('/')[2]);
+      if (
+        error instanceof HttpErrorResponse &&
+        UNAVAILABLE.includes(error.status) &&
+        !signingIn &&
+        !explained(error)
+      ) {
         maintenance.read(error.error);
         void router.navigate(['/', language.language(), 'maintenance'], {
           skipLocationChange: true,
@@ -44,3 +52,10 @@ export const failuresInterceptor: HttpInterceptorFn = (request, next) => {
     }),
   );
 };
+
+// A refusal with a code of its own, such as mail_off: the page that asked says it.
+function explained(error: HttpErrorResponse): boolean {
+  const code: unknown = error.error?.error;
+
+  return typeof code === 'string' && code !== 'maintenance';
+}

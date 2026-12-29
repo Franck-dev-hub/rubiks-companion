@@ -13,7 +13,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LucidePencil } from '@lucide/angular';
+import { IconPencil } from '@tabler/icons-angular';
 import { Icon } from '../../shared/ui/icon/icon';
 import { AlgorithmSet, TrainerCase, lookOf } from './algorithm-sets';
 import { edgeShape, orientedCorners, permutationLook } from './case-look';
@@ -39,7 +39,7 @@ export class CaseHint {
   readonly trainerCase = input.required<TrainerCase>();
   readonly set = input.required<AlgorithmSet>();
 
-  protected readonly pencil = LucidePencil;
+  protected readonly pencil = IconPencil;
   protected readonly caseLabel = inject(CaseNames).label;
   // Closed when another case comes on screen.
   protected readonly editing = linkedSignal({

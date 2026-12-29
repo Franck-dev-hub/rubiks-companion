@@ -1,6 +1,7 @@
 @use '../../../styles/interaction';
 @use '../../../styles/option';
 @use '../../../styles/record';
+@use '../../../styles/thumb';
 
 :host {
   display: flex;
@@ -32,7 +33,7 @@
     min-height: 60px;
     padding: 6px 8px;
     border: 0;
-    border-radius: 14px;
+    border-radius: var(--radius-control);
     background: transparent;
     text-align: left;
     cursor: pointer;
@@ -76,11 +77,13 @@
   }
 
   &__events {
+    @include thumb.track;
+
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 4px;
     padding: 4px;
-    border-radius: 12px;
+    border-radius: var(--radius-control);
     background: var(--color-ground);
   }
 
@@ -94,7 +97,7 @@
     min-height: 56px;
     padding: 6px;
     border: 0;
-    border-radius: 9px;
+    border-radius: var(--radius-inner);
     background: transparent;
     font-size: 14px;
     line-height: 1.2;
@@ -107,7 +110,7 @@
     }
 
     &--pressed {
-      background: var(--color-surface);
+      color: var(--on-selected);
       font-weight: 600;
     }
 
@@ -176,7 +179,7 @@
     height: 52px;
     padding: 0;
     border: 0;
-    border-radius: 12px;
+    border-radius: var(--radius-control);
     background: transparent;
     color: var(--color-muted);
     cursor: pointer;
@@ -197,7 +200,7 @@
     min-height: 44px;
     padding: 0 12px;
     border: 0;
-    border-radius: 12px;
+    border-radius: var(--radius-control);
     background: transparent;
     color: var(--color-accent);
     font-size: 15px;

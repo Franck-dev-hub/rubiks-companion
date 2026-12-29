@@ -45,7 +45,7 @@ final class AuthController
     }
 
     /**
-     * @return array{email: string, username: string, hue: ?string, roles: list<string>}
+     * @return array{email: string, username: string, hue: ?string, roles: list<string>, hasPassword: bool}
      */
     public static function describe(User $user): array
     {
@@ -54,6 +54,7 @@ final class AuthController
             'username' => $user->getUsername(),
             'hue' => $user->getAvatarHue(),
             'roles' => $user->getRoles(),
+            'hasPassword' => IdentityCheck::hasPassword($user),
         ];
     }
 }

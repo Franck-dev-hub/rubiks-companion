@@ -33,6 +33,7 @@ final class TwoFactorTest extends WebTestCase
         $this->entityManager->createQuery('DELETE FROM '.User::class)->execute();
         $this->user = new User(self::EMAIL, 'ada');
         $this->user->setPassword($container->get(UserPasswordHasherInterface::class)->hashPassword($this->user, self::PASSWORD));
+        $this->user->verifyEmail();
         $this->entityManager->persist($this->user);
         $this->entityManager->flush();
     }

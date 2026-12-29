@@ -1,4 +1,5 @@
 @use 'interaction';
+@use 'thumb';
 
 // On and off, as a sliding knob: the role="switch" button carries the state.
 @mixin switch {
@@ -21,26 +22,28 @@
 @mixin knob {
   width: 28px;
   height: 28px;
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   background: #fff;
 }
 
 // One choice among a few, side by side. The track contrasts with what it sits on.
 @mixin segments($track) {
+  @include thumb.track;
+
   display: grid;
   grid-auto-columns: minmax(0, 1fr);
   grid-auto-flow: column;
   gap: 4px;
   padding: 4px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   background: $track;
 }
 
-@mixin segment($pressed) {
+@mixin segment {
   min-height: 48px;
   padding: 4px 6px;
   border: 0;
-  border-radius: 9px;
+  border-radius: var(--radius-inner);
   line-height: 1.2;
   background: transparent;
   color: inherit;
@@ -49,7 +52,7 @@
   cursor: pointer;
 
   &--pressed {
-    background: $pressed;
+    color: var(--on-selected);
     font-weight: 600;
   }
 

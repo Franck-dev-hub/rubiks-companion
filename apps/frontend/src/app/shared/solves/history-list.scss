@@ -144,7 +144,7 @@
     min-width: 46px;
     height: 40px;
     border: 2px solid var(--color-ground);
-    border-radius: 10px;
+    border-radius: var(--radius-inner);
     background: var(--color-ground);
     color: inherit;
     font: inherit;
@@ -167,7 +167,7 @@
     width: 40px;
     height: 40px;
     border: 0;
-    border-radius: 10px;
+    border-radius: var(--radius-inner);
     background: transparent;
     color: var(--color-muted);
     cursor: pointer;
@@ -192,7 +192,7 @@
     min-height: 32px;
     padding: 2px;
     border: 0;
-    border-radius: 8px;
+    border-radius: var(--radius-inner);
     background: transparent;
     color: var(--color-muted);
     font: inherit;
@@ -225,7 +225,7 @@
     align-items: center;
     gap: 8px;
     padding: 8px 8px 8px 16px;
-    border-radius: 18px;
+    border-radius: var(--radius-panel);
     background: var(--color-ink);
     color: var(--color-ground);
   }
@@ -240,7 +240,7 @@
   &__bar-delete {
     min-height: 44px;
     border: 0;
-    border-radius: 12px;
+    border-radius: var(--radius-control);
     font: inherit;
     font-size: 15px;
     cursor: pointer;

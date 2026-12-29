@@ -1,9 +1,22 @@
 /* This app's edition: its accent in both themes and its own roles. The base never rewrites this file. */
 :root {
   --accent: #2361d1;
+  --glow: transparent;
+  /* Icons stand on their own: a tinted square behind each one looks machine-made. */
+  --tile: transparent;
+  --tile-size: 1.5rem;
+  --tile-lone: transparent;
+  --selected: var(--accent-soft);
+  --on-selected: var(--on-accent-soft);
+  --row-height: 3.5rem;
+  --setting-height: 3.5rem;
+  --setting-inset: var(--space-2);
+  --setting-control: 2.5rem;
+  --setting-segment: 2rem;
+  /* Wide enough for the name of this app. */
+  --sidebar-width: 15.5rem;
   /* The titles of this app keep the full width of Archivo, those of the base included. */
   --display-stretch: 100%;
-  --shadow-overlay: 0 8px 24px rgb(17 19 24 / 0.1);
 
   /* The pages of this app read these names: each is a role of the base. */
   --color-ground: var(--ground);
@@ -86,6 +99,14 @@
   --page-inset: 0px;
 }
 
+/* A finger needs more room than a mouse. */
+@media (pointer: coarse) {
+  :root {
+    --setting-control: var(--control-height);
+    --setting-segment: var(--target-min);
+  }
+}
+
 /* What scrolls into view, a focused link first, stops clear of the menus and of the foot bars. */
 html {
   scroll-padding-top: var(--top-height);
@@ -106,7 +127,6 @@ html:has(.trainer__due, .set-page__session, .set-page__mark, .case-card__foot) {
 :root[data-theme='dark'] {
   /* Lighter than the light accent, so text in it keeps 4.5:1 on the dark ground. */
   --accent: #6898f0;
-  --shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.4);
 
   --color-preview: #1f2631;
   --color-line: #3a4452;

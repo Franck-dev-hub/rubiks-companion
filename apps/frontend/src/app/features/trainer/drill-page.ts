@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LucideCalendarDays, LucideEye, LucideX } from '@lucide/angular';
+import { IconCalendarEvent, IconEye, IconX } from '@tabler/icons-angular';
 import { FocusModeService } from '../../core/focus-mode.service';
 import { AppLinkPipe } from '../../core/i18n/app-link.pipe';
 import { LanguageService } from '../../core/i18n/language.service';
@@ -52,7 +52,7 @@ export class DrillPage {
   readonly cases = input<string>();
   readonly filter = input<string>();
 
-  protected readonly icons = { calendar: LucideCalendarDays, card: LucideEye, quit: LucideX };
+  protected readonly icons = { calendar: IconCalendarEvent, card: IconEye, quit: IconX };
   protected readonly phase = signal<Phase>('loading');
   protected readonly queue = signal<SessionItem[]>([]);
   protected readonly position = signal(0);

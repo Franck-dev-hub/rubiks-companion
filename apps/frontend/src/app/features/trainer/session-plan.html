@@ -28,7 +28,7 @@
   @if (takesNew()) {
     <div class="session-plan__choice">
       <span id="new-cases">{{ 'trainer.session.newCases' | transloco }}</span>
-      <div class="session-plan__sizes" role="group" aria-labelledby="new-cases">
+      <div class="session-plan__sizes" appThumb role="group" aria-labelledby="new-cases">
         @for (choice of choices; track choice) {
           <button
             class="session-plan__size"

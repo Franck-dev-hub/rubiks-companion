@@ -60,9 +60,19 @@ describe('failuresInterceptor', () => {
     expect(notice()).toEqual({ message: '', until: null });
   });
 
-  it('keeps the sign-in page, where an admin logs in during maintenance', async () => {
-    const { navigate, ask } = setUp('/en-GB/login');
-    await ask();
+  it.each(['/en-GB/login', '/en-GB/external-login'])(
+    'keeps %s, where an admin logs in during maintenance',
+    async (page) => {
+      const { navigate, ask } = setUp(page);
+      await ask();
+
+      expect(navigate).not.toHaveBeenCalled();
+    },
+  );
+
+  it('leaves the page say why, when the API gives a reason of its own', async () => {
+    const { navigate, ask } = setUp('/en-GB/register');
+    await ask({ error: 'mail_off' });
 
     expect(navigate).not.toHaveBeenCalled();
   });

@@ -10,7 +10,7 @@
   margin: auto auto 0;
   padding: 0;
   border: 0;
-  border-radius: 26px 26px 0 0;
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
   background: var(--color-surface);
   color: var(--color-ink);
 
@@ -21,7 +21,7 @@
 
   @media (min-width: 40rem) {
     margin: auto;
-    border-radius: 26px;
+    border-radius: var(--radius-sheet);
   }
 
   &__body {
@@ -112,7 +112,7 @@
   }
 
   &__segment {
-    @include controls.segment(var(--color-surface));
+    @include controls.segment;
   }
 
   &__app {

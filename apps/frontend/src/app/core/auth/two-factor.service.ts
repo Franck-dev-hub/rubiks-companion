@@ -2,6 +2,7 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, firstValueFrom } from 'rxjs';
 import { NativeSession } from '../platform/native-session';
+import { IdentityProof } from './identity-proof';
 
 export interface TwoFactorState {
   readonly on: boolean;
@@ -17,7 +18,12 @@ export interface TwoFactorSetup {
 }
 
 export type TwoFactorFailure =
-  'invalid_code' | 'invalid_password' | 'too_many_attempts' | 'already_on' | 'unknown';
+  | 'invalid_code'
+  | 'invalid_password'
+  | 'invalid_mail_code'
+  | 'too_many_attempts'
+  | 'already_on'
+  | 'unknown';
 
 export type Answer<T> =
   | { readonly ok: true; readonly value: T }
@@ -26,6 +32,7 @@ export type Answer<T> =
 const FAILURES: readonly TwoFactorFailure[] = [
   'invalid_code',
   'invalid_password',
+  'invalid_mail_code',
   'too_many_attempts',
   'already_on',
 ];
@@ -40,8 +47,8 @@ export class TwoFactorService {
     return this.ask(this.http.get<TwoFactorState>('/api/auth/two-factor'));
   }
 
-  start(password: string): Promise<Answer<TwoFactorSetup>> {
-    return this.ask(this.http.post<TwoFactorSetup>('/api/auth/two-factor/start', { password }));
+  start(proof: IdentityProof): Promise<Answer<TwoFactorSetup>> {
+    return this.ask(this.http.post<TwoFactorSetup>('/api/auth/two-factor/start', proof));
   }
 
   /** The first code turns it on, and gets the backup codes, shown this once. */
@@ -70,9 +77,9 @@ export class TwoFactorService {
     return answer.ok ? { ok: true, value: answer.value.backupCodes } : answer;
   }
 
-  async disable(password: string, code: string): Promise<Answer<null>> {
+  async disable(proof: IdentityProof): Promise<Answer<null>> {
     const answer = await this.ask(
-      this.http.post<{ token: string } | null>('/api/auth/two-factor/disable', { password, code }),
+      this.http.post<{ token: string } | null>('/api/auth/two-factor/disable', proof),
     );
     if (!answer.ok) {
       return answer;

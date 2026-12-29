@@ -12,13 +12,13 @@ import {
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import {
-  LucideBluetooth,
-  LucideChevronDown,
-  LucideChevronUp,
-  LucideEllipsis,
-  LucideGripVertical,
-  LucidePlus,
-} from '@lucide/angular';
+  IconBluetooth,
+  IconChevronDown,
+  IconChevronUp,
+  IconDots,
+  IconGripVertical,
+  IconPlus,
+} from '@tabler/icons-angular';
 import { Cube, Session } from '../../shared/cubes/cube';
 import { CubeIcon } from '../../shared/cubes/cube-icon';
 import { CubesService } from '../../shared/cubes/cubes.service';
@@ -27,6 +27,7 @@ import { EventId, eventById, eventsOf, mainEventOf } from '../../shared/cubes/ev
 import { formatCentiseconds } from '../../shared/solves/solve-time';
 import { SolvesService } from '../../shared/solves/solves.service';
 import { Icon } from '../../shared/ui/icon/icon';
+import { Thumb } from '../../shared/thumb/thumb';
 
 // A cube, unfolded on the sessions of one of its events.
 @Component({
@@ -39,6 +40,7 @@ import { Icon } from '../../shared/ui/icon/icon';
     EventIcon,
     Icon,
     NgTemplateOutlet,
+    Thumb,
     TranslocoPipe,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -62,12 +64,12 @@ export class CubeCard {
   readonly sessionAdded = output<EventId>();
 
   protected readonly icons = {
-    smart: LucideBluetooth,
-    handle: LucideGripVertical,
-    up: LucideChevronUp,
-    down: LucideChevronDown,
-    options: LucideEllipsis,
-    add: LucidePlus,
+    smart: IconBluetooth,
+    handle: IconGripVertical,
+    up: IconChevronUp,
+    down: IconChevronDown,
+    options: IconDots,
+    add: IconPlus,
   };
   protected readonly time = formatCentiseconds;
   protected readonly dragging = signal(false);

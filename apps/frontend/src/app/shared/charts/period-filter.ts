@@ -7,7 +7,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LucideCalendarRange, LucideChevronDown, LucideX } from '@lucide/angular';
+import { IconCalendarWeek, IconChevronDown, IconX } from '@tabler/icons-angular';
 import { SheetHandle } from '../../core/sheet-handle';
 import { Icon } from '../ui/icon/icon';
 import { PeriodFields } from './period-fields';
@@ -30,9 +30,9 @@ export class PeriodFilter {
 
   protected readonly stats = inject(StatsPeriod);
   protected readonly icons = {
-    dates: LucideCalendarRange,
-    open: LucideChevronDown,
-    close: LucideX,
+    dates: IconCalendarWeek,
+    open: IconChevronDown,
+    close: IconX,
   };
 
   protected open(): void {

@@ -1,0 +1,4 @@
+parameters:
+    # Off until the environment brings the keys, as in the CI, which runs without Compose.
+    env(GOOGLE_CLIENT_ID): ''
+    env(GOOGLE_CLIENT_SECRET): ''

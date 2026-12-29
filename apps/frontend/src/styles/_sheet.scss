@@ -12,7 +12,7 @@
 
   // Inside the bar's box: at the sheet's edge, an outer ring would be cut or cross the sheet.
   &:focus-visible {
-    border-radius: 26px 26px 0 0;
+    border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
     outline-offset: -3px;
   }
 }

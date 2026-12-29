@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LucideChevronLeft, LucideChevronRight } from '@lucide/angular';
+import { IconChevronLeft, IconChevronRight } from '@tabler/icons-angular';
 import { AppLinkPipe } from '../../core/i18n/app-link.pipe';
 import { formatCentiseconds } from '../../shared/solves/solve-time';
 import { Icon } from '../../shared/ui/icon/icon';
@@ -23,8 +23,8 @@ export class CasePage {
   readonly set = input.required<string>();
   readonly caseId = input<string>();
 
-  protected readonly previousIcon = LucideChevronLeft;
-  protected readonly nextIcon = LucideChevronRight;
+  protected readonly previousIcon = IconChevronLeft;
+  protected readonly nextIcon = IconChevronRight;
   protected readonly caseLabel = inject(CaseNames).label;
   protected readonly shown = computed(() => {
     const set = ALGORITHM_SETS.find((each) => each.id === this.set());

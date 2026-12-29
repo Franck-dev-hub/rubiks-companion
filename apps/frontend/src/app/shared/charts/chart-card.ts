@@ -26,7 +26,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
       height: 100%;
       box-sizing: border-box;
       padding: 16px;
-      border-radius: 20px;
+      border-radius: var(--radius-panel);
       background: var(--color-surface);
     }
 

@@ -10,7 +10,7 @@ import {
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
-import { LucideKeyRound, LucideLock, LucideUser } from '@lucide/angular';
+import { IconKey, IconLock, IconUser } from '@tabler/icons-angular';
 import { AuthService, LoginFailure } from '../../../core/auth/auth.service';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { NativeSession } from '../../../core/platform/native-session';
@@ -18,10 +18,22 @@ import { Button } from '../../../shared/ui/button/button';
 import { Checkbox } from '../../../shared/ui/checkbox/checkbox';
 import { Field } from '../../../shared/ui/field/field';
 import { AuthCard } from '../auth-card/auth-card';
+import { ExternalButtons } from '../external-buttons/external-buttons';
+import { ResendLink } from '../resend-link/resend-link';
 
 @Component({
   selector: 'app-login-page',
-  imports: [FormsModule, RouterLink, TranslocoPipe, AuthCard, Field, Button, Checkbox],
+  imports: [
+    FormsModule,
+    RouterLink,
+    TranslocoPipe,
+    AuthCard,
+    Field,
+    Button,
+    Checkbox,
+    ExternalButtons,
+    ResendLink,
+  ],
   providers: [provideTranslocoScope('auth')],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './login-page.html',
@@ -34,7 +46,7 @@ export class LoginPage {
   /** Set by the reset page, to say the new password is in place. */
   readonly reset = input(false, { transform: booleanAttribute });
   protected readonly language = inject(LanguageService).language;
-  protected readonly icons = { user: LucideUser, lock: LucideLock, code: LucideKeyRound };
+  protected readonly icons = { user: IconUser, lock: IconLock, code: IconKey };
   protected readonly email = signal('');
   protected readonly password = signal('');
   protected readonly remember = signal(false);

@@ -132,6 +132,11 @@ With the matomo option, finish its install wizard at `/matomo/`, then in Adminis
 
 They live in Matomo's database, so no file of the base can set them.
 
+With the auth option, set `MAILER_DSN` and `MAILER_FROM` in `.env.preprod.local` and
+`.env.prod.local`: at `null://null`, sign-up is refused, as its mailed link could not leave.\
+Without a mail server yet, `bin/console app:user:create <email> <username>` makes an account that
+needs no link.
+
 With the back-office option, make the first admin: sign up in the app, turn 2FA on in Settings,
 Security, then run `bin/console app:user:promote <email>` in the api container.
 
@@ -151,3 +156,44 @@ docker volume rm rubiks-companion-preprod_database_data
 The new stack has the same Compose name: without the `volume rm`, it starts on the old database,
 and its migrations meet the old tables.\
 The `volume rm` deletes the old data: dump it first if it matters.
+
+## 8. Google sign-in
+
+With the google option. Once per project, with a Google account of the publisher.
+
+1. On `https://console.cloud.google.com/`, create a project named "Rubik's Companion".
+2. On `https://console.developers.google.com/auth/branding`, fill the app's name, the support email,
+   the home page `https://rubiks.home.tabularium.fr:8443/`, the privacy page
+   `https://rubiks.home.tabularium.fr:8443/fr/legal/privacy` and the authorised domain.
+3. On `https://console.developers.google.com/auth/audience`, choose "External", then "Publish app".
+   With the address alone, Google asks for no review. It checks the brand only to show the app's
+   name and logo on its page.
+4. On `https://console.developers.google.com/auth/clients`, make two clients of type
+   "Web application", so that a leaked preprod secret does not open the prod:
+
+| Client | Authorised redirect URIs |
+|---|---|
+| Rubik's Companion | `https://rubiks.home.tabularium.fr:8443/api/auth/external/google/callback` |
+| Rubik's Companion Preprod | `https://rubiks-preprod.home.tabularium.fr:8443/api/auth/external/google/callback` |
+| Rubik's Companion Preprod, for dev | `http://localhost:<HTTP_PORT>/api/auth/external/google/callback` |
+
+   Google compares them to the letter, port included. "Authorised JavaScript origins" stays empty.
+   The desktop and Android apps need no client of their own: they go through the site.
+5. Copy each secret at once: Google shows it only when it is made.
+6. Write both keys, never in the repository:
+
+| Keys of | File |
+|---|---|
+| Rubik's Companion | `.env.prod.local`, on the server |
+| Rubik's Companion Preprod | `.env.preprod.local`, on the server, and `.env.local` on the dev machine |
+
+```sh
+GOOGLE_CLIENT_ID=….apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=…
+```
+
+7. Restart the stack: the button shows once both keys are there.
+
+In dev, open the app on `http://localhost:<HTTP_PORT>`, the port of `.env`: Google refuses plain
+HTTP
+anywhere else, `http://rubiks-companion.test` included.

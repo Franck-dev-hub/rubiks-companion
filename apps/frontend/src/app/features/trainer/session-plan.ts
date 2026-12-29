@@ -1,8 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LucideHistory, LucideShuffle } from '@lucide/angular';
+import { IconHistory, IconArrowsShuffle } from '@tabler/icons-angular';
 import { AppLinkPipe } from '../../core/i18n/app-link.pipe';
+import { Thumb } from '../../shared/thumb/thumb';
 import { Icon } from '../../shared/ui/icon/icon';
 import { AlgorithmSet } from './algorithm-sets';
 import { ProgressFilter } from './library';
@@ -11,7 +12,7 @@ import { NEW_CASES_CHOICES, TrainingSessionService } from './training-session.se
 
 @Component({
   selector: 'app-session-plan',
-  imports: [AppLinkPipe, Icon, LearningMark, RouterLink, TranslocoPipe],
+  imports: [AppLinkPipe, Icon, LearningMark, RouterLink, Thumb, TranslocoPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './session-plan.html',
   styleUrl: './session-plan.scss',
@@ -27,9 +28,9 @@ export class SessionPlan {
     const { due, fresh, free } = this.session.plan(this.set(), this.filter());
 
     return free.length > 0
-      ? [{ key: 'free', icon: LucideShuffle, count: free.length }]
+      ? [{ key: 'free', icon: IconArrowsShuffle, count: free.length }]
       : [
-          { key: 'due', icon: LucideHistory, count: due.length },
+          { key: 'due', icon: IconHistory, count: due.length },
           { key: 'new', icon: null, count: fresh.length },
         ];
   });

@@ -11,7 +11,7 @@ import {
   output,
 } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { LucideLayers } from '@lucide/angular';
+import { IconStack2 } from '@tabler/icons-angular';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { CubeIcon } from '../../cubes/cube-icon';
 import { EventIcon } from '../../cubes/event-icon';
@@ -35,7 +35,7 @@ const HIDDEN = 'session-path__name--hidden';
 })
 export class SessionPath {
   protected readonly choice = inject(SESSION_CHOICE);
-  protected readonly allIcon = LucideLayers;
+  protected readonly allIcon = IconStack2;
   private readonly transloco = inject(TranslocoService);
   private readonly language = inject(LanguageService).language;
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -67,6 +67,8 @@ export class SessionPath {
       }
       const observer = new ResizeObserver(() => this.fit());
       observer.observe(this.host);
+      // Measured in the fallback face until then, whose letters have other widths.
+      void document.fonts.ready.then(() => this.fit());
       destroyRef.onDestroy(() => observer.disconnect());
     });
   }
@@ -82,7 +84,9 @@ export class SessionPath {
       FIRST_HIDDEN.findIndex((each) => name.classList.contains(each));
     names.sort((a, b) => rank(b) - rank(a) || b.offsetWidth - a.offsetWidth);
     const fits = (): boolean =>
-      path === null || path.getBoundingClientRect().width <= this.host.clientWidth;
+      path === null ||
+      // Not clientWidth: rounded down, it would hide a name for half a pixel.
+      path.getBoundingClientRect().width <= this.host.getBoundingClientRect().width;
     // The last one is cut short instead: icons alone would not say which cube.
     for (const name of names.slice(0, -1)) {
       if (fits()) {

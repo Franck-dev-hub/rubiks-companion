@@ -12,12 +12,12 @@ import {
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import {
-  LucideChevronLeft,
-  LucideChevronRight,
-  LucidePause,
-  LucidePlay,
-  LucideRotateCcw,
-} from '@lucide/angular';
+  IconChevronLeft,
+  IconChevronRight,
+  IconPlayerPause,
+  IconPlayerPlay,
+  IconRotate,
+} from '@tabler/icons-angular';
 import { scrambledFacelets } from '../../shared/cube/cube-pattern';
 import { CubeArrows } from '../../shared/cube/cube-arrows';
 import { CubeTurntable } from '../../shared/cube/cube-turntable';
@@ -47,11 +47,11 @@ export class AlgorithmPlayer {
   readonly look = input<CaseLook>('permutation');
 
   protected readonly icons = {
-    back: LucideChevronLeft,
-    forward: LucideChevronRight,
-    pause: LucidePause,
-    play: LucidePlay,
-    restart: LucideRotateCcw,
+    back: IconChevronLeft,
+    forward: IconChevronRight,
+    pause: IconPlayerPause,
+    play: IconPlayerPlay,
+    restart: IconRotate,
   };
   protected readonly colours = FACE_FILLS;
   protected readonly moves = computed(() => this.algorithm().split(' '));

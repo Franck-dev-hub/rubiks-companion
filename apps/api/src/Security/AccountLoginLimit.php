@@ -12,7 +12,6 @@ use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Security\Core\Exception\TooManyLoginAttemptsAuthenticationException;
 use Symfony\Component\Security\Core\Exception\UserNotFoundException;
 use Symfony\Component\Security\Http\Authenticator\Passport\Badge\UserBadge;
-use Symfony\Component\Security\Http\Authenticator\Passport\Credentials\PasswordCredentials;
 use Symfony\Component\Security\Http\Authenticator\Passport\Passport;
 use Symfony\Component\Security\Http\Event\CheckPassportEvent;
 use Symfony\Component\Security\Http\Event\LoginSuccessEvent;
@@ -44,11 +43,11 @@ final readonly class AccountLoginLimit
         $this->limiter($event->getPassport())?->reset();
     }
 
-    // Only a password login: a remembered browser must still open while a stranger uses up the tries.
+    // A remembered browser must still open while a stranger uses up the tries.
     private function limiter(Passport $passport): ?LimiterInterface
     {
         $badge = $passport->getBadge(UserBadge::class);
-        if (!$badge instanceof UserBadge || !$passport->hasBadge(PasswordCredentials::class)) {
+        if (!$badge instanceof UserBadge || !OwnerLogin::is($passport)) {
             return null;
         }
         try {

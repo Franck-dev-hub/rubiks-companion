@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
-import { LucideChevronDown } from '@lucide/angular';
+import { IconChevronDown } from '@tabler/icons-angular';
 import { Icon } from '../ui/icon/icon';
 
 // On a phone, every choice of the page in one button: the main one, then the others under it.
@@ -28,5 +28,5 @@ export class FilterBar {
   readonly label = input.required<string>();
   readonly opened = output();
 
-  protected readonly chevron = LucideChevronDown;
+  protected readonly chevron = IconChevronDown;
 }

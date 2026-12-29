@@ -2,7 +2,7 @@
 // Capacitor injects its bridge first: the token goes to the Android Keystore through it.
 (function () {
   // Rewritten by "castor android:build" for each build: keep it on one line.
-  var config = { apiOrigin: 'https://rubiks.home.tabularium.fr:8443', version: '0.0.0', versionCode: 0, updates: false };
+  var config = { apiOrigin: 'https://rubiks.home.tabularium.fr:8443', version: '0.0.0', versionCode: 0, scheme: '', updates: false };
   var bridge = window.Capacitor;
   var call = function (plugin, method, options) {
     return bridge.nativePromise(plugin, method, options);
@@ -84,9 +84,45 @@
       : undefined,
   };
 
+  // Kept until the web app listens: Android may have closed the app meanwhile.
+  var returned = null;
+  var onReturn = null;
+  var giveBack = function (event) {
+    if (!event || !event.url || event.url.indexOf(config.scheme + '://external-login') !== 0) {
+      return;
+    }
+    if (event.url === returned) {
+      return;
+    }
+    returned = event.url;
+    if (onReturn) {
+      onReturn(returned);
+    }
+  };
+  window.nativeShell.externalLogin = {
+    returnUri: function () {
+      return Promise.resolve(config.scheme + '://external-login');
+    },
+    open: function (url) {
+      // Capacitor opens any address but its own in the system browser.
+      window.location.assign(url);
+
+      return Promise.resolve();
+    },
+    onReturn: function (listener) {
+      onReturn = listener;
+      if (returned) {
+        listener(returned);
+      }
+    },
+  };
+
   if (config.updates) {
     window.setTimeout(fetchUpdate, 3000);
   }
+
+  bridge.Plugins.App.addListener('appUrlOpen', giveBack);
+  call('App', 'getLaunchUrl', {}).then(giveBack, function () {});
 
   // Last, so a missing plugin cannot cost the token. Alone, the plugin stays put on the first page.
   bridge.Plugins.App.addListener('backButton', function (event) {

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LucideIcon } from '@lucide/angular';
+import { TablerIcon } from '@tabler/icons-angular';
 import { AppLinkPipe } from '../../core/i18n/app-link.pipe';
 import { Icon } from '../ui/icon/icon';
 
@@ -61,8 +61,8 @@ import { Icon } from '../ui/icon/icon';
       justify-content: center;
       width: 72px;
       height: 72px;
-      border-radius: 22px;
-      background: var(--color-surface);
+      border-radius: var(--radius-panel);
+      background: var(--tile-lone);
       color: var(--color-muted);
     }
 
@@ -87,7 +87,7 @@ import { Icon } from '../ui/icon/icon';
       align-content: center;
       min-height: 44px;
       padding: 0 18px;
-      border-radius: 14px;
+      border-radius: var(--radius-control);
       background: var(--color-surface);
       color: var(--color-accent);
       font-weight: 600;
@@ -103,7 +103,7 @@ import { Icon } from '../ui/icon/icon';
 })
 export class SoonPage {
   readonly title = input.required<string>();
-  readonly icon = input.required<LucideIcon>();
+  readonly icon = input.required<TablerIcon>();
   /** What the page will bring, and the page that already holds some of it. */
   readonly text = input.required<string>();
   readonly link = input.required<string>();

@@ -77,6 +77,7 @@
   },
   "placeholders": {
     "lead": "Testi da completare prima della pubblicazione:",
+    "landing": "Pagina iniziale",
     "fold": "Riduci l’avviso",
     "unfold": "Espandi l’avviso"
   },

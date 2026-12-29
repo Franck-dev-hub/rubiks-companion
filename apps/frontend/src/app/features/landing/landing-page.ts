@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe, provideTranslocoScope } from '@jsverse/transloco';
-import { LucideChevronRight, LucideDownload, LucideGlobe } from '@lucide/angular';
+import { IconChevronRight, IconDownload, IconWorld } from '@tabler/icons-angular';
 import { APP_PAGES } from '../../app.pages';
 import { AccountService } from '../../core/account/account.service';
 import { DownloadFormat, DownloadsService } from '../../core/downloads/downloads.service';
@@ -74,9 +74,9 @@ export class LandingPage {
   protected readonly logos = PLATFORM_LOGOS;
   protected readonly formatLogos = FORMAT_LOGOS;
   protected readonly icons = {
-    chevron: LucideChevronRight,
-    download: LucideDownload,
-    web: LucideGlobe,
+    chevron: IconChevronRight,
+    download: IconDownload,
+    web: IconWorld,
   };
 
   private available(system: { key: string; files: readonly unknown[] }): boolean {

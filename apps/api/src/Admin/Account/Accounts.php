@@ -17,9 +17,10 @@ use Symfony\Component\HttpFoundation\Request;
 final readonly class Accounts
 {
     private const array STATUSES = [
-        'active' => 'u.suspended_at IS NULL AND u.paused_at IS NULL AND d.user_id IS NULL',
+        'active' => 'u.suspended_at IS NULL AND u.paused_at IS NULL AND d.user_id IS NULL AND u.email_verified_at IS NOT NULL',
         // Roles are a JSON list: its text holds the quoted role.
         'admin' => "u.roles::text LIKE '%\"ROLE_ADMIN\"%'",
+        'unverified' => 'u.email_verified_at IS NULL',
         'suspended' => 'u.suspended_at IS NOT NULL',
         'paused' => 'u.paused_at IS NOT NULL AND d.user_id IS NULL',
         'deletion' => 'd.user_id IS NOT NULL',

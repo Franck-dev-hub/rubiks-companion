@@ -96,7 +96,7 @@
   padding: 0 18px;
   box-sizing: border-box;
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   background: var(--color-accent);
   color: var(--color-on-accent);
   font-size: 16px;

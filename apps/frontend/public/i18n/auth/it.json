@@ -9,7 +9,8 @@
   "password": {
     "label": "Password",
     "example": "••••••••••••••••",
-    "confirmation": "Conferma la password"
+    "confirmation": "Conferma la password",
+    "create": "Crea"
   },
   "code": {
     "label": "Codice di verifica",
@@ -22,14 +23,38 @@
     "invalid_code": "Codice errato, aspetta il prossimo o usa un codice di riserva",
     "unknown": "Qualcosa non ha funzionato, riprova",
     "account_paused": "Account in pausa",
-    "account_deleting": "Eliminazione prevista"
+    "account_deleting": "Eliminazione prevista",
+    "email_unverified": "Conferma il tuo indirizzo con il link ricevuto via e-mail",
+    "mail_off": "Registrazione impossibile, questo sito non invia e-mail",
+    "mail_failed": "E-mail non inviata, riprova",
+    "expired": "Accesso scaduto, ricomincia",
+    "cancelled": "Accesso annullato",
+    "provider": "Servizio non disponibile, riprova",
+    "no_verified_email": "E-mail non verificata da questo servizio",
+    "already_linked": "Il tuo account è già collegato a questo servizio",
+    "taken": "Già collegato a un altro account",
+    "last_login": "Crea prima una password",
+    "invalid_link": "Questo link non funziona più"
   },
   "register": {
     "title": "Crea un account",
     "username": "Nome utente",
     "submit": "Crea il mio account",
     "hasAccount": "Hai già un account?",
-    "usernameExample": "Ado"
+    "usernameExample": "Ado",
+    "sent": "Apri il link inviato a {email}, valido 24 ore."
+  },
+  "verifyEmail": {
+    "title": "Confermare il tuo indirizzo",
+    "account": "Account da attivare:",
+    "warning": "Non confermare nulla se non hai creato questo account.",
+    "submit": "Conferma il mio indirizzo",
+    "done": "Indirizzo confermato. Accedi.",
+    "invalid": "Questo link non è più valido."
+  },
+  "resend": {
+    "submit": "Invia di nuovo il link",
+    "sent": "Nuovo link inviato se un account lo attende."
   },
   "errors": {
     "missing": "Compila questo campo",
@@ -119,7 +144,8 @@
       "invalid_password": "Password errata",
       "too_many_attempts": "Troppi tentativi, riprova tra 15 minuti",
       "already_on": "Già attiva",
-      "unknown": "Qualcosa non ha funzionato, riprova"
+      "unknown": "Qualcosa non ha funzionato, riprova",
+      "invalid_mail_code": "Codice dell'e-mail errato"
     }
   },
   "account": {
@@ -226,5 +252,30 @@
     "submit": "Scarica"
   },
   "loginLabel": "Account",
-  "emailExample": "nome@esempio.com"
+  "emailExample": "nome@esempio.com",
+  "mailCode": {
+    "label": "Codice ricevuto via e-mail",
+    "send": "Ricevi un codice",
+    "again": "Invia di nuovo",
+    "sent": "Codice inviato, valido 10 minuti.",
+    "off": "Questo sito non invia e-mail"
+  },
+  "external": {
+    "or": "o",
+    "continue": "Continua con {provider}",
+    "pending": "Accesso…",
+    "taken": "{email} ha già un account.\nInserisci la sua password per collegarlo.",
+    "mail": "Ricevi un link via e-mail",
+    "mailed": "Link inviato a {email}, valido un'ora.",
+    "link": "Collegare un account",
+    "confirm": "{provider} aprirà l'account {username}.",
+    "done": "Account collegato. Accedi.",
+    "linked": "Account collegato",
+    "removed": "Account rimosso",
+    "add": "Collega",
+    "remove": "Rimuovi",
+    "addLabel": "Collega {provider}",
+    "removeLabel": "Rimuovi {provider}",
+    "backToApp": "Puoi tornare all'app."
+  }
 }

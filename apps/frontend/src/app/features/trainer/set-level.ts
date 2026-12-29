@@ -48,7 +48,7 @@ const EXPLAINED_MS = 2000;
       bottom: calc(100% + 4px);
       z-index: 1;
       padding: 4px 10px;
-      border-radius: 8px;
+      border-radius: var(--radius-inner);
       background: var(--color-ink);
       color: var(--color-ground);
       font-size: 13px;

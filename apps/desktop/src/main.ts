@@ -1,5 +1,6 @@
 import { BrowserWindow, app, ipcMain, shell } from 'electron';
 import path from 'node:path';
+import { handleExternalLogin } from './external-login';
 import { readToken, saveToken } from './token-vault';
 import { followUpdates } from './updates';
 import { ORIGIN, registerScheme, serveWebApp } from './web-protocol';
@@ -66,6 +67,7 @@ if (!app.requestSingleInstanceLock()) {
   });
   void app.whenReady().then(() => {
     serveWebApp(path.join(__dirname, '..', 'web'));
+    handleExternalLogin(API_ORIGIN);
     followUpdates(API_ORIGIN);
     open();
   });
