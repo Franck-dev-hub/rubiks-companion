@@ -752,16 +752,6 @@
     "down": "Girar el cubo hacia abajo",
     "reset": "Volver a la vista inicial"
   },
-  "demo": {
-    "title": "Datos de demostración (dev)",
-    "occasional": "Ocasional",
-    "casual": "Aficionado",
-    "regular": "Habitual",
-    "pro": "Pro",
-    "expert": "0 a héroe",
-    "cube": "Demo {profile}",
-    "remove": "Quitar los datos de demostración"
-  },
   "backup": {
     "save": "Guardar tus tiempos",
     "saveHint": "Tus cubos, tiempos y entrenamiento, en un archivo.",
