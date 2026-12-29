@@ -6,7 +6,7 @@ import { followUpdates } from './updates';
 import { ORIGIN, registerScheme, serveWebApp } from './web-protocol';
 
 const SITE = app.getVersion().includes('-rc.')
-  ? 'https://rubiks-preprod.home.tabularium.fr:8443'
+  ? 'https://rubiks-preprod.tabularium.fr'
   : 'https://rubiks.home.tabularium.fr:8443';
 // "castor desktop:dev" points it at the dev stack.
 const API_ORIGIN = process.env['TABULA_API_ORIGIN'] ?? SITE;

@@ -174,7 +174,7 @@ With the google option. Once per project, with a Google account of the publisher
 | Client | Authorised redirect URIs |
 |---|---|
 | Rubik's Companion | `https://rubiks.home.tabularium.fr:8443/api/auth/external/google/callback` |
-| Rubik's Companion Preprod | `https://rubiks-preprod.home.tabularium.fr:8443/api/auth/external/google/callback` |
+| Rubik's Companion Preprod | `https://rubiks-preprod.tabularium.fr/api/auth/external/google/callback` |
 | Rubik's Companion Preprod, for dev | `http://localhost:<HTTP_PORT>/api/auth/external/google/callback` |
 
    Google compares them to the letter, port included. "Authorised JavaScript origins" stays empty.

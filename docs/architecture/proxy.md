@@ -27,13 +27,14 @@ Caddy speaks HTTP only, on `127.0.0.1:${HTTP_PORT}`.\
 The server's Traefik terminates TLS on port 8443 and forwards to that port.
 
 The preprod runs the same Caddy on `127.0.0.1:8092`, from `proxy.preprod.Caddyfile`: a basic auth in front of every route.\
+The public nginx of the server also serves it on `rubiks-preprod.tabularium.fr`, without `/admin` nor `/api/docs`: the rc apps and the sign-in with Google work outside the home.\
 Both Caddyfiles import their routes from `proxy.routes.caddy`.
 
 ## Why
 
 card-vault's stack owns ports 80 and 443 on the server, so this stack publishes neither.\
 The Traefik of the server already serves HTTPS for its private services, and Web Bluetooth needs HTTPS on a phone.\
-The app is reachable from the home network and the VPN only: the box does not forward port 8443.
+Prod is reachable from the home network and the VPN only: the box does not forward port 8443.
 
 ## Revisit if
 

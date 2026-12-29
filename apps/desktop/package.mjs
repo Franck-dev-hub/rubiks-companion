@@ -10,7 +10,7 @@ const preprod = {
   appId: 'fr.tabularium.rubiks_companion.preprod',
   productName: `${name} Preprod`,
   linux: { executableName: 'rubiks-companion-preprod' },
-  publish: { provider: 'generic', url: 'https://rubiks-preprod.home.tabularium.fr:8443/downloads/desktop' },
+  publish: { provider: 'generic', url: 'https://rubiks-preprod.tabularium.fr/downloads/desktop' },
   extraMetadata: {
     version,
     name: 'rubiks-companion-desktop-preprod',
