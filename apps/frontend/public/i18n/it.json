@@ -85,8 +85,8 @@
     },
     "solves": "Risoluzioni",
     "smartCube": {
-      "stopOnSolved": "Arresto automatico",
-      "stopOnSolvedHint": "Il cronometro si ferma appena il cubo è risolto.",
+      "cubeTimer": "Cronometro automatico",
+      "cubeTimerHint": "Il cubo avvia e ferma il cronometro.",
       "view": "Vista del cubo",
       "flat": "2D",
       "threeD": "3D"

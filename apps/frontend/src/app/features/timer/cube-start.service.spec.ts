@@ -22,7 +22,10 @@ describe('CubeStart', () => {
     page.expectText(selector, text);
 
   beforeAll(stubDialog);
-  beforeEach(() => localStorage.clear());
+  beforeEach(() => {
+    localStorage.clear();
+    localStorage.setItem('rubiks-companion.cube-timer', 'on');
+  });
 
   describe('with a scramble', () => {
     beforeEach(() => createPage());
@@ -113,6 +116,7 @@ describe('CubeStart', () => {
         timeMs: 5_000,
         penalty: 'none',
         scramble: { moves: SCRAMBLE, source: 'generated' },
+        source: 'smart-cube',
       });
       expect(solver).not.toHaveBeenCalled();
     });
@@ -170,6 +174,8 @@ describe('CubeStart', () => {
           timeMs: 0,
           penalty: 'DNF',
           scramble: { moves: SCRAMBLE },
+          source: 'smart-cube',
+          moves: [],
         });
         expect(phase()).toBe('idle');
         expect(next).toHaveBeenCalled();

@@ -12,6 +12,12 @@ export interface SolveScramble {
   source: ScrambleSource;
 }
 
+// A move of the solve, timed from the start of the timer in whole milliseconds.
+export interface SolveMove {
+  move: string;
+  atMs: number;
+}
+
 export interface Solve {
   // UUIDv7: generated on the device, sorts by creation time, readable by the API later.
   id: string;
@@ -25,8 +31,8 @@ export interface Solve {
   timeMs: number;
   penalty: Penalty;
   source: TimingSource;
-  // Recorded by a smart cube only.
-  moves: string[] | null;
+  // Null without a smart cube connected, so for every solve recorded before the moves were kept.
+  moves: SolveMove[] | null;
   createdAt: number;
   updatedAt: number;
   // A tombstone, never a real delete, so a later sync can spread the deletion.

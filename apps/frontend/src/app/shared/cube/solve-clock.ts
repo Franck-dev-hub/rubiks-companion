@@ -1,3 +1,4 @@
+import { SolveMove } from '../solves/solve';
 import { CubeMove } from './cube-driver';
 
 // Below this, a fit on a handful of points is noisier than Bluetooth's delay.
@@ -5,24 +6,32 @@ const MIN_FITTED_MOVES = 10;
 // Real cube clocks drift by under 1%: further off, the timestamps are broken.
 const MAX_SKEW = 0.05;
 
-// From the first move to the solving one, on the cube's clock fitted to the device's, as csTimer does.
-export function solveDurationMs(moves: readonly CubeMove[]): number {
+// Each move timed from the first one, on the cube's clock fitted to the device's, as csTimer does.
+// Every move falls back on the device's clock together: the last one always gives the solve's time.
+export function solveMoves(moves: readonly CubeMove[]): SolveMove[] {
   const first = moves[0];
-  const last = moves.at(-1);
-  if (first === undefined || last === undefined) {
-    return 0;
+  if (first === undefined) {
+    return [];
   }
-  const hostDuration = last.hostMs - first.hostMs;
+  const slope = fittedSlopeOf(moves);
+
+  return moves.map(({ move, hostMs, cubeMs }) => ({
+    move,
+    atMs: Math.round(
+      slope === null
+        ? hostMs - first.hostMs
+        : slope * ((cubeMs as number) - (first.cubeMs as number)),
+    ),
+  }));
+}
+
+function fittedSlopeOf(moves: readonly CubeMove[]): number | null {
   if (moves.length < MIN_FITTED_MOVES || moves.some((move) => move.cubeMs === null)) {
-    return hostDuration;
+    return null;
   }
-
   const slope = fittedSlope(moves.map((move) => [move.cubeMs as number, move.hostMs]));
-  if (slope === null || Math.abs(slope - 1) > MAX_SKEW) {
-    return hostDuration;
-  }
 
-  return Math.round(slope * ((last.cubeMs as number) - (first.cubeMs as number)));
+  return slope === null || Math.abs(slope - 1) > MAX_SKEW ? null : slope;
 }
 
 function fittedSlope(points: readonly [number, number][]): number | null {

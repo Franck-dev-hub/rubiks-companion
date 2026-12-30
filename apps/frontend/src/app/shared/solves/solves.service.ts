@@ -6,7 +6,7 @@ import { Session } from '../cubes/cube';
 import { CubesService } from '../cubes/cubes.service';
 import { SolvingMethod } from '../training/solving-method';
 import { SolvingMethodService } from '../training/solving-method.service';
-import { Penalty, Solve, SolveScramble, TimingSource } from './solve';
+import { Penalty, Solve, SolveMove, SolveScramble, TimingSource } from './solve';
 import { Record, averageBests, averageOf, bestSingle, meanOf3, personalBests } from './stats';
 
 export interface NewSolve {
@@ -14,6 +14,7 @@ export interface NewSolve {
   timeMs: number;
   penalty: Penalty;
   source: TimingSource;
+  moves?: SolveMove[] | null;
 }
 
 export interface Tally {
@@ -140,8 +141,8 @@ export class SolvesService {
       cubeId: session.cubeId,
       event: session.event,
       sessionId: session.id,
-      moves: null,
       ...newSolve,
+      moves: newSolve.moves ?? null,
       createdAt: now,
       updatedAt: now,
       deletedAt: null,

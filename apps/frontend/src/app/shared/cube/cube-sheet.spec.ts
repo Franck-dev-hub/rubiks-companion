@@ -96,7 +96,7 @@ describe('CubeSheet', () => {
     expect(TestBed.inject(SmartCubeService).facelets()).toBe(SOLVED_FACELETS);
   });
 
-  it('sets how a connected cube is shown, and whether it stops the timer', async () => {
+  it('sets how a connected cube is shown, and whether it starts and stops the timer', async () => {
     open();
     const cube = TestBed.inject(SmartCubeService);
     const settings = TestBed.inject(TimerSettingsService);
@@ -109,8 +109,21 @@ describe('CubeSheet', () => {
     (element.querySelector('[role="switch"]') as HTMLButtonElement).click();
     click('3D');
 
-    expect(settings.stopOnSolved()).toBe(false);
+    expect(settings.cubeTimer()).toBe(true);
     expect(settings.cubeView()).toBe('3d');
+  });
+
+  it('leaves the cube off the timer at first, even after the old stop option, then keeps the choice (CA15)', () => {
+    localStorage.clear();
+    localStorage.setItem('rubiks-companion.stop-on-solved', 'on');
+    const first = TestBed.inject(TimerSettingsService);
+    expect(first.cubeTimer()).toBe(false);
+
+    first.cubeTimer.set(true);
+    TestBed.tick();
+    TestBed.resetTestingModule();
+
+    expect(TestBed.inject(TimerSettingsService).cubeTimer()).toBe(true);
   });
 
   it('gives up when the address is cancelled', async () => {

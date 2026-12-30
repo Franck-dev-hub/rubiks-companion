@@ -81,7 +81,7 @@ const CHECKS: Record<keyof Records, Check> = {
     timeMs: number,
     penalty: oneOf(['none', '+2', 'DNF']),
     source: oneOf(['manual', 'smart-cube', 'typed']),
-    moves: orNull(listOf(text)),
+    moves: orNull(listOf(shaped({ move: text, atMs: number }))),
   }),
   drills: shaped({
     ...SYNCED,

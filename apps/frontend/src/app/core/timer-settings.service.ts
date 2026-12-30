@@ -12,7 +12,8 @@ const INSPECTION_KEY = 'rubiks-companion.inspection';
 const COUNTDOWN_KEY = 'rubiks-companion.inspection-countdown';
 const SCRAMBLES_KEY = 'rubiks-companion.scrambles';
 const CUBE_VIEW_KEY = 'rubiks-companion.cube-view';
-const STOP_ON_SOLVED_KEY = 'rubiks-companion.stop-on-solved';
+// A new key: the app wrote "on" under the old stop-on-solved one at each opening, so it tells no choice.
+const CUBE_TIMER_KEY = 'rubiks-companion.cube-timer';
 
 export type CubeViewMode = 'flat' | '3d';
 
@@ -29,8 +30,8 @@ export class TimerSettingsService {
   readonly cubeView = signal<CubeViewMode>(
     localStorage.getItem(CUBE_VIEW_KEY) === '3d' ? '3d' : 'flat',
   );
-  // A connected cube stops the timer once solved, with no key to press.
-  readonly stopOnSolved = signal(localStorage.getItem(STOP_ON_SOLVED_KEY) !== 'off');
+  // A connected cube starts and stops the timer, with no key to press.
+  readonly cubeTimer = signal(localStorage.getItem(CUBE_TIMER_KEY) === 'on');
 
   constructor() {
     effect(() => localStorage.setItem(TIME_ENTRY_KEY, this.timeEntry()));
@@ -38,7 +39,7 @@ export class TimerSettingsService {
     effect(() => localStorage.setItem(COUNTDOWN_KEY, this.countdown() ? 'on' : 'off'));
     effect(() => localStorage.setItem(SCRAMBLES_KEY, this.scrambles()));
     effect(() => localStorage.setItem(CUBE_VIEW_KEY, this.cubeView()));
-    effect(() => localStorage.setItem(STOP_ON_SOLVED_KEY, this.stopOnSolved() ? 'on' : 'off'));
+    effect(() => localStorage.setItem(CUBE_TIMER_KEY, this.cubeTimer() ? 'on' : 'off'));
   }
 }
 

@@ -1,13 +1,16 @@
 import { DestroyRef, Injectable, effect, inject, untracked } from '@angular/core';
+import { CubeMove } from '../../shared/cube/cube-driver';
 import { isSolved } from '../../shared/cube/facelets';
 import { ScrambleGuide } from '../../shared/cube/scramble-guide';
 import { SmartCubeService } from '../../shared/cube/smart-cube.service';
+import { solveMoves } from '../../shared/cube/solve-clock';
 import { CubesService } from '../../shared/cubes/cubes.service';
+import { SolveMove } from '../../shared/solves/solve';
 import { ScrambleState } from './scramble/scramble-state.service';
 import { TimerClock } from './timer-clock.service';
 import { TimerSettingsService } from '../../core/timer-settings.service';
 
-// The connected cube drives the timer: inspects, starts and stops it.
+// The connected cube drives the timer, inspects, starts and stops it, and keeps the moves of each solve.
 @Injectable()
 export class CubeStart {
   // First: the guide must see each move before the stop on a solved cube does.
@@ -18,18 +21,34 @@ export class CubeStart {
   private readonly scramble = inject(ScrambleState);
   private readonly clock = inject(TimerClock);
   private sheetOpen: () => boolean = () => false;
+  // The moves since the timer started at startedAt, the one that started it first.
+  private solve: { startedAt: number; moves: CubeMove[] } = { startedAt: NaN, moves: [] };
 
   constructor() {
-    // A solved cube stops the timer at the moment of its last move.
-    const solvedStops = this.smartCube.moves.subscribe(({ hostMs }) => {
-      if (
-        this.clock.phase() === 'running' &&
-        this.settings.stopOnSolved() &&
-        isSolved(this.smartCube.facelets())
-      ) {
-        this.clock.dispatch({ type: 'press', at: hostMs });
-        // No key is held: the next press must start a new cycle.
-        this.clock.dispatch({ type: 'release', at: hostMs });
+    this.clock.movesWith((startedAt) => this.handTimed(startedAt));
+
+    // After the guide, which may start the timer on this very move.
+    const kept = this.smartCube.moves.subscribe((move) => {
+      const state = this.clock.state();
+      if (state.phase !== 'running') {
+        return;
+      }
+      if (this.solve.startedAt !== state.startedAt) {
+        this.solve = { startedAt: state.startedAt, moves: [] };
+      }
+      this.solve.moves.push(move);
+
+      if (this.settings.cubeTimer() && isSolved(this.smartCube.facelets())) {
+        const fitted = solveMoves(this.solve.moves);
+        this.clock.dispatch(
+          state.byCube === true
+            ? { type: 'stop', timeMs: fitted.at(-1)?.atMs ?? 0, moves: fitted }
+            : {
+                type: 'stop',
+                timeMs: Math.round(move.hostMs - state.startedAt),
+                moves: this.handTimed(state.startedAt),
+              },
+        );
       }
     });
 
@@ -48,7 +67,7 @@ export class CubeStart {
       }
     });
     inject(DestroyRef).onDestroy(() => {
-      solvedStops.unsubscribe();
+      kept.unsubscribe();
       reached.unsubscribe();
       left.unsubscribe();
     });
@@ -72,11 +91,22 @@ export class CubeStart {
     this.sheetOpen = sheetOpen;
   }
 
+  // On the device's clock, from the start of the timer: a hand started or stopped it.
+  private handTimed(startedAt: number): SolveMove[] | null {
+    if (this.smartCube.status() !== 'connected' || this.cubes.event()?.puzzle !== '333') {
+      return null;
+    }
+    const moves = this.solve.startedAt === startedAt ? this.solve.moves : [];
+
+    return moves.map(({ move, hostMs }) => ({ move, atMs: Math.round(hostMs - startedAt) }));
+  }
+
   // Blindfolded, the time includes the memorisation, so it starts before the first move.
   private cubeStarts(): boolean {
     const event = this.cubes.event();
 
     return (
+      this.settings.cubeTimer() &&
       this.settings.timeEntry() === 'timer' &&
       event?.puzzle === '333' &&
       event.kind !== 'bf' &&

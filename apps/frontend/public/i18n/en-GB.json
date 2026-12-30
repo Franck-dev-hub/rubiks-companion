@@ -85,8 +85,8 @@
     },
     "solves": "Solves",
     "smartCube": {
-      "stopOnSolved": "Stop on solved",
-      "stopOnSolvedHint": "The timer stops as soon as the cube is solved.",
+      "cubeTimer": "Automatic timer",
+      "cubeTimerHint": "The cube starts and stops the timer.",
       "view": "Cube view",
       "flat": "2D",
       "threeD": "3D"

@@ -85,8 +85,8 @@
     },
     "solves": "Résolutions",
     "smartCube": {
-      "stopOnSolved": "Arrêt automatique",
-      "stopOnSolvedHint": "Le chrono s'arrête dès que le cube est résolu.",
+      "cubeTimer": "Chrono automatique",
+      "cubeTimerHint": "Le cube lance et arrête le chrono.",
       "view": "Vue du cube",
       "flat": "2D",
       "threeD": "3D"
