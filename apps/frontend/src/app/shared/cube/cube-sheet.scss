@@ -215,6 +215,22 @@
     gap: 8px;
   }
 
+  &__found {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+  }
+
+  &__found-item {
+    list-style: none;
+  }
+
+  &__choice {
+    width: 100%;
+  }
+
   &__primary,
   &__secondary {
     display: flex;

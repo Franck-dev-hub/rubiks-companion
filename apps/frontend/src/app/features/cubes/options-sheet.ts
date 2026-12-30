@@ -126,7 +126,7 @@ export class OptionsSheet {
   protected readonly smart = signal(false);
 
   // Firefox and Safari have no Web Bluetooth: the cube is marked smart, but pairs in Chrome or Edge.
-  protected readonly bluetooth = 'bluetooth' in navigator;
+  protected readonly bluetooth = 'bluetooth' in navigator || window.cubeBluetooth !== undefined;
   protected readonly pencil = IconPencil;
   protected readonly puzzles = PUZZLES;
   protected readonly shapes = PUZZLE_SHAPES;

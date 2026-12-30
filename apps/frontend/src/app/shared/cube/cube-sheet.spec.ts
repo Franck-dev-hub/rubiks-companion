@@ -1,10 +1,11 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Subject } from 'rxjs';
+import { Subject, of } from 'rxjs';
 import { stubDialog } from '../../../testing/dialog';
 import { translocoTesting, translocoTestingProviders } from '../../../testing/transloco-testing';
 import { AddressPrompt, CUBE_DRIVER, CubeDriver, CubeEvent } from './cube-driver';
 import { CubeSheet } from './cube-sheet';
 import { SOLVED_FACELETS } from './facelets';
+import { BluetoothOffError } from './native-bluetooth';
 import { TimerSettingsService } from '../../core/timer-settings.service';
 import { SmartCubeService } from './smart-cube.service';
 
@@ -155,6 +156,79 @@ describe('CubeSheet', () => {
     expect(element.querySelector('.cube-sheet__primary')?.textContent?.trim()).toBe(
       'Connect again',
     );
+  });
+
+  it('lists the cubes in range, and connects to the chosen one without asking its address', async () => {
+    open();
+    const cube = TestBed.inject(SmartCubeService);
+    const link = driver.connect.bind(driver);
+    driver.connect = async (_askAddress, chooseCube) => {
+      const cubes = of([
+        { id: 'one', name: 'GAN-1A2B' },
+        { id: 'two', name: 'GAN-9Z8Y' },
+      ]);
+      if ((await chooseCube(cubes)) !== 'two') {
+        throw new Error('Wrong cube');
+      }
+
+      // The address the system gave: the panel never asks it.
+      return link(async () => 'AB:CD:EF:01:23:45', chooseCube);
+    };
+
+    click('Connect a cube');
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(element.querySelectorAll('.cube-sheet__choice')).toHaveLength(2);
+    });
+    click('GAN-9Z8Y');
+    expect(element.querySelector('.cube-sheet__text')?.textContent?.trim()).toBe(
+      'Connecting to GAN-9Z8Y…',
+    );
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(element.querySelector('.cube-sheet__name')?.textContent?.trim()).toBe('GAN-1A2B');
+    });
+
+    expect(cube.addressFor()).toBeNull();
+    expect(element.querySelector('.cube-sheet__address')).toBeNull();
+  });
+
+  it('closes the list on Cancel, with no failure', async () => {
+    open();
+    driver.connect = async (_askAddress, chooseCube) => {
+      await chooseCube(of([]));
+      throw new DOMException('User cancelled', 'NotFoundError');
+    };
+
+    click('Connect a cube');
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(element.querySelector('.cube-sheet__text')?.textContent).toContain('in range');
+    });
+    click('Cancel');
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(element.querySelector('.cube-sheet__primary')?.textContent?.trim()).toBe(
+        'Connect a cube',
+      );
+    });
+
+    expect(element.querySelector('.cube-sheet__text')).toBeNull();
+  });
+
+  it('says to turn Bluetooth on when it is off', async () => {
+    open();
+    driver.connect = async () => {
+      throw new BluetoothOffError('Bluetooth is off');
+    };
+
+    click('Connect a cube');
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(element.querySelector('.cube-sheet__text')?.textContent?.trim()).toBe(
+        'Bluetooth is off or missing. Turn it on, then try again.',
+      );
+    });
   });
 
   it('says Linux is not supported yet', () => {

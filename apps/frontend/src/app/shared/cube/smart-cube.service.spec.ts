@@ -1,7 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import { Subject } from 'rxjs';
+import { of } from 'rxjs';
 import { AddressPrompt, CUBE_DRIVER, CubeDriver, CubeEvent, CubeMove } from './cube-driver';
 import { SOLVED_FACELETS, turn } from './facelets';
+import { BluetoothOffError } from './native-bluetooth';
 import { SmartCubeService, bluetoothAddress } from './smart-cube.service';
 
 class FakeCube implements CubeDriver {
@@ -103,11 +105,55 @@ describe('SmartCubeService', () => {
 
     cube.failure = new DOMException('User cancelled', 'NotFoundError');
     await smartCube.connect();
-    expect([smartCube.status(), smartCube.failed()]).toEqual(['idle', false]);
+    expect([smartCube.status(), smartCube.failure()]).toEqual(['idle', null]);
 
     cube.failure = new Error('GATT error');
     await smartCube.connect();
-    expect([smartCube.status(), smartCube.failed()]).toEqual(['idle', true]);
+    expect([smartCube.status(), smartCube.failure()]).toEqual(['idle', 'failed']);
+
+    cube.failure = new BluetoothOffError('Bluetooth is off');
+    await smartCube.connect();
+    expect([smartCube.status(), smartCube.failure()]).toEqual(['idle', 'bluetoothOff']);
+  });
+
+  it('lists the cubes found, and connects to the one chosen', async () => {
+    const smartCube = service();
+    (cube as CubeDriver).connect = async (askAddress, chooseCube) => {
+      expect(await chooseCube(of([{ id: 'one', name: 'GAN-1A2B' }]))).toBe('one');
+
+      return FakeCube.prototype.connect.call(cube, askAddress);
+    };
+
+    const connecting = smartCube.connect();
+    await vi.waitFor(() => expect(smartCube.found()).toEqual([{ id: 'one', name: 'GAN-1A2B' }]));
+    smartCube.choose({ id: 'one', name: 'GAN-1A2B' });
+    expect([smartCube.found(), smartCube.name()]).toEqual([null, 'GAN-1A2B']);
+    await connecting;
+
+    expect(smartCube.status()).toBe('connected');
+    expect(smartCube.addressFor()).toBeNull();
+  });
+
+  it('cancels the search without a failure', async () => {
+    const smartCube = service();
+    (cube as CubeDriver).connect = async (_askAddress, chooseCube) => {
+      if ((await chooseCube(of([]))) === null) {
+        throw new DOMException('User cancelled', 'NotFoundError');
+      }
+
+      throw new Error('Not cancelled');
+    };
+
+    const connecting = smartCube.connect();
+    await vi.waitFor(() => expect(smartCube.found()).toEqual([]));
+    smartCube.cancelSearch();
+    await connecting;
+
+    expect([smartCube.status(), smartCube.failure(), smartCube.found()]).toEqual([
+      'idle',
+      null,
+      null,
+    ]);
   });
 
   it('gathers what the cube says about itself', async () => {
