@@ -182,9 +182,9 @@ function container_user(string $android): array
     // Capacitor looks its user up in /etc/passwd: the images know uid 1000 only, and a CI runner has another.
     $passwd = $android.'/.cache/passwd';
     run(['mkdir', '-p', \dirname($passwd)]);
-    file_put_contents($passwd, \sprintf("app:x:%d:%d::/project/.cache:/bin/sh\n", getmyuid(), getmygid()));
+    file_put_contents($passwd, \sprintf("app:x:%d:%d::/project/.cache:/bin/sh\n", posix_getuid(), posix_getgid()));
 
-    return ['--user', getmyuid().':'.getmygid(), '-e', 'HOME=/project/.cache', '-v', $passwd.':/etc/passwd:ro'];
+    return ['--user', posix_getuid().':'.posix_getgid(), '-e', 'HOME=/project/.cache', '-v', $passwd.':/etc/passwd:ro'];
 }
 
 // 1.2.3 gives 10203, and 1.2.3-rc.4 gives 10203004 to the preprod's own app: each release must have

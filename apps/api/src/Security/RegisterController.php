@@ -26,6 +26,7 @@ final readonly class RegisterController
         private EmailRules $emails,
         private UsernameRules $usernames,
         private EmailVerificationLinks $links,
+        private AccountLanguage $languages,
         private MailDelivery $delivery,
         private LoggerInterface $logger,
         private RateLimiterFactoryInterface $registrationLimiter,
@@ -60,6 +61,7 @@ final readonly class RegisterController
 
         $user = new User($email, $username);
         $user->setPassword($this->hasher->hashPassword($user, $password));
+        $user->setLanguage($this->languages->known($body['language'] ?? null));
         try {
             // One transaction: a mail that fails leaves no account to block the next try.
             $this->entityManager->wrapInTransaction(function () use ($user, $body): void {

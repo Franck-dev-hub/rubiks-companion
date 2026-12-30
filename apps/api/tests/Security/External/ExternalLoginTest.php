@@ -28,6 +28,14 @@ final class ExternalLoginTest extends ExternalTestCase
         self::assertResponseIsSuccessful();
     }
 
+    public function testSomeoneNewKeepsTheLanguageOfThePage(): void
+    {
+        [$page] = self::twoLanguages();
+        $this->provider->email = 'grace@example.com';
+
+        self::assertSame($page, $this->enter('sub-1', ['language' => $page])['language'] ?? null);
+    }
+
     public function testTheSubjectRecognisesTheAccountWhateverTheAddress(): void
     {
         $this->provider->email = 'grace@example.com';

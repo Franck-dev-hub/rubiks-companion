@@ -1,6 +1,7 @@
 import { BrowserWindow, app, ipcMain, shell } from 'electron';
 import path from 'node:path';
 import { handleExternalLogin } from './external-login';
+import { extendWindow } from './project';
 import { readToken, saveToken } from './token-vault';
 import { followUpdates } from './updates';
 import { ORIGIN, registerScheme, serveWebApp } from './web-protocol';
@@ -45,6 +46,7 @@ function open(): void {
     }
   });
 
+  extendWindow(window);
   void window.loadURL(`${ORIGIN}/`);
 }
 

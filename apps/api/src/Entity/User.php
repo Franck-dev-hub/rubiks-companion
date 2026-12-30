@@ -52,6 +52,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
     #[ORM\Column(length: 16, nullable: true)]
     private ?string $avatarHue = null;
 
+    // Null keeps the language of the page: an account made before it was kept has none.
+    #[ORM\Column(length: 12, nullable: true)]
+    private ?string $language = null;
+
     // Sessions, remember-me cookies and app tokens are signed on it: a new stamp ends them all.
     #[ORM\Column(length: 32)]
     private string $sessionStamp;
@@ -115,6 +119,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
     public function setAvatarHue(?string $hue): void
     {
         $this->avatarHue = $hue;
+    }
+
+    public function getLanguage(): ?string
+    {
+        return $this->language;
+    }
+
+    public function setLanguage(?string $language): void
+    {
+        $this->language = $language;
     }
 
     public function getId(): ?int

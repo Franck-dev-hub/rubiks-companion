@@ -21,7 +21,7 @@ function e2e(#[AsRawTokens] array $arguments = []): void
     run([
         'docker', 'run', '--rm', '--init', '--ipc=host',
         '--network', $env['PROJECT_NAME'].'_default',
-        '--user', getmyuid().':'.getmygid(),
+        '--user', posix_getuid().':'.posix_getgid(),
         '-e', 'HOME=/tmp',
         // The CI job runs on the host runtime: GitHub's own CI variable tells it apart.
         '-e', 'CI='.(getenv('CI') ? '1' : ''),

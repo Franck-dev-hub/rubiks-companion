@@ -8,6 +8,7 @@ use App\Entity\ExternalLogin;
 use App\Entity\User;
 use App\Http\ClientNetwork;
 use App\Repository\UserRepository;
+use App\Security\AccountLanguage;
 use App\Security\EmailRules;
 use App\Security\FreeUsername;
 use App\Security\MailDelivery;
@@ -29,6 +30,7 @@ final readonly class ExternalAccounts
         private ExternalLogins $logins,
         private MailDelivery $delivery,
         private SecurityLog $log,
+        private AccountLanguage $languages,
         private RateLimiterFactoryInterface $registrationLimiter,
     ) {
     }
@@ -46,7 +48,7 @@ final readonly class ExternalAccounts
         return $user;
     }
 
-    public function create(ExternalIdentity $identity, Request $request): User
+    public function create(ExternalIdentity $identity, Request $request, mixed $language): User
     {
         $email = self::emailOf($identity);
         if (null !== $this->emails->check($email)) {
@@ -62,6 +64,7 @@ final readonly class ExternalAccounts
 
         $user = new User($email, $this->usernames->from($email));
         $user->verifyEmail();
+        $user->setLanguage($this->languages->known($language));
         $this->entityManager->persist($user);
         $this->entityManager->persist(new ExternalLogin($user, $identity->provider, $identity->subject, mb_substr($identity->name, 0, 180)));
         try {

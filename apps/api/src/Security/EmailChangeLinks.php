@@ -20,6 +20,7 @@ final readonly class EmailChangeLinks
     public function __construct(
         private UriSigner $signer,
         private MailerInterface $mailer,
+        private AccountLanguage $languages,
         #[Autowire(env: 'DEFAULT_URI')] private string $site,
         #[Autowire(env: 'MAILER_FROM')] private string $from,
     ) {
@@ -28,6 +29,7 @@ final readonly class EmailChangeLinks
     // The new address gets the link, the current one a notice: a stolen session cannot move the account unseen.
     public function send(User $user, string $email, string $language): void
     {
+        $language = $this->languages->of($user, $language);
         $signed = $this->signer->sign($this->uri($user->getEmail(), $email), time() + self::LIFETIME, self::state($user));
         $link = rtrim($this->site, '/').'/'.$language.'/confirm-email?'.parse_url($signed, \PHP_URL_QUERY);
         $this->mailer->send(EmailChangeMail::confirm($this->from, $email, $link, $language));

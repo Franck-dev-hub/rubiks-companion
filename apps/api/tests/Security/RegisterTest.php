@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Security;
 
 use App\Entity\User;
+use App\Security\AccountLanguage;
 use App\Security\EmailVerificationLinks;
 use App\Security\MailDelivery;
 use Doctrine\DBAL\Connection;
@@ -59,7 +60,7 @@ final class RegisterTest extends WebTestCase
     {
         $mailer = self::createStub(MailerInterface::class);
         $mailer->method('send')->willThrowException(new TransportException('Connection refused'));
-        self::getContainer()->set(EmailVerificationLinks::class, new EmailVerificationLinks(self::getContainer()->get(UriSigner::class), $mailer, 'https://example.com', 'no-reply@example.com'));
+        self::getContainer()->set(EmailVerificationLinks::class, new EmailVerificationLinks(self::getContainer()->get(UriSigner::class), $mailer, new AccountLanguage([]), 'https://example.com', 'no-reply@example.com'));
 
         $this->register(['username' => 'ada', 'email' => 'ada@example.com', 'password' => self::PASSWORD]);
 

@@ -38,4 +38,11 @@ export class AccountService {
   signOut(): Promise<void> {
     return this.auth.logout();
   }
+
+  // Nothing said when it fails: the screen already speaks the new language.
+  async saveLanguage(language: string): Promise<void> {
+    if (this.auth.loggedIn()) {
+      await this.auth.changeLanguage(language);
+    }
+  }
 }

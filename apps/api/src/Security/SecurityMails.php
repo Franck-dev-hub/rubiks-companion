@@ -11,13 +11,14 @@ use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Mailer\MailerInterface;
 
 /**
- * Sends the SecurityMail of an event, in the language of the page that caused it.
+ * Sends the SecurityMail of an event, in the account's language, else in the one of the page that caused it.
  */
 final readonly class SecurityMails
 {
     public function __construct(
         private MailerInterface $mailer,
         private RequestStack $requests,
+        private AccountLanguage $languages,
         #[Autowire(env: 'DEFAULT_URI')] private string $site,
         #[Autowire(env: 'MAILER_FROM')] private string $from,
         #[Autowire(param: 'app.default_language')] private string $defaultLanguage,
@@ -77,7 +78,7 @@ final readonly class SecurityMails
 
     private function send(string $type, User $user, string $value, ?string $language = null): void
     {
-        $this->mailer->send(SecurityMail::build($type, $this->from, $user->getEmail(), $value, $language ?? $this->language()));
+        $this->mailer->send(SecurityMail::build($type, $this->from, $user->getEmail(), $value, $this->languages->of($user, $language ?? $this->language())));
     }
 
     // The web app sends its language in Accept-Language; a mail sent without a request uses the default.

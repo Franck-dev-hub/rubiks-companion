@@ -42,8 +42,10 @@ export class SettingsPage {
     void this.account.settingsSection?.().then((section) => this.section.set(section));
   }
 
+  // The screen changes first: a failed save leaves it so, and the account keeps its old language.
   protected switchLanguage(code: string): void {
-    void this.language.switchTo(code as Language);
+    const language = code as Language;
+    void this.language.switchTo(language).then(() => this.account.saveLanguage(language));
   }
 
   protected switchTheme(choice: string): void {

@@ -7,6 +7,7 @@ namespace App\Security\External;
 use App\Entity\User;
 use App\Http\ClientNetwork;
 use App\Repository\UserRepository;
+use App\Security\AccountLanguage;
 use App\Security\IdentityCheck;
 use App\Security\MailDelivery;
 use App\Security\MailLanguage;
@@ -33,6 +34,7 @@ final readonly class ExternalLinkController
         private UserRepository $users,
         private EntityManagerInterface $entityManager,
         private IdentityCheck $identity,
+        private AccountLanguage $languages,
         private MailDelivery $delivery,
         private MailerInterface $mailer,
         private LoggerInterface $logger,
@@ -67,7 +69,7 @@ final readonly class ExternalLinkController
             }
         }
 
-        $language = MailLanguage::of($body);
+        $language = $this->languages->of($user, MailLanguage::of($body));
         $link = rtrim($this->site, '/').'/'.$language.'/link-login?'.http_build_query(['token' => $this->store->saveLink(ExternalLink::to($user, $ticket->identity))]);
         try {
             $this->mailer->send(ExternalLinkMail::build($this->from, $user, $this->providers->label($ticket->identity->provider), $link, $language));

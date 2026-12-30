@@ -15,7 +15,7 @@ function pictures(): void
     $env = \dotenv();
     run([
         'docker', 'run', '--rm', '--init', '--ipc=host',
-        '--user', getmyuid().':'.getmygid(),
+        '--user', posix_getuid().':'.posix_getgid(),
         '-e', 'HOME=/tmp',
         '-v', \root().'/apps/frontend:/app', '-w', '/app',
         'mcr.microsoft.com/playwright:v'.$env['PLAYWRIGHT_VERSION'].'-noble',

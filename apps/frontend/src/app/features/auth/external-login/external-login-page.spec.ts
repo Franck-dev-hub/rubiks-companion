@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router, convertToParamMap, provideRouter } from '@angular/router';
 import { AuthService } from '../../../core/auth/auth.service';
 import { ExternalLoginService, ExternalRefusal } from '../../../core/auth/external-login.service';
-import { DEFAULT_LANGUAGE } from '../../../core/i18n/languages';
+import { DEFAULT_LANGUAGE, LANGUAGES } from '../../../core/i18n/languages';
 import { translocoTesting, translocoTestingProviders } from '../../../../testing/transloco-testing';
 import auth from '../../../../../public/i18n/auth/en-GB.json';
 import { ExternalLoginPage } from './external-login-page';
@@ -13,6 +13,7 @@ describe('ExternalLoginPage', () => {
     answers: (ExternalRefusal | null)[] = [],
     trip: object = { intent: 'login' },
     linked: object = { ok: true },
+    user: object | null = null,
   ) => {
     const external = {
       trip: () => trip,
@@ -34,7 +35,7 @@ describe('ExternalLoginPage', () => {
         },
         { provide: ExternalLoginService, useValue: external },
         // The header asks who is signed in: no one.
-        { provide: AuthService, useValue: { load: () => Promise.resolve(null) } },
+        { provide: AuthService, useValue: { load: () => Promise.resolve(null), user: () => user } },
       ],
     });
     const router = TestBed.inject(Router);
@@ -67,6 +68,14 @@ describe('ExternalLoginPage', () => {
 
     expect(external.enter).toHaveBeenCalledTimes(1);
     expect(byUrl).toHaveBeenCalledWith('/fr/settings', { replaceUrl: true });
+  });
+
+  it("goes back in the account's language, when it has one", async () => {
+    const own = LANGUAGES.at(-1) ?? DEFAULT_LANGUAGE;
+    const trip = { intent: 'login', back: `/${DEFAULT_LANGUAGE}/settings?tab=1` };
+    const { byUrl } = await render({ code: 'c' }, [null], trip, { ok: true }, { language: own });
+
+    expect(byUrl).toHaveBeenCalledWith(`/${own}/settings?tab=1`, { replaceUrl: true });
   });
 
   it('never leaves the app on the way back', async () => {

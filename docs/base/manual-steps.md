@@ -15,15 +15,13 @@ Done once per project, in this order: each step needs the one before.
 - Default branch `develop`: Renovate and pull requests start from it.
 - Settings > General: tick « Allow auto-merge », or Renovate cannot merge a green pull request.
 - Settings > Security: secret scanning and push protection on.
-- The Telegram secrets of [dependency-updates](dependency-updates.md), from the deploy env file of
-  the server:
+- The Telegram secrets of [dependency-updates](dependency-updates.md), from the deploy env file of the server:
 
 ```sh
 gh secret set -R franck-dev-hub/rubiks-companion -f ~/.config/rubiks-companion-deploy/env
 ```
 
-`gh secret set` without `-f` reads the value from the keyboard: a shell without one, such as an
-agent's, stores an empty secret without an error.
+`gh secret set` without `-f` reads the value from the keyboard: a shell without one, such as an agent's, stores an empty secret without an error.
 
 ## 2. First push, before any ruleset
 
@@ -82,8 +80,7 @@ Its « Dependency Dashboard » issue stays open: its boxes force or recreate a p
 
 ## 5. First rc
 
-Tag it as [deployment](deployment.md) says, then check the `api` and `frontend` packages are public
-on GitHub: the server reads the registry without an account.
+Tag it as [deployment](deployment.md) says, then check the `api` and `frontend` packages are public on GitHub: the server reads the registry without an account.
 
 ## 6. Android keystore
 
@@ -105,40 +102,26 @@ Lost, it ends every update of the installed app: its users would have to uninsta
 
 For the Play Store, upload the AAB of a release by hand: Play App Signing then keeps its own key.
 
-After the first rc tag, make the `downloads-desktop` and `downloads-android` packages public on
-GitHub, as the `api` one: the server pulls them without an account.
+After the first rc tag, make the `downloads-desktop` and `downloads-android` packages public on GitHub, as the `api` one: the server pulls them without an account.
 
-With the desktop option, install Node.js on the server: its macOS build needs `node` and
-`corepack`. Commit `apps/desktop/pnpm-lock.yaml`: the build installs from it.
+With the desktop option, install Node.js on the server: its macOS build needs `node` and `corepack`.
+Commit `apps/desktop/pnpm-lock.yaml`: the build installs from it.
 
 ## 7. Server
 
 Install it as [deployment](deployment.md) says.
 
-Set `CADDY_TRUSTED_PROXIES` in `.env.prod.local`: left at its default, a client of the home network
-chooses the address the limits, the logs and the `/admin` filter see.\
+Set `CADDY_TRUSTED_PROXIES` in `.env.prod.local`: left at its default, a client of the home network chooses the address the limits, the logs and the `/admin` filter see.\
 See [deployment](deployment.md#back-office-addresses).
 
-With the matomo or back-office option, `/matomo/` and `/admin` answer 403 until `.env.prod.local`
-lists the allowed addresses: see [deployment](deployment.md#back-office-addresses).
+With the matomo or back-office option, `/matomo/` and `/admin` answer 403 until `.env.prod.local` lists the allowed addresses: see [deployment](deployment.md#back-office-addresses).
 
-With the matomo option, finish its install wizard at `/matomo/`, then in Administration > Privacy:
+With the matomo option, finish its install wizard at `/matomo/`.
 
-| Setting                       | Value     | Why                                                  |
-|-------------------------------|-----------|------------------------------------------------------|
-| Anonymise visitors' IP        | 2 bytes   | the CNIL exempts audience tools from consent only so |
-| Regularly delete old raw data | 25 months | same, and the cookies page promises it               |
-| Delete old aggregated reports | 25 months | same                                                 |
+With the auth option, set `MAILER_DSN` and `MAILER_FROM` in `.env.preprod.local` and `.env.prod.local`: at `null://null`, sign-up is refused, as its mailed link could not leave.\
+Without a mail server yet, `bin/console app:user:create <email> <username>` makes an account that needs no link.
 
-They live in Matomo's database, so no file of the base can set them.
-
-With the auth option, set `MAILER_DSN` and `MAILER_FROM` in `.env.preprod.local` and
-`.env.prod.local`: at `null://null`, sign-up is refused, as its mailed link could not leave.\
-Without a mail server yet, `bin/console app:user:create <email> <username>` makes an account that
-needs no link.
-
-With the back-office option, make the first admin: sign up in the app, turn 2FA on in Settings,
-Security, then run `bin/console app:user:promote <email>` in the api container.
+With the back-office option, make the first admin: sign up in the app, turn 2FA on in Settings, Security, then run `bin/console app:user:promote <email>` in the api container.
 
 With the auth option, set `TOTP_KEY` in `.env.prod.local` from `openssl rand -hex 32`.\
 It seals the 2FA secrets: logins fail while it keeps the dev value.\
@@ -153,23 +136,20 @@ docker rm -f $(docker ps -aq --filter label=com.docker.compose.project=rubiks-co
 docker volume rm rubiks-companion-preprod_mariadb_data
 ```
 
-The new stack has the same Compose name: without the `volume rm`, it starts on the old database,
-and its migrations meet the old tables.\
+The new stack has the same Compose name: without the `volume rm`, it starts on the old database, and its migrations meet the old tables.\
 The `volume rm` deletes the old data: dump it first if it matters.
 
 ## 8. Google sign-in
 
-With the google option. Once per project, with a Google account of the publisher.
+With the google option.
+Once per project, with a Google account of the publisher.
 
 1. On `https://console.cloud.google.com/`, create a project named "Rubik's Companion".
-2. On `https://console.developers.google.com/auth/branding`, fill the app's name, the support email,
-   the home page `https://rubiks.home.tabularium.fr:8443/`, the privacy page
-   `https://rubiks.home.tabularium.fr:8443/fr/legal/privacy` and the authorised domain.
+2. On `https://console.developers.google.com/auth/branding`, fill the app's name, the support email, the home page `https://rubiks.home.tabularium.fr:8443/`, the privacy page `https://rubiks.home.tabularium.fr:8443/fr/legal/privacy` and the authorised domain.
 3. On `https://console.developers.google.com/auth/audience`, choose "External", then "Publish app".
-   With the address alone, Google asks for no review. It checks the brand only to show the app's
-   name and logo on its page.
-4. On `https://console.developers.google.com/auth/clients`, make two clients of type
-   "Web application", so that a leaked preprod secret does not open the prod:
+   With the address alone, Google asks for no review.
+   It checks the brand only to show the app's name and logo on its page.
+4. On `https://console.developers.google.com/auth/clients`, make two clients of type "Web application", so that a leaked preprod secret does not open the prod:
 
 | Client | Authorised redirect URIs |
 |---|---|
@@ -177,7 +157,8 @@ With the google option. Once per project, with a Google account of the publisher
 | Rubik's Companion Preprod | `https://rubiks-preprod.tabularium.fr/api/auth/external/google/callback` |
 | Rubik's Companion Preprod, for dev | `http://localhost:<HTTP_PORT>/api/auth/external/google/callback` |
 
-   Google compares them to the letter, port included. "Authorised JavaScript origins" stays empty.
+   Google compares them to the letter, port included.
+   "Authorised JavaScript origins" stays empty.
    The desktop and Android apps need no client of their own: they go through the site.
 5. Copy each secret at once: Google shows it only when it is made.
 6. Write both keys, never in the repository:
@@ -194,6 +175,4 @@ GOOGLE_CLIENT_SECRET=…
 
 7. Restart the stack: the button shows once both keys are there.
 
-In dev, open the app on `http://localhost:<HTTP_PORT>`, the port of `.env`: Google refuses plain
-HTTP
-anywhere else, `http://rubiks-companion.test` included.
+In dev, open the app on `http://localhost:<HTTP_PORT>`, the port of `.env`: Google refuses plain HTTP anywhere else, `http://rubiks-companion.test` included.

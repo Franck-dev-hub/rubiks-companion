@@ -35,6 +35,23 @@ abstract class AccountTestCase extends WebTestCase
         $entityManager->flush();
     }
 
+    /**
+     * The first and the last language of the project: a page's, then an account's.
+     *
+     * @return array{string, string}
+     */
+    protected static function twoLanguages(): array
+    {
+        $languages = self::getContainer()->getParameter('app.languages');
+        self::assertIsArray($languages);
+        $page = reset($languages);
+        $own = end($languages);
+        self::assertIsString($page);
+        self::assertIsString($own);
+
+        return [$page, $own];
+    }
+
     // The test cache is emptied after each request: this one keeps the counts of the limits.
     protected function keepTheCounts(): void
     {

@@ -61,7 +61,7 @@
       {
         "heading": "Dati raccolti",
         "paragraphs": [
-          "Per un account: l'e-mail, il nome utente, il colore dell'avatar e un'impronta della password, mai la password stessa.",
+          "Per un account: l'e-mail, il nome utente, il colore dell'avatar, la lingua scelta e un'impronta della password, mai la password stessa.",
           "Le tue risoluzioni, i tuoi cubi e il tuo allenamento restano nel tuo browser: non vengono inviati ai nostri server.",
           "Registri di sicurezza: l'e-mail inserita e l'indirizzo IP degli accessi falliti, dei cambi di password e delle modifiche all'account, per fermare gli attacchi.",
           "Registro degli accessi: l'indirizzo IP, la pagina richiesta e la data di ogni richiesta, per risalire a un attacco.",

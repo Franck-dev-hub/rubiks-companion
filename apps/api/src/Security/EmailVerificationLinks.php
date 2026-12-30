@@ -17,6 +17,7 @@ final readonly class EmailVerificationLinks
     public function __construct(
         private UriSigner $signer,
         private MailerInterface $mailer,
+        private AccountLanguage $languages,
         #[Autowire(env: 'DEFAULT_URI')] private string $site,
         #[Autowire(env: 'MAILER_FROM')] private string $from,
     ) {
@@ -24,6 +25,7 @@ final readonly class EmailVerificationLinks
 
     public function send(User $user, string $language): void
     {
+        $language = $this->languages->of($user, $language);
         $signed = $this->signer->sign($this->uri($user->getEmail()), time() + self::LIFETIME, self::state($user));
         $link = rtrim($this->site, '/').'/'.$language.'/verify-email?'.parse_url($signed, \PHP_URL_QUERY);
         $this->mailer->send(EmailVerificationMail::build($this->from, $user, $link, $language));

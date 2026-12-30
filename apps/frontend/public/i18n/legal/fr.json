@@ -61,7 +61,7 @@
       {
         "heading": "Données collectées",
         "paragraphs": [
-          "Pour un compte : l'adresse e-mail, le pseudo, la couleur d'avatar et une empreinte du mot de passe, jamais le mot de passe lui-même.",
+          "Pour un compte : l'adresse e-mail, le pseudo, la couleur d'avatar, la langue choisie et une empreinte du mot de passe, jamais le mot de passe lui-même.",
           "Vos résolutions, vos cubes et votre entraînement restent dans votre navigateur : ils ne sont pas envoyés à nos serveurs.",
           "Journaux de sécurité : l'e-mail saisi et l'adresse IP des connexions échouées, des réinitialisations de mot de passe et des changements de compte, pour bloquer les attaques.",
           "Journal d'accès : l'adresse IP, la page demandée et la date de chaque requête, pour retracer une attaque.",

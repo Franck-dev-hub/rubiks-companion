@@ -107,6 +107,20 @@ describe('AuthService', () => {
     expect(auth.loggedIn()).toBe(false);
   });
 
+  it('keeps the account as it was when the language is not saved', async () => {
+    const loading = auth.load();
+    http.expectOne('/api/auth/me').flush({ email: 'ada@example.com', language: null, roles: [] });
+    await loading;
+
+    const saving = auth.changeLanguage('fr');
+    const request = http.expectOne('/api/auth/account/language');
+    expect(request.request.body).toEqual({ language: 'fr' });
+    request.flush(null, { status: 500, statusText: '' });
+
+    expect((await saving).ok).toBe(false);
+    expect(auth.user()?.language).toBeNull();
+  });
+
   it('sends the remember me choice with the login', async () => {
     const login = auth.login('ada@example.com', 'a long passphrase', true);
     const request = http.expectOne('/api/auth/login');
