@@ -10,7 +10,7 @@ related:
 # Cube driver
 
 A smart cube is optional: without one, the timer runs from the keyboard or a touch screen.\
-Only the browser can reach the cube, through Web Bluetooth: the API never talks to it.\
+Only the client can reach the cube, through Web Bluetooth or the Bluetooth of an app: the API never talks to it.\
 A cube driver speaks one protocol and emits moves and cube states.\
 The timer and the rest of the app know only that interface.
 
@@ -25,6 +25,20 @@ It has no npm release: it comes from a GitHub tarball pinned to one reviewed com
   The library reads it from the advertisements when Chrome exposes them, else asks the app through a callback: the app asks the user once, and the library caches it per device.
 - Web Bluetooth needs a secure context.
   On the phone before prod HTTPS, Chrome's USB port forwarding (`chrome://inspect`) serves the dev server on `localhost`, which counts as secure.
+
+## Transports
+
+The library reads `navigator.bluetooth` and accepts no other Bluetooth.\
+In an app with its own Bluetooth, the driver sets an object that follows the Web Bluetooth contract (`native-bluetooth.ts`) before loading the library.\
+That object sits on a flat client, addressed by device id and UUID: each app writes its own, and the site sets none.
+
+- Linux desktop: `apps/desktop/src/project.ts` calls `extendWindow()`, which links the `webbluetooth` module in the main process and exposes `window.cubeBluetooth` to the page through a preload script.
+  The module goes through the system's Bluetooth, because Chromium's never gets the cube's moves on Linux.
+- The device chooser of the browser is replaced by the list of the cube panel, with a cancel button.
+  A search ends after 30 seconds without a choice, on the usual failure message.
+- The address of the cube is the one the system gives for the chosen device.
+  The app asks the user only when the system gives none.
+- A connection failure carries its reason, `failed` or `bluetoothOff`, and the panel shows one message per reason.
 
 ## Why
 
