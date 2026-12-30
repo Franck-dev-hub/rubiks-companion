@@ -106,6 +106,18 @@ for (const scheme of ['light', 'dark'] as const) {
   });
 }
 
+test('no public page scrolls sideways on a wide screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  const failures: string[] = [];
+  for (const path of await publicPages(page)) {
+    await open(page, path);
+    if (await overflows(page)) {
+      failures.push(path);
+    }
+  }
+  expect(failures).toEqual([]);
+});
+
 test('the public pages reflow at 320px, with wider text spacing too', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   const failures: string[] = [];

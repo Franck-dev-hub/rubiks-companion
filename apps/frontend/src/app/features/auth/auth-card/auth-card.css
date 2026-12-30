@@ -100,11 +100,6 @@
 }
 
 @media (min-width: 56rem) {
-  .auth-card {
-    min-height: 100dvh;
-    margin: 0 calc(var(--space-8) * -1) calc(var(--space-8) * -1);
-  }
-
   .auth-card__panel {
     padding: var(--space-8) var(--space-8);
   }

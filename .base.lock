@@ -1,5 +1,5 @@
 {
-    "version": "cabef08",
+    "version": "0e25830",
     "answers": {
         "name": "Rubik's Companion",
         "slug": "rubiks-companion",
@@ -1145,7 +1145,7 @@
         "apps/frontend/.gitignore": "c8fb8fb27d48ca6311f2d8536001d19d8f53463bc5926ba71e4a0a6d54979189",
         "apps/frontend/.prettierignore": "1e243416dcc27137cd6faa1336e3ea55a7772080b0e4ba6051771661609fd195",
         "apps/frontend/.prettierrc": "c4a7d3ea414327eb66be442b9b79fd856cb774c23236137589e2d350fa87f858",
-        "apps/frontend/e2e/base/accessibility.spec.ts": "39a22a42eeb98df7645d78d7910e81b2429103c1bddb594add4d3c39e9741364",
+        "apps/frontend/e2e/base/accessibility.spec.ts": "4c52cf73da7437a3572f5d44f5a17a93c7d8d0e05dc1258f436fd15e7d43d828",
         "apps/frontend/eslint.config.js": "21fd4cc3b2256102ba3a5494baf7ed51a8d12255f8b5734729ac45308cf0d8b3",
         "apps/frontend/playwright.config.ts": "cf7921ff47b27608c24cf3639d747acad08a803166ac50e656d041a18427ef60",
         "apps/frontend/public/external/google.svg": "e24a9e8feb9aa80e2a93e3a4852f66d1e9add5051921220f58439fc543fad02f",
@@ -1242,7 +1242,7 @@
         "apps/frontend/src/app/features/auth/account-pause/account-pause.ts": "b681412a53753502afe41744f357c5ea0645cca3646809a53c346e33393f079d",
         "apps/frontend/src/app/features/auth/account/account-dialog.css": "e1e273ebb3a3272b298bc531d5960016253059bf27c6d97ebfd3843cca966250",
         "apps/frontend/src/app/features/auth/account/account-settings.ts": "cc06e851be2580c088a72cedc9b820b96613c98518db545eb6a0c897dc6683ad",
-        "apps/frontend/src/app/features/auth/auth-card/auth-card.css": "4a66edbf9bdf54745b682a70fc1c72fa177249592aa4189d06fda5f197ad634f",
+        "apps/frontend/src/app/features/auth/auth-card/auth-card.css": "46d2dc125e73fdf52c220f5f918f5e8d7d525fd5a5a11b186f7cbd6678df7b96",
         "apps/frontend/src/app/features/auth/auth-card/auth-card.ts": "147fc08edd66cf9617fc8fd3ea3247371a0092889cf65a03a23b7a771867fb6d",
         "apps/frontend/src/app/features/auth/auth-card/password-checklist.ts": "72a0440e7b0c64a0949218cb1b17ba0d14e8a97cc4bd17de01440842f94ad12b",
         "apps/frontend/src/app/features/auth/auth-card/password-estimator.ts": "cabd989d2b431ac7d6185917f203d33aff233b6e838f8c5a44660f0b47e6d4b3",
