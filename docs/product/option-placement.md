@@ -12,7 +12,7 @@ An option sits on the screen it changes, not in a list of settings.
 | Option | Where |
 |---|---|
 | Inspection, countdown, scramble mode | The timer's options, from the gear in its bar |
-| Stop on solved, flat or 3D view, gyroscope | The smart cube panel, from the Bluetooth button |
+| Automatic cube timer, flat or 3D view, gyroscope | The smart cube panel, from the Bluetooth button |
 | Stats beside the timer | The stats block, from its own gear |
 | Theme, language, csTimer import | The Settings page |
 

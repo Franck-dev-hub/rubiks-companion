@@ -31,7 +31,7 @@ export interface Solve {
   timeMs: number;
   penalty: Penalty;
   source: TimingSource;
-  // Null without a smart cube connected, so for every solve recorded before the moves were kept.
+  // Null without a smart cube connected in a 3x3x3 event, and for every solve recorded before the moves were kept.
   moves: SolveMove[] | null;
   createdAt: number;
   updatedAt: number;
