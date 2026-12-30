@@ -80,7 +80,7 @@ const CHECKS: Record<keyof Records, Check> = {
     scramble: orNull(shaped({ moves: text, source: oneOf(['generated', 'typed']) })),
     timeMs: number,
     penalty: oneOf(['none', '+2', 'DNF']),
-    source: oneOf(['manual', 'smart-cube']),
+    source: oneOf(['manual', 'smart-cube', 'typed']),
     moves: orNull(listOf(text)),
   }),
   drills: shaped({

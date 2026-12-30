@@ -2,7 +2,8 @@ import { EventId } from '../cubes/events';
 
 export type Penalty = 'none' | '+2' | 'DNF';
 
-export type TimingSource = 'manual' | 'smart-cube';
+// Manual: the app's timer, by key or touch. Typed: measured elsewhere.
+export type TimingSource = 'manual' | 'smart-cube' | 'typed';
 
 export type ScrambleSource = 'generated' | 'typed';
 

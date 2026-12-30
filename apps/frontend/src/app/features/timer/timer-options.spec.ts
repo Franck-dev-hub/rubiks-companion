@@ -24,6 +24,12 @@ describe('TimerOptions', () => {
     fixture.detectChanges();
   });
 
+  // The times first, then the scrambles.
+  const manual = (group: number): HTMLButtonElement =>
+    [...element.querySelectorAll('button')].filter((each) => each.textContent?.trim() === 'Manual')[
+      group
+    ];
+
   it('offers the countdown only once inspection is on, and turns it off', () => {
     const switches = () => element.querySelectorAll<HTMLButtonElement>('[role="switch"]');
     expect(switches()).toHaveLength(1);
@@ -38,12 +44,19 @@ describe('TimerOptions', () => {
   });
 
   it('switches to typed scrambles', () => {
-    [...element.querySelectorAll('button')]
-      .find((each) => each.textContent?.trim() === 'Manual')
-      ?.click();
+    manual(1).click();
     TestBed.tick();
 
     expect(TestBed.inject(TimerSettingsService).scrambles()).toBe('typed');
+  });
+
+  it('switches to typed times, which have no inspection', () => {
+    manual(0).click();
+    fixture.detectChanges();
+    TestBed.tick();
+
+    expect(localStorage.getItem('rubiks-companion.time-entry')).toBe('typed');
+    expect(element.querySelector('[role="switch"]')).toBeNull();
   });
 
   it('leads to the app settings', () => {

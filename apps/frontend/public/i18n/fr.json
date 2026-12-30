@@ -57,6 +57,14 @@
       "title": "Mélanges déjà vus",
       "previous": "Précédent",
       "next": "Suivant"
+    },
+    "typedTime": {
+      "label": "Votre temps",
+      "penalty": "Pénalité",
+      "none": "OK",
+      "save": "Enregistrer",
+      "empty": "Tapez d'abord un temps.",
+      "impossible": "Les secondes vont jusqu'à 59."
     }
   },
   "settings": {
@@ -65,6 +73,11 @@
     "inspectionHint": "15 secondes pour observer le cube.",
     "countdown": "Afficher le décompte",
     "countdownHint": "Désactivé : comme en compétition.",
+    "timeEntry": {
+      "title": "Temps",
+      "timer": "Chrono",
+      "typed": "Manuel"
+    },
     "scrambles": {
       "title": "Mélanges",
       "generated": "Générés",

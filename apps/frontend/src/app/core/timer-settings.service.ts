@@ -4,6 +4,10 @@ export type ScrambleMode = 'generated' | 'typed' | 'none';
 
 export const SCRAMBLE_MODES: readonly ScrambleMode[] = ['generated', 'typed', 'none'];
 
+// Timed by the app, or measured elsewhere and typed.
+export type TimeEntry = 'timer' | 'typed';
+
+const TIME_ENTRY_KEY = 'rubiks-companion.time-entry';
 const INSPECTION_KEY = 'rubiks-companion.inspection';
 const COUNTDOWN_KEY = 'rubiks-companion.inspection-countdown';
 const SCRAMBLES_KEY = 'rubiks-companion.scrambles';
@@ -15,6 +19,9 @@ export type CubeViewMode = 'flat' | '3d';
 // The timer options, kept on this device.
 @Injectable({ providedIn: 'root' })
 export class TimerSettingsService {
+  readonly timeEntry = signal<TimeEntry>(
+    localStorage.getItem(TIME_ENTRY_KEY) === 'typed' ? 'typed' : 'timer',
+  );
   readonly inspection = signal(localStorage.getItem(INSPECTION_KEY) === 'on');
   // Off as in competition: only the judge's calls at 8 and 12 seconds show.
   readonly countdown = signal(localStorage.getItem(COUNTDOWN_KEY) !== 'off');
@@ -26,6 +33,7 @@ export class TimerSettingsService {
   readonly stopOnSolved = signal(localStorage.getItem(STOP_ON_SOLVED_KEY) !== 'off');
 
   constructor() {
+    effect(() => localStorage.setItem(TIME_ENTRY_KEY, this.timeEntry()));
     effect(() => localStorage.setItem(INSPECTION_KEY, this.inspection() ? 'on' : 'off'));
     effect(() => localStorage.setItem(COUNTDOWN_KEY, this.countdown() ? 'on' : 'off'));
     effect(() => localStorage.setItem(SCRAMBLES_KEY, this.scrambles()));

@@ -57,6 +57,14 @@
       "title": "Mescolate già viste",
       "previous": "Precedente",
       "next": "Successiva"
+    },
+    "typedTime": {
+      "label": "Il tuo tempo",
+      "penalty": "Penalità",
+      "none": "OK",
+      "save": "Salva",
+      "empty": "Scrivi prima un tempo.",
+      "impossible": "I secondi arrivano a 59."
     }
   },
   "settings": {
@@ -65,6 +73,11 @@
     "inspectionHint": "15 secondi per osservare il cubo.",
     "countdown": "Mostra il conto alla rovescia",
     "countdownHint": "Disattivato: come in gara.",
+    "timeEntry": {
+      "title": "Tempi",
+      "timer": "Cronometro",
+      "typed": "Manuale"
+    },
     "scrambles": {
       "title": "Mescolate",
       "generated": "Generate",

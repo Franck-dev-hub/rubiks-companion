@@ -36,6 +36,7 @@ import { StatsPanel } from './stats-panel/stats-panel';
 import { TimerClock } from './timer-clock.service';
 import { TimerInput } from './timer-input.service';
 import { TimerPad } from './timer-pad/timer-pad';
+import { TypedTime } from './typed-time/typed-time';
 import { TimerSettingsService } from '../../core/timer-settings.service';
 
 @Component({
@@ -54,6 +55,7 @@ import { TimerSettingsService } from '../../core/timer-settings.service';
     ScrambleBar,
     ScrambleButton,
     TimerPad,
+    TypedTime,
     StatsPanel,
   ],
   // The guide and the timer live and die with the page.

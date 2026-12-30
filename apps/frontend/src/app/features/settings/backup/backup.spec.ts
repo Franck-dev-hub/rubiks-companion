@@ -49,6 +49,17 @@ const file = writeBackup(
 describe('backup', () => {
   beforeEach(() => localStorage.clear());
 
+  it('keeps typed times and the method of a session', () => {
+    const typed: Solve = { ...solve, source: 'typed' };
+    const roux = { ...mine.session, method: 'roux' as const };
+    const saved = { ...empty, cubes: [cube], sessions: [roux], solves: [typed] };
+
+    expect(readBackup(writeBackup(saved, 3_000))).toMatchObject({
+      sessions: [roux],
+      solves: [typed],
+    });
+  });
+
   it('brings everything to a new device, in place of its unused cube', async () => {
     const { backup } = device();
     await TestBed.inject(SolvesService).load();

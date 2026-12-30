@@ -57,6 +57,14 @@
       "title": "Scrambles already shown",
       "previous": "Previous",
       "next": "Next"
+    },
+    "typedTime": {
+      "label": "Your time",
+      "penalty": "Penalty",
+      "none": "OK",
+      "save": "Save",
+      "empty": "Type a time first.",
+      "impossible": "Seconds only go up to 59."
     }
   },
   "settings": {
@@ -65,6 +73,11 @@
     "inspectionHint": "15 seconds to look at the cube.",
     "countdown": "Show the countdown",
     "countdownHint": "Off: as in competition.",
+    "timeEntry": {
+      "title": "Times",
+      "timer": "Timer",
+      "typed": "Manual"
+    },
     "scrambles": {
       "title": "Scrambles",
       "generated": "Generated",

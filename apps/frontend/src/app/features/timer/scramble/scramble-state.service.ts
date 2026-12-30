@@ -51,6 +51,15 @@ export class ScrambleState {
 
     return check.result.valid ? 'valid' : 'invalid';
   });
+  // Nothing to record with a solve yet: still generated, or typed and not valid.
+  readonly awaited = computed(() => {
+    const mode = this.settings.scrambles();
+
+    return (
+      (mode === 'generated' && this.scramble() === null) ||
+      (mode === 'typed' && ['checking', 'invalid'].includes(this.typedState()))
+    );
+  });
   // The scramble shown, drawn on its puzzle. The clock has no net.
   readonly previewed = computed(() => {
     const puzzle = this.cubes.event()?.puzzle;

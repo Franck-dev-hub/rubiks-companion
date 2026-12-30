@@ -57,6 +57,14 @@
       "title": "Mezclas ya vistas",
       "previous": "Anterior",
       "next": "Siguiente"
+    },
+    "typedTime": {
+      "label": "Tu tiempo",
+      "penalty": "Penalización",
+      "none": "OK",
+      "save": "Guardar",
+      "empty": "Escribe primero un tiempo.",
+      "impossible": "Los segundos llegan hasta 59."
     }
   },
   "settings": {
@@ -65,6 +73,11 @@
     "inspectionHint": "15 segundos para observar el cubo.",
     "countdown": "Mostrar la cuenta atrás",
     "countdownHint": "Desactivada: como en competición.",
+    "timeEntry": {
+      "title": "Tiempos",
+      "timer": "Cronómetro",
+      "typed": "Manual"
+    },
     "scrambles": {
       "title": "Mezclas",
       "generated": "Generadas",
