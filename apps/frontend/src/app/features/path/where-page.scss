@@ -1,0 +1,83 @@
+@use '../../../styles/action';
+@use '../../../styles/back';
+@use '../../../styles/cube';
+@use '../../../styles/interaction';
+@use '../../../styles/page';
+
+// Inline, its box would cover the last button and take its clicks.
+:host {
+  display: block;
+}
+
+.where-page {
+  --sticker-later: var(--sticker-off);
+
+  @include page.page;
+
+  &__back {
+    margin: -8px 0 0 -4px;
+
+    @include back.link;
+  }
+
+  &__back-icon {
+    @include back.icon;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 700;
+    font-stretch: 85%;
+    line-height: 1.2;
+  }
+
+  &__advice {
+    margin: 4px 0 20px;
+    color: var(--color-muted);
+    font-size: 15px;
+  }
+
+  &__choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+
+    @media (min-width: 56rem) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &__choice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 8px;
+    border: 0;
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    text-align: center;
+    cursor: pointer;
+
+    @include interaction.hover-ring;
+  }
+
+  &__cube {
+    @include cube.model(80px);
+
+    @media (min-width: 56rem) {
+      @include cube.model(120px);
+    }
+  }
+
+  &__quiet {
+    width: 100%;
+    margin-top: 12px;
+
+    @include action.quiet;
+  }
+}

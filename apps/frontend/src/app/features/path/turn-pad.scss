@@ -1,0 +1,89 @@
+@use '../../../styles/interaction';
+
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  width: 100%;
+}
+
+.turn-pad {
+  flex: 6 1 18rem;
+  // Fixed columns need a width of their own.
+  width: 18rem;
+  max-width: 26rem;
+  border-spacing: 4px;
+  table-layout: fixed;
+
+  // Half as many letters, as wide as those of the faces.
+  &--cube {
+    flex: 3 1 10rem;
+    width: 10rem;
+    max-width: 13.5rem;
+  }
+
+  &__caption {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  &__face {
+    padding: 0;
+    color: var(--color-muted);
+    font-size: 12px;
+    font-weight: 500;
+    font-stretch: 75%;
+  }
+
+  &__way {
+    width: 28px;
+    padding: 0;
+    color: var(--color-muted);
+  }
+
+  &__icon {
+    display: block;
+    width: 20px;
+    height: 20px;
+    margin: auto;
+  }
+
+  // The icon says it to the eye, the words to a screen reader.
+  &__way-name {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  td {
+    padding: 0;
+  }
+
+  thead td {
+    width: 28px;
+  }
+
+  &__move {
+    width: 100%;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    // Two quick touches are two turns, never a zoom.
+    touch-action: manipulation;
+
+    @include interaction.hover-ring;
+
+    &--on {
+      background: var(--accent-soft);
+      color: var(--on-accent-soft);
+    }
+  }
+}

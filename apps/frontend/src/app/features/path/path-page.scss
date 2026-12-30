@@ -1,0 +1,12 @@
+@use '../../../styles/page';
+
+.path-page {
+  // Lighter than in the trainer: these cubes are large, and most of their stickers are grey.
+  --sticker-later: var(--sticker-off);
+
+  display: flex;
+  flex-direction: column;
+
+  @include page.page;
+  @include page.full-height;
+}

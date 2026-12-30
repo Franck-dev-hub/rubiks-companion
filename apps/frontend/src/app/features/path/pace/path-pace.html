@@ -1,0 +1,122 @@
+<header class="path-pace__header">
+  <h1 class="path-pace__title">{{ 'path.title' | transloco }}</h1>
+  <div class="path-pace__choices">
+    <app-select
+      [label]="'path.pace.puzzle' | transloco"
+      [options]="puzzleOptions()"
+      [value]="puzzle()"
+      (valueChange)="pickPuzzle($event)"
+    />
+    @if (hasMethods() && method(); as method) {
+      <app-select
+        [label]="'settings.method' | transloco"
+        [options]="methodOptions()"
+        [value]="method"
+        (valueChange)="pickMethod($event)"
+      />
+    }
+  </div>
+  <a
+    class="path-pace__learn"
+    [routerLink]="'/path/beginner' | appLink"
+    [attr.aria-label]="'path.pace.beginner' | transloco"
+    [title]="'path.pace.beginner' | transloco"
+  >
+    <app-icon class="path-pace__learn-icon" [icon]="learnIcon" />
+  </a>
+</header>
+<div class="path-pace__head">
+  <div>
+    <p class="path-pace__score">
+      @if (pace().missing > 0) {
+        <span class="path-pace__missing">{{
+          'path.pace.missing' | transloco: { count: pace().missing }
+        }}</span>
+      } @else {
+        <span class="path-pace__average">{{ average() }}</span>
+      }
+      <abbr class="path-pace__kind path-pace__kind--ao12" [title]="'path.pace.average' | transloco"
+        >ao12</abbr
+      >
+    </p>
+    @if (pace().others.length > 0) {
+      <dl class="path-pace__others">
+        @for (each of pace().others; track each.kind) {
+          <div class="path-pace__other">
+            <dt class="path-pace__kind" [class]="'path-pace__kind--' + each.kind">
+              {{ each.kind }}
+            </dt>
+            <dd class="path-pace__time-of" [class]="'path-pace__time-of--' + each.kind">
+              {{ format(each.time) }}
+            </dd>
+          </div>
+        }
+      </dl>
+    }
+  </div>
+  @if (pace().last.length > 0) {
+    <app-pace-solves class="path-pace__solves" [last]="pace().last" [goal]="goal().time" />
+  }
+</div>
+@if (hasMethods() && method() === null) {
+  <fieldset class="path-pace__usual">
+    <legend class="path-pace__label">{{ 'path.pace.method' | transloco }}</legend>
+    <div class="path-pace__methods">
+      @for (each of methods; track each) {
+        <button class="path-pace__time" type="button" (click)="own.set(each)">
+          {{ 'settings.methods.' + each | transloco }}
+        </button>
+      }
+    </div>
+  </fieldset>
+}
+@if (hasMethods() && pace().missing > 0) {
+  <fieldset class="path-pace__usual">
+    <legend class="path-pace__label">{{ 'path.pace.usual' | transloco }}</legend>
+    <div class="path-pace__times">
+      @for (time of usualTimes; track time) {
+        <button
+          class="path-pace__time"
+          type="button"
+          [attr.aria-pressed]="usual() === time"
+          (click)="pickUsual(time)"
+        >
+          {{ round(time) }}
+        </button>
+      }
+    </div>
+  </fieldset>
+}
+<ol class="path-pace__road">
+  @for (each of road(); track each.time) {
+    <li
+      class="path-pace__step"
+      [class]="'path-pace__step--' + each.state"
+      [attr.aria-current]="each.state === 'on' ? 'step' : null"
+    >
+      <span class="path-pace__mark" aria-hidden="true">
+        @if (each.state === 'done') {
+          <app-icon class="path-pace__check" [icon]="checkIcon" />
+        }
+      </span>
+      <span class="path-pace__goal">{{
+        'path.pace.below' | transloco: { goal: round(each.time) }
+      }}</span>
+      @if (each.state === 'on') {
+        <app-pace-work
+          class="path-pace__work"
+          [goal]="each"
+          [timed]="timed()"
+          [subject]="'puzzles.' + puzzle() | transloco"
+        />
+      } @else if (each.work) {
+        <span class="path-pace__name">{{ 'path.work.' + each.work + '.name' | transloco }}</span>
+      }
+    </li>
+  }
+</ol>
+<button class="path-pace__all" type="button" (click)="whole.set(!whole())">
+  {{ (whole() ? 'path.pace.fewer' : 'path.pace.all') | transloco }}
+</button>
+<!-- Keys built at run time, for the key check. -->
+<!-- t(settings.methods.lbl, settings.methods.cfop, settings.methods.zz, settings.methods.roux, settings.methods.petrus) -->

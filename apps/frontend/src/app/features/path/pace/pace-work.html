@@ -1,0 +1,140 @@
+@if (goal().work) {
+  <h2 class="pace-work__name">{{ 'path.work.' + goal().work + '.name' | transloco }}</h2>
+  <p class="pace-work__detail">{{ 'path.work.' + goal().work + '.detail' | transloco }}</p>
+  @if (cases.value(); as cases) {
+    @if (cases.length > 0) {
+      <ul class="pace-work__cases">
+        @for (each of cases; track each.id) {
+          <li>
+            <a
+              class="pace-work__case"
+              [routerLink]="['/trainer' | appLink, goal().set, 'case']"
+              [queryParams]="{ caseId: each.id }"
+            >
+              <app-cube-drawing
+                class="pace-work__cube"
+                [facelets]="each.facelets"
+                [colours]="colours"
+              />
+              {{ each.name }}
+            </a>
+          </li>
+        }
+      </ul>
+    }
+  }
+  @if (learnt(); as learnt) {
+    <div class="pace-work__learnt">
+      <span class="pace-work__bar" aria-hidden="true">
+        <span class="pace-work__part" [style.width.%]="learnt.part"></span>
+      </span>
+      {{ 'path.pace.known' | transloco: learnt }}
+    </div>
+  }
+  @if (targets().length > 0) {
+    <section class="pace-work__targets">
+      <h3 class="pace-work__targets-title">{{ 'path.pace.targets' | transloco }}</h3>
+      <ul class="pace-work__steps">
+        @for (each of targets(); track each.step) {
+          <li>
+            <a
+              class="pace-work__step"
+              [class.pace-work__step--worked]="each.worked"
+              [routerLink]="['/trainer' | appLink, each.set]"
+            >
+              <span class="pace-work__step-name">{{
+                'path.pace.steps.' + each.step | transloco
+              }}</span>
+              <span class="pace-work__step-time">{{ each.seconds }} s</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+  <div class="pace-work__actions">
+    @if (goal().set; as set) {
+      @if (next(); as next) {
+        <a
+          class="pace-work__main"
+          [routerLink]="['/trainer' | appLink, set, 'case']"
+          [queryParams]="{ caseId: next.id }"
+          >{{ 'path.pace.learn' | transloco }}</a
+        >
+      } @else {
+        <a class="pace-work__main" [routerLink]="['/trainer' | appLink, set]">{{
+          'path.pace.train' | transloco
+        }}</a>
+      }
+      <a class="pace-work__other" [routerLink]="'/timer' | appLink">{{
+        'path.pace.solve' | transloco
+      }}</a>
+    } @else {
+      <a class="pace-work__main" [routerLink]="'/timer' | appLink">{{
+        'path.pace.solve' | transloco
+      }}</a>
+    }
+  </div>
+} @else {
+  <p class="pace-work__detail">
+    {{ 'path.pace.soon' | transloco: { subject: subject() } }}
+  </p>
+  <div class="pace-work__actions">
+    <a class="pace-work__main" [routerLink]="'/timer' | appLink">{{
+      'path.pace.solve' | transloco
+    }}</a>
+  </div>
+}
+<!-- Keys built at run time, for the key check. -->
+<!-- t(path.pace.steps.cross, path.pace.steps.f2l, path.pace.steps.oll, path.pace.steps.pll) -->
+<!-- t(path.work.alone.name, path.work.alone.detail) -->
+<!-- t(path.work.soft-turns.name, path.work.soft-turns.detail) -->
+<!-- t(path.work.oll2.name, path.work.oll2.detail) -->
+<!-- t(path.work.pll2.name, path.work.pll2.detail) -->
+<!-- t(path.work.f2l.name, path.work.f2l.detail) -->
+<!-- t(path.work.planned.name, path.work.planned.detail) -->
+<!-- t(path.work.f2l-sure.name, path.work.f2l-sure.detail) -->
+<!-- t(path.work.pll10.name, path.work.pll10.detail) -->
+<!-- t(path.work.pll21.name, path.work.pll21.detail) -->
+<!-- t(path.work.short-cross.name, path.work.short-cross.detail) -->
+<!-- t(path.work.rotations.name, path.work.rotations.detail) -->
+<!-- t(path.work.ahead.name, path.work.ahead.detail) -->
+<!-- t(path.work.oll57.name, path.work.oll57.detail) -->
+<!-- t(path.work.pauses.name, path.work.pauses.detail) -->
+<!-- t(path.work.first-pair.name, path.work.first-pair.detail) -->
+<!-- t(path.work.join.name, path.work.join.detail) -->
+<!-- t(path.work.x-cross.name, path.work.x-cross.detail) -->
+<!-- t(path.work.second-pair.name, path.work.second-pair.detail) -->
+<!-- t(path.work.every-pair.name, path.work.every-pair.detail) -->
+<!-- t(path.work.chain.name, path.work.chain.detail) -->
+<!-- t(path.work.two-pairs.name, path.work.two-pairs.detail) -->
+<!-- t(path.work.pseudo.name, path.work.pseudo.detail) -->
+<!-- t(path.work.whole-f2l.name, path.work.whole-f2l.detail) -->
+<!-- t(path.work.zbll.name, path.work.zbll.detail) -->
+<!-- t(path.work.beyond.name, path.work.beyond.detail) -->
+<!-- t(path.work.unwritten.name, path.work.unwritten.detail) -->
+<!-- t(path.work.roux-alone.name, path.work.roux-alone.detail) -->
+<!-- t(path.work.roux-sb.name, path.work.roux-sb.detail) -->
+<!-- t(path.work.roux-cmll2.name, path.work.roux-cmll2.detail) -->
+<!-- t(path.work.roux-start.name, path.work.roux-start.detail) -->
+<!-- t(path.work.roux-cmll.name, path.work.roux-cmll.detail) -->
+<!-- t(path.work.roux-square.name, path.work.roux-square.detail) -->
+<!-- t(path.work.roux-eolr.name, path.work.roux-eolr.detail) -->
+<!-- t(path.work.roux-fb.name, path.work.roux-fb.detail) -->
+<!-- t(path.work.roux-short.name, path.work.roux-short.detail) -->
+<!-- t(path.work.roux-flow.name, path.work.roux-flow.detail) -->
+<!-- t(path.work.zz-alone.name, path.work.zz-alone.detail) -->
+<!-- t(path.work.zz-eo.name, path.work.zz-eo.detail) -->
+<!-- t(path.work.zz-plan.name, path.work.zz-plan.detail) -->
+<!-- t(path.work.zz-eocross.name, path.work.zz-eocross.detail) -->
+<!-- t(path.work.zz-pair.name, path.work.zz-pair.detail) -->
+<!-- t(path.work.zz-short.name, path.work.zz-short.detail) -->
+<!-- t(path.work.zz-flow.name, path.work.zz-flow.detail) -->
+<!-- t(path.work.petrus-alone.name, path.work.petrus-alone.detail) -->
+<!-- t(path.work.petrus-eo.name, path.work.petrus-eo.detail) -->
+<!-- t(path.work.petrus-f2l.name, path.work.petrus-f2l.detail) -->
+<!-- t(path.work.petrus-block.name, path.work.petrus-block.detail) -->
+<!-- t(path.work.petrus-top.name, path.work.petrus-top.detail) -->
+<!-- t(path.work.petrus-corner.name, path.work.petrus-corner.detail) -->
+<!-- t(path.work.petrus-plan.name, path.work.petrus-plan.detail) -->
+<!-- t(path.work.petrus-next.name, path.work.petrus-next.detail) -->

@@ -1,0 +1,57 @@
+@use '../../../styles/cube';
+@use '../../../styles/interaction';
+
+.path-start {
+  &__title {
+    margin: 0 0 24px;
+    font-size: 30px;
+    font-weight: 700;
+    font-stretch: 85%;
+    line-height: 1.2;
+  }
+
+  &__choices {
+    display: grid;
+    gap: 12px;
+
+    @media (min-width: 56rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+  }
+
+  &__choice {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    border: 0;
+    border-radius: var(--radius-panel);
+    background: var(--color-surface);
+    text-align: start;
+    cursor: pointer;
+
+    @include interaction.hover-ring;
+  }
+
+  &__cube {
+    @include cube.model(88px);
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__name {
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  &__detail {
+    color: var(--color-muted);
+    font-size: 15px;
+    line-height: 1.4;
+  }
+}

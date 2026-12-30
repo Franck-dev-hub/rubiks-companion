@@ -1,0 +1,117 @@
+@use '../../../styles/interaction';
+
+:host {
+  display: block;
+  width: 100%;
+}
+
+.page-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0 4px;
+    padding: 0 6px 0 0;
+    border-radius: var(--radius-control);
+    transition: background-color var(--duration) ease;
+
+    &--done {
+      color: var(--color-muted);
+    }
+
+    &--on {
+      background: var(--accent-soft);
+      color: var(--on-accent-soft);
+    }
+  }
+
+  &__what {
+    display: flex;
+    flex: 1 1 8rem;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 4px 8px;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: none;
+    color: inherit;
+    font-size: 16px;
+    line-height: 1.25;
+    text-align: start;
+    cursor: pointer;
+
+    @include interaction.hover;
+  }
+
+  &__row--on &__what {
+    font-weight: 600;
+  }
+
+  &__number {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  &__row--on &__number {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  &__row--done &__number {
+    background: var(--success);
+    color: var(--color-ground);
+  }
+
+  &__check {
+    width: 16px;
+    height: 16px;
+  }
+
+  &__times {
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__moves {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 2px;
+  }
+
+  &__move {
+    min-width: 32px;
+    min-height: 36px;
+    padding: 0 4px;
+    border: 0;
+    border-radius: var(--radius-inner);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    // Two quick touches are two turns, never a zoom.
+    touch-action: manipulation;
+
+    @include interaction.hover-ring;
+
+    &--on {
+      background: var(--color-accent);
+      color: var(--color-on-accent);
+    }
+  }
+}

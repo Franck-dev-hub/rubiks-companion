@@ -1,0 +1,71 @@
+@use '../../../styles/interaction';
+
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.page-guide {
+  // The cube takes the height the text and the rows leave, so a page never needs to scroll for it.
+  &__scene {
+    display: grid;
+    flex: 1 0 9rem;
+    place-items: center;
+    width: 100%;
+    max-height: min(24rem, 83vw);
+    container-type: size;
+
+    // Beside the rows, nothing gives it a height.
+    @media (min-width: 56rem) and (max-height: 53.99rem) {
+      flex: none;
+      height: min(23rem, 60vh);
+    }
+  }
+
+  // The widest cube of 6 by 5 in there.
+  &__cube {
+    width: min(100cqw, 120cqh);
+  }
+
+  // The buttons of the trainer's player, in the empty foot of the cube.
+  &__tools {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 8px;
+    margin-top: -20px;
+  }
+
+  &__tool {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    color: inherit;
+    cursor: pointer;
+
+    @include interaction.hover;
+
+    &--main {
+      width: 88px;
+      background: var(--accent-soft);
+      color: var(--on-accent-soft);
+    }
+
+    &:disabled {
+      color: var(--color-line);
+      cursor: default;
+    }
+  }
+
+  &__icon {
+    width: 22px;
+    height: 22px;
+  }
+}

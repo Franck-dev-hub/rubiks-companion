@@ -1,0 +1,58 @@
+<div class="lesson-moves__scene">
+  <app-path-cube class="lesson-moves__cube" [scene]="story()" [step]="step()" />
+</div>
+<div class="lesson-moves__side">
+  <div class="lesson-moves__told" aria-live="polite">
+    @if (chapter(); as chapter) {
+      <span class="lesson-moves__chapter">{{ 'path.chapters.' + chapter | transloco }}</span>
+    }
+    <p class="lesson-moves__sentence">{{ sentence() }}</p>
+  </div>
+  <div class="lesson-moves__dots" aria-hidden="true">
+    @for (row of rows(); track $index) {
+      <span
+        class="lesson-moves__dot"
+        [class.lesson-moves__dot--done]="$index + 1 < step()"
+        [class.lesson-moves__dot--on]="$index + 1 === step()"
+      ></span>
+    }
+  </div>
+  <ol class="lesson-moves__rows">
+    @for (row of rows(); track $index) {
+      <li>
+        <button
+          class="lesson-moves__row"
+          type="button"
+          [class.lesson-moves__row--done]="$index + 1 < step()"
+          [attr.aria-current]="$index + 1 === step() ? 'step' : null"
+          (click)="go($index + 1)"
+        >
+          <span class="lesson-moves__letter">{{ row.move }}</span>
+          <span>{{ row.sentence }}</span>
+        </button>
+      </li>
+    }
+  </ol>
+  <div class="lesson-moves__actions">
+    <button
+      class="lesson-moves__back"
+      type="button"
+      [disabled]="step() === 0"
+      [attr.aria-label]="'path.lesson.back' | transloco"
+      (click)="go(step() - 1)"
+    >
+      <app-icon class="lesson-moves__icon" [icon]="backIcon" />
+    </button>
+    @if (ended()) {
+      <button class="lesson-moves__next" type="button" (click)="finished.emit()">
+        {{ (letters() ? 'path.lesson.withoutLetters' : 'path.lesson.yourTurn') | transloco }}
+      </button>
+    } @else {
+      <button class="lesson-moves__next" type="button" (click)="go(step() + 1)">
+        {{ (letters() ? 'path.lesson.done' : 'path.lesson.next') | transloco }}
+      </button>
+    }
+  </div>
+</div>
+<!-- Keys built at run time, for the key check. -->
+<!-- t(path.chapters.start, path.chapters.home, path.chapters.leave) -->

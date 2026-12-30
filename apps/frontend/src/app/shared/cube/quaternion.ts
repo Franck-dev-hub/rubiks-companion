@@ -45,6 +45,12 @@ export function cssMatrix({ x, y, z, w }: Quaternion): string {
 // A three-quarter view, with the top, front and right faces in sight.
 export const THREE_QUARTER = multiply(aboutAxis('x', 0.5), aboutAxis('y', -0.65));
 
+// Turned less: the front plainly faces the user, for who follows with a cube in hand.
+export const FRONT_VIEW = multiply(aboutAxis('x', 0.45), aboutAxis('y', -0.4));
+
+// The bottom, the front and the right in sight.
+export const BELOW_VIEW = multiply(aboutAxis('x', -0.55), aboutAxis('y', -0.6));
+
 // Part of the way from one to the other, at a steady speed and by the shorter side.
 export function between(from: Quaternion, to: Quaternion, part: number): Quaternion {
   const dot = from.x * to.x + from.y * to.y + from.z * to.z + from.w * to.w;

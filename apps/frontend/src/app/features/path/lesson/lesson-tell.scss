@@ -1,0 +1,53 @@
+@use '../../../../styles/action';
+
+:host {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 24px;
+
+  @media (min-width: 56rem) {
+    align-items: center;
+  }
+}
+
+.lesson-tell {
+  &__story {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    padding-top: 20px;
+  }
+
+  &__lines {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.3;
+    list-style: none;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    @media (min-width: 56rem) {
+      width: 22.5rem;
+    }
+  }
+
+  &__next {
+    @include action.primary;
+  }
+
+  &__quiet {
+    @include action.quiet;
+  }
+}

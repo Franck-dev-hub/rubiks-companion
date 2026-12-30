@@ -79,7 +79,11 @@ export class TrainerPage {
     return countByFilter([...new Set(ids)].map((id) => this.drills.progressOf(id)));
   });
   protected readonly dueCount = computed(
-    () => [...this.drills.progress().values()].filter((each) => each.due).length,
+    () =>
+      [...this.drills.progress()].filter(
+        // The path asks for its own gestures again: no set here holds them.
+        ([id, { due }]) => due && !id.startsWith('path/'),
+      ).length,
   );
 
   constructor() {

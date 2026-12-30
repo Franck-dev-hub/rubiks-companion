@@ -1,0 +1,90 @@
+<div class="lesson-page">
+  @if (story(); as story) {
+    @if (ready()) {
+      @if (view() === 'words') {
+        <app-lesson-words
+          [moves]="story.moves"
+          [lines]="lines()"
+          [original]="appLines()"
+          (saved)="rewrite($event)"
+          (closed)="view.set('watch')"
+        />
+      } @else if (view() === 'learnt') {
+        <app-lesson-learnt [story]="story" (finished)="goOn()" />
+      } @else {
+        <header class="lesson-page__header">
+          <div class="lesson-page__bar">
+            <a
+              class="lesson-page__tool"
+              [routerLink]="'/path/beginner' | appLink"
+              [attr.aria-label]="'path.lesson.leave' | transloco"
+            >
+              <app-icon class="lesson-page__icon" [icon]="closeIcon" />
+            </a>
+            <button
+              class="lesson-page__tool lesson-page__tool--accent"
+              type="button"
+              [attr.aria-label]="'path.lesson.rewrite' | transloco"
+              (click)="view.set('words')"
+            >
+              <app-icon class="lesson-page__icon" [icon]="pencilIcon" />
+            </button>
+          </div>
+          <h1 class="lesson-page__title">{{ 'path.stories.' + story.id | transloco }}</h1>
+          <div
+            class="lesson-page__moments"
+            role="group"
+            appThumb
+            [attr.aria-label]="'path.lesson.moments' | transloco"
+          >
+            @for (moment of moments; track moment) {
+              <button
+                class="lesson-page__moment"
+                type="button"
+                [attr.aria-pressed]="view() === moment"
+                (click)="view.set(moment)"
+              >
+                {{ 'path.moments.' + moment | transloco }}
+              </button>
+            }
+          </div>
+        </header>
+        @switch (view()) {
+          @case ('watch') {
+            <app-lesson-moves
+              [story]="story"
+              [start]="start()"
+              [sentences]="sentences()"
+              (finished)="view.set('follow')"
+            />
+          }
+          @case ('follow') {
+            <app-lesson-moves
+              [story]="story"
+              [start]="start()"
+              [sentences]="sentences()"
+              [letters]="true"
+              (finished)="view.set('tell')"
+            />
+          }
+          @case ('tell') {
+            <app-lesson-tell
+              [sentences]="sentences()"
+              (finished)="view.set('alone')"
+              (helped)="view.set('follow')"
+            />
+          }
+          @case ('alone') {
+            <app-lesson-alone [story]="story" (finished)="remember()" (lost)="view.set('tell')" />
+          }
+        }
+      }
+    }
+  } @else {
+    <p>{{ 'trainer.noMatch' | transloco }}</p>
+  }
+</div>
+<!-- Keys built at run time, for the key check. -->
+<!-- t(path.moments.watch, path.moments.follow, path.moments.tell, path.moments.alone) -->
+<!-- t(path.words.sexy, path.words.roof) -->
+<!-- t(path.stories.sexy, path.stories.sexy-left, path.stories.roof) -->

@@ -1,0 +1,279 @@
+@use '../../../styles/action';
+@use '../../../styles/back';
+@use '../../../styles/interaction';
+
+$wide: '(min-width: 56rem)';
+// Too low for the cube, the rows and the buttons under one another.
+$columns: '(min-width: 56rem) and (max-height: 53.99rem)';
+
+:host {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+
+  // One column to read from top to bottom, not wider than its text.
+  @media #{$wide} and (min-height: 54rem) {
+    max-width: 42rem;
+    margin-inline: auto;
+  }
+}
+
+.beginner-step {
+  &__home {
+    margin: -8px 0 0 -4px;
+
+    @include back.link;
+  }
+
+  &__home-icon {
+    @include back.icon;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 700;
+    font-stretch: 85%;
+    line-height: 1.2;
+  }
+
+  &__place {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--color-muted);
+    font-size: 15px;
+  }
+
+  &__jumps {
+    display: flex;
+    gap: 4px;
+    // The icons line up with the edge of the strip.
+    margin-right: -11px;
+  }
+
+  &__jump {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: none;
+    color: var(--color-accent);
+    cursor: pointer;
+
+    @include interaction.hover;
+  }
+
+  &__jump-icon {
+    width: 22px;
+    height: 22px;
+  }
+
+  &__strip {
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 4px;
+  }
+
+  &__part {
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(var(--color-accent), var(--color-accent)) no-repeat
+      var(--color-line);
+    background-size: var(--part) 100%;
+
+    &--done {
+      background: var(--success);
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding-top: 12px;
+
+    @media #{$columns} {
+      flex: none;
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 56px;
+      padding-top: 24px;
+    }
+  }
+
+  &__guide {
+    flex: 1 0 auto;
+    order: 1;
+
+    @media #{$columns} {
+      flex: 1 1 0;
+      order: 0;
+    }
+
+    // As tall as its largest cube and the buttons: the rows stay right under them.
+    @media not (#{$columns}) {
+      &--followed {
+        max-height: calc(min(24rem, 83vw) + 24px);
+      }
+    }
+  }
+
+  // On a phone the text comes first: what to do, then the cube that shows it.
+  &__side {
+    display: contents;
+
+    @media #{$columns} {
+      display: flex;
+      flex: 1 1 0;
+      flex-direction: column;
+      gap: 20px;
+      max-width: 26rem;
+      // Level with the cube, not with the empty room above it.
+      margin-top: 72px;
+    }
+  }
+
+  // The longest text: the cube and the buttons stay still from one page to the next.
+  &__told {
+    width: 100%;
+    min-height: 5.75rem;
+
+    @media #{$columns} {
+      min-height: 9rem;
+    }
+
+    // Rows or letters come right under it.
+    &--short {
+      min-height: 0;
+    }
+  }
+
+  &__heading {
+    margin: 0 0 4px;
+    font-size: 21px;
+    font-weight: 600;
+    font-stretch: 90%;
+    line-height: 1.25;
+
+    @media #{$wide} {
+      margin-bottom: 8px;
+      font-size: 28px;
+    }
+  }
+
+  &__text {
+    margin: 0;
+    color: var(--color-ink-soft);
+    font-size: 16px;
+    line-height: 1.4;
+    // The translations choose their line breaks.
+    white-space: pre-line;
+
+    @media #{$wide} {
+      font-size: 18px;
+    }
+  }
+
+  &__rows {
+    order: 2;
+
+    @media #{$columns} {
+      order: 0;
+    }
+  }
+
+  &__due {
+    display: flex;
+    order: 2;
+    width: 100%;
+    box-sizing: border-box;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 14px;
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    color: inherit;
+    font-weight: 500;
+    text-decoration: none;
+
+    @include interaction.hover-ring;
+  }
+
+  &__due-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  &__due-label {
+    color: var(--color-muted);
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  &__icon {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    color: var(--color-muted);
+  }
+
+  &__actions {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: 8px;
+    order: 4;
+    width: 100%;
+    margin-top: auto;
+
+    // In reach on a short phone, whatever the length of the page.
+    @media not #{$wide} {
+      position: sticky;
+      z-index: 2;
+      bottom: calc(var(--nav-height) + env(safe-area-inset-bottom));
+      margin-bottom: -16px;
+      padding-block: 8px 16px;
+      background: var(--color-ground);
+    }
+  }
+
+  &__back {
+    @include action.secondary;
+
+    padding: 0;
+
+    &:disabled {
+      color: var(--color-line);
+      cursor: default;
+    }
+  }
+
+  &__arrow {
+    width: 22px;
+    height: 22px;
+  }
+
+  &__next {
+    @include action.primary;
+  }
+
+  &__quiet {
+    order: 3;
+    margin-block: -12px;
+
+    @include action.quiet;
+
+    @media #{$columns} {
+      order: 5;
+      margin-block: -12px 0;
+    }
+  }
+}

@@ -8,8 +8,7 @@
       "trainer": "Allenamento",
       "cubes": "I miei cubi",
       "stats": "Statistiche"
-    },
-    "soon": "Prossimamente"
+    }
   },
   "timer": {
     "settings": "Opzioni del timer",
@@ -290,8 +289,513 @@
   },
   "path": {
     "title": "Percorso",
-    "soon": "Un programma passo passo per migliorare arriverà qui.",
-    "link": "Vedi gli allenamenti"
+    "link": "Vedi gli allenamenti",
+    "place": "Passo {number} di {count}",
+    "due": "Da ripassare oggi",
+    "start": {
+      "title": "Sai risolvere un cubo?",
+      "beginner": {
+        "name": "Non ancora",
+        "detail": "Lo impariamo insieme, un gesto alla volta"
+      },
+      "solver": {
+        "name": "Sì",
+        "detail": "Partiamo dal tuo tempo abituale"
+      }
+    },
+    "stories": {
+      "roof": "Il giro del tetto",
+      "sexy": "Il sexy move",
+      "sexy-left": "Il sexy move a sinistra"
+    },
+    "words": {
+      "roof": "L'angolo e lo spigolo davanti a destra vanno a passeggio\nSalgono sul tetto\nFanno un passo\nL'ascensore scende senza di loro\nFanno un altro passo\nL'ascensore risale a prenderli\nAltri due passi, sono dentro\nScendono a casa\nIl tetto torna al suo posto",
+      "sexy": "Quattro gesti, andata e ritorno\nL'ascensore sale\nIl tetto se ne va\nL'ascensore scende\nIl tetto torna"
+    },
+    "chapters": {
+      "start": "All'inizio",
+      "home": "Tornano a casa",
+      "leave": "Escono"
+    },
+    "moments": {
+      "watch": "Guarda",
+      "follow": "Segui",
+      "tell": "Racconta",
+      "alone": "Da solo"
+    },
+    "lesson": {
+      "leave": "Esci dalla lezione",
+      "rewrite": "Riscrivi la storia con le tue parole",
+      "moments": "Momenti della lezione",
+      "back": "Gesto precedente",
+      "next": "Gesto successivo",
+      "yourTurn": "Passo successivo",
+      "done": "Fatto",
+      "withoutLetters": "Passo successivo",
+      "alone": "Passo successivo",
+      "letters": "Rivedere le lettere",
+      "left": "{count, plural, =3 {Tre volte di fila, per memorizzarlo bene} =2 {Ancora due volte} other {Ancora una volta}}",
+      "success": "Riuscito",
+      "lost": "Ho perso il filo"
+    },
+    "learnt": {
+      "title": "Ben fatto!",
+      "tomorrow": "Torna domani per confermare che lo ricordi",
+      "later": "Torna tra 3 settimane ed è tuo!",
+      "continue": "Continua"
+    },
+    "rewrite": {
+      "close": "Chiudi senza salvare",
+      "title": "La tua storia",
+      "advice": "Le proprie parole si ricordano meglio",
+      "save": "Salva",
+      "reset": "Torna a quella dell'app"
+    },
+    "where": {
+      "title": "A che punto è il tuo cubo?",
+      "advice": "Bianco sotto, scegli il più simile",
+      "cross": "Niente di fatto",
+      "corners": "Una croce bianca sotto",
+      "edges": "Lo strato in basso",
+      "yellow-cross": "Due strati",
+      "yellow-edges": "Una croce gialla sopra",
+      "yellow-corners": "Restano gli angoli",
+      "solver": "So già risolvere un cubo"
+    },
+    "first": {
+      "title": "Ecco fatto!",
+      "text": "Ora puoi usare il cronometro\nIl tuo primo obiettivo: 3 minuti",
+      "time": "Cronometrarmi",
+      "again": "Rifarne uno senza cronometro"
+    },
+    "pace": {
+      "average": "Media di 12",
+      "missing": "{count, plural, one {Ancora # risoluzione} other {Ancora # risoluzioni}}",
+      "usual": "Il tuo tempo abituale",
+      "known": "{count} su {total} conosciuti",
+      "learn": "Impara un caso",
+      "train": "Allenati",
+      "solve": "Fare risoluzioni",
+      "beginner": "Impara a risolvere un cubo",
+      "under": "{count} su {total} sotto {goal}",
+      "last": "Le tue ultime risoluzioni",
+      "below": "Sotto {goal}",
+      "all": "Tutti i passi",
+      "fewer": "Meno passi",
+      "method": "Quale metodo usi?",
+      "soon": "{subject}: i consigli sono in arrivo",
+      "puzzle": "Quale cubo?",
+      "targets": "Tempo obiettivo per ogni fase",
+      "steps": {
+        "cross": "Croce",
+        "f2l": "F2L",
+        "oll": "OLL",
+        "pll": "PLL"
+      }
+    },
+    "work": {
+      "alone": {
+        "name": "Rifare cubi senza l'app",
+        "detail": "Lo stesso metodo, a memoria"
+      },
+      "soft-turns": {
+        "name": "Gesti puliti",
+        "detail": "Girare con la punta delle dita, senza forzare"
+      },
+      "oll2": {
+        "name": "Il giallo in alto in due fasi",
+        "detail": "OLL in 2 fasi: la croce, poi gli angoli"
+      },
+      "pll2": {
+        "name": "Finire lo strato in alto in due fasi",
+        "detail": "PLL in 2 fasi: gli angoli, poi gli spigoli"
+      },
+      "f2l": {
+        "name": "Angolo e spigolo insieme",
+        "detail": "F2L: capire ogni coppia, senza formule"
+      },
+      "planned": {
+        "name": "Prevedere tutta la croce",
+        "detail": "Durante l'ispezione, prima della prima mossa"
+      },
+      "f2l-sure": {
+        "name": "L'F2L senza esitare",
+        "detail": "Ogni coppia riconosciuta a colpo d'occhio"
+      },
+      "pll10": {
+        "name": "Metà delle PLL",
+        "detail": "Una o due al giorno, lentamente"
+      },
+      "pll21": {
+        "name": "Le 21 PLL",
+        "detail": "Lo strato in alto sempre in un colpo"
+      },
+      "short-cross": {
+        "name": "Una croce più corta",
+        "detail": "In 8 mosse o meno"
+      },
+      "rotations": {
+        "name": "Un F2L più corto",
+        "detail": "Meno mosse, senza girare il cubo"
+      },
+      "ahead": {
+        "name": "Guardare la coppia successiva",
+        "detail": "Girare più piano, con gli occhi già altrove"
+      },
+      "oll57": {
+        "name": "Le OLL, forma per forma",
+        "detail": "Utile, ma non obbligatorio"
+      },
+      "pauses": {
+        "name": "Meno pause",
+        "detail": "Concatenare fa guadagnare più che girare veloce"
+      },
+      "first-pair": {
+        "name": "La croce e la prima coppia",
+        "detail": "Previste insieme durante l'ispezione"
+      },
+      "join": {
+        "name": "Dalla croce all'F2L, senza fermarsi",
+        "detail": "E riconoscere OLL e PLL più in fretta"
+      },
+      "x-cross": {
+        "name": "La prima coppia nella croce",
+        "detail": "X-cross: quando si presenta facile"
+      },
+      "second-pair": {
+        "name": "Individuare la seconda coppia",
+        "detail": "Sapere dove sarà, prima di partire"
+      },
+      "every-pair": {
+        "name": "La prima coppia, ogni volta",
+        "detail": "E non cambiare più presa"
+      },
+      "chain": {
+        "name": "Concatenare OLL e PLL",
+        "detail": "Riconoscere la PLL mentre finisce l'OLL"
+      },
+      "two-pairs": {
+        "name": "Prevedere due coppie",
+        "detail": "La croce e due coppie, durante l'ispezione"
+      },
+      "pseudo": {
+        "name": "Lo pseudo-slotting",
+        "detail": "Inserire una coppia con lo strato in basso spostato"
+      },
+      "whole-f2l": {
+        "name": "Vedere tutto l'F2L",
+        "detail": "Le quattro coppie previste, come esercizio"
+      },
+      "zbll": {
+        "name": "Lo ZBLL, serie per serie",
+        "detail": "A scelta: alcuni dei migliori ne fanno a meno"
+      },
+      "beyond": {
+        "name": "Oltre il record",
+        "detail": "Nessuno ha ancora questa media"
+      },
+      "unwritten": {
+        "name": "La tua strada",
+        "detail": "Nessun consiglio pubblicato a questo livello"
+      },
+      "roux-alone": {
+        "name": "Finire in Roux, senza appunti",
+        "detail": "Due blocchi, gli angoli, poi la fetta centrale"
+      },
+      "roux-sb": {
+        "name": "Il secondo blocco, senza lunghe pause",
+        "detail": "In 20 mosse o meno"
+      },
+      "roux-cmll2": {
+        "name": "Gli angoli in due fasi",
+        "detail": "CMLL in 2 fasi, 9 algoritmi"
+      },
+      "roux-start": {
+        "name": "Prevedere l'inizio del primo blocco",
+        "detail": "Una coppia e il suo centro, durante l'ispezione"
+      },
+      "roux-cmll": {
+        "name": "Tutto il CMLL",
+        "detail": "42 casi, gli angoli in una volta"
+      },
+      "roux-square": {
+        "name": "Prevedere un quadrato del primo blocco",
+        "detail": "E seguire il resto con gli occhi"
+      },
+      "roux-eolr": {
+        "name": "L'EOLR",
+        "detail": "Orientare gli spigoli e mettere a posto quelli di sinistra e destra"
+      },
+      "roux-fb": {
+        "name": "Prevedere tutto il primo blocco",
+        "detail": "Durante l'ispezione"
+      },
+      "roux-short": {
+        "name": "Blocchi più corti",
+        "detail": "Il primo in 9 mosse o meno"
+      },
+      "roux-flow": {
+        "name": "Quasi più nessuna pausa",
+        "detail": "Meno di mezzo secondo tra due fasi"
+      },
+      "zz-alone": {
+        "name": "Finire in ZZ, senza appunti",
+        "detail": "Orientare gli spigoli, l'F2L, poi lo strato in alto"
+      },
+      "zz-eo": {
+        "name": "Orientare gli spigoli in meno",
+        "detail": "In 6 mosse o meno"
+      },
+      "zz-plan": {
+        "name": "Prevedere tutta la prima fase",
+        "detail": "Durante l'ispezione"
+      },
+      "zz-eocross": {
+        "name": "L'EOCross",
+        "detail": "Orientare gli spigoli e fare la croce, previsti in 15 s"
+      },
+      "zz-pair": {
+        "name": "Seguire la prima coppia",
+        "detail": "Sapere dove sarà dopo la prima fase"
+      },
+      "zz-short": {
+        "name": "Una prima fase più corta",
+        "detail": "EOCross in 10 mosse o meno"
+      },
+      "zz-flow": {
+        "name": "Guardare avanti, girare più veloce",
+        "detail": "Nell'F2L il cubo non gira mai: non fermarti"
+      },
+      "petrus-alone": {
+        "name": "Finire in Petrus, senza appunti",
+        "detail": "Un blocco che cresce, gli spigoli, poi lo strato in alto"
+      },
+      "petrus-eo": {
+        "name": "Vedere gli spigoli orientati male",
+        "detail": "A colpo d'occhio, senza muoverli"
+      },
+      "petrus-f2l": {
+        "name": "Finire i due strati in un colpo",
+        "detail": "Girando solo due facce"
+      },
+      "petrus-block": {
+        "name": "Allargare il blocco per la via breve",
+        "detail": "Tre direzioni: scegli la più facile"
+      },
+      "petrus-top": {
+        "name": "Gli angoli in alto in una volta",
+        "detail": "Piazzati e girati insieme, 32 casi"
+      },
+      "petrus-corner": {
+        "name": "Scegliere l'angolo di partenza",
+        "detail": "Confronta tutti gli 8, non sempre lo stesso"
+      },
+      "petrus-plan": {
+        "name": "Prevedere tutto il primo blocco",
+        "detail": "Il 2x2x2, durante l'ispezione"
+      },
+      "petrus-next": {
+        "name": "Preparare il seguito",
+        "detail": "Trovare i pezzi successivi mentre orienti gli spigoli"
+      }
+    },
+    "different": "Vai a un passo",
+    "cube": {
+      "reset": "Ripristina la vista",
+      "play": "Rivedi i gesti",
+      "restart": "Torna al cubo finito",
+      "rewind": "Torna all'inizio"
+    },
+    "nav": {
+      "back": "Pagina precedente",
+      "next": "Avanti",
+      "done": "Fatto",
+      "learn": "Impararlo",
+      "again": "Rivedere la lezione",
+      "pass": "Salta"
+    },
+    "parts": {
+      "sexy": "Sexy move",
+      "sexy-left": "Sexy move a sinistra",
+      "turn": "Gira il cubo",
+      "turn-back": "Gira il cubo",
+      "flip": "Capovolgi il cubo",
+      "roof": "Il giro del tetto",
+      "around": "Davanti, sexy move, ritorno"
+    },
+    "steps": {
+      "hold": "Tenere il cubo",
+      "sexy": "Il sexy move",
+      "cross": "La croce bianca",
+      "corners": "Gli angoli bianchi",
+      "edges": "Il secondo strato",
+      "yellow-cross": "La croce gialla",
+      "yellow-edges": "Gli spigoli gialli",
+      "yellow-corners": "Mettere a posto gli angoli",
+      "turn-corners": "Girare gli angoli"
+    },
+    "pages": {
+      "hold": {
+        "centres": {
+          "title": "Bianco sotto, verde davanti",
+          "text": "I centri non si muovono mai, sono il nostro riferimento"
+        },
+        "letters": {
+          "title": "Una lettera è una faccia",
+          "text": "Clicca per provare"
+        }
+      },
+      "sexy": {
+        "learn": {
+          "title": "Quattro gesti da sapere a memoria",
+          "text": "I cubisti lo chiamano sexy move\nQuasi tutto il cubo si fa con lui"
+        },
+        "six": {
+          "title": "Sei volte, e tutto torna",
+          "text": "Fallo sei volte di fila\nIl cubo è come all'inizio"
+        }
+      },
+      "cross": {
+        "goal": {
+          "title": "Obiettivo",
+          "text": "- Quattro spigoli bianchi in basso\n- Gli spigoli toccano il centro bianco e il centro del loro altro colore"
+        },
+        "down": {
+          "title": "È in alto, con il bianco sopra",
+          "text": "1. Allinealo con il suo altro colore\n2. Fai mezzo giro della faccia davanti a te"
+        },
+        "middle": {
+          "title": "È al centro",
+          "text": "1. Il bianco davanti a te, alla tua destra\n2. Un sexy move lo fa uscire senza rompere il resto della croce"
+        },
+        "flipped": {
+          "title": "È in alto, con il bianco di lato",
+          "text": "1. Il bianco davanti a te\n2. Gira la faccia davanti\n3. Sexy move\n4. Riporta la faccia davanti"
+        },
+        "below": {
+          "title": "È in basso, ma nel posto sbagliato"
+        },
+        "done": {
+          "title": "La croce è fatta",
+          "text": "Quattro spigoli bianchi sotto, ognuno con il centro del suo colore"
+        }
+      },
+      "corners": {
+        "bring": {
+          "title": "Porta un angolo bianco davanti a destra",
+          "text": "Ha tre colori: mettilo in alto, tra i due centri degli altri suoi colori"
+        },
+        "insert": {
+          "title": "Sexy move, finché entra",
+          "text": "Una, tre o cinque volte. Fermati quando il bianco è sotto"
+        },
+        "stuck": {
+          "title": "Un angolo bianco bloccato in basso?",
+          "text": "1. Tienilo davanti a destra\n2. Sexy move, finché entra nel verso giusto"
+        },
+        "done": {
+          "title": "Fai lo stesso con gli altri angoli",
+          "text": "Il tuo cubo deve essere così prima di continuare"
+        }
+      },
+      "edges": {
+        "learn": {
+          "title": "Il sexy move, a sinistra",
+          "text": "Gli stessi gesti allo specchio, con l'altra mano"
+        },
+        "bring": {
+          "title": "Prendi uno spigolo senza giallo",
+          "text": "Gira lo strato in alto per metterlo davanti al suo colore"
+        },
+        "right": {
+          "title": "Scende a destra",
+          "text": "1. Spostalo nella direzione opposta al suo colore\n2. Sexy move\n3. La faccia destra passa davanti\n4. Sexy move a sinistra"
+        },
+        "left": {
+          "title": "Scende a sinistra",
+          "text": "1. Spostalo nella direzione opposta al suo colore\n2. Sexy move a sinistra\n3. La faccia sinistra passa davanti\n4. Sexy move"
+        },
+        "stuck": {
+          "title": "Uno spigolo sbagliato al centro?",
+          "text": "1. Tienilo davanti a destra\n2. Sexy move\n3. La faccia destra passa davanti\n4. Sexy move a sinistra, è uscito\n5. Rimettilo davanti al suo colore\n6. Spostalo dal lato opposto\n7. Sexy move\n8. La faccia destra passa davanti\n9. Sexy move a sinistra, è al suo posto"
+        },
+        "done": {
+          "title": "Fai lo stesso con gli altri spigoli",
+          "text": "Il tuo cubo deve essere così prima di continuare"
+        }
+      },
+      "yellow-cross": {
+        "line": {
+          "title": "Se hai una linea gialla in alto",
+          "text": "Tienila da sinistra a destra"
+        },
+        "angle": {
+          "title": "Se hai un angolo",
+          "text": "Tieni l'angolo in fondo a sinistra"
+        },
+        "dot": {
+          "title": "Se hai un punto"
+        },
+        "done": {
+          "title": "La croce gialla è fatta",
+          "text": "I lati della croce possono essere mescolati, è il passo successivo"
+        }
+      },
+      "yellow-edges": {
+        "learn": {
+          "title": "Trova due spigoli a posto",
+          "text": "Gira lo strato in alto finché due sono davanti al loro colore\nTieni uno in fondo, l'altro a destra"
+        }
+      },
+      "yellow-corners": {
+        "place": {
+          "title": "Trova un angolo già al suo posto",
+          "text": "Tienilo davanti a destra\nNessun angolo è al suo posto: tieni il cubo come vuoi"
+        },
+        "done": {
+          "title": "Ogni angolo è al suo posto"
+        }
+      },
+      "turn-corners": {
+        "turn": {
+          "title": "Per girare gli angoli",
+          "text": "Capovolgi il cubo\nBianco sopra\nPorta davanti a destra, in basso, un angolo con il giallo non sotto\nIl resto del cubo si mescola, è normale"
+        },
+        "next": {
+          "title": "Gira solo lo strato in basso",
+          "text": "Porta l'angolo seguente nello stesso posto, e ricomincia\nNon girare il cubo"
+        }
+      }
+    },
+    "faces": {
+      "R": "Destra",
+      "L": "Sinistra",
+      "U": "Sopra",
+      "D": "Sotto",
+      "F": "Davanti",
+      "B": "Dietro",
+      "x": "Come R",
+      "y": "Come U",
+      "z": "Come F"
+    },
+    "ways": {
+      "clockwise": "Senso orario",
+      "anticlockwise": "Senso antiorario"
+    },
+    "turns": {
+      "U": "Gira sopra a sinistra",
+      "U'": "Gira sopra a destra",
+      "F": "Gira la faccia davanti",
+      "F'": "Riporta la faccia davanti",
+      "F2": "Mezzo giro della faccia davanti",
+      "D": "Gira sotto a destra",
+      "D'": "Gira sotto a sinistra",
+      "U2": "Mezzo giro sopra"
+    },
+    "pad": {
+      "faces": "Una faccia",
+      "cube": "Tutto il cubo"
+    }
   },
   "stats": {
     "title": "Statistiche",
