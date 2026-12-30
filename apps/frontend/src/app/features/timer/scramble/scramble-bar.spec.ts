@@ -3,6 +3,9 @@ import { stubDialog } from '../../../../testing/dialog';
 import { TimerPage } from '../timer-page';
 import { TimerPageHarness, key } from '../timer-page.harness';
 import { CubesService } from '../../../shared/cubes/cubes.service';
+import { CUBE_SOLVER, CubeSolver } from '../../../shared/cube/cube-pattern';
+import { SOLVED_FACELETS, turn } from '../../../shared/cube/facelets';
+import { SmartCubeService } from '../../../shared/cube/smart-cube.service';
 
 describe('ScrambleBar', () => {
   const page = new TimerPageHarness();
@@ -90,6 +93,59 @@ describe('ScrambleBar', () => {
     await vi.waitFor(() => {
       fixture.detectChanges();
       expect(element.querySelector('.scramble-bar__scramble')?.textContent).toContain('F R U');
+    });
+  });
+
+  describe('with a connected cube', () => {
+    const solver = vi.fn<CubeSolver>();
+    const connect = async (): Promise<void> => {
+      TestBed.overrideProvider(CUBE_SOLVER, { useValue: solver });
+      await createPage();
+      const cube = TestBed.inject(SmartCubeService);
+      cube.facelets.set(turn(SOLVED_FACELETS, 'U'));
+      cube.status.set('connected');
+    };
+    const scrambleText = (): string =>
+      element.querySelector('.scramble-bar__scramble')?.textContent ?? '';
+
+    it('tells a failed guide, hides the scramble, keeps its drawing and retries', async () => {
+      solver.mockRejectedValueOnce(new Error('no way')).mockResolvedValue(['F', 'R']);
+      await connect();
+
+      await vi.waitFor(() => {
+        fixture.detectChanges();
+        expect(scrambleText()).toContain('Working out the moves failed');
+      });
+      expect(scrambleText()).not.toContain("R U R' U'");
+      expect(element.querySelector('app-scramble-preview')).not.toBeNull();
+
+      const retry = element.querySelector('.scramble-bar__scramble button') as HTMLButtonElement;
+      expect(retry.textContent?.trim()).toBe('Retry');
+      retry.click();
+
+      await vi.waitFor(() => {
+        fixture.detectChanges();
+        expect(scrambleText()).toContain('F R');
+      });
+      expect(scrambleText()).not.toContain('failed');
+    });
+
+    it('shows the scrambled cube over a failure', async () => {
+      solver.mockRejectedValue(new Error('no way'));
+      await connect();
+      await vi.waitFor(() => {
+        fixture.detectChanges();
+        expect(scrambleText()).toContain('failed');
+      });
+
+      const cube = TestBed.inject(SmartCubeService);
+      cube.facelets.set([..."R U R' U'".split(' ')].reduce(turn, SOLVED_FACELETS));
+      cube.moves.next({ move: "U'", hostMs: 1, cubeMs: null });
+
+      await vi.waitFor(() => {
+        fixture.detectChanges();
+        expect(scrambleText()).toContain('Scrambled');
+      });
     });
   });
 

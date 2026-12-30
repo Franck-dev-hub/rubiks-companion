@@ -70,7 +70,8 @@
     font-weight: 700;
   }
 
-  &__connect {
+  &__connect,
+  &__retry {
     align-self: flex-start;
     min-height: 52px;
     padding: 0 20px;
@@ -83,6 +84,10 @@
     cursor: pointer;
 
     @include interaction.hover-accent;
+  }
+
+  &__retry {
+    margin-top: 12px;
   }
 
   &__working {

@@ -11,7 +11,12 @@
     <app-cube-stage [colours]="cubes.cube()?.colours ?? null" />
 
     <div class="solve-page__moves" aria-live="polite">
-      @if (guide.path(); as path) {
+      @if (guide.failed()) {
+        <p class="solve-page__working">{{ 'smartCube.solveFailed' | transloco }}</p>
+        <button class="solve-page__retry" type="button" (click)="guide.retry()">
+          {{ 'timer.retry' | transloco }}
+        </button>
+      } @else if (guide.path(); as path) {
         @if (path.length === 0) {
           <p class="solve-page__solved">{{ 'smartCube.solved' | transloco }}</p>
         } @else {

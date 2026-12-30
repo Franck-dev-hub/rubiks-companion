@@ -1268,6 +1268,7 @@
     "solved": "Solved",
     "movesLeft": "Moves left",
     "working": "Working out the moves…",
+    "solveFailed": "Working out the moves failed. Try again, or reload the page if it keeps failing.",
     "follow": "Connect your cube to follow the solution, move by move."
   },
   "timerOptions": {

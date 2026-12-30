@@ -1268,6 +1268,7 @@
     "solved": "Résolu",
     "movesLeft": "Mouvements restants",
     "working": "Calcul des mouvements…",
+    "solveFailed": "Le calcul des mouvements a échoué. Réessayez, ou rechargez la page si l'échec persiste.",
     "follow": "Connectez votre cube pour suivre la solution, coup par coup."
   },
   "timerOptions": {
