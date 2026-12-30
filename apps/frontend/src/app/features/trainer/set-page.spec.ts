@@ -4,7 +4,7 @@ import { provideRouter } from '@angular/router';
 import { LOCAL_STORE, openLocalStore } from '../../core/local-store';
 import { translocoTesting, translocoTestingProviders } from '../../../testing/transloco-testing';
 import { ToastService } from '../../shared/ui/toast/toast.service';
-import { DrillsService } from './drills.service';
+import { DrillsService } from '../../shared/training/drills.service';
 import { SetPage } from './set-page';
 
 describe('SetPage', () => {

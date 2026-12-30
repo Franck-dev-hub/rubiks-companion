@@ -15,13 +15,13 @@ import {
 import { TranslocoPipe } from '@jsverse/transloco';
 import { IconPencil } from '@tabler/icons-angular';
 import { Icon } from '../../shared/ui/icon/icon';
-import { AlgorithmSet, TrainerCase, lookOf } from './algorithm-sets';
-import { edgeShape, orientedCorners, permutationLook } from './case-look';
-import { CaseNotesService } from './case-notes.service';
+import { AlgorithmSet, TrainerCase, lookOf } from '../../shared/training/algorithm-sets';
+import { edgeShape, orientedCorners, permutationLook } from '../../shared/training/case-look';
+import { CaseNotesService } from '../../shared/training/case-notes.service';
 import { CasePicture } from './case-picture';
-import { startOf } from './case-start';
-import { LastLayer, caseOf } from './last-layer';
-import { SlotLook, slotLook } from './slot-look';
+import { startOf } from '../../shared/training/case-start';
+import { LastLayer, caseOf } from '../../shared/training/last-layer';
+import { SlotLook, slotLook } from '../../shared/training/slot-look';
 import { CaseNames } from './case-names.service';
 
 // How to recognise a case: what its stickers show, until the user puts it in their own words.

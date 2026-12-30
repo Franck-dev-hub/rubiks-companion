@@ -1,6 +1,6 @@
 import { Injectable, computed, inject, linkedSignal } from '@angular/core';
-import { ALGORITHM_SETS, AlgorithmSet } from '../algorithm-sets';
-import { DrillsService } from '../drills.service';
+import { ALGORITHM_SETS, AlgorithmSet } from '../../../shared/training/algorithm-sets';
+import { DrillsService } from '../../../shared/training/drills.service';
 import { homeSet } from '../library';
 
 // The set the training stats show, shared by their filters and their charts.

@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
-import { TrainerCase } from './algorithm-sets';
+import { TrainerCase } from '../../shared/training/algorithm-sets';
 
 @Injectable({ providedIn: 'root' })
 export class CaseNames {

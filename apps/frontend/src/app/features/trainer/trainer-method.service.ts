@@ -1,5 +1,5 @@
 import { Injectable, effect, signal } from '@angular/core';
-import { ALGORITHM_SETS, METHODS, Method } from './algorithm-sets';
+import { ALGORITHM_SETS, METHODS, Method } from '../../shared/training/algorithm-sets';
 
 const STORAGE_KEY = 'trainer-method';
 

@@ -1,6 +1,6 @@
 import { Drill } from '../../../core/drill';
 import { DAY } from '../../../shared/charts/stats-period.service';
-import { caseAverages } from '../leitner';
+import { caseAverages } from '../../../shared/training/leitner';
 
 const MOST_STEPS = 12;
 

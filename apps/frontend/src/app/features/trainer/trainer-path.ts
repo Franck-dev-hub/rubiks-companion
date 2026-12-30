@@ -17,9 +17,15 @@ import { LanguageService } from '../../core/i18n/language.service';
 import { FilterBar } from '../../shared/filters/filter-bar';
 import { FilterField, FilterSheet } from '../../shared/filters/filter-sheet';
 import { Icon } from '../../shared/ui/icon/icon';
-import { ALGORITHM_SETS, AlgorithmSet, METHOD_LEVEL, Method, stepOf } from './algorithm-sets';
+import {
+  ALGORITHM_SETS,
+  AlgorithmSet,
+  METHOD_LEVEL,
+  Method,
+  stepOf,
+} from '../../shared/training/algorithm-sets';
 import { CasePicture } from './case-picture';
-import { DrillsService } from './drills.service';
+import { DrillsService } from '../../shared/training/drills.service';
 import { LevelName } from './level-name';
 import { TrainerFavouritesService } from './trainer-favourites.service';
 import { TrainerPin } from './trainer-pin';

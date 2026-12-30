@@ -1,6 +1,6 @@
 import { Injectable, effect, inject, signal } from '@angular/core';
-import { ALGORITHM_SETS, AlgorithmSet, TrainerCase } from './algorithm-sets';
-import { DrillsService } from './drills.service';
+import { ALGORITHM_SETS, AlgorithmSet, TrainerCase } from '../../shared/training/algorithm-sets';
+import { DrillsService } from '../../shared/training/drills.service';
 import { ProgressFilter, homeSet, matchesFilter } from './library';
 
 // Null takes every new case.

@@ -11,7 +11,7 @@ import { RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { AlgorithmSetId } from '../../core/drill';
 import { AppLinkPipe } from '../../core/i18n/app-link.pipe';
-import { ALGORITHM_SETS, AlgorithmSet } from './algorithm-sets';
+import { ALGORITHM_SETS, AlgorithmSet } from '../../shared/training/algorithm-sets';
 import { CaseNames } from './case-names.service';
 import { CasePicture } from './case-picture';
 import { findCases, normalise } from './library';

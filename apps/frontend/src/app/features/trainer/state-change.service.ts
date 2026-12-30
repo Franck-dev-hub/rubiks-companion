@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
 import { LearningState } from '../../core/case-state';
 import { ToastService } from '../../shared/ui/toast/toast.service';
-import { DrillsService } from './drills.service';
+import { DrillsService } from '../../shared/training/drills.service';
 
 // Sets the state of cases by hand, with an undo.
 @Injectable({ providedIn: 'root' })

@@ -5,9 +5,9 @@ import { IconChevronLeft, IconChevronRight } from '@tabler/icons-angular';
 import { AppLinkPipe } from '../../core/i18n/app-link.pipe';
 import { formatCentiseconds } from '../../shared/solves/solve-time';
 import { Icon } from '../../shared/ui/icon/icon';
-import { ALGORITHM_SETS } from './algorithm-sets';
+import { ALGORITHM_SETS } from '../../shared/training/algorithm-sets';
 import { CaseCard } from './case-card';
-import { DrillsService } from './drills.service';
+import { DrillsService } from '../../shared/training/drills.service';
 import { CaseNames } from './case-names.service';
 
 @Component({

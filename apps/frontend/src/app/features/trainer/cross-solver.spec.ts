@@ -1,7 +1,7 @@
 import { Alg } from 'cubing/alg';
 import { KPuzzle } from 'cubing/kpuzzle';
 import { puzzles } from 'cubing/puzzles';
-import { algorithmSet } from './algorithm-sets';
+import { algorithmSet } from '../../shared/training/algorithm-sets';
 import { randomCross, randomRest } from './cross-solver';
 
 let kpuzzle: KPuzzle;
