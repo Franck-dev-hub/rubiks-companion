@@ -92,9 +92,39 @@
           </p>
         }
         @case ('connecting') {
-          <p class="cube-sheet__text" aria-live="polite">
-            {{ 'smartCube.connecting' | transloco }}
-          </p>
+          @if (cube.found(); as cubes) {
+            <p class="cube-sheet__text" aria-live="polite">
+              {{ 'smartCube.searching' | transloco }}
+            </p>
+            @if (cubes.length > 0) {
+              <ul class="cube-sheet__found" [attr.aria-label]="'smartCube.found' | transloco">
+                @for (found of cubes; track found.id) {
+                  <li class="cube-sheet__found-item">
+                    <button
+                      type="button"
+                      class="cube-sheet__secondary cube-sheet__choice"
+                      (click)="cube.choose(found)"
+                    >
+                      {{ found.name }}
+                    </button>
+                  </li>
+                }
+              </ul>
+            }
+            <div class="cube-sheet__actions">
+              <button type="button" class="cube-sheet__secondary" (click)="cube.cancelSearch()">
+                {{ 'smartCube.cancel' | transloco }}
+              </button>
+            </div>
+          } @else if (cube.name(); as cubeName) {
+            <p class="cube-sheet__text" aria-live="polite">
+              {{ 'smartCube.connectingTo' | transloco: { cube: cubeName } }}
+            </p>
+          } @else {
+            <p class="cube-sheet__text" aria-live="polite">
+              {{ 'smartCube.connecting' | transloco }}
+            </p>
+          }
         }
         @case ('connected') {
           <div class="cube-sheet__cube">
@@ -165,9 +195,11 @@
           </div>
         }
         @default {
-          @if (cube.status() === 'lost' || cube.failed()) {
+          @if (cube.status() === 'lost') {
+            <p class="cube-sheet__text" aria-live="polite">{{ 'smartCube.lost' | transloco }}</p>
+          } @else if (cube.failure(); as failure) {
             <p class="cube-sheet__text" aria-live="polite">
-              {{ (cube.status() === 'lost' ? 'smartCube.lost' : 'smartCube.failed') | transloco }}
+              {{ 'smartCube.' + failure | transloco }}
             </p>
           }
           <button type="button" class="cube-sheet__primary" (click)="connect()">
@@ -183,5 +215,6 @@
 <!-- Keys built at run time, for the key check. -->
 <!--
   t(settings.smartCube.flat, settings.smartCube.threeD, smartCube.model, smartCube.software,
-  smartCube.hardware, smartCube.protocol, smartCube.address)
+  smartCube.hardware, smartCube.protocol, smartCube.address, smartCube.failed,
+  smartCube.bluetoothOff)
 -->

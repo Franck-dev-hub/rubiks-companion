@@ -1,10 +1,12 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { Subject, Subscription } from 'rxjs';
-import { CUBE_DRIVER, CubeDetails, CubeLink, CubeMove } from './cube-driver';
+import { CUBE_DRIVER, CubeDetails, CubeLink, CubeMove, FoundCube } from './cube-driver';
 import { SOLVED_FACELETS, turn } from './facelets';
+import { BluetoothOffError } from './native-bluetooth';
 import { IDENTITY, Quaternion, conjugate, multiply } from './quaternion';
 
 export type CubeStatus = 'unsupported' | 'idle' | 'connecting' | 'connected' | 'lost';
+export type ConnectFailure = 'failed' | 'bluetoothOff';
 
 @Injectable({ providedIn: 'root' })
 export class SmartCubeService {
@@ -12,9 +14,13 @@ export class SmartCubeService {
   private link: CubeLink | null = null;
   private subscription: Subscription | null = null;
   private answerAddress: ((address: string | null) => void) | null = null;
+  private answerChoice: ((id: string | null) => void) | null = null;
+  private search: Subscription | null = null;
 
   readonly status = signal<CubeStatus>(this.driver.supported ? 'idle' : 'unsupported');
-  readonly failed = signal(false);
+  readonly failure = signal<ConnectFailure | null>(null);
+  // The cubes in range, while the app's own Bluetooth searches: null otherwise.
+  readonly found = signal<FoundCube[] | null>(null);
   readonly name = signal<string | null>(null);
   readonly facelets = signal(SOLVED_FACELETS);
   readonly battery = signal<number | null>(null);
@@ -38,13 +44,19 @@ export class SmartCubeService {
     }
     this.close();
     this.status.set('connecting');
-    this.failed.set(false);
+    this.failure.set(null);
+    this.name.set(null);
     try {
       const link = await this.driver.connect(
         (cubeName) =>
           new Promise((resolve) => {
             this.answerAddress = resolve;
             this.addressFor.set(cubeName);
+          }),
+        (cubes) =>
+          new Promise((resolve) => {
+            this.answerChoice = resolve;
+            this.search = cubes.subscribe((list) => this.found.set(list));
           }),
       );
       this.link = link;
@@ -81,11 +93,25 @@ export class SmartCubeService {
       this.close();
       this.status.set('idle');
       // Closing the browser's device chooser is a choice, not a failure.
-      this.failed.set(!(error instanceof DOMException && error.name === 'NotFoundError'));
+      if (!(error instanceof DOMException && error.name === 'NotFoundError')) {
+        this.failure.set(error instanceof BluetoothOffError ? 'bluetoothOff' : 'failed');
+      }
     } finally {
       this.addressFor.set(null);
       this.answerAddress = null;
+      this.endSearch();
     }
+  }
+
+  choose(cube: FoundCube): void {
+    this.name.set(cube.name);
+    this.answerChoice?.(cube.id);
+    this.endSearch();
+  }
+
+  cancelSearch(): void {
+    this.answerChoice?.(null);
+    this.endSearch();
   }
 
   giveAddress(address: string | null): void {
@@ -108,6 +134,13 @@ export class SmartCubeService {
     this.close();
     this.status.set(this.driver.supported ? 'idle' : 'unsupported');
     await link?.disconnect();
+  }
+
+  private endSearch(): void {
+    this.search?.unsubscribe();
+    this.search = null;
+    this.answerChoice = null;
+    this.found.set(null);
   }
 
   private close(): void {

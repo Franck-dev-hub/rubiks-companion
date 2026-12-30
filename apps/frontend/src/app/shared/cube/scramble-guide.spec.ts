@@ -36,12 +36,85 @@ describe('ScrambleGuide', () => {
     expect(solver).not.toHaveBeenCalled();
   });
 
-  it('works the way out again after a wrong move', async () => {
+  it('only adds the way back in front after wrong moves, and never changes the rest', () => {
     guide.follow("R U2 F'");
+    const steps = (['L', "D'", 'D', 'U', 'L2', "L'", 'R'] as const).map((move) => {
+      play(move);
+
+      return guide.path()?.join(' ');
+    });
+
+    expect(steps).toEqual([
+      "L' R U2 F'",
+      "D L' R U2 F'",
+      "L' R U2 F'",
+      "U' L' R U2 F'",
+      "L2 U' L' R U2 F'",
+      "L' U' L' R U2 F'",
+      "R' L' U' L' R U2 F'",
+    ]);
+    expect(solver).not.toHaveBeenCalled();
+  });
+
+  it('always leads to the scramble, whatever the moves', () => {
+    const scramble = "D2 F' L U2 B R' D L2 F2 U' R2 B'";
+    const target = scramble.split(' ').reduce(turn, SOLVED_FACELETS);
+    guide.follow(scramble);
+
+    for (const move of "D L' D F2 F R L' L U2 B' U D' R2 F'".split(' ')) {
+      play(move);
+      expect(guide.path()?.reduce(turn, cube.facelets()), move).toBe(target);
+    }
+    expect(solver).not.toHaveBeenCalled();
+  });
+
+  it('takes two moves of opposite faces in either order', () => {
+    guide.follow("R L2 F'");
+    play('L');
+    expect(guide.path()).toEqual(['R', 'L', "F'"]);
+    play('L');
+    expect(guide.path()).toEqual(['R', "F'"]);
+  });
+
+  it('works out a new way once too far from the path', async () => {
+    guide.follow("R U2 F'");
+    for (let count = 0; count < 5; count += 1) {
+      play('L');
+      play('U');
+    }
+    expect(guide.path()).toHaveLength(13);
     play('L');
 
     await vi.waitFor(() => expect(guide.path()).toEqual(['D2', 'B']));
-    expect(solver).toHaveBeenCalledWith(turn(SOLVED_FACELETS, 'L'), "R U2 F'");
+  });
+
+  it('keeps its way when the cube repeats its state after each move', async () => {
+    cube.facelets.set(turn(turn(SOLVED_FACELETS, 'B'), 'F2'));
+    solver.mockResolvedValueOnce(['R2', "D'", 'L']);
+    guide.follow("R U2 F'");
+    guide.follow("R U2 F'");
+    await vi.waitFor(() => expect(guide.path()).toEqual(['R2', "D'", 'L']));
+
+    for (const [move, left] of [
+      ['R', ['R', "D'", 'L']],
+      ['R', ["D'", 'L']],
+    ] as const) {
+      play(move);
+      guide.follow("R U2 F'");
+      expect(guide.path()).toEqual(left);
+    }
+    expect(solver).toHaveBeenCalledOnce();
+  });
+
+  it('goes back to the path after moves the cube did not tell', async () => {
+    guide.follow("R U2 F'");
+    play('R');
+    solver.mockResolvedValueOnce(['D', "L'"]);
+    cube.facelets.update((facelets) => turn(turn(facelets, 'L'), "D'"));
+    guide.follow("R U2 F'");
+
+    await vi.waitFor(() => expect(guide.path()).toEqual(['D', "L'", 'U2', "F'"]));
+    expect(solver).toHaveBeenCalledWith(expect.any(String), "R U2 F' F U2");
   });
 
   it('works the way out from a cube that is not solved', async () => {
@@ -89,7 +162,7 @@ describe('ScrambleGuide', () => {
       guide.follow("R U2 F'");
       play('R', 1);
       play('L', 2);
-      await vi.waitFor(() => expect(guide.path()).toEqual(['D2', 'B']));
+      expect(guide.path()).toEqual(["L'", 'U2', "F'"]);
       play("L'", 3);
       play('U2', 4);
       expect([reached, left]).toEqual([[], []]);
@@ -110,14 +183,14 @@ describe('ScrambleGuide', () => {
       expect(left).toEqual([1]);
     });
 
-    it('is no longer scrambled while the way back is worked out', () => {
+    it('is no longer scrambled once a move leaves the scramble', () => {
       solver.mockReturnValue(new Promise(() => undefined));
       guide.follow('R');
       play('R');
       play('D');
 
       expect(guide.scrambled()).toBe(false);
-      expect(guide.path()).toEqual([]);
+      expect(guide.path()).toEqual(["D'"]);
     });
 
     it('drops the way worked out for a state the cube has left', async () => {

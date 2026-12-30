@@ -1,5 +1,7 @@
 import { InjectionToken } from '@angular/core';
 import { Observable } from 'rxjs';
+import { desktopBluetooth } from './desktop-bluetooth';
+import { addressOf, nativeBluetooth } from './native-bluetooth';
 import { platformOf } from './platform';
 import { Quaternion } from './quaternion';
 
@@ -41,9 +43,17 @@ export interface CubeLink {
 
 export type AddressPrompt = (cubeName: string) => Promise<string | null>;
 
+export interface FoundCube {
+  id: string;
+  name: string;
+}
+
+// Shows the cubes found so far, and resolves with the id of the chosen one, null once cancelled.
+export type CubeChooser = (cubes: Observable<FoundCube[]>) => Promise<string | null>;
+
 export interface CubeDriver {
   readonly supported: boolean;
-  connect(askAddress: AddressPrompt): Promise<CubeLink>;
+  connect(askAddress: AddressPrompt, chooseCube: CubeChooser): Promise<CubeLink>;
 }
 
 export const CUBE_DRIVER = new InjectionToken<CubeDriver>('CubeDriver', {
@@ -52,19 +62,31 @@ export const CUBE_DRIVER = new InjectionToken<CubeDriver>('CubeDriver', {
 });
 
 function smartCubeDriver(): CubeDriver {
+  const bridge = typeof window === 'undefined' ? undefined : window.cubeBluetooth;
+  let choose: CubeChooser = async () => null;
+  if (bridge !== undefined) {
+    // The library reads navigator.bluetooth alone: the app's own Bluetooth takes its place.
+    Object.defineProperty(navigator, 'bluetooth', {
+      configurable: true,
+      value: nativeBluetooth(desktopBluetooth(bridge, (cubes) => choose(cubes))),
+    });
+  }
+
   return {
     // Chrome on Linux pairs the cube but never gets its moves, flags or not.
     supported:
-      typeof navigator !== 'undefined' &&
-      'bluetooth' in navigator &&
-      platformOf(navigator.userAgent) !== 'linux',
-    async connect(askAddress) {
+      bridge !== undefined ||
+      (typeof navigator !== 'undefined' &&
+        'bluetooth' in navigator &&
+        platformOf(navigator.userAgent) !== 'linux'),
+    async connect(askAddress, chooseCube) {
+      choose = chooseCube;
       // Loaded on the first connection: most users have no smart cube.
       const { connectSmartCube } = await import('smartcube-web-bluetooth');
       const connection = await connectSmartCube({
         // Called first before reading the cube's advertisements, then once they fail: only that one asks.
         macAddressProvider: async (device, lastResort) =>
-          lastResort ? askAddress(device.name ?? '') : null,
+          lastResort ? askAddress(device.name ?? '') : addressOf(device),
       });
       const events = new Observable<CubeEvent>((subscriber) => {
         const subscription = connection.events$.subscribe((event) => {

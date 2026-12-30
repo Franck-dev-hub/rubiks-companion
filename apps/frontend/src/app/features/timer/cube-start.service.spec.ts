@@ -127,7 +127,7 @@ describe('CubeStart', () => {
         await play(move, 1_000 + index * 100);
         expect(phase()).toBe('idle');
       }
-      expect(solver).toHaveBeenCalled();
+      expect(solver).not.toHaveBeenCalled();
       await vi.waitFor(() => {
         fixture.detectChanges();
         expect(element.querySelector('.scramble-bar__scramble')?.textContent).toContain(
@@ -235,11 +235,9 @@ describe('CubeStart', () => {
       (element.querySelector('[aria-label="Timer options"]') as HTMLButtonElement).click();
       fixture.detectChanges();
 
-      solver.mockReturnValue(new Promise(() => undefined));
       await play('D', 2_000);
       expect(phase()).toBe('idle');
-      // Even with the way back still being worked out (CA11).
-      expect(element.querySelector('.scramble-bar__scramble')?.textContent?.trim()).toBe(SCRAMBLE);
+      expect(element.querySelector('.scramble-bar__scramble')?.textContent?.trim()).toBe("D'");
     });
 
     it('starts nothing blindfolded (CA9)', async () => {

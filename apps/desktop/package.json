@@ -12,7 +12,8 @@
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "electron-updater": "^6.8.11"
+    "electron-updater": "^6.8.11",
+    "webbluetooth": "^7.1.1"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
