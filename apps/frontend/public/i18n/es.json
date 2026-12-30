@@ -1247,7 +1247,7 @@
     "bluetoothOff": "El Bluetooth está apagado o no existe. Actívalo y vuelve a intentarlo.",
     "permission": "El Bluetooth no está permitido. Permite el acceso a los dispositivos cercanos en los ajustes de Android de la app y vuelve a intentarlo.",
     "unsupported": "Necesita Chrome o Edge.",
-    "linux": "No compatible. App de escritorio en construcción.",
+    "linux": "No compatible en el navegador: instala la app de escritorio.",
     "battery": "Batería {{ percent }} %",
     "model": "Modelo",
     "software": "Software",

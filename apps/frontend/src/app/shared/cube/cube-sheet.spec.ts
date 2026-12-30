@@ -231,7 +231,7 @@ describe('CubeSheet', () => {
     });
   });
 
-  it('says Linux is not supported yet', () => {
+  it('asks to install the desktop app on Linux', () => {
     vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(
       'Mozilla/5.0 (X11; Linux x86_64) Chrome/143.0',
     );
@@ -239,7 +239,7 @@ describe('CubeSheet', () => {
 
     expect(element.querySelector('.cube-sheet__logo')?.getAttribute('aria-label')).toBe('Linux');
     expect(element.querySelector('.cube-sheet__text')?.textContent?.trim()).toBe(
-      'Not supported. Desktop app under construction.',
+      'Not supported in the browser: install the desktop app.',
     );
     expect(element.querySelector('.cube-sheet__primary')).toBeNull();
     vi.restoreAllMocks();
