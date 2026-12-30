@@ -35,6 +35,7 @@ final readonly class AccountData implements PersonalData
             'pausedAt' => $user->getPausedAt()?->format(\DATE_ATOM),
             'deletionDueAt' => $this->entityManager->find(AccountDeletion::class, $user)?->getDueAt()->format(\DATE_ATOM),
             'avatarHue' => $user->getAvatarHue(),
+            'language' => $user->getLanguage(),
             // Whether it is on only: the secret and the backup codes would open the account.
             'twoFactor' => $this->codes->isOn($user),
         ];

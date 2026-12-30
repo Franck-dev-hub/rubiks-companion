@@ -23,6 +23,7 @@ final readonly class PasswordResetLinks
 
     public function __construct(
         private MailerInterface $mailer,
+        private AccountLanguage $languages,
         PropertyAccessorInterface $propertyAccessor,
         #[Autowire(param: 'kernel.secret')] string $secret,
         #[Autowire(env: 'DEFAULT_URI')] private string $site,
@@ -33,6 +34,7 @@ final readonly class PasswordResetLinks
 
     public function send(User $user, string $language): void
     {
+        $language = $this->languages->of($user, $language);
         $expires = time() + self::LIFETIME;
         $link = rtrim($this->site, '/').'/'.$language.'/reset-password?'.http_build_query([
             'email' => $user->getEmail(),

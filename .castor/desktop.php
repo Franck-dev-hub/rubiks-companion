@@ -46,7 +46,7 @@ function package(array $flags, string $version): void
     $env = \dotenv();
     run([
         'docker', 'run', '--rm',
-        '--user', getmyuid().':'.getmygid(),
+        '--user', posix_getuid().':'.posix_getgid(),
         // The image runs as root by default: a writable home for pnpm, Electron's cache and Wine.
         '-e', 'HOME=/project/.cache',
         '-e', 'COREPACK_HOME=/project/.cache/corepack',

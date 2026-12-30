@@ -17,7 +17,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\CurrentUser;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 
-// One's own account: password, email, username and avatar.
+// One's own account: password, email, username, avatar and language.
 final readonly class AccountController
 {
     // The same list as AVATAR_HUES in the front end's core/account/avatar-hues.ts.
@@ -35,6 +35,7 @@ final readonly class AccountController
         private SessionKeeper $keeper,
         private SecurityMails $mails,
         private SecurityLog $log,
+        private AccountLanguage $languages,
         private RateLimiterFactoryInterface $usernameCheckLimiter,
     ) {
     }
@@ -86,6 +87,22 @@ final readonly class AccountController
         }
 
         $user->setAvatarHue($hue);
+        $this->entityManager->flush();
+
+        return new JsonResponse(AuthController::describe($user));
+    }
+
+    // No password asked, as for the avatar: the language changes nothing about the account's safety.
+    #[Route('/api/auth/account/language', name: 'account_language', methods: ['POST'])]
+    #[IsGranted('IS_AUTHENTICATED')]
+    public function language(#[CurrentUser] User $user, Request $request): JsonResponse
+    {
+        $language = $this->languages->known($request->toArray()['language'] ?? null);
+        if (null === $language) {
+            return new JsonResponse(['error' => 'invalid_language'], Response::HTTP_UNPROCESSABLE_ENTITY);
+        }
+
+        $user->setLanguage($language);
         $this->entityManager->flush();
 
         return new JsonResponse(AuthController::describe($user));

@@ -65,6 +65,9 @@ in `apps/frontend/`.
 
 - The page runs on `app://rubiks-companion`, the origin the API's CORS list names.
 - The token sits in the OS keyring, or in a file only the user can read on a desktop without one.
+- `src/project.ts` is the project's own: `extendWindow()` gets the window before its page loads, to
+  answer its events or give the page a door of its own, with
+  `window.webContents.session.registerPreloadScript()`.
 - `build/icon.png` is the project's own, 512 px: replace it with the app's logo.
 - The Windows installer is not signed: SmartScreen warns on its first launch.
 - The Mac app has an ad-hoc signature only: macOS refuses its first launch until the user allows it

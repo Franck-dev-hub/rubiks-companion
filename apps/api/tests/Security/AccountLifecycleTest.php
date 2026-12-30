@@ -9,8 +9,10 @@ use App\Entity\AccountDevice;
 use App\Entity\InactivityNotice;
 use App\Entity\User;
 use App\Privacy\AccountPurge;
+use App\Security\SecurityMail;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
+use Symfony\Component\Mime\Email;
 
 final class AccountLifecycleTest extends KernelTestCase
 {
@@ -54,6 +56,30 @@ final class AccountLifecycleTest extends KernelTestCase
         self::assertFalse($this->find('root')?->isPaused(), 'Admins are never paused for inactivity.');
     }
 
+    public function testThePauseMailGoesInTheAccountLanguage(): void
+    {
+        $default = self::getContainer()->getParameter('app.default_language');
+        $languages = self::getContainer()->getParameter('app.languages');
+        self::assertIsString($default);
+        self::assertIsArray($languages);
+        $own = array_first(array_diff($languages, [$default])) ?? $default;
+        self::assertIsString($own);
+        $this->account('ada', created: '-3 years', language: $own);
+        $this->account('bob', created: '-3 years');
+
+        $this->purge();
+
+        $subjects = [];
+        foreach (self::getMailerMessages() as $mail) {
+            self::assertInstanceOf(Email::class, $mail);
+            $subjects[$mail->getTo()[0]->getAddress()] = $mail->getSubject();
+        }
+        self::assertSame([
+            'ada@example.com' => SecurityMail::build(SecurityMail::PAUSED, 'a@example.com', 'b@example.com', '', $own)->getSubject(),
+            'bob@example.com' => SecurityMail::build(SecurityMail::PAUSED, 'a@example.com', 'b@example.com', '', $default)->getSubject(),
+        ], $subjects);
+    }
+
     public function testAnAccountUnusedForTenYearsIsWarnedThenDeletedAMonthLater(): void
     {
         $this->account('ada', created: '-11 years');
@@ -95,9 +121,10 @@ final class AccountLifecycleTest extends KernelTestCase
     /**
      * @param list<string> $roles
      */
-    private function account(string $name, array $roles = [], string $created = 'now', bool $verified = true): User
+    private function account(string $name, array $roles = [], string $created = 'now', bool $verified = true, ?string $language = null): User
     {
         $user = new User($name.'@example.com', $name);
+        $user->setLanguage($language);
         $user->setRoles($roles);
         if ($verified) {
             $user->verifyEmail();

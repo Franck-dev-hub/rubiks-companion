@@ -45,7 +45,8 @@ export class LoginPage {
   readonly back = input<string>();
   /** Set by the reset page, to say the new password is in place. */
   readonly reset = input(false, { transform: booleanAttribute });
-  protected readonly language = inject(LanguageService).language;
+  private readonly languages = inject(LanguageService);
+  protected readonly language = this.languages.language;
   protected readonly icons = { user: IconUser, lock: IconLock, code: IconKey };
   protected readonly email = signal('');
   protected readonly password = signal('');
@@ -95,7 +96,11 @@ export class LoginPage {
       // Only a path of this app: an absolute URL in ?back= would send the user elsewhere.
       const back = this.back() ?? '';
       const safe = back.startsWith('/') && !back.startsWith('//');
-      await this.router.navigateByUrl(safe ? back : `/${this.language()}`);
+      // The account's language replaces the page's at login only: afterwards the address wins.
+      const own = this.auth.user()?.language;
+      await this.router.navigateByUrl(
+        this.languages.under(safe ? back : `/${this.language()}`, own),
+      );
     }
   }
 }

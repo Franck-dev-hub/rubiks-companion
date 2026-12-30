@@ -61,7 +61,7 @@
       {
         "heading": "Data collected",
         "paragraphs": [
-          "For an account: the email address, the username, the avatar colour and a hash of the password, never the password itself.",
+          "For an account: the email address, the username, the avatar colour, the language chosen and a hash of the password, never the password itself.",
           "Your solves, cubes and training stay in your browser: they are not sent to our servers.",
           "Security logs: the email typed and the IP address of failed logins, password resets and account changes, to stop attacks.",
           "Access log: the IP address, the page asked for and the date of each request, to trace an attack.",

@@ -60,7 +60,7 @@ final class ExternalLoginAuthenticator extends AbstractAuthenticator
                 }
                 $credentials = new PasswordCredentials($password);
             } else {
-                $user = $this->accounts->create($ticket->identity, $request);
+                $user = $this->accounts->create($ticket->identity, $request, $body['language'] ?? null);
             }
         }
 

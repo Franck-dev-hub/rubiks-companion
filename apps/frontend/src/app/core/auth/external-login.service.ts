@@ -104,6 +104,7 @@ export class ExternalLoginService {
       await this.auth.enter('/api/auth/external/login', '/api/auth/external/token', {
         ...this.proofOf(ticket),
         ...more,
+        language: this.language(),
       });
       localStorage.removeItem(TRIP_STORAGE_KEY);
 

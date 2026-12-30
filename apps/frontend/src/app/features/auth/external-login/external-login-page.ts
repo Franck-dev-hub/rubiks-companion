@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe, TranslocoService, provideTranslocoScope } from '@jsverse/transloco';
 import { IconKey, IconLock } from '@tabler/icons-angular';
+import { AuthService } from '../../../core/auth/auth.service';
 import { ExternalLoginService } from '../../../core/auth/external-login.service';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { Button } from '../../../shared/ui/button/button';
@@ -48,7 +49,9 @@ export class ExternalLoginPage {
   private readonly ticket = this.query.get('code') ?? '';
   private readonly trip = this.external.trip();
 
-  protected readonly language = inject(LanguageService).language;
+  private readonly auth = inject(AuthService);
+  private readonly languages = inject(LanguageService);
+  protected readonly language = this.languages.language;
   protected readonly icons = { lock: IconLock, code: IconKey };
   protected readonly linking = this.trip.intent === 'link';
   /** The address of the account already here, whose owner must prove it is theirs. */
@@ -87,7 +90,13 @@ export class ExternalLoginPage {
       // Only a path of this app: an absolute URL in ?back= would send the user elsewhere.
       const back = this.trip.back ?? '';
       const safe = back.startsWith('/') && !back.startsWith('//');
-      await this.router.navigateByUrl(safe ? back : `/${this.language()}`, { replaceUrl: true });
+      const own = this.auth.user()?.language;
+      await this.router.navigateByUrl(
+        this.languages.under(safe ? back : `/${this.language()}`, own),
+        {
+          replaceUrl: true,
+        },
+      );
 
       return;
     }

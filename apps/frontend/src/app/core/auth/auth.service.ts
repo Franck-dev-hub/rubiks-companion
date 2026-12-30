@@ -11,6 +11,8 @@ export interface CurrentUser {
   readonly username: string;
   /** Null keeps the accent. Missing from a native build's account saved before it existed. */
   readonly hue?: AvatarHue | null;
+  /** Null until chosen. Missing from a native build's account saved before it existed. */
+  readonly language?: string | null;
   readonly roles: readonly string[];
   /** False once opened with an external login only. Missing from an account saved before it existed. */
   readonly hasPassword?: boolean;
@@ -191,6 +193,10 @@ export class AuthService {
 
   async changeHue(hue: AvatarHue | null): Promise<Outcome> {
     return this.update('/api/auth/account/avatar', { hue });
+  }
+
+  async changeLanguage(language: string): Promise<Outcome> {
+    return this.update('/api/auth/account/language', { language });
   }
 
   /** The code an account without a password gives instead. */

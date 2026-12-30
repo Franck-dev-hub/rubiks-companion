@@ -12,7 +12,7 @@ itself.
 
 | Processing | Option | Data | Purpose | Legal basis | Kept |
 |---|---|---|---|---|---|
-| Accounts | auth | email, username, password hash, avatar colour, sign-up, email confirmation and last login dates | run the account | contract | while the account exists, 7 days if its email is never confirmed |
+| Accounts | auth | email, username, password hash, avatar colour, language, sign-up, email confirmation and last login dates | run the account | contract | while the account exists, 7 days if its email is never confirmed |
 | Two-factor | auth | TOTP secret, backup code hashes | protect the account | contract | until turned off or the account goes |
 | Sessions | auth | session id, remember-me cookie | keep the account signed in | contract | 30 days at most |
 | Security log | auth | email typed, IP, event | stop attacks | legitimate interest | 90 days |

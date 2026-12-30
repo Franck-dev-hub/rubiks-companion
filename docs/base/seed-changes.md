@@ -197,3 +197,9 @@ not start. A project that did it in its own `services.yaml` can remove it there.
 2. In the root `.env`, replace `PGADMIN_VERSION` by `PHPMYADMIN_VERSION=5.2`.
 
 It opens at `/_dev/phpmyadmin/` and reads MariaDB only.
+
+## auth: the account's language
+
+The account keeps its language, for its mails and its next logins.
+Copy into `apps/api/src/Entity/User.php` the `language` column, `getLanguage()` and `setLanguage()`, from the auth option's seed, before running the update's migrations: the owned code calls them.
+The privacy page names it among the account's data: copy the "For an account" sentence of the base's `core/seed/apps/frontend/public/i18n/legal/*.json` into the project's `public/i18n/legal/*.json`.

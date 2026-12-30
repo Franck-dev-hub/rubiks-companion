@@ -61,7 +61,7 @@
       {
         "heading": "Datos recogidos",
         "paragraphs": [
-          "Para una cuenta: el correo, el nombre de usuario, el color del avatar y una huella de la contraseña, nunca la contraseña misma.",
+          "Para una cuenta: el correo, el nombre de usuario, el color del avatar, el idioma elegido y una huella de la contraseña, nunca la contraseña misma.",
           "Tus resoluciones, tus cubos y tu entrenamiento se quedan en tu navegador: no se envían a nuestros servidores.",
           "Registros de seguridad: el correo escrito y la dirección IP de los inicios de sesión fallidos, los cambios de contraseña y los cambios de cuenta, para frenar ataques.",
           "Registro de acceso: la dirección IP, la página pedida y la fecha de cada petición, para rastrear un ataque.",
