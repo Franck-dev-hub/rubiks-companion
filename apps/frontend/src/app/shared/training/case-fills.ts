@@ -1,4 +1,4 @@
-import { CubeFace } from '../../shared/cubes/cube';
+import { CubeFace } from '../cubes/cube';
 import { IGNORED_STICKER } from './slot-look';
 
 export const IGNORED = 'var(--sticker-ignored)';

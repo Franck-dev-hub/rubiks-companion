@@ -1,6 +1,6 @@
-@use '../../../styles/interaction';
+@use 'interaction';
 
-// The two buttons of the trainer: the next step, and the way round it.
+// The two buttons of a page: the next step, and the way round it.
 @mixin base {
   display: flex;
   align-items: center;
@@ -47,4 +47,22 @@
   @media (hover: hover) and (pointer: fine) {
     display: inline-block;
   }
+}
+
+// The way round, when it must weigh less than the step itself.
+@mixin quiet {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--color-accent);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+
+  @include interaction.hover-link;
 }

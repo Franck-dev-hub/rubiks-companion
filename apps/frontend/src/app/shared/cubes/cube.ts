@@ -1,3 +1,4 @@
+import { SolvingMethod } from '../training/solving-method';
 import { EventId, Puzzle } from './events';
 
 export type StickerColour = 'white' | 'yellow' | 'red' | 'orange' | 'blue' | 'green';
@@ -50,4 +51,6 @@ export interface Session extends Synced, Ordered {
   // Null for the session the app creates: shown as "Session 1", in the user's language.
   name: string | null;
   colour: StickerColour;
+  // Absent, its solves follow the user's own method.
+  method?: SolvingMethod;
 }

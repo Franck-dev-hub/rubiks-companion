@@ -1,6 +1,10 @@
 @use '../../../styles/interaction';
 
 .solves-section {
+  &__method {
+    --select-ground: var(--color-ground);
+  }
+
   &__import {
     color: inherit;
     text-decoration: none;

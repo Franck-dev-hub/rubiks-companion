@@ -1,0 +1,96 @@
+@use '../../../../styles/interaction';
+
+:host {
+  display: inline-flex;
+  min-width: 0;
+}
+
+.select {
+  &__button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 0 10px 0 12px;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: var(--select-ground, var(--color-surface));
+    color: inherit;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+
+    @include interaction.hover-ring;
+  }
+
+  &__current {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__chevron {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    color: var(--color-muted);
+    transition: rotate var(--duration);
+  }
+
+  &__button[aria-expanded='true'] &__chevron {
+    rotate: 180deg;
+  }
+
+  &__list {
+    position: fixed;
+    inset: auto;
+    box-sizing: border-box;
+    max-width: calc(100vw - 16px);
+    margin: 0;
+    padding: 6px;
+    // Shown once placed: it would flash in a corner first.
+    visibility: hidden;
+    overflow-y: auto;
+    border: 0;
+    border-radius: var(--radius-panel);
+    outline: none;
+    background: var(--color-surface-raised);
+    box-shadow: var(--shadow-overlay);
+    color: var(--color-ink);
+    list-style: none;
+  }
+
+  &__option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+
+    @include interaction.hover;
+
+    &[aria-selected='true'] {
+      background-color: var(--selected);
+      color: var(--on-selected);
+      font-weight: 600;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: -2px;
+    }
+  }
+
+  &__check {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+  }
+}

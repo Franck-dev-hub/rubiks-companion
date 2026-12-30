@@ -5,7 +5,7 @@ import { IconHistory, IconArrowsShuffle } from '@tabler/icons-angular';
 import { AppLinkPipe } from '../../core/i18n/app-link.pipe';
 import { Thumb } from '../../shared/thumb/thumb';
 import { Icon } from '../../shared/ui/icon/icon';
-import { AlgorithmSet } from './algorithm-sets';
+import { AlgorithmSet } from '../../shared/training/algorithm-sets';
 import { ProgressFilter } from './library';
 import { LearningMark } from './learning-mark';
 import { NEW_CASES_CHOICES, TrainingSessionService } from './training-session.service';

@@ -6,6 +6,7 @@ import { SheetHandle } from '../../core/sheet-handle';
 import {
   SCRAMBLE_MODES,
   ScrambleMode,
+  TimeEntry,
   TimerSettingsService,
 } from '../../core/timer-settings.service';
 import { Thumb } from '../../shared/thumb/thumb';
@@ -22,6 +23,10 @@ export class TimerOptions {
   protected readonly scrambleModes: { value: ScrambleMode; label: string }[] = SCRAMBLE_MODES.map(
     (value) => ({ value, label: `settings.scrambles.${value}` }),
   );
+  protected readonly timeEntries: { value: TimeEntry; label: string }[] = [
+    { value: 'timer', label: 'settings.timeEntry.timer' },
+    { value: 'typed', label: 'settings.timeEntry.typed' },
+  ];
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 
   open(): void {

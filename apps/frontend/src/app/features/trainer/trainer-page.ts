@@ -5,9 +5,9 @@ import { IconHistory } from '@tabler/icons-angular';
 import { LearningState } from '../../core/case-state';
 import { AppLinkPipe } from '../../core/i18n/app-link.pipe';
 import { Icon } from '../../shared/ui/icon/icon';
-import { ALGORITHM_SETS, stepOf } from './algorithm-sets';
+import { ALGORITHM_SETS, stepOf } from '../../shared/training/algorithm-sets';
 import { CasePicture } from './case-picture';
-import { DrillsService } from './drills.service';
+import { DrillsService } from '../../shared/training/drills.service';
 import { NoMatch } from './no-match';
 import { LevelName } from './level-name';
 import { LearningMark } from './learning-mark';
@@ -79,7 +79,11 @@ export class TrainerPage {
     return countByFilter([...new Set(ids)].map((id) => this.drills.progressOf(id)));
   });
   protected readonly dueCount = computed(
-    () => [...this.drills.progress().values()].filter((each) => each.due).length,
+    () =>
+      [...this.drills.progress()].filter(
+        // The path asks for its own gestures again: no set here holds them.
+        ([id, { due }]) => due && !id.startsWith('path/'),
+      ).length,
   );
 
   constructor() {

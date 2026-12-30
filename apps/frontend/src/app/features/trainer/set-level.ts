@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { TOUCH_SCREEN } from '../../core/touch-screen';
-import { LEVELS, Level } from './algorithm-sets';
+import { LEVELS, Level } from '../../shared/training/algorithm-sets';
 
 const EXPLAINED_MS = 2000;
 

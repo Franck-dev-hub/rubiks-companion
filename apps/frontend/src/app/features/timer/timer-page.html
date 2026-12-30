@@ -64,7 +64,11 @@
       </button>
     }
 
-    <app-timer-pad />
+    @if (settings.timeEntry() === 'typed') {
+      <app-typed-time />
+    } @else {
+      <app-timer-pad />
+    }
   </div>
 
   <app-stats-panel

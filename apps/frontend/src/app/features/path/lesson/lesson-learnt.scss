@@ -1,0 +1,58 @@
+@use '../../../../styles/action';
+@use '../../../../styles/cube';
+
+:host {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 24px;
+
+  @media (min-width: 56rem) {
+    align-items: center;
+  }
+}
+
+.lesson-learnt {
+  &__middle {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+  }
+
+  &__cube {
+    @include cube.model(176px);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    font-stretch: 85%;
+  }
+
+  &__text {
+    max-width: 19rem;
+    margin: 0;
+    color: var(--color-muted);
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    @media (min-width: 56rem) {
+      width: 22.5rem;
+    }
+  }
+
+  &__next {
+    @include action.primary;
+  }
+}

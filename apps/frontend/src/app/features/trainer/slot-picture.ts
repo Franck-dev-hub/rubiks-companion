@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, effect, input, signal } from '@angular/core';
-import { FACE_FILLS } from './case-fills';
-import { startOf } from './case-start';
-import { focusOn } from './slot-look';
-import { CaseLook } from './trainer-case';
+import { FACE_FILLS } from '../../shared/training/case-fills';
+import { startOf } from '../../shared/training/case-start';
+import { focusOn } from '../../shared/training/slot-look';
+import { CaseLook } from '../../shared/training/trainer-case';
 
 const CELL = 5.4;
 // Half a sticker, short of the cell's edge.

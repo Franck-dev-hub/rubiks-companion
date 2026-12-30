@@ -1,0 +1,122 @@
+@use '../../../../styles/action';
+@use '../../../../styles/controls';
+@use '../../../../styles/landscape';
+
+:host {
+  display: contents;
+}
+
+.typed-time {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+  min-height: 9rem;
+  padding: 12px 20px;
+
+  // The digits of the timer: the time sits where the timer shows it.
+  &__time {
+    position: relative;
+    width: 100%;
+    max-width: 40rem;
+    font-size: clamp(4rem, 24vw, 9rem);
+    font-weight: 700;
+    font-stretch: 66%;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    text-align: center;
+
+    @media (min-width: 56rem) {
+      font-size: clamp(8rem, 12vw, 12rem);
+    }
+
+    @include landscape.phone {
+      font-size: min(34dvh, 20vw);
+    }
+  }
+
+  &__field {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: none;
+    caret-color: var(--color-accent);
+    color: inherit;
+    font: inherit;
+    font-stretch: inherit;
+    font-variant-numeric: inherit;
+    letter-spacing: inherit;
+    text-align: inherit;
+
+    &::placeholder {
+      color: var(--color-line);
+      opacity: 1;
+    }
+
+    // Still typed in: only the result over it shows.
+    &--covered {
+      caret-color: transparent;
+      color: transparent;
+
+      &::selection {
+        background: transparent;
+      }
+    }
+  }
+
+  &__result {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    &--plus-two {
+      color: var(--color-plus-two);
+    }
+
+    &--dnf {
+      color: var(--color-dnf);
+    }
+  }
+
+  &__note {
+    min-height: 1.4em;
+    color: var(--color-dnf);
+    font-size: 15px;
+    text-align: center;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    width: 100%;
+    max-width: 30rem;
+  }
+
+  &__penalties {
+    flex: 1 1 14rem;
+
+    @include controls.segments(var(--color-surface));
+  }
+
+  &__penalty {
+    @include controls.segment;
+  }
+
+  &__save {
+    flex: 1 0 auto;
+
+    @include action.primary;
+
+    &:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+  }
+}

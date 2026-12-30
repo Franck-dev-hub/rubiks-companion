@@ -1,0 +1,13 @@
+// The drawing of a cube leaves a wide margin around it: these give the size of the cube itself.
+@mixin size($width) {
+  flex: none;
+  width: calc(#{$width} * 1.72);
+  margin: calc(#{$width} * -0.17) calc(#{$width} * -0.36);
+}
+
+// The same for a cube in 3D, seen from the front.
+@mixin model($width) {
+  flex: none;
+  width: calc(#{$width} * 2);
+  margin: calc(#{$width} * -0.27) calc(#{$width} * -0.5);
+}

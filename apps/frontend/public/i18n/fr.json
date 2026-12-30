@@ -8,8 +8,7 @@
       "trainer": "Entraînement",
       "cubes": "Mes cubes",
       "stats": "Stats"
-    },
-    "soon": "Bientôt"
+    }
   },
   "timer": {
     "settings": "Options du chrono",
@@ -57,6 +56,14 @@
       "title": "Mélanges déjà vus",
       "previous": "Précédent",
       "next": "Suivant"
+    },
+    "typedTime": {
+      "label": "Votre temps",
+      "penalty": "Pénalité",
+      "none": "OK",
+      "save": "Enregistrer",
+      "empty": "Tapez d'abord un temps.",
+      "impossible": "Les secondes vont jusqu'à 59."
     }
   },
   "settings": {
@@ -65,6 +72,11 @@
     "inspectionHint": "15 secondes pour observer le cube.",
     "countdown": "Afficher le décompte",
     "countdownHint": "Désactivé : comme en compétition.",
+    "timeEntry": {
+      "title": "Temps",
+      "timer": "Chrono",
+      "typed": "Manuel"
+    },
     "scrambles": {
       "title": "Mélanges",
       "generated": "Générés",
@@ -78,7 +90,19 @@
       "view": "Vue du cube",
       "flat": "2D",
       "threeD": "3D"
-    }
+    },
+    "method": "Votre méthode",
+    "methods": {
+      "lbl": "LBL",
+      "cfop": "CFOP",
+      "zz": "ZZ",
+      "roux": "Roux",
+      "petrus": "Petrus"
+    },
+    "sessionMethod": "Méthode",
+    "usualMethod": "Votre méthode habituelle",
+    "ownMethod": "Défaut ({method})",
+    "noMethod": "À choisir"
   },
   "solveSheet": {
     "title": "Résolution {number}",
@@ -265,8 +289,513 @@
   },
   "path": {
     "title": "Parcours",
-    "soon": "Un programme pas à pas pour gagner du temps arrivera ici.",
-    "link": "Voir les entraînements"
+    "link": "Voir les entraînements",
+    "place": "Étape {number} sur {count}",
+    "due": "À revoir aujourd'hui",
+    "start": {
+      "title": "Savez-vous finir un cube ?",
+      "beginner": {
+        "name": "Pas encore",
+        "detail": "On l'apprend ensemble, un geste à la fois"
+      },
+      "solver": {
+        "name": "Oui",
+        "detail": "On part de votre temps habituel"
+      }
+    },
+    "stories": {
+      "roof": "Le tour du toit",
+      "sexy": "Le sexy move",
+      "sexy-left": "Le sexy move à gauche"
+    },
+    "words": {
+      "roof": "Le coin et l'arête de devant à droite partent en promenade\nIls montent sur le toit\nIls avancent d'un pas\nL'ascenseur redescend sans eux\nIls avancent encore d'un pas\nL'ascenseur remonte les chercher\nDeux pas de plus, ils sont dedans\nIls redescendent chez eux\nLe toit se remet en face",
+      "sexy": "Quatre gestes, un aller et un retour\nL'ascenseur monte\nLe toit s'en va\nL'ascenseur redescend\nLe toit revient"
+    },
+    "chapters": {
+      "start": "Au départ",
+      "home": "Ils rentrent chez eux",
+      "leave": "Ils sortent"
+    },
+    "moments": {
+      "watch": "Regarder",
+      "follow": "Faire avec",
+      "tell": "Raconter",
+      "alone": "Seul"
+    },
+    "lesson": {
+      "leave": "Quitter la leçon",
+      "rewrite": "Réécrire l'histoire avec tes mots",
+      "moments": "Moments de la leçon",
+      "back": "Geste précédent",
+      "next": "Geste suivant",
+      "yourTurn": "Étape suivante",
+      "done": "C'est fait",
+      "withoutLetters": "Étape suivante",
+      "alone": "Étape suivante",
+      "letters": "Revoir les lettres",
+      "left": "{count, plural, =3 {Trois fois de suite, pour bien le mémoriser} =2 {Encore deux fois} other {Encore une fois}}",
+      "success": "Réussi",
+      "lost": "J'ai perdu le fil"
+    },
+    "learnt": {
+      "title": "Bien joué !",
+      "tomorrow": "Reviens demain pour bien valider la mémorisation",
+      "later": "Reviens dans 3 semaines et c'est acquis !",
+      "continue": "Continuer"
+    },
+    "rewrite": {
+      "close": "Fermer sans enregistrer",
+      "title": "Ton histoire",
+      "advice": "On retient mieux ses propres mots",
+      "save": "Enregistrer",
+      "reset": "Reprendre celle de l'app"
+    },
+    "where": {
+      "title": "Où en est ton cube ?",
+      "advice": "Blanc en dessous, choisis le plus proche",
+      "cross": "Rien de fait",
+      "corners": "Une croix blanche dessous",
+      "edges": "La couche du bas",
+      "yellow-cross": "Deux couches",
+      "yellow-edges": "Une croix jaune dessus",
+      "yellow-corners": "Il reste les coins",
+      "solver": "Je sais déjà finir un cube"
+    },
+    "first": {
+      "title": "Et voilà !",
+      "text": "Maintenant, tu peux utiliser le chrono\nTon premier objectif : 3 minutes",
+      "time": "Me chronométrer",
+      "again": "Refaire un cube sans chrono"
+    },
+    "pace": {
+      "average": "Moyenne de 12",
+      "missing": "{count, plural, one {Encore # résolution} other {Encore # résolutions}}",
+      "usual": "Votre temps habituel",
+      "known": "{count} sur {total} connus",
+      "learn": "Apprendre un cas",
+      "train": "S'entraîner",
+      "solve": "Faire des résolutions",
+      "beginner": "Apprendre à finir un cube",
+      "under": "{count} sur {total} sous {goal}",
+      "last": "Vos dernières résolutions",
+      "below": "Sous {goal}",
+      "all": "Toutes les étapes",
+      "fewer": "Moins d'étapes",
+      "method": "Quelle est votre méthode ?",
+      "soon": "{subject} : les conseils arrivent",
+      "puzzle": "Quel cube ?",
+      "targets": "Temps visé à chaque étape",
+      "steps": {
+        "cross": "Croix",
+        "f2l": "F2L",
+        "oll": "OLL",
+        "pll": "PLL"
+      }
+    },
+    "work": {
+      "alone": {
+        "name": "Refaire des cubes, sans l'app",
+        "detail": "La même méthode, de mémoire"
+      },
+      "soft-turns": {
+        "name": "Des gestes propres",
+        "detail": "Tourner du bout des doigts, sans forcer"
+      },
+      "oll2": {
+        "name": "Le haut jaune en deux fois",
+        "detail": "OLL en 2 temps : la croix, puis les coins"
+      },
+      "pll2": {
+        "name": "Finir le haut en deux fois",
+        "detail": "PLL en 2 temps : les coins, puis les arêtes"
+      },
+      "f2l": {
+        "name": "Le coin et l'arête ensemble",
+        "detail": "F2L : comprendre chaque paire, sans formule"
+      },
+      "planned": {
+        "name": "Prévoir toute la croix",
+        "detail": "Pendant l'inspection, avant le premier mouvement"
+      },
+      "f2l-sure": {
+        "name": "Le F2L sans hésiter",
+        "detail": "Chaque paire reconnue d'un coup d'œil"
+      },
+      "pll10": {
+        "name": "La moitié des PLL",
+        "detail": "Une ou deux par jour, lentement"
+      },
+      "pll21": {
+        "name": "Les 21 PLL",
+        "detail": "Le haut toujours fini d'un seul coup"
+      },
+      "short-cross": {
+        "name": "Une croix plus courte",
+        "detail": "En 8 mouvements ou moins"
+      },
+      "rotations": {
+        "name": "Un F2L plus court",
+        "detail": "Moins de mouvements, sans tourner le cube"
+      },
+      "ahead": {
+        "name": "Regarder la paire suivante",
+        "detail": "Tourner plus lentement, les yeux déjà ailleurs"
+      },
+      "oll57": {
+        "name": "Les OLL, forme par forme",
+        "detail": "Utile, mais pas obligatoire"
+      },
+      "pauses": {
+        "name": "Moins de pauses",
+        "detail": "Enchaîner fait gagner plus que tourner vite"
+      },
+      "first-pair": {
+        "name": "La croix et la première paire",
+        "detail": "Prévues ensemble pendant l'inspection"
+      },
+      "join": {
+        "name": "De la croix au F2L, sans arrêt",
+        "detail": "Et reconnaître OLL et PLL plus vite"
+      },
+      "x-cross": {
+        "name": "La première paire dans la croix",
+        "detail": "X-cross : quand elle se présente facilement"
+      },
+      "second-pair": {
+        "name": "Repérer la deuxième paire",
+        "detail": "Savoir où elle sera, avant de partir"
+      },
+      "every-pair": {
+        "name": "La première paire, à chaque fois",
+        "detail": "Et ne plus changer de prise"
+      },
+      "chain": {
+        "name": "Enchaîner OLL et PLL",
+        "detail": "Reconnaître la PLL pendant que l'OLL se termine"
+      },
+      "two-pairs": {
+        "name": "Prévoir deux paires",
+        "detail": "La croix et deux paires, pendant l'inspection"
+      },
+      "pseudo": {
+        "name": "Le pseudo-slotting",
+        "detail": "Rentrer une paire avec le bas décalé"
+      },
+      "whole-f2l": {
+        "name": "Voir tout le F2L",
+        "detail": "Les quatre paires prévues, en exercice"
+      },
+      "zbll": {
+        "name": "Le ZBLL, série par série",
+        "detail": "Au choix : certains des meilleurs s'en passent"
+      },
+      "beyond": {
+        "name": "Au-delà du record",
+        "detail": "Personne n'a encore cette moyenne"
+      },
+      "unwritten": {
+        "name": "Votre propre chemin",
+        "detail": "Aucun conseil publié à ce niveau"
+      },
+      "roux-alone": {
+        "name": "Finir en Roux, sans notes",
+        "detail": "Deux blocs, les coins, puis la tranche"
+      },
+      "roux-sb": {
+        "name": "Le deuxième bloc, sans longue pause",
+        "detail": "En 20 mouvements ou moins"
+      },
+      "roux-cmll2": {
+        "name": "Les coins en deux fois",
+        "detail": "CMLL en 2 temps, 9 algorithmes"
+      },
+      "roux-start": {
+        "name": "Prévoir le début du premier bloc",
+        "detail": "Une paire et son centre, pendant l'inspection"
+      },
+      "roux-cmll": {
+        "name": "Tout le CMLL",
+        "detail": "42 cas, les coins finis en une fois"
+      },
+      "roux-square": {
+        "name": "Prévoir un carré du premier bloc",
+        "detail": "Et suivre des yeux le reste"
+      },
+      "roux-eolr": {
+        "name": "L'EOLR",
+        "detail": "Orienter les arêtes et placer celles de gauche et de droite"
+      },
+      "roux-fb": {
+        "name": "Prévoir tout le premier bloc",
+        "detail": "Pendant l'inspection"
+      },
+      "roux-short": {
+        "name": "Des blocs plus courts",
+        "detail": "Le premier en 9 mouvements ou moins"
+      },
+      "roux-flow": {
+        "name": "Presque plus de pauses",
+        "detail": "Moins d'une demi-seconde entre deux étapes"
+      },
+      "zz-alone": {
+        "name": "Finir en ZZ, sans notes",
+        "detail": "Orienter les arêtes, le F2L, puis le haut"
+      },
+      "zz-eo": {
+        "name": "Orienter les arêtes plus court",
+        "detail": "En 6 mouvements ou moins"
+      },
+      "zz-plan": {
+        "name": "Prévoir toute la première étape",
+        "detail": "Pendant l'inspection"
+      },
+      "zz-eocross": {
+        "name": "L'EOCross",
+        "detail": "Orienter les arêtes et faire la croix, prévues en 15 s"
+      },
+      "zz-pair": {
+        "name": "Suivre la première paire",
+        "detail": "Savoir où elle sera après la première étape"
+      },
+      "zz-short": {
+        "name": "Une première étape plus courte",
+        "detail": "EOCross en 10 mouvements ou moins"
+      },
+      "zz-flow": {
+        "name": "Regarder devant, tourner plus vite",
+        "detail": "Un F2L sans tourner le cube, donc sans excuse pour s'arrêter"
+      },
+      "petrus-alone": {
+        "name": "Finir en Petrus, sans notes",
+        "detail": "Un bloc qui grandit, les arêtes, puis le haut"
+      },
+      "petrus-eo": {
+        "name": "Repérer les arêtes mal orientées",
+        "detail": "Du regard, sans les déplacer"
+      },
+      "petrus-f2l": {
+        "name": "Finir les deux étages d'un trait",
+        "detail": "En ne tournant que deux faces"
+      },
+      "petrus-block": {
+        "name": "Agrandir le bloc au plus court",
+        "detail": "Trois directions possibles : prendre la plus facile"
+      },
+      "petrus-top": {
+        "name": "Les coins du haut en une fois",
+        "detail": "Placés et tournés ensemble, 32 cas"
+      },
+      "petrus-corner": {
+        "name": "Choisir son coin de départ",
+        "detail": "Comparer les 8 coins, pas toujours le même"
+      },
+      "petrus-plan": {
+        "name": "Prévoir tout le premier bloc",
+        "detail": "Le 2x2x2, pendant l'inspection"
+      },
+      "petrus-next": {
+        "name": "Préparer la suite",
+        "detail": "Repérer les pièces suivantes en orientant les arêtes"
+      }
+    },
+    "different": "Aller à une étape",
+    "cube": {
+      "reset": "Remettre la vue",
+      "play": "Revoir les gestes",
+      "restart": "Remettre le cube à neuf",
+      "rewind": "Revenir au départ"
+    },
+    "nav": {
+      "back": "Page précédente",
+      "next": "Suivant",
+      "done": "C'est fait",
+      "learn": "L'apprendre",
+      "again": "Revoir la leçon",
+      "pass": "Passer"
+    },
+    "parts": {
+      "sexy": "Sexy move",
+      "sexy-left": "Sexy move à gauche",
+      "turn": "Tourne le cube",
+      "turn-back": "Tourne le cube",
+      "flip": "Retourne le cube",
+      "roof": "Le tour du toit",
+      "around": "Avant, sexy move, retour"
+    },
+    "steps": {
+      "hold": "Tenir le cube",
+      "sexy": "Le sexy move",
+      "cross": "La croix blanche",
+      "corners": "Les coins blancs",
+      "edges": "La deuxième couche",
+      "yellow-cross": "La croix jaune",
+      "yellow-edges": "Les arêtes jaunes",
+      "yellow-corners": "Placer les coins",
+      "turn-corners": "Tourner les coins"
+    },
+    "pages": {
+      "hold": {
+        "centres": {
+          "title": "Blanc en dessous, vert devant",
+          "text": "Les centres ne bougent jamais, c'est notre repère"
+        },
+        "letters": {
+          "title": "Une lettre égale une face",
+          "text": "Clique pour tester"
+        }
+      },
+      "sexy": {
+        "learn": {
+          "title": "Quatre gestes, à connaître par cœur",
+          "text": "Les cubeurs l'appellent le sexy move\nPresque tout le cube se fait avec lui"
+        },
+        "six": {
+          "title": "Six fois, et tout revient",
+          "text": "Fais-le six fois de suite\nLe cube est comme au début"
+        }
+      },
+      "cross": {
+        "goal": {
+          "title": "Objectif",
+          "text": "- Quatre arêtes blanches en bas\n- Les arêtes touchent le centre blanc et le centre de leur autre couleur"
+        },
+        "down": {
+          "title": "Elle est en haut, le blanc au-dessus",
+          "text": "1. Aligne avec son autre couleur\n2. Fais un demi-tour de la face devant toi"
+        },
+        "middle": {
+          "title": "Elle est au milieu",
+          "text": "1. Le blanc face à toi, sur ta droite\n2. Un sexy move la fait sortir sans casser le reste de la croix"
+        },
+        "flipped": {
+          "title": "Elle est en haut, le blanc sur le côté",
+          "text": "1. Le blanc face à toi\n2. Tourne la face avant\n3. Sexy move\n4. Ramène la face avant"
+        },
+        "below": {
+          "title": "Elle est en bas, mais mal placée"
+        },
+        "done": {
+          "title": "La croix est faite",
+          "text": "Quatre arêtes blanches en dessous, chacune avec le centre de sa couleur"
+        }
+      },
+      "corners": {
+        "bring": {
+          "title": "Amène un coin blanc devant à droite",
+          "text": "Il a trois couleurs : place-le en haut, entre les deux centres de ses autres couleurs"
+        },
+        "insert": {
+          "title": "Sexy move, jusqu'à ce qu'il rentre",
+          "text": "Une, trois ou cinq fois. Arrête quand son blanc est en dessous"
+        },
+        "stuck": {
+          "title": "Un coin blanc coincé en bas ?",
+          "text": "1. Tiens-le devant à droite\n2. Sexy move, jusqu'à ce qu'il rentre bien"
+        },
+        "done": {
+          "title": "Fais pareil avec les autres coins",
+          "text": "Ton cube doit ressembler à ça avant de continuer"
+        }
+      },
+      "edges": {
+        "learn": {
+          "title": "Le sexy move, à gauche",
+          "text": "Les mêmes gestes en miroir, avec l'autre main"
+        },
+        "bring": {
+          "title": "Prends une arête sans jaune",
+          "text": "Tourne le haut pour la mettre en face de sa couleur"
+        },
+        "right": {
+          "title": "Elle descend à droite",
+          "text": "1. Écarte-la dans la direction opposée de sa couleur\n2. Sexy move\n3. La face de droite passe devant\n4. Sexy move à gauche"
+        },
+        "left": {
+          "title": "Elle descend à gauche",
+          "text": "1. Écarte-la dans la direction opposée de sa couleur\n2. Sexy move à gauche\n3. La face de gauche passe devant\n4. Sexy move"
+        },
+        "stuck": {
+          "title": "Une arête mal placée au milieu ?",
+          "text": "1. Tiens-la devant à droite\n2. Sexy move\n3. La face de droite passe devant\n4. Sexy move à gauche, elle est sortie\n5. Remets-la face à sa couleur\n6. Écarte-la du côté opposé\n7. Sexy move\n8. La face de droite passe devant\n9. Sexy move à gauche, elle est à sa place"
+        },
+        "done": {
+          "title": "Fais pareil avec les autres arêtes",
+          "text": "Ton cube doit ressembler à ça avant de continuer"
+        }
+      },
+      "yellow-cross": {
+        "line": {
+          "title": "Si tu as une ligne jaune en haut",
+          "text": "Tiens-la de gauche à droite"
+        },
+        "angle": {
+          "title": "Si tu as un angle",
+          "text": "Tiens l'angle au fond à gauche"
+        },
+        "dot": {
+          "title": "Si tu as un point"
+        },
+        "done": {
+          "title": "La croix jaune est faite",
+          "text": "Les côtés de la croix peuvent être mélangés, c'est l'étape suivante"
+        }
+      },
+      "yellow-edges": {
+        "learn": {
+          "title": "Trouve deux arêtes bien placées",
+          "text": "Tourne le haut jusqu'à en voir deux en face de leur couleur\nTiens l'une au fond, l'autre à droite"
+        }
+      },
+      "yellow-corners": {
+        "place": {
+          "title": "Trouve un coin déjà à sa place",
+          "text": "Tiens-le devant à droite\nAucun coin n'est au bon endroit ? Tiens le cube comme tu veux"
+        },
+        "done": {
+          "title": "Chaque coin est à sa place"
+        }
+      },
+      "turn-corners": {
+        "turn": {
+          "title": "Pour tourner les coins",
+          "text": "Retourne le cube\nBlanc au-dessus\nAmène devant à droite, en bas, un coin dont le jaune n'est pas dessous\nLe reste du cube se mélange, c'est normal"
+        },
+        "next": {
+          "title": "Tourne seulement le bas",
+          "text": "Amène le coin suivant au même endroit, et recommence\nNe tourne pas le cube"
+        }
+      }
+    },
+    "faces": {
+      "R": "Droite",
+      "L": "Gauche",
+      "U": "Haut",
+      "D": "Bas",
+      "F": "Avant",
+      "B": "Arrière",
+      "x": "Comme R",
+      "y": "Comme U",
+      "z": "Comme F"
+    },
+    "ways": {
+      "clockwise": "Sens horaire",
+      "anticlockwise": "Sens antihoraire"
+    },
+    "turns": {
+      "U": "Tourne le haut à gauche",
+      "U'": "Tourne le haut à droite",
+      "F": "Tourne la face avant",
+      "F'": "Ramène la face avant",
+      "F2": "Demi-tour de la face avant",
+      "D": "Tourne le bas à droite",
+      "D'": "Tourne le bas à gauche",
+      "U2": "Demi-tour du haut"
+    },
+    "pad": {
+      "faces": "Une face",
+      "cube": "Tout le cube"
+    }
   },
   "stats": {
     "title": "Stats",

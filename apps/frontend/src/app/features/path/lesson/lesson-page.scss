@@ -1,0 +1,84 @@
+@use '../../../../styles/interaction';
+@use '../../../../styles/page';
+@use '../../../../styles/thumb';
+
+.lesson-page {
+  --sticker-later: var(--sticker-off);
+
+  // The empty margins of the drawings go past the edge of a phone.
+  overflow-x: clip;
+
+  display: flex;
+  flex-direction: column;
+
+  @include page.page;
+  @include page.full-height;
+
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+
+  &__bar {
+    display: flex;
+    justify-content: space-between;
+    margin: -8px -12px 0;
+  }
+
+  &__tool {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: none;
+    color: var(--color-ink-soft);
+    cursor: pointer;
+
+    @include interaction.hover;
+
+    &--accent {
+      color: var(--color-accent);
+    }
+  }
+
+  &__icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  &__title {
+    margin: 4px 0 16px;
+    font-size: 28px;
+    font-weight: 700;
+    font-stretch: 85%;
+    line-height: 1.2;
+  }
+
+  &__moments {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 4px;
+    border-radius: var(--radius-control);
+    background: var(--track);
+
+    @include thumb.track;
+  }
+
+  &__moment {
+    min-height: 44px;
+    padding: 0 4px;
+    border: 0;
+    border-radius: var(--radius-inner);
+    background: none;
+    color: var(--color-ink-soft);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+
+    @include interaction.hover;
+
+    &[aria-pressed='true'] {
+      color: var(--on-selected);
+    }
+  }
+}

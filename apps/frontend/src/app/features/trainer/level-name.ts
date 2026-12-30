@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { Level } from './algorithm-sets';
+import { Level } from '../../shared/training/algorithm-sets';
 import { SetLevel } from './set-level';
 
 // A name with its level on the same line, after its number when it is a step of a method.

@@ -8,7 +8,7 @@ import { StatsHeadline } from '../../../shared/charts/stats-headline';
 import { StatsPeriod, isWithin } from '../../../shared/charts/stats-period.service';
 import { CaseNames } from '../case-names.service';
 import { CasePicture } from '../case-picture';
-import { TARGET_DRILLS } from '../leitner';
+import { TARGET_DRILLS } from '../../../shared/training/leitner';
 import { time } from '../session-end';
 import { CaseTimesChart } from './case-times-chart';
 import { TrainingScope } from './training-scope.service';

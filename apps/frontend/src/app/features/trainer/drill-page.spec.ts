@@ -6,7 +6,7 @@ import { Drill } from '../../core/drill';
 import { LOCAL_STORE, LocalStore, openLocalStore } from '../../core/local-store';
 import { translocoTesting, translocoTestingProviders } from '../../../testing/transloco-testing';
 import { DrillPage } from './drill-page';
-import { SETUP_GENERATOR } from './drills.service';
+import { SETUP_GENERATOR } from '../../shared/training/drills.service';
 
 describe('DrillPage', () => {
   let store: Promise<LocalStore>;

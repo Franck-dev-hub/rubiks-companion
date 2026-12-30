@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, effect, input, signal } from '@angular/core';
 import { CubeFace } from '../../shared/cubes/cube';
-import { AlgorithmSet, TrainerCase, lookOf } from './algorithm-sets';
-import { FACE_FILLS, IGNORED } from './case-fills';
-import { LastLayer, caseOf } from './last-layer';
+import { AlgorithmSet, TrainerCase, lookOf } from '../../shared/training/algorithm-sets';
+import { FACE_FILLS, IGNORED } from '../../shared/training/case-fills';
+import { LastLayer, caseOf } from '../../shared/training/last-layer';
 import { SlotPicture } from './slot-picture';
 
 interface Tile {

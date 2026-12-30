@@ -1,0 +1,98 @@
+@use '../../../../styles/action';
+@use '../../../../styles/cube';
+
+:host {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 24px;
+
+  @media (min-width: 56rem) {
+    align-items: center;
+  }
+}
+
+.lesson-alone {
+  &__middle {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  &__cubes {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    // Kept while cubing.js loads.
+    min-height: 127px;
+    margin-bottom: 24px;
+  }
+
+  &__cube {
+    @include cube.model(120px);
+
+    @media (min-width: 56rem) {
+      @include cube.model(200px);
+    }
+  }
+
+  &__arrow {
+    width: 24px;
+    height: 24px;
+    color: var(--color-muted);
+  }
+
+  &__left {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  &__marks {
+    display: flex;
+    gap: 12px;
+  }
+
+  &__mark {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 32px;
+    height: 32px;
+    border: 2px solid var(--color-line);
+    border-radius: 50%;
+    color: var(--color-surface);
+
+    &--on {
+      border-color: var(--success);
+      background: var(--success);
+    }
+  }
+
+  &__check {
+    width: 18px;
+    height: 18px;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    @media (min-width: 56rem) {
+      width: 22.5rem;
+    }
+  }
+
+  &__next {
+    @include action.primary;
+  }
+
+  &__quiet {
+    @include action.quiet;
+  }
+}

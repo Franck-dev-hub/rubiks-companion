@@ -1,5 +1,5 @@
 import { DEMO_PROFILES, demoData } from './features/settings/demo/demo-data';
-import { ALGORITHM_SETS } from './features/trainer/algorithm-sets';
+import { ALGORITHM_SETS } from './shared/training/algorithm-sets';
 
 // Here, as a feature may not import another: the demo writes the trainer's case ids by hand.
 it.each(DEMO_PROFILES)('trains cases the trainer knows: %s', (profile) => {

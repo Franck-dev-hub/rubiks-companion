@@ -1,0 +1,98 @@
+@use '../../../../styles/action';
+@use '../../../../styles/interaction';
+
+:host {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.lesson-words {
+  &__bar {
+    display: flex;
+    margin: -8px -12px 0;
+  }
+
+  &__close {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: none;
+    color: var(--color-ink-soft);
+    cursor: pointer;
+
+    @include interaction.hover;
+  }
+
+  &__icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  &__title {
+    margin: 4px 0;
+    font-size: 28px;
+    font-weight: 700;
+    font-stretch: 85%;
+    line-height: 1.2;
+  }
+
+  &__advice {
+    margin: 0 0 20px;
+    color: var(--color-muted);
+    font-size: 15px;
+  }
+
+  &__form {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 36rem;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__letter {
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  &__field {
+    box-sizing: border-box;
+    width: 100%;
+    height: 48px;
+    padding: 0 12px;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-control);
+    background: var(--color-surface);
+    // Smaller, an iPhone zooms on the field.
+    font-size: 16px;
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: auto;
+    padding-top: 16px;
+  }
+
+  &__save {
+    @include action.primary;
+  }
+
+  &__quiet {
+    @include action.quiet;
+  }
+}

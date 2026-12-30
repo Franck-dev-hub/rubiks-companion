@@ -1,5 +1,5 @@
 # One file per line, from the project root, with an optional line limit: apps/api/src/Big.php 400
-apps/frontend/src/app/features/cubes/options-sheet.html 653
-apps/frontend/src/app/features/cubes/options-sheet.scss 629
-apps/frontend/src/app/features/cubes/options-sheet.ts 451
+apps/frontend/src/app/features/cubes/options-sheet.html 648
+apps/frontend/src/app/features/cubes/options-sheet.scss 634
+apps/frontend/src/app/features/cubes/options-sheet.ts 456
 apps/frontend/src/app/shared/solves/history-list.scss 308

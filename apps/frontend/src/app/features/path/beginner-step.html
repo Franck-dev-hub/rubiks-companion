@@ -1,0 +1,141 @@
+@let key = 'path.pages.' + step().id + '.' + page().id;
+<header>
+  @if (path.kind() === 'solver') {
+    <a class="beginner-step__home" [routerLink]="'/path' | appLink">
+      <app-icon class="beginner-step__home-icon" [icon]="backIcon" />
+      {{ 'path.title' | transloco }}
+    </a>
+  }
+  <h1 class="beginner-step__title">{{ 'path.steps.' + step().id | transloco }}</h1>
+  <div class="beginner-step__place">
+    <span>{{
+      'path.place' | transloco: { number: path.stepIndex() + 1, count: steps.length }
+    }}</span>
+    <span class="beginner-step__jumps">
+      <a
+        class="beginner-step__jump"
+        [routerLink]="['/path' | appLink, 'where']"
+        [attr.aria-label]="'path.different' | transloco"
+        [title]="'path.different' | transloco"
+      >
+        <app-icon class="beginner-step__jump-icon" [icon]="stepsIcon" />
+      </a>
+      <button
+        class="beginner-step__jump"
+        type="button"
+        [attr.aria-label]="'path.nav.pass' | transloco"
+        [title]="'path.nav.pass' | transloco"
+        (click)="path.forward()"
+      >
+        <app-icon class="beginner-step__jump-icon" [icon]="passIcon" />
+      </button>
+    </span>
+  </div>
+  <div class="beginner-step__strip" aria-hidden="true">
+    @for (each of progress(); track each.id) {
+      <span
+        class="beginner-step__part"
+        [class.beginner-step__part--done]="$index < path.stepIndex()"
+        [style.--part.%]="each.part"
+      ></span>
+    }
+  </div>
+</header>
+<div class="beginner-step__body">
+  <app-page-guide
+    class="beginner-step__guide"
+    [class.beginner-step__guide--followed]="player.rows().length > 0"
+  />
+  <div class="beginner-step__side">
+    <div
+      class="beginner-step__told"
+      aria-live="polite"
+      [class.beginner-step__told--short]="page().free || player.rows().length > 0"
+    >
+      <h2 class="beginner-step__heading">{{ key + '.title' | transloco }}</h2>
+      @if (player.text(); as text) {
+        <p class="beginner-step__text">{{ text }}</p>
+      }
+    </div>
+    @if (player.rows().length > 0) {
+      <app-page-rows class="beginner-step__rows" />
+    }
+    @if (path.dueStory(); as due) {
+      <a
+        class="beginner-step__due"
+        [routerLink]="['/path' | appLink, 'lesson', due.id]"
+        [queryParams]="{ from: 'alone' }"
+      >
+        <app-icon class="beginner-step__icon" [icon]="againIcon" />
+        <span class="beginner-step__due-text">
+          <span class="beginner-step__due-label">{{ 'path.due' | transloco }}</span>
+          {{ 'path.stories.' + due.id | transloco }}
+        </span>
+        <app-icon class="beginner-step__icon" [icon]="openIcon" />
+      </a>
+    }
+    @if (toLearn() === null && page().lesson; as lesson) {
+      <a class="beginner-step__quiet" [routerLink]="['/path' | appLink, 'lesson', lesson.id]">
+        {{ 'path.nav.again' | transloco }}
+      </a>
+    }
+    <div class="beginner-step__actions">
+      <button
+        class="beginner-step__back"
+        type="button"
+        [disabled]="path.atStart() && player.atStart()"
+        [attr.aria-label]="(player.atStart() ? 'path.nav.back' : 'path.lesson.back') | transloco"
+        (click)="back()"
+      >
+        <app-icon class="beginner-step__arrow" [icon]="backIcon" />
+      </button>
+      @if (toLearn(); as lesson) {
+        <a class="beginner-step__next" [routerLink]="['/path' | appLink, 'lesson', lesson.id]">
+          {{ 'path.nav.learn' | transloco }}
+        </a>
+      } @else {
+        <button class="beginner-step__next" type="button" (click)="forward()">
+          {{
+            (!player.ended() ? 'path.lesson.next' : last() ? 'path.nav.done' : 'path.nav.next')
+              | transloco
+          }}
+        </button>
+      }
+    </div>
+  </div>
+</div>
+<!-- Keys built at run time, for the key check. -->
+<!-- t(path.steps.hold, path.steps.sexy, path.steps.cross, path.steps.corners) -->
+<!-- t(path.steps.edges, path.steps.yellow-cross, path.steps.yellow-edges) -->
+<!-- t(path.steps.yellow-corners, path.steps.turn-corners) -->
+<!-- t(path.stories.sexy, path.stories.sexy-left) -->
+<!-- t(path.stories.roof) -->
+<!-- t(path.parts.sexy, path.parts.sexy-left, path.parts.turn, path.parts.turn-back) -->
+<!-- t(path.parts.flip, path.parts.roof, path.parts.around) -->
+<!-- t(path.turns.U, path.turns.U', path.turns.F, path.turns.F', path.turns.F2) -->
+<!-- t(path.turns.D, path.turns.D') -->
+<!-- t(path.pages.hold.centres.title, path.pages.hold.centres.text) -->
+<!-- t(path.pages.hold.letters.title, path.pages.hold.letters.text) -->
+<!-- t(path.pages.sexy.learn.title, path.pages.sexy.learn.text, path.pages.sexy.six.title) -->
+<!-- t(path.pages.sexy.six.text, path.pages.cross.goal.title, path.pages.cross.goal.text) -->
+<!-- t(path.pages.cross.down.title, path.pages.cross.down.text, path.pages.cross.middle.title) -->
+<!-- t(path.pages.cross.middle.text, path.pages.cross.flipped.title) -->
+<!-- t(path.pages.cross.flipped.text, path.pages.cross.below.title) -->
+<!-- t(path.pages.cross.done.title, path.pages.cross.done.text) -->
+<!-- t(path.pages.corners.bring.title, path.pages.corners.bring.text) -->
+<!-- t(path.pages.corners.insert.title, path.pages.corners.insert.text) -->
+<!-- t(path.pages.corners.stuck.title, path.pages.corners.stuck.text) -->
+<!-- t(path.pages.corners.done.title, path.pages.corners.done.text) -->
+<!-- t(path.pages.edges.learn.title, path.pages.edges.learn.text) -->
+<!-- t(path.pages.edges.bring.title, path.pages.edges.bring.text) -->
+<!-- t(path.pages.edges.right.title, path.pages.edges.right.text, path.pages.edges.left.title) -->
+<!-- t(path.pages.edges.left.text, path.pages.edges.stuck.title, path.pages.edges.stuck.text) -->
+<!-- t(path.pages.edges.done.title, path.pages.edges.done.text) -->
+<!-- t(path.pages.yellow-cross.line.title, path.pages.yellow-cross.line.text) -->
+<!-- t(path.pages.yellow-cross.angle.title, path.pages.yellow-cross.angle.text) -->
+<!-- t(path.pages.yellow-cross.dot.title, path.pages.yellow-cross.done.title) -->
+<!-- t(path.pages.yellow-cross.done.text, path.pages.yellow-edges.learn.title) -->
+<!-- t(path.pages.yellow-edges.learn.text, path.pages.yellow-corners.place.title) -->
+<!-- t(path.pages.yellow-corners.place.text, path.pages.yellow-corners.done.title) -->
+<!-- t(path.pages.turn-corners.turn.title, path.pages.turn-corners.turn.text) -->
+<!-- t(path.pages.turn-corners.next.title, path.pages.turn-corners.next.text, path.turns.U2) -->

@@ -1,4 +1,4 @@
-import { STICKERS } from '../../shared/cube/facelets';
+import { STICKERS } from '../cube/facelets';
 import { CaseLook, TrainerCase } from './trainer-case';
 
 // A sticker of a piece the step does not care about.

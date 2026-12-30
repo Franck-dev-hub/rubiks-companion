@@ -77,6 +77,7 @@ export class CubeStart {
     const event = this.cubes.event();
 
     return (
+      this.settings.timeEntry() === 'timer' &&
       event?.puzzle === '333' &&
       event.kind !== 'bf' &&
       this.settings.scrambles() === 'generated' &&

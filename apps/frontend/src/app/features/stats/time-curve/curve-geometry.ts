@@ -1,4 +1,3 @@
-import { gaussian, smoothPath, through } from '../../../shared/charts/smooth-line';
 import { Range, isWithin } from '../../../shared/charts/stats-period.service';
 import { Series, SeriesKind, Solved } from '../series';
 
@@ -7,11 +6,13 @@ const LEFT = 34;
 const RIGHT = 6;
 const TOP = 8;
 const BOTTOM = 24;
-// Of the width: the bell curve that softens the averages.
-const SPREAD = 0.025;
-const NODE_GAP = 8;
+// Of the time shown, and a month at least: a shorter gap is a slow rhythm, not a pause.
+const PAUSE = 0.25;
 const RECORD_GAP = 16;
+// Pixels: closer values share a point of the line.
+const GROUP = 8;
 const HOUR = 60 * 60 * 1000;
+const MONTH = 30 * 24 * HOUR;
 const STEPS = [10, 20, 50, 100, 200, 500, 1000, 1500, 3000, 6000, 12_000, 30_000, 60_000];
 
 export interface CurvePoint {
@@ -80,28 +81,17 @@ export function curveOf(
     const places = points.flatMap((each) => {
       const value = values[each.index];
 
-      return typeof value === 'number' ? [{ x: each.x, y: y(value) }] : [];
+      return typeof value === 'number' ? [{ at: each.at, x: each.x, y: y(value) }] : [];
     });
-
-    const marked = apart(
-      records
-        .filter(({ at }) => at >= start && at <= end)
-        .map(({ at, time }) => ({ x: x(at), y: y(time), time })),
-    );
-    const spread = Math.max(12, width * SPREAD);
 
     return {
       kind,
-      path:
-        kind === 'pb'
-          ? ''
-          : smoothPath(
-              // Drawn through a record, the line could leave the chart.
-              through(gaussian(places, spread, NODE_GAP), marked, 3 * spread, NODE_GAP).map(
-                (place) => ({ ...place, y: Math.min(bottom, Math.max(TOP, place.y)) }),
-              ),
-            ),
-      records: marked,
+      path: kind === 'pb' ? '' : pathOf(places, Math.max(range * PAUSE, MONTH)),
+      records: apart(
+        records
+          .filter(({ at }) => at >= start && at <= end)
+          .map(({ at, time }) => ({ x: x(at), y: y(time), time })),
+      ),
     };
   };
   const middle = { at: start + range / 2, x: x(start + range / 2), anchor: 'middle' } as const;
@@ -124,6 +114,48 @@ export function curveOf(
     bottom,
     left: LEFT,
   };
+}
+
+interface Place {
+  at: number;
+  x: number;
+  y: number;
+}
+
+// Straight from each value to the next, records or not. Over a long pause the last one stays: nothing moved it.
+function pathOf(places: readonly Place[], pause: number): string {
+  return grouped(places)
+    .map(({ at, x, y }, index, kept) => {
+      const before = kept[index - 1];
+      const point = `${x.toFixed(1)} ${y.toFixed(1)}`;
+      if (before === undefined) {
+        return `M${point}`;
+      }
+
+      return at - before.at > pause ? `H${x.toFixed(1)}L${point}` : `L${point}`;
+    })
+    .join('');
+}
+
+// The values of one session stand almost on one place, and would draw a bar: their mean stands for them.
+function grouped(places: readonly Place[]): Place[] {
+  const groups: Place[][] = [];
+  for (const place of places) {
+    const group = groups.at(-1);
+    if (group !== undefined && place.x - group[0].x < GROUP) {
+      group.push(place);
+    } else {
+      groups.push([place]);
+    }
+  }
+  const mean = (group: readonly Place[], key: keyof Place): number =>
+    group.reduce((sum, place) => sum + place[key], 0) / group.length;
+
+  return groups.map((group) => ({
+    at: mean(group, 'at'),
+    x: mean(group, 'x'),
+    y: mean(group, 'y'),
+  }));
 }
 
 // While the user improves, an average beats its record at almost every solve: of close ones, the best stays.

@@ -32,14 +32,18 @@ export const STICKERS: readonly Sticker[] = [...FACE_ORDER].flatMap((face) => {
   });
 });
 
+// The whole cube turns as this face does.
+const ROTATIONS: Record<string, string> = { x: 'R', y: 'U', z: 'F' };
+
 const QUARTER_TURNS: Record<string, number[]> = Object.fromEntries(
-  [...FACE_ORDER].map((face) => {
-    const axis = FACES[face].normal;
+  [...FACE_ORDER, ...Object.keys(ROTATIONS)].map((face) => {
+    const whole = face in ROTATIONS;
+    const axis = FACES[ROTATIONS[face] ?? face].normal;
 
     return [
       face,
       STICKERS.map((sticker) => {
-        if (dot(sticker.position, axis) < 1) {
+        if (!whole && dot(sticker.position, axis) < 1) {
           return indexOf(sticker);
         }
 
@@ -56,7 +60,7 @@ export function turn(facelets: string, move: string): string {
   const quarters = move.endsWith('2') ? 2 : move.endsWith("'") ? 3 : 1;
   const target = QUARTER_TURNS[move[0]];
   if (target === undefined) {
-    throw new Error(`Not an outer turn: ${move}`);
+    throw new Error(`Not an outer turn, nor a rotation: ${move}`);
   }
 
   let stickers = [...facelets];

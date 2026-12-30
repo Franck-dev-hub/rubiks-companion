@@ -18,16 +18,16 @@ import {
   IconPlayerPlay,
   IconRotate,
 } from '@tabler/icons-angular';
-import { scrambledFacelets } from '../../shared/cube/cube-pattern';
 import { CubeArrows } from '../../shared/cube/cube-arrows';
 import { CubeTurntable } from '../../shared/cube/cube-turntable';
 import { LayerTurn, layerTurn, reversed } from '../../shared/cube/layer-turn';
 import { TurnQueue } from '../../shared/cube/turn-queue';
 import { Icon } from '../../shared/ui/icon/icon';
-import { FACE_FILLS } from './case-fills';
+import { FACE_FILLS } from '../../shared/training/case-fills';
+import { statesOf } from '../../shared/training/case-start';
 import { PlayerSpeed, SPEEDS, Speed } from './player-speed';
-import { focusOnStep } from './slot-look';
-import { CaseLook, TrainerCase } from './trainer-case';
+import { focusOnStep } from '../../shared/training/slot-look';
+import { CaseLook, TrainerCase } from '../../shared/training/trainer-case';
 
 const TURN_MS = 420;
 const PAUSE_MS = 220;
@@ -174,16 +174,4 @@ export class AlgorithmPlayer {
     clearTimeout(this.pause);
     this.playing.set(false);
   }
-}
-
-async function statesOf(algorithm: string): Promise<string[]> {
-  const { Alg } = await import('cubing/alg');
-  const setup = Alg.fromString(algorithm).invert().toString();
-  const moves = algorithm.split(' ');
-
-  return Promise.all(
-    [...moves, ''].map((_, index) =>
-      scrambledFacelets([setup, ...moves.slice(0, index)].join(' ')),
-    ),
-  );
 }

@@ -49,6 +49,11 @@ export class TimerInput {
       return;
     }
 
+    // No timer to drive: the space bar keeps its use on a focused button.
+    if (this.settings.timeEntry() === 'typed') {
+      return;
+    }
+
     // While running any key stops, otherwise only the space bar drives the timer.
     if (this.clock.phase() !== 'running' && event.code !== 'Space') {
       return;
@@ -66,7 +71,7 @@ export class TimerInput {
       return;
     }
 
-    if (event.code === 'Space') {
+    if (event.code === 'Space' && this.settings.timeEntry() === 'timer') {
       event.preventDefault();
       this.clock.dispatch({ type: 'release', at: event.timeStamp });
 
@@ -96,11 +101,10 @@ export class TimerInput {
 
   // A solve needs a cube, and a scramble that can be recorded: generated, or typed and valid.
   private press(at: number): void {
-    const mode = this.settings.scrambles();
     const waiting =
+      this.settings.timeEntry() === 'typed' ||
       this.cubes.cube() === null ||
-      (mode === 'generated' && this.scramble.scramble() === null) ||
-      (mode === 'typed' && ['checking', 'invalid'].includes(this.scramble.typedState()));
+      this.scramble.awaited();
     if (waiting && this.clock.phase() !== 'running') {
       return;
     }

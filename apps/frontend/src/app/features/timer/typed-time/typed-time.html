@@ -1,0 +1,62 @@
+<form class="typed-time" novalidate (submit)="save($event)">
+  <div class="typed-time__time">
+    <input
+      #field
+      class="typed-time__field"
+      [class.typed-time__field--covered]="result() !== null"
+      type="text"
+      inputmode="numeric"
+      enterkeyhint="done"
+      autocomplete="off"
+      aria-describedby="typed-time-note"
+      [attr.aria-label]="'timer.typedTime.label' | transloco"
+      [attr.aria-invalid]="error() !== null"
+      [placeholder]="placeholder"
+      [value]="shown()"
+      (input)="type()"
+      (click)="toEnd()"
+      (keydown.escape)="field.blur()"
+    />
+    @if (result(); as result) {
+      <span
+        class="typed-time__result"
+        [class.typed-time__result--plus-two]="penalty() === '+2'"
+        [class.typed-time__result--dnf]="penalty() === 'DNF'"
+        aria-live="polite"
+        >{{ result }}</span
+      >
+    }
+  </div>
+  <span id="typed-time-note" class="typed-time__note" aria-live="polite">
+    @if (error(); as error) {
+      {{ error | transloco }}
+    }
+  </span>
+  <div class="typed-time__actions">
+    <div
+      class="typed-time__penalties"
+      role="group"
+      appThumb
+      [attr.aria-label]="'timer.typedTime.penalty' | transloco"
+    >
+      @for (option of penalties; track option.value) {
+        <button
+          type="button"
+          class="typed-time__penalty"
+          [class.typed-time__penalty--pressed]="penalty() === option.value"
+          [attr.aria-pressed]="penalty() === option.value"
+          (click)="penalty.set(option.value)"
+        >
+          {{ option.label | transloco }}
+        </button>
+      }
+    </div>
+    <button type="submit" class="typed-time__save" [disabled]="!ready()">
+      {{ 'timer.typedTime.save' | transloco }}
+    </button>
+  </div>
+</form>
+<!-- Keys built at run time, for the key check. -->
+<!--
+  t(timer.typedTime.empty, timer.typedTime.impossible, timer.typedTime.none, timer.plusTwo, timer.dnf)
+-->

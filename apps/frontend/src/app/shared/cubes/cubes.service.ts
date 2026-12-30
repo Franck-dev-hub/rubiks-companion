@@ -3,6 +3,7 @@ import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { v7 as uuidv7 } from 'uuid';
 import { NOW } from '../../core/clock';
 import { LOCAL_STORE, defaultCubeAndSession } from '../../core/local-store';
+import { SolvingMethod } from '../training/solving-method';
 import { Cube, STICKER_COLOURS, Session, StickerColour } from './cube';
 import { EventId, Puzzle, eventById, eventsOf, mainEventOf } from './events';
 import { alive, fresh, nextOrder, withOrder } from './listed';
@@ -162,6 +163,7 @@ export class CubesService {
     event: EventId,
     name: string | null,
     colour: StickerColour,
+    method?: SolvingMethod,
   ): Promise<Session> {
     const session: Session = {
       id: uuidv7(),
@@ -169,6 +171,7 @@ export class CubesService {
       event,
       name,
       colour,
+      method,
       order: nextOrder(this.allSessions()),
       ...fresh(this.now()),
     };
@@ -234,8 +237,8 @@ export class CubesService {
     );
   }
 
-  async renameSession(id: string, name: string | null): Promise<void> {
-    await this.updateSession(id, { name });
+  async editSession(id: string, changes: Pick<Session, 'name' | 'method'>): Promise<void> {
+    await this.updateSession(id, changes);
   }
 
   // Tombstoned at a given time, so its solves deleted with it share that time and come back together.

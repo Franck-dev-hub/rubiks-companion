@@ -1,0 +1,59 @@
+@if (player.page(); as page) {
+  <div class="page-guide__scene">
+    <app-path-cube
+      #cube
+      class="page-guide__cube"
+      [bare]="true"
+      [axes]="page.free"
+      [scene]="page"
+      [step]="player.step()"
+      [turnMs]="page.free ? freeMs : player.turnMs()"
+    />
+  </div>
+  <div class="page-guide__tools">
+    @if (player.rows().length > 0) {
+      <button
+        class="page-guide__tool"
+        type="button"
+        [disabled]="player.atStart()"
+        [attr.aria-label]="'path.cube.rewind' | transloco"
+        [title]="'path.cube.rewind' | transloco"
+        (click)="player.rewind()"
+      >
+        <app-icon class="page-guide__icon" [icon]="rewindIcon" />
+      </button>
+      <button
+        class="page-guide__tool page-guide__tool--main"
+        type="button"
+        [attr.aria-label]="'path.cube.play' | transloco"
+        [title]="'path.cube.play' | transloco"
+        (click)="player.playAll()"
+      >
+        <app-icon class="page-guide__icon" [icon]="playIcon" />
+      </button>
+    }
+    @if (page.free) {
+      <button
+        class="page-guide__tool"
+        type="button"
+        [attr.aria-label]="'path.cube.restart' | transloco"
+        [title]="'path.cube.restart' | transloco"
+        (click)="restart()"
+      >
+        <app-icon class="page-guide__icon" [icon]="rewindIcon" />
+      </button>
+    }
+    <button
+      class="page-guide__tool"
+      type="button"
+      [attr.aria-label]="'path.cube.reset' | transloco"
+      [title]="'path.cube.reset' | transloco"
+      (click)="cube.resetView()"
+    >
+      <app-icon class="page-guide__icon" [icon]="viewIcon" />
+    </button>
+  </div>
+  @if (page.free) {
+    <app-turn-pad (pressed)="cube.add($event)" />
+  }
+}

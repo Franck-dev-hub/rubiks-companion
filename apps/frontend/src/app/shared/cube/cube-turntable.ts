@@ -4,7 +4,7 @@ import {
   DestroyRef,
   inject,
   input,
-  signal,
+  linkedSignal,
 } from '@angular/core';
 import { FaceColours } from '../cubes/cube';
 import { CubeModel } from './cube-model';
@@ -65,7 +65,10 @@ export class CubeTurntable {
   readonly layered = input(false);
   readonly turn = input<LayerTurn | null>(null);
   readonly angle = input(0);
-  protected readonly rotation = signal<Quaternion>(THREE_QUARTER);
+  // Where the cube starts, and comes back to.
+  readonly view = input<Quaternion>(THREE_QUARTER);
+  // Where it is now, for what turns with it.
+  readonly rotation = linkedSignal<Quaternion>(() => this.view());
   private dragFrom: { x: number; y: number } | null = null;
   private readonly queue = new TurnQueue();
   // Where the last turn of the queue ends.
@@ -81,8 +84,8 @@ export class CubeTurntable {
     const at = (part: number): Quaternion =>
       multiply(
         multiply(
-          multiply(THREE_QUARTER, aboutAxis(axis, (quarters * part * Math.PI) / 2)),
-          conjugate(THREE_QUARTER),
+          multiply(this.view(), aboutAxis(axis, (quarters * part * Math.PI) / 2)),
+          conjugate(this.view()),
         ),
         from,
       );
@@ -93,7 +96,7 @@ export class CubeTurntable {
   reset(): void {
     this.queue.clear();
     const from = this.rotation();
-    this.animate((part) => between(from, THREE_QUARTER, part), THREE_QUARTER);
+    this.animate((part) => between(from, this.view(), part), this.view());
   }
 
   private animate(at: (part: number) => Quaternion, target: Quaternion): void {

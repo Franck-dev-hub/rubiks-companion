@@ -22,6 +22,31 @@ export const FEATURE_ROUTES: Routes = [
     data: flush,
   })),
   {
+    path: 'path/beginner',
+    canMatch: [signedIn],
+    loadComponent: () => import('./features/path/beginner-page').then((page) => page.BeginnerPage),
+    data: flush,
+  },
+  {
+    path: 'path/first-cube',
+    canMatch: [signedIn],
+    loadComponent: () => import('./features/path/first-cube').then((page) => page.FirstCube),
+    data: flush,
+  },
+  {
+    path: 'path/where',
+    canMatch: [signedIn],
+    loadComponent: () => import('./features/path/where-page').then((page) => page.WherePage),
+    data: flush,
+  },
+  {
+    path: 'path/lesson/:storyId',
+    canMatch: [signedIn],
+    loadComponent: () =>
+      import('./features/path/lesson/lesson-page').then((page) => page.LessonPage),
+    data: flush,
+  },
+  {
     path: 'trainer/:set',
     canMatch: [signedIn],
     loadComponent: () => import('./features/trainer/set-page').then((page) => page.SetPage),

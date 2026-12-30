@@ -17,46 +17,65 @@
       </button>
     </div>
 
-    <div class="timer-options__row">
-      <span class="timer-options__text">
-        <span class="timer-options__label" id="inspection-label">{{
-          'settings.inspection' | transloco
-        }}</span>
-        <span class="timer-options__hint">{{ 'settings.inspectionHint' | transloco }}</span>
-      </span>
-      <button
-        type="button"
-        role="switch"
-        class="timer-options__switch"
-        aria-labelledby="inspection-label"
-        [class.timer-options__switch--checked]="settings.inspection()"
-        [attr.aria-checked]="settings.inspection()"
-        (click)="settings.inspection.set(!settings.inspection())"
-      >
-        <span class="timer-options__knob"></span>
-      </button>
-    </div>
+    <fieldset class="timer-options__group">
+      <legend class="timer-options__legend">{{ 'settings.timeEntry.title' | transloco }}</legend>
+      <div class="timer-options__segments" appThumb>
+        @for (option of timeEntries; track option.value) {
+          <button
+            type="button"
+            class="timer-options__segment"
+            [class.timer-options__segment--pressed]="settings.timeEntry() === option.value"
+            [attr.aria-pressed]="settings.timeEntry() === option.value"
+            (click)="settings.timeEntry.set(option.value)"
+          >
+            {{ option.label | transloco }}
+          </button>
+        }
+      </div>
+    </fieldset>
 
-    @if (settings.inspection()) {
+    @if (settings.timeEntry() === 'timer') {
       <div class="timer-options__row">
         <span class="timer-options__text">
-          <span class="timer-options__label" id="countdown-label">{{
-            'settings.countdown' | transloco
+          <span class="timer-options__label" id="inspection-label">{{
+            'settings.inspection' | transloco
           }}</span>
-          <span class="timer-options__hint">{{ 'settings.countdownHint' | transloco }}</span>
+          <span class="timer-options__hint">{{ 'settings.inspectionHint' | transloco }}</span>
         </span>
         <button
           type="button"
           role="switch"
           class="timer-options__switch"
-          aria-labelledby="countdown-label"
-          [class.timer-options__switch--checked]="settings.countdown()"
-          [attr.aria-checked]="settings.countdown()"
-          (click)="settings.countdown.set(!settings.countdown())"
+          aria-labelledby="inspection-label"
+          [class.timer-options__switch--checked]="settings.inspection()"
+          [attr.aria-checked]="settings.inspection()"
+          (click)="settings.inspection.set(!settings.inspection())"
         >
           <span class="timer-options__knob"></span>
         </button>
       </div>
+
+      @if (settings.inspection()) {
+        <div class="timer-options__row">
+          <span class="timer-options__text">
+            <span class="timer-options__label" id="countdown-label">{{
+              'settings.countdown' | transloco
+            }}</span>
+            <span class="timer-options__hint">{{ 'settings.countdownHint' | transloco }}</span>
+          </span>
+          <button
+            type="button"
+            role="switch"
+            class="timer-options__switch"
+            aria-labelledby="countdown-label"
+            [class.timer-options__switch--checked]="settings.countdown()"
+            [attr.aria-checked]="settings.countdown()"
+            (click)="settings.countdown.set(!settings.countdown())"
+          >
+            <span class="timer-options__knob"></span>
+          </button>
+        </div>
+      }
     }
 
     <fieldset class="timer-options__group">
@@ -90,5 +109,5 @@
 <!-- Keys built at run time, for the key check. -->
 <!--
   t(settings.scrambles.title, settings.scrambles.generated, settings.scrambles.typed,
-  settings.scrambles.none)
+  settings.scrambles.none, settings.timeEntry.timer, settings.timeEntry.typed)
 -->

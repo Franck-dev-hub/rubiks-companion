@@ -21,6 +21,12 @@ describe('facelets', () => {
     expect(apply(Array(6).fill("R U R' U'").join(' '))).toBe(SOLVED_FACELETS);
   });
 
+  it('turns the whole cube as the letters say', () => {
+    expect(apply("x U x'")).toBe(apply('F'));
+    expect(apply("y F y'")).toBe(apply('R'));
+    expect(apply("z U z'")).toBe(apply('L'));
+  });
+
   it('keeps nine stickers of each colour', () => {
     const scrambled = apply("D2 F' L U2 B R' D L2 F2 U' R2 B'");
 
@@ -37,7 +43,7 @@ describe('facelets', () => {
     expect(isSolved(apply('R'))).toBe(false);
   });
 
-  it('refuses a slice or a rotation', () => {
+  it('refuses a slice', () => {
     expect(() => turn(SOLVED_FACELETS, 'M')).toThrow();
   });
 });

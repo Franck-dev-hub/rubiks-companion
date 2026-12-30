@@ -8,8 +8,7 @@
       "trainer": "Training",
       "cubes": "My cubes",
       "stats": "Stats"
-    },
-    "soon": "Coming soon"
+    }
   },
   "timer": {
     "settings": "Timer options",
@@ -57,6 +56,14 @@
       "title": "Scrambles already shown",
       "previous": "Previous",
       "next": "Next"
+    },
+    "typedTime": {
+      "label": "Your time",
+      "penalty": "Penalty",
+      "none": "OK",
+      "save": "Save",
+      "empty": "Type a time first.",
+      "impossible": "Seconds only go up to 59."
     }
   },
   "settings": {
@@ -65,6 +72,11 @@
     "inspectionHint": "15 seconds to look at the cube.",
     "countdown": "Show the countdown",
     "countdownHint": "Off: as in competition.",
+    "timeEntry": {
+      "title": "Times",
+      "timer": "Timer",
+      "typed": "Manual"
+    },
     "scrambles": {
       "title": "Scrambles",
       "generated": "Generated",
@@ -78,7 +90,19 @@
       "view": "Cube view",
       "flat": "2D",
       "threeD": "3D"
-    }
+    },
+    "method": "Your method",
+    "methods": {
+      "lbl": "LBL",
+      "cfop": "CFOP",
+      "zz": "ZZ",
+      "roux": "Roux",
+      "petrus": "Petrus"
+    },
+    "sessionMethod": "Method",
+    "usualMethod": "Your usual method",
+    "ownMethod": "Default ({method})",
+    "noMethod": "To choose"
   },
   "solveSheet": {
     "title": "Solve {number}",
@@ -265,8 +289,513 @@
   },
   "path": {
     "title": "Path",
-    "soon": "A step-by-step plan to get faster will come here.",
-    "link": "See the training sets"
+    "link": "See the training sets",
+    "place": "Step {number} of {count}",
+    "due": "To review today",
+    "start": {
+      "title": "Can you solve a cube?",
+      "beginner": {
+        "name": "Not yet",
+        "detail": "We learn it together, one move at a time"
+      },
+      "solver": {
+        "name": "Yes",
+        "detail": "We start from your usual time"
+      }
+    },
+    "stories": {
+      "roof": "Round the roof",
+      "sexy": "The sexy move",
+      "sexy-left": "The left sexy move"
+    },
+    "words": {
+      "roof": "The corner and edge at the front right go for a walk\nThey go up on the roof\nThey take a step\nThe lift goes down without them\nThey take another step\nThe lift comes back up for them\nTwo more steps, they are in\nThey go back down home\nThe roof lines up again",
+      "sexy": "Four moves, there and back\nThe lift goes up\nThe roof goes away\nThe lift goes down\nThe roof comes back"
+    },
+    "chapters": {
+      "start": "At the start",
+      "home": "They go home",
+      "leave": "They go out"
+    },
+    "moments": {
+      "watch": "Watch",
+      "follow": "Follow",
+      "tell": "Tell",
+      "alone": "Alone"
+    },
+    "lesson": {
+      "leave": "Leave the lesson",
+      "rewrite": "Rewrite the story in your words",
+      "moments": "Parts of the lesson",
+      "back": "Previous move",
+      "next": "Next move",
+      "yourTurn": "Next step",
+      "done": "Done",
+      "withoutLetters": "Next step",
+      "alone": "Next step",
+      "letters": "See the letters again",
+      "left": "{count, plural, =3 {Three times in a row, to remember it well} =2 {Two more times} other {One more time}}",
+      "success": "Got it",
+      "lost": "I lost the thread"
+    },
+    "learnt": {
+      "title": "Well done!",
+      "tomorrow": "Come back tomorrow to make sure you remember it",
+      "later": "Come back in 3 weeks and it is yours!",
+      "continue": "Continue"
+    },
+    "rewrite": {
+      "close": "Close without saving",
+      "title": "Your story",
+      "advice": "Your own words are easier to remember",
+      "save": "Save",
+      "reset": "Go back to the app's story"
+    },
+    "where": {
+      "title": "Where is your cube?",
+      "advice": "White below, pick the closest",
+      "cross": "Nothing done",
+      "corners": "A white cross below",
+      "edges": "The bottom layer",
+      "yellow-cross": "Two layers",
+      "yellow-edges": "A yellow cross on top",
+      "yellow-corners": "Only corners left",
+      "solver": "I can already solve a cube"
+    },
+    "first": {
+      "title": "There you go!",
+      "text": "Now you can use the timer\nYour first goal: 3 minutes",
+      "time": "Time myself",
+      "again": "Solve another without the timer"
+    },
+    "pace": {
+      "average": "Average of 12",
+      "missing": "{count, plural, one {# more solve} other {# more solves}}",
+      "usual": "Your usual time",
+      "known": "{count} of {total} known",
+      "learn": "Learn a case",
+      "train": "Train",
+      "solve": "Do some solves",
+      "beginner": "Learn to solve a cube",
+      "under": "{count} of {total} under {goal}",
+      "last": "Your last solves",
+      "below": "Under {goal}",
+      "all": "All the steps",
+      "fewer": "Fewer steps",
+      "method": "Which method do you use?",
+      "soon": "{subject}: the advice is on its way",
+      "puzzle": "Which puzzle?",
+      "targets": "Target time for each step",
+      "steps": {
+        "cross": "Cross",
+        "f2l": "F2L",
+        "oll": "OLL",
+        "pll": "PLL"
+      }
+    },
+    "work": {
+      "alone": {
+        "name": "Solve cubes without the app",
+        "detail": "The same method, from memory"
+      },
+      "soft-turns": {
+        "name": "Clean turns",
+        "detail": "Turn with your fingertips, without force"
+      },
+      "oll2": {
+        "name": "The yellow top in two steps",
+        "detail": "2-look OLL: the cross, then the corners"
+      },
+      "pll2": {
+        "name": "Finish the top in two steps",
+        "detail": "2-look PLL: the corners, then the edges"
+      },
+      "f2l": {
+        "name": "Corner and edge together",
+        "detail": "F2L: understand each pair, no algorithm"
+      },
+      "planned": {
+        "name": "Plan the whole cross",
+        "detail": "During inspection, before the first move"
+      },
+      "f2l-sure": {
+        "name": "F2L without hesitation",
+        "detail": "Every pair recognised at a glance"
+      },
+      "pll10": {
+        "name": "Half of the PLL",
+        "detail": "One or two a day, slowly"
+      },
+      "pll21": {
+        "name": "All 21 PLL",
+        "detail": "The top always done in one go"
+      },
+      "short-cross": {
+        "name": "A shorter cross",
+        "detail": "In 8 moves or fewer"
+      },
+      "rotations": {
+        "name": "A shorter F2L",
+        "detail": "Fewer moves, without turning the cube"
+      },
+      "ahead": {
+        "name": "Look at the next pair",
+        "detail": "Turn slower, eyes already elsewhere"
+      },
+      "oll57": {
+        "name": "The OLL, shape by shape",
+        "detail": "Useful, but not required"
+      },
+      "pauses": {
+        "name": "Fewer pauses",
+        "detail": "Flowing gains more than turning fast"
+      },
+      "first-pair": {
+        "name": "The cross and the first pair",
+        "detail": "Planned together during inspection"
+      },
+      "join": {
+        "name": "From cross to F2L without a stop",
+        "detail": "And recognise OLL and PLL faster"
+      },
+      "x-cross": {
+        "name": "The first pair within the cross",
+        "detail": "X-cross: when it comes easily"
+      },
+      "second-pair": {
+        "name": "Spot the second pair",
+        "detail": "Know where it will be before you start"
+      },
+      "every-pair": {
+        "name": "The first pair, every time",
+        "detail": "And no more regrips"
+      },
+      "chain": {
+        "name": "Chain OLL and PLL",
+        "detail": "Recognise the PLL while the OLL ends"
+      },
+      "two-pairs": {
+        "name": "Plan two pairs",
+        "detail": "The cross and two pairs, during inspection"
+      },
+      "pseudo": {
+        "name": "Pseudo-slotting",
+        "detail": "Insert a pair with the bottom turned aside"
+      },
+      "whole-f2l": {
+        "name": "See the whole F2L",
+        "detail": "All four pairs planned, as a drill"
+      },
+      "zbll": {
+        "name": "ZBLL, set by set",
+        "detail": "Optional: some of the best do without"
+      },
+      "beyond": {
+        "name": "Beyond the record",
+        "detail": "Nobody has this average yet"
+      },
+      "unwritten": {
+        "name": "Your own way",
+        "detail": "No advice is published at this level"
+      },
+      "roux-alone": {
+        "name": "Solve with Roux, without notes",
+        "detail": "Two blocks, the corners, then the slice"
+      },
+      "roux-sb": {
+        "name": "The second block without long pauses",
+        "detail": "In 20 moves or fewer"
+      },
+      "roux-cmll2": {
+        "name": "The corners in two steps",
+        "detail": "2-look CMLL, 9 algorithms"
+      },
+      "roux-start": {
+        "name": "Plan the start of the first block",
+        "detail": "One pair and its centre, during inspection"
+      },
+      "roux-cmll": {
+        "name": "All of CMLL",
+        "detail": "42 cases, the corners done in one step"
+      },
+      "roux-square": {
+        "name": "Plan a square of the first block",
+        "detail": "And track the rest with your eyes"
+      },
+      "roux-eolr": {
+        "name": "EOLR",
+        "detail": "Orient the edges and place the left and right ones"
+      },
+      "roux-fb": {
+        "name": "Plan the whole first block",
+        "detail": "During inspection"
+      },
+      "roux-short": {
+        "name": "Shorter blocks",
+        "detail": "The first in 9 moves or fewer"
+      },
+      "roux-flow": {
+        "name": "Almost no pauses left",
+        "detail": "Under half a second between two steps"
+      },
+      "zz-alone": {
+        "name": "Solve with ZZ, without notes",
+        "detail": "Orient the edges, F2L, then the top"
+      },
+      "zz-eo": {
+        "name": "A shorter edge orientation",
+        "detail": "In 6 moves or fewer"
+      },
+      "zz-plan": {
+        "name": "Plan the whole first step",
+        "detail": "During inspection"
+      },
+      "zz-eocross": {
+        "name": "EOCross",
+        "detail": "Orient the edges and make the cross, planned in 15 s"
+      },
+      "zz-pair": {
+        "name": "Follow the first pair",
+        "detail": "Know where it will be after the first step"
+      },
+      "zz-short": {
+        "name": "A shorter first step",
+        "detail": "EOCross in 10 moves or fewer"
+      },
+      "zz-flow": {
+        "name": "Look ahead, turn faster",
+        "detail": "F2L never turns the cube, so never stop"
+      },
+      "petrus-alone": {
+        "name": "Solve with Petrus, without notes",
+        "detail": "A block that grows, the edges, then the top"
+      },
+      "petrus-eo": {
+        "name": "Spot the badly oriented edges",
+        "detail": "By eye, without moving them"
+      },
+      "petrus-f2l": {
+        "name": "Finish the two layers in one flow",
+        "detail": "Turning only two faces"
+      },
+      "petrus-block": {
+        "name": "Grow the block the short way",
+        "detail": "Three directions: take the easiest"
+      },
+      "petrus-top": {
+        "name": "The top corners in one go",
+        "detail": "Placed and turned together, 32 cases"
+      },
+      "petrus-corner": {
+        "name": "Choose your starting corner",
+        "detail": "Compare all 8, not always the same one"
+      },
+      "petrus-plan": {
+        "name": "Plan the whole first block",
+        "detail": "The 2x2x2, during inspection"
+      },
+      "petrus-next": {
+        "name": "Prepare what comes next",
+        "detail": "Find the next pieces while orienting the edges"
+      }
+    },
+    "different": "Go to a step",
+    "cube": {
+      "reset": "Reset the view",
+      "play": "Play the moves again",
+      "restart": "Solve the cube again",
+      "rewind": "Back to the start"
+    },
+    "nav": {
+      "back": "Previous page",
+      "next": "Next",
+      "done": "Done",
+      "learn": "Learn it",
+      "again": "Take the lesson again",
+      "pass": "Skip"
+    },
+    "parts": {
+      "sexy": "Sexy move",
+      "sexy-left": "Left sexy move",
+      "turn": "Turn the cube",
+      "turn-back": "Turn the cube",
+      "flip": "Flip the cube",
+      "roof": "Round the roof",
+      "around": "Front, sexy move, back"
+    },
+    "steps": {
+      "hold": "Holding the cube",
+      "sexy": "The sexy move",
+      "cross": "The white cross",
+      "corners": "The white corners",
+      "edges": "The second layer",
+      "yellow-cross": "The yellow cross",
+      "yellow-edges": "The yellow edges",
+      "yellow-corners": "Placing the corners",
+      "turn-corners": "Turning the corners"
+    },
+    "pages": {
+      "hold": {
+        "centres": {
+          "title": "White below, green in front",
+          "text": "The centres never move, they are our landmark"
+        },
+        "letters": {
+          "title": "One letter is one face",
+          "text": "Click to try"
+        }
+      },
+      "sexy": {
+        "learn": {
+          "title": "Four moves to know by heart",
+          "text": "Cubers call it the sexy move\nAlmost the whole cube is solved with it"
+        },
+        "six": {
+          "title": "Six times, and everything comes back",
+          "text": "Do it six times in a row\nThe cube is as it was at the start"
+        }
+      },
+      "cross": {
+        "goal": {
+          "title": "Goal",
+          "text": "- Four white edges at the bottom\n- The edges touch the white centre and the centre of their other colour"
+        },
+        "down": {
+          "title": "It is on top, white facing up",
+          "text": "1. Line it up with its other colour\n2. Give the face in front of you half a turn"
+        },
+        "middle": {
+          "title": "It is in the middle",
+          "text": "1. White facing you, on your right\n2. One sexy move brings it out without breaking the rest of the cross"
+        },
+        "flipped": {
+          "title": "It is on top, white on the side",
+          "text": "1. White facing you\n2. Turn the front face\n3. Sexy move\n4. Bring the front face back"
+        },
+        "below": {
+          "title": "It is below, but in the wrong place"
+        },
+        "done": {
+          "title": "The cross is done",
+          "text": "Four white edges below, each with the centre of its colour"
+        }
+      },
+      "corners": {
+        "bring": {
+          "title": "Bring a white corner to the front right",
+          "text": "It has three colours: put it on top, between the two centres of its other colours"
+        },
+        "insert": {
+          "title": "Sexy move, until it goes in",
+          "text": "One, three or five times. Stop when its white is below"
+        },
+        "stuck": {
+          "title": "A white corner stuck below?",
+          "text": "1. Hold it at the front right\n2. Sexy move, until it goes in the right way"
+        },
+        "done": {
+          "title": "Do the same with the other corners",
+          "text": "Your cube should look like this before you go on"
+        }
+      },
+      "edges": {
+        "learn": {
+          "title": "The sexy move, on the left",
+          "text": "The same moves mirrored, with the other hand"
+        },
+        "bring": {
+          "title": "Take an edge with no yellow",
+          "text": "Turn the top to match it with its colour"
+        },
+        "right": {
+          "title": "It goes down to the right",
+          "text": "1. Move it away from its colour\n2. Sexy move\n3. The right face comes to the front\n4. Left sexy move"
+        },
+        "left": {
+          "title": "It goes down to the left",
+          "text": "1. Move it away from its colour\n2. Left sexy move\n3. The left face comes to the front\n4. Sexy move"
+        },
+        "stuck": {
+          "title": "An edge wrongly placed in the middle?",
+          "text": "1. Hold it at the front right\n2. Sexy move\n3. The right face comes to the front\n4. Left sexy move, it is out\n5. Bring it back to its colour\n6. Move it away to the other side\n7. Sexy move\n8. The right face comes to the front\n9. Left sexy move, it is in its place"
+        },
+        "done": {
+          "title": "Do the same with the other edges",
+          "text": "Your cube should look like this before you go on"
+        }
+      },
+      "yellow-cross": {
+        "line": {
+          "title": "If you have a yellow line on top",
+          "text": "Hold it from left to right"
+        },
+        "angle": {
+          "title": "If you have an angle",
+          "text": "Hold the angle at the back left"
+        },
+        "dot": {
+          "title": "If you have a dot"
+        },
+        "done": {
+          "title": "The yellow cross is done",
+          "text": "The sides of the cross can be mixed up, that is the next step"
+        }
+      },
+      "yellow-edges": {
+        "learn": {
+          "title": "Find two matching edges",
+          "text": "Turn the top until two of them match their colour\nHold one at the back, the other on the right"
+        }
+      },
+      "yellow-corners": {
+        "place": {
+          "title": "Find a corner already in its place",
+          "text": "Hold it at the front right\nNo corner is in its place: hold the cube any way you like"
+        },
+        "done": {
+          "title": "Every corner is in its place"
+        }
+      },
+      "turn-corners": {
+        "turn": {
+          "title": "To turn the corners",
+          "text": "Flip the cube\nWhite on top\nBring to the front right, at the bottom, a corner whose yellow is not below\nThe rest of the cube gets mixed up, as it should"
+        },
+        "next": {
+          "title": "Turn only the bottom",
+          "text": "Bring the next corner to the same place, and start again\nDo not turn the cube"
+        }
+      }
+    },
+    "faces": {
+      "R": "Right",
+      "L": "Left",
+      "U": "Up",
+      "D": "Down",
+      "F": "Front",
+      "B": "Back",
+      "x": "Like R",
+      "y": "Like U",
+      "z": "Like F"
+    },
+    "ways": {
+      "clockwise": "Clockwise",
+      "anticlockwise": "Anticlockwise"
+    },
+    "turns": {
+      "U": "Turn the top left",
+      "U'": "Turn the top right",
+      "F": "Turn the front face",
+      "F'": "Turn the front face back",
+      "F2": "Half a turn of the front face",
+      "D": "Turn the bottom right",
+      "D'": "Turn the bottom left",
+      "U2": "Half a turn of the top"
+    },
+    "pad": {
+      "faces": "One face",
+      "cube": "The whole cube"
+    }
   },
   "stats": {
     "title": "Stats",

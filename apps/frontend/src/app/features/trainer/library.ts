@@ -1,5 +1,5 @@
-import { ALGORITHM_SETS, AlgorithmSet, TrainerCase } from './algorithm-sets';
-import { CaseProgress } from './leitner';
+import { ALGORITHM_SETS, AlgorithmSet, TrainerCase } from '../../shared/training/algorithm-sets';
+import { CaseProgress } from '../../shared/training/leitner';
 
 export type ProgressFilter = 'all' | 'known' | 'due' | 'learning' | 'new';
 
