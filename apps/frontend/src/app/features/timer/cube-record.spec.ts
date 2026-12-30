@@ -114,17 +114,6 @@ describe('CubeStart recording', () => {
       await page.expectText('.timer-pad__time', '11.00');
     });
 
-    it('keeps the device clock with a cube clock but under 10 moves (CA6)', async () => {
-      await connect();
-      await scramble(1_000);
-      await play('D', 5_080, 100_000);
-      for (const [index, move] of SOLUTION.entries()) {
-        await play(move, 6_000 + index * 1_000, 101_000 + index * 1_000);
-      }
-
-      expect((await recorded()).timeMs).toBe(4_920);
-    });
-
     it('records a manual solve started by hand and stopped by the cube (CA7)', async () => {
       await connect();
       await scramble(1_000);

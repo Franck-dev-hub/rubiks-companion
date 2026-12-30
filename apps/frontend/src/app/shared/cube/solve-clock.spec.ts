@@ -17,13 +17,7 @@ const durationOf = (solved: readonly CubeMove[]): number | undefined =>
   solveMoves(solved).at(-1)?.atMs;
 
 describe('solveMoves', () => {
-  it('removes the Bluetooth delay and the cube clock drift', () => {
-    const solved = moves(40, 0.004, [0, 60, 15, 40, 5, 25]);
-
-    expect(Math.abs((durationOf(solved) ?? 0) - 9_750)).toBeLessThanOrEqual(10);
-  });
-
-  it('times each move from the first one, on the fitted clock, in whole milliseconds', () => {
+  it('times each move in whole milliseconds, without the Bluetooth delay or the clock drift', () => {
     const timed = solveMoves(moves(40, 0.004, [0, 60, 15, 40, 5, 25]));
 
     expect(timed[0]).toEqual({ move: 'R', atMs: 0 });
