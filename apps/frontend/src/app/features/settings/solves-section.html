@@ -1,4 +1,15 @@
 <app-settings-section [heading]="'settings.solves' | transloco" anchor="solves">
+  <div class="settings-section__row">
+    <span class="settings-section__label">{{ 'settings.method' | transloco }}</span>
+    <app-select
+      class="solves-section__method"
+      align="end"
+      [label]="'settings.method' | transloco"
+      [options]="methods()"
+      [value]="method() ?? ''"
+      (valueChange)="choose($event)"
+    />
+  </div>
   <a
     class="settings-section__row solves-section__import"
     [routerLink]="['/', language(), 'settings', 'import']"
@@ -13,3 +24,5 @@
   </a>
   <app-backup-rows />
 </app-settings-section>
+<!-- Keys built at run time, for the key check. -->
+<!-- t(settings.methods.lbl, settings.methods.cfop, settings.methods.zz, settings.methods.roux, settings.methods.petrus, settings.noMethod) -->

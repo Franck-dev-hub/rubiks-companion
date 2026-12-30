@@ -2,6 +2,7 @@
 import { Component, ElementRef, computed, effect, inject, signal, viewChild } from '@angular/core';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { SheetHandle } from '../../core/sheet-handle';
+import { IconPencil } from '@tabler/icons-angular';
 import { NOW } from '../../core/clock';
 import { UndoService } from '../../core/undo.service';
 import { SolvesService } from '../../shared/solves/solves.service';
@@ -24,18 +25,23 @@ import {
   standardColours,
   faceFill,
 } from '../../shared/cubes/colour';
-import { fitsShape, regionsOf } from '../../shared/cubes/puzzle-shape';
+import { PUZZLE_SHAPES, fitsShape, regionsOf } from '../../shared/cubes/puzzle-shape';
 import { digitIndex, faceForKey, gridMove, iconColumns } from '../../shared/cubes/keyboard';
 import { CubeIcon } from '../../shared/cubes/cube-icon';
 import { CubesService } from '../../shared/cubes/cubes.service';
 import { EventId, PUZZLES, Puzzle, eventById } from '../../shared/cubes/events';
+import { MethodField } from '../../shared/training/method-field';
+import { SolvingMethod, hasMethods } from '../../shared/training/solving-method';
+import { Icon } from '../../shared/ui/icon/icon';
+import { NET_AREA } from './net-area';
+import { focusItem } from './focus-item';
 
 export const NAME_MAX_LENGTH = 40;
 
 // The options of a cube or a session, and the forms that create them.
 @Component({
   selector: 'app-options-sheet',
-  imports: [SheetHandle, TranslocoPipe, CubeIcon],
+  imports: [SheetHandle, TranslocoPipe, CubeIcon, Icon, MethodField],
   templateUrl: './options-sheet.html',
   styleUrl: './options-sheet.scss',
 })
@@ -71,15 +77,7 @@ export class OptionsSheet {
   protected readonly faceColumns = computed(() =>
     this.cubeShaped() ? null : `repeat(${Math.min(this.faces().length, 4)}, 34px)`,
   );
-  // Where each cube face sits in the cross-shaped net.
-  protected readonly netArea: Record<Face, string> = {
-    U: '1 / 2',
-    L: '2 / 1',
-    F: '2 / 2',
-    R: '2 / 3',
-    B: '2 / 4',
-    D: '3 / 2',
-  };
+  protected readonly netArea = NET_AREA;
   protected readonly faceName = computed(() => faceLabel(this.editedPuzzle(), this.face()));
 
   protected faceColour(face: Face): string {
@@ -123,15 +121,15 @@ export class OptionsSheet {
 
   protected readonly name = signal('');
   protected readonly colour = signal<StickerColour>('blue');
+  protected readonly method = signal<SolvingMethod | undefined>(undefined);
   protected readonly puzzle = signal<Puzzle>('333');
   protected readonly smart = signal(false);
 
   // Firefox and Safari have no Web Bluetooth: the cube is marked smart, but pairs in Chrome or Edge.
   protected readonly bluetooth = 'bluetooth' in navigator;
+  protected readonly pencil = IconPencil;
   protected readonly puzzles = PUZZLES;
-  protected readonly shapes = Object.fromEntries(
-    PUZZLES.map((puzzle) => [puzzle, regionsOf(puzzle)]),
-  ) as Record<Puzzle, string[]>;
+  protected readonly shapes = PUZZLE_SHAPES;
   protected readonly colours = STICKER_COLOURS;
   protected readonly nameMaxLength = NAME_MAX_LENGTH;
 
@@ -181,6 +179,7 @@ export class OptionsSheet {
   openSession(session: Session): void {
     this.editing.set(session);
     this.name.set(session.name ?? '');
+    this.method.set(session.method);
     this.renaming.set(false);
     this.step.set('session');
     this.dialog().nativeElement.showModal();
@@ -188,6 +187,7 @@ export class OptionsSheet {
 
   openNewSession(cube: Cube, event: EventId): void {
     this.cubeId.set(cube.id);
+    this.method.set(undefined);
     this.eventId.set(event);
     this.name.set('');
     this.colour.set(this.cubes.freeColour(cube.id));
@@ -371,7 +371,7 @@ export class OptionsSheet {
   protected async renameSession(): Promise<void> {
     const editing = this.editing();
     if (editing !== null) {
-      await this.cubes.renameSession(editing.id, this.cleanName());
+      await this.cubes.editSession(editing.id, { name: this.cleanName(), method: this.method() });
     }
     this.close();
   }
@@ -407,7 +407,13 @@ export class OptionsSheet {
       return;
     }
 
-    const session = await this.cubes.addSession(cubeId, eventId, this.cleanName(), this.colour());
+    const session = await this.cubes.addSession(
+      cubeId,
+      eventId,
+      this.cleanName(),
+      this.colour(),
+      this.method(),
+    );
     this.cubes.select(session.id);
     this.close();
   }
@@ -419,6 +425,10 @@ export class OptionsSheet {
 
   protected onName(event: Event): void {
     this.name.set((event.target as HTMLInputElement).value);
+  }
+
+  protected hasMethods(event: EventId): boolean {
+    return hasMethods(eventById(event).puzzle);
   }
 
   protected eventName(event: EventId): string {
@@ -443,9 +453,4 @@ export class OptionsSheet {
 
     return name === '' ? null : name;
   }
-}
-
-function focusItem(event: KeyboardEvent, selector: string, index: number): void {
-  const group = (event.currentTarget as Element).closest('[role="group"], [role="radiogroup"]');
-  group?.querySelectorAll<HTMLElement | SVGElement>(selector)[index]?.focus();
 }

@@ -4,6 +4,8 @@ import { NOW } from '../../core/clock';
 import { LOCAL_STORE } from '../../core/local-store';
 import { Session } from '../cubes/cube';
 import { CubesService } from '../cubes/cubes.service';
+import { SolvingMethod } from '../training/solving-method';
+import { SolvingMethodService } from '../training/solving-method.service';
 import { Penalty, Solve, SolveScramble, TimingSource } from './solve';
 import { Record, averageBests, averageOf, bestSingle, meanOf3, personalBests } from './stats';
 
@@ -27,6 +29,7 @@ export class SolvesService {
   private readonly now = inject(NOW);
   private readonly cubes = inject(CubesService);
   private readonly allSolves = signal<Solve[]>([]);
+  private readonly ownMethod = inject(SolvingMethodService).method;
   private loading: Promise<void> | null = null;
 
   // Every session together, newest first.
@@ -94,6 +97,13 @@ export class SolvesService {
     };
   });
   readonly averageOf12 = computed(() => averageOf(12, this.solves()));
+
+  // How a solve was done: its session says it first. Null while the user has not said theirs.
+  methodOf(solve: Solve): SolvingMethod | null {
+    const session = this.cubes.sessions().find(({ id }) => id === solve.sessionId);
+
+    return session?.method ?? this.ownMethod();
+  }
 
   tallyOf(sessions: readonly Session[]): Tally {
     const bests = sessions

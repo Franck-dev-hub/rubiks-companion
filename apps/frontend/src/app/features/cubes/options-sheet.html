@@ -442,20 +442,7 @@
                   [attr.aria-label]="'picker.rename' | transloco"
                   (click)="renaming.set(true)"
                 >
-                  <svg
-                    aria-hidden="true"
-                    width="18"
-                    height="18"
-                    viewBox="0 0 18 18"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M11.5 3.5l3 3L6 15H3v-3z" />
-                    <path d="M10 5l3 3" />
-                  </svg>
+                  <app-icon class="options-sheet__pencil" [icon]="pencil" />
                 </button>
               }
             </h2>
@@ -463,6 +450,9 @@
               {{ 'picker.back' | transloco }}
             </button>
           </div>
+          @if (hasMethods(session.event)) {
+            <app-method-field [(method)]="method" />
+          }
           <button type="button" class="options-sheet__primary" (click)="renameSession()">
             {{ 'picker.save' | transloco }}
           </button>
@@ -559,6 +549,11 @@
             }
           </div>
         </fieldset>
+        @if (eventId(); as event) {
+          @if (hasMethods(event)) {
+            <app-method-field [(method)]="method" />
+          }
+        }
         <button type="button" class="options-sheet__primary" (click)="createSession()">
           {{ 'picker.createSession' | transloco }}
         </button>

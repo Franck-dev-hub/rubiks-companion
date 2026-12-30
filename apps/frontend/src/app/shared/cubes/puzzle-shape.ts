@@ -1,4 +1,4 @@
-import { Puzzle } from './events';
+import { PUZZLES, Puzzle } from './events';
 
 type Point = [number, number];
 
@@ -171,3 +171,7 @@ function polygon(points: Point[], scale = 0.82): string {
 function n(value: number): string {
   return String(Math.round(value * 100) / 100);
 }
+
+export const PUZZLE_SHAPES = Object.fromEntries(
+  PUZZLES.map((puzzle) => [puzzle, regionsOf(puzzle)]),
+) as Record<Puzzle, string[]>;

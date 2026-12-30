@@ -78,7 +78,19 @@
       "view": "Vue du cube",
       "flat": "2D",
       "threeD": "3D"
-    }
+    },
+    "method": "Votre méthode",
+    "methods": {
+      "lbl": "LBL",
+      "cfop": "CFOP",
+      "zz": "ZZ",
+      "roux": "Roux",
+      "petrus": "Petrus"
+    },
+    "sessionMethod": "Méthode",
+    "usualMethod": "Votre méthode habituelle",
+    "ownMethod": "Défaut ({method})",
+    "noMethod": "À choisir"
   },
   "solveSheet": {
     "title": "Résolution {number}",

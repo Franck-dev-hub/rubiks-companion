@@ -2,6 +2,7 @@ import { ALGORITHM_SET_IDS } from '../../../core/drill';
 import { Records } from '../../../core/local-store';
 import { STICKER_COLOURS } from '../../../shared/cubes/cube';
 import { EVENTS, PUZZLES } from '../../../shared/cubes/events';
+import { SOLVING_METHODS } from '../../../shared/training/solving-method';
 
 export type Backup = { [S in keyof Records]: Records[S][] };
 
@@ -33,6 +34,10 @@ const orNull =
   (check: Check): Check =>
   (value) =>
     value === null || check(value);
+const optional =
+  (check: Check): Check =>
+  (value) =>
+    value === undefined || check(value);
 const listOf =
   (check: Check): Check =>
   (value) =>
@@ -44,6 +49,8 @@ const shaped =
 const colour: Check = (value) => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value);
 const colours: Check = (value) => isFields(value) && Object.values(value).every(colour);
 const event = oneOf(EVENTS.map(({ id }) => id));
+// Missing from the backups made before the methods.
+const method = optional(oneOf(SOLVING_METHODS));
 
 const SYNCED = { id: text, createdAt: number, updatedAt: number, deletedAt: oneOf([null]) };
 const CHECKS: Record<keyof Records, Check> = {
@@ -62,6 +69,7 @@ const CHECKS: Record<keyof Records, Check> = {
     event,
     name: orNull(text),
     colour: oneOf(STICKER_COLOURS),
+    method,
     order: number,
   }),
   solves: shaped({

@@ -78,7 +78,19 @@
       "view": "Cube view",
       "flat": "2D",
       "threeD": "3D"
-    }
+    },
+    "method": "Your method",
+    "methods": {
+      "lbl": "LBL",
+      "cfop": "CFOP",
+      "zz": "ZZ",
+      "roux": "Roux",
+      "petrus": "Petrus"
+    },
+    "sessionMethod": "Method",
+    "usualMethod": "Your usual method",
+    "ownMethod": "Default ({method})",
+    "noMethod": "To choose"
   },
   "solveSheet": {
     "title": "Solve {number}",

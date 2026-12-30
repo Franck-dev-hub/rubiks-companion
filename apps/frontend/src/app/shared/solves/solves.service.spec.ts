@@ -154,4 +154,17 @@ describe('SolvesService', () => {
 
     expect(service.counts().get(first.sessionId)).toBe(1);
   });
+
+  it('reads the method of a solve from its session, then from the user', async () => {
+    localStorage.setItem('solving-method', 'cfop');
+    const service = await createService();
+    const cubes = TestBed.inject(CubesService);
+    const solve = (await service.add(newSolve(12_340)))!;
+    expect(service.methodOf(solve)).toBe('cfop');
+
+    await cubes.editSession(solve.sessionId, { name: null, method: 'roux' });
+
+    expect(service.methodOf(solve)).toBe('roux');
+    expect(cubes.session()?.method).toBe('roux');
+  });
 });
