@@ -114,6 +114,10 @@ describe('SmartCubeService', () => {
     cube.failure = new BluetoothOffError('Bluetooth is off');
     await smartCube.connect();
     expect([smartCube.status(), smartCube.failure()]).toEqual(['idle', 'bluetoothOff']);
+
+    cube.failure = new DOMException('Permission denied.', 'NotAllowedError');
+    await smartCube.connect();
+    expect([smartCube.status(), smartCube.failure()]).toEqual(['idle', 'permission']);
   });
 
   it('lists the cubes found, and connects to the one chosen', async () => {

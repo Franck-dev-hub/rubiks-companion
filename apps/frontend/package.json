@@ -18,6 +18,8 @@
     "@angular/forms": "^22.3.4",
     "@angular/platform-browser": "^22.3.4",
     "@angular/router": "^22.3.4",
+    "@capacitor-community/bluetooth-le": "^9.0.0",
+    "@capacitor/core": "^9.2.1",
     "@jsverse/transloco": "^8.4.1",
     "@jsverse/transloco-messageformat": "^8.4.1",
     "@tabler/icons-angular": "^3.59.0",

@@ -1,5 +1,6 @@
 import { InjectionToken } from '@angular/core';
 import { Observable } from 'rxjs';
+import { androidBluetooth, hasAndroidBluetooth } from './android-bluetooth';
 import { desktopBluetooth } from './desktop-bluetooth';
 import { addressOf, nativeBluetooth } from './native-bluetooth';
 import { platformOf } from './platform';
@@ -61,21 +62,32 @@ export const CUBE_DRIVER = new InjectionToken<CubeDriver>('CubeDriver', {
   factory: () => smartCubeDriver(),
 });
 
+// Firefox and Safari have no Web Bluetooth: a cube marked smart there pairs in Chrome or Edge.
+export function hasBluetooth(): boolean {
+  return 'bluetooth' in navigator || window.cubeBluetooth !== undefined || hasAndroidBluetooth();
+}
+
 function smartCubeDriver(): CubeDriver {
   const bridge = typeof window === 'undefined' ? undefined : window.cubeBluetooth;
   let choose: CubeChooser = async () => null;
-  if (bridge !== undefined) {
+  const client =
+    bridge !== undefined
+      ? desktopBluetooth(bridge, (cubes) => choose(cubes))
+      : hasAndroidBluetooth()
+        ? androidBluetooth()
+        : null;
+  if (client !== null) {
     // The library reads navigator.bluetooth alone: the app's own Bluetooth takes its place.
     Object.defineProperty(navigator, 'bluetooth', {
       configurable: true,
-      value: nativeBluetooth(desktopBluetooth(bridge, (cubes) => choose(cubes))),
+      value: nativeBluetooth(client),
     });
   }
 
   return {
     // Chrome on Linux pairs the cube but never gets its moves, flags or not.
     supported:
-      bridge !== undefined ||
+      client !== null ||
       (typeof navigator !== 'undefined' &&
         'bluetooth' in navigator &&
         platformOf(navigator.userAgent) !== 'linux'),
