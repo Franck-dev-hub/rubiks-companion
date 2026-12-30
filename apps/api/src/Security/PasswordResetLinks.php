@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Security;
 
 use App\Entity\User;
+use App\Mail\AccountMail;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
-use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\PropertyAccess\PropertyAccessorInterface;
 use Symfony\Component\Security\Core\Signature\Exception\ExpiredSignatureException;
 use Symfony\Component\Security\Core\Signature\Exception\InvalidSignatureException;
@@ -22,12 +22,11 @@ final readonly class PasswordResetLinks
     private SignatureHasher $signatures;
 
     public function __construct(
-        private MailerInterface $mailer,
+        private AccountMail $mail,
         private AccountLanguage $languages,
         PropertyAccessorInterface $propertyAccessor,
         #[Autowire(param: 'kernel.secret')] string $secret,
         #[Autowire(env: 'DEFAULT_URI')] private string $site,
-        #[Autowire(env: 'MAILER_FROM')] private string $from,
     ) {
         $this->signatures = new SignatureHasher($propertyAccessor, ['password'], $secret, purpose: 'reset_password');
     }
@@ -41,7 +40,7 @@ final readonly class PasswordResetLinks
             'expires' => $expires,
             'hash' => $this->signatures->computeSignatureHash($user, $expires),
         ]);
-        $this->mailer->send(ResetMail::build($this->from, $user->getEmail(), $link, $language));
+        $this->mail->send(AccountMail::RESET_PASSWORD, $language, $user->getEmail(), link: $link);
     }
 
     public function isValid(User $user, int $expires, string $hash): bool

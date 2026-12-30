@@ -39,7 +39,7 @@ final class DevicesTest extends WebTestCase
         self::assertNotNull($this->laptop->getCookieJar()->get('device'));
 
         $phone = $this->other();
-        $this->call($phone, 'POST', '/api/auth/login', ['login' => 'ada', 'password' => self::PASSWORD], self::CHROME, 'fr');
+        $this->call($phone, 'POST', '/api/auth/login', ['login' => 'ada', 'password' => self::PASSWORD], self::CHROME, 'fr-FR,fr;q=0.9');
         self::assertEmailCount(1);
         $mail = (string) self::getMailerMessage()?->toString();
         self::assertStringContainsString('Nouvelle connexion', $mail);

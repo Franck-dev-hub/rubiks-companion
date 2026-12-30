@@ -5,6 +5,10 @@ parameters:
     app.languages: ['en-GB', 'fr', 'es', 'it']
     # The transport of the mails, read to refuse a sign-up whose link could not leave.
     app.mailer_dsn: '%env(MAILER_DSN)%'
+    # Compose sets it: only a preprod marks its mails as tests.
+    env(PROJECT_ENV): dev
+    # Written by docker/Dockerfile, outside the sources mounted in dev. Missing, as in CI, the mail shows the name alone.
+    app.mail_logo: /usr/local/share/mail/logo.png
     # A sign-up never verified goes after this long, which frees its address and username.
     app.unverified_deleted_after: '7 days'
     # The private schemes of the Android builds, where the browser comes back.

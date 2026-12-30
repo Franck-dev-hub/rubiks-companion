@@ -6,6 +6,7 @@ namespace App\Security\External;
 
 use App\Entity\User;
 use App\Http\ClientNetwork;
+use App\Mail\AccountMail;
 use App\Repository\UserRepository;
 use App\Security\AccountLanguage;
 use App\Security\IdentityCheck;
@@ -18,7 +19,6 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
-use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 
@@ -36,11 +36,10 @@ final readonly class ExternalLinkController
         private IdentityCheck $identity,
         private AccountLanguage $languages,
         private MailDelivery $delivery,
-        private MailerInterface $mailer,
+        private AccountMail $mail,
         private LoggerInterface $logger,
         private RateLimiterFactoryInterface $verificationMailLimiter,
         #[Autowire(env: 'DEFAULT_URI')] private string $site,
-        #[Autowire(env: 'MAILER_FROM')] private string $from,
     ) {
     }
 
@@ -72,7 +71,7 @@ final readonly class ExternalLinkController
         $language = $this->languages->of($user, MailLanguage::of($body));
         $link = rtrim($this->site, '/').'/'.$language.'/link-login?'.http_build_query(['token' => $this->store->saveLink(ExternalLink::to($user, $ticket->identity))]);
         try {
-            $this->mailer->send(ExternalLinkMail::build($this->from, $user, $this->providers->label($ticket->identity->provider), $link, $language));
+            $this->mail->send(AccountMail::EXTERNAL_LINK, $language, $user->getEmail(), ['{provider}' => $this->providers->label($ticket->identity->provider)], $link);
         } catch (TransportExceptionInterface $exception) {
             $this->logger->error('The mail to link a login did not leave.', ['exception' => $exception]);
 
