@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Security;
 
 use App\Entity\User;
+use App\Mail\AccountMail;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\UriSigner;
-use Symfony\Component\Mailer\MailerInterface;
 
 // Signed on the password hash: the link dies after a day, or with a new password.
 final readonly class EmailVerificationLinks
@@ -16,10 +16,9 @@ final readonly class EmailVerificationLinks
 
     public function __construct(
         private UriSigner $signer,
-        private MailerInterface $mailer,
+        private AccountMail $mail,
         private AccountLanguage $languages,
         #[Autowire(env: 'DEFAULT_URI')] private string $site,
-        #[Autowire(env: 'MAILER_FROM')] private string $from,
     ) {
     }
 
@@ -28,7 +27,7 @@ final readonly class EmailVerificationLinks
         $language = $this->languages->of($user, $language);
         $signed = $this->signer->sign($this->uri($user->getEmail()), time() + self::LIFETIME, self::state($user));
         $link = rtrim($this->site, '/').'/'.$language.'/verify-email?'.parse_url($signed, \PHP_URL_QUERY);
-        $this->mailer->send(EmailVerificationMail::build($this->from, $user, $link, $language));
+        $this->mail->send(AccountMail::VERIFY_EMAIL, $language, $user->getEmail(), link: $link);
     }
 
     public function isValid(User $user, int $expires, string $hash): bool

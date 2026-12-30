@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Security;
 
 use App\Entity\User;
+use App\Mail\AccountMail;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\UriSigner;
-use Symfony\Component\Mailer\MailerInterface;
 
 /**
  * The link that moves an account to a new email: it dies after an hour, or as soon as the account's
@@ -19,10 +19,9 @@ final readonly class EmailChangeLinks
 
     public function __construct(
         private UriSigner $signer,
-        private MailerInterface $mailer,
+        private AccountMail $mail,
         private AccountLanguage $languages,
         #[Autowire(env: 'DEFAULT_URI')] private string $site,
-        #[Autowire(env: 'MAILER_FROM')] private string $from,
     ) {
     }
 
@@ -32,8 +31,8 @@ final readonly class EmailChangeLinks
         $language = $this->languages->of($user, $language);
         $signed = $this->signer->sign($this->uri($user->getEmail(), $email), time() + self::LIFETIME, self::state($user));
         $link = rtrim($this->site, '/').'/'.$language.'/confirm-email?'.parse_url($signed, \PHP_URL_QUERY);
-        $this->mailer->send(EmailChangeMail::confirm($this->from, $email, $link, $language));
-        $this->mailer->send(EmailChangeMail::notice($this->from, $user->getEmail(), $email, $language));
+        $this->mail->send(AccountMail::EMAIL_CHANGE, $language, $email, ['{email}' => $email], $link);
+        $this->mail->send(AccountMail::EMAIL_CHANGE_NOTICE, $language, $user->getEmail(), ['{email}' => $email]);
     }
 
     public function isValid(User $user, string $email, int $expires, string $hash): bool

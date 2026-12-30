@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Security;
 
 use App\Entity\User;
+use App\Mail\AccountMail;
 use App\Security\AccountLanguage;
 use App\Security\EmailVerificationLinks;
 use App\Security\MailDelivery;
@@ -16,6 +17,7 @@ use Symfony\Component\HttpFoundation\UriSigner;
 use Symfony\Component\Mailer\Exception\TransportException;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Email;
+use Twig\Environment;
 
 final class RegisterTest extends WebTestCase
 {
@@ -39,7 +41,7 @@ final class RegisterTest extends WebTestCase
         $mail = self::getMailerMessage();
         self::assertInstanceOf(Email::class, $mail);
         self::assertSame('ada@example.com', $mail->getTo()[0]->getAddress());
-        self::assertStringContainsString('Compte : ada', (string) $mail->getTextBody());
+        self::assertStringContainsString('Compte : ada@example.com', (string) $mail->getTextBody());
         self::assertStringContainsString('/fr/verify-email?', (string) $mail->getTextBody());
         $this->client->request('GET', '/api/auth/me');
         self::assertResponseStatusCodeSame(401);
@@ -60,7 +62,7 @@ final class RegisterTest extends WebTestCase
     {
         $mailer = self::createStub(MailerInterface::class);
         $mailer->method('send')->willThrowException(new TransportException('Connection refused'));
-        self::getContainer()->set(EmailVerificationLinks::class, new EmailVerificationLinks(self::getContainer()->get(UriSigner::class), $mailer, new AccountLanguage([]), 'https://example.com', 'no-reply@example.com'));
+        self::getContainer()->set(EmailVerificationLinks::class, new EmailVerificationLinks(self::getContainer()->get(UriSigner::class), new AccountMail($mailer, self::getContainer()->get(Environment::class), 'no-reply@example.com', 'https://example.com', 'dev', ''), new AccountLanguage([]), 'https://example.com'));
 
         $this->register(['username' => 'ada', 'email' => 'ada@example.com', 'password' => self::PASSWORD]);
 

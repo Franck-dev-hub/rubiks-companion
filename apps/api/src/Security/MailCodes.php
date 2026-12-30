@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Security;
 
 use App\Entity\User;
+use App\Mail\AccountMail;
 use Psr\Cache\CacheItemPoolInterface;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
-use Symfony\Component\Mailer\MailerInterface;
 
 // What an account without a password gives instead: good once, for ten minutes.
 final readonly class MailCodes
@@ -17,9 +17,8 @@ final readonly class MailCodes
     public function __construct(
         #[Autowire(service: 'sign_in.cache')]
         private CacheItemPoolInterface $pool,
-        private MailerInterface $mailer,
+        private AccountMail $mail,
         private AccountLanguage $languages,
-        #[Autowire(env: 'MAILER_FROM')] private string $from,
     ) {
     }
 
@@ -28,7 +27,7 @@ final readonly class MailCodes
     {
         $language = $this->languages->of($user, $language);
         $code = str_pad((string) random_int(0, 999_999), 6, '0', \STR_PAD_LEFT);
-        $this->mailer->send(MailCodeMail::build($this->from, $user->getEmail(), $code, $language));
+        $this->mail->send(AccountMail::CODE, $language, $user->getEmail(), ['{code}' => $code]);
         $this->pool->save($this->pool->getItem(self::key($user))->set(hash('sha256', $code))->expiresAfter(self::LIFETIME));
     }
 

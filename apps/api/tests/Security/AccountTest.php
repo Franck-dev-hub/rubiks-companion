@@ -171,7 +171,7 @@ final class AccountTest extends WebTestCase
         self::assertIsString($due['dueAt'] ?? null);
         self::assertSame((new \DateTimeImmutable('+30 days'))->format('Y-m-d'), substr($due['dueAt'], 0, 10));
         self::assertEmailCount(1);
-        self::assertStringContainsString('deleted on', (string) self::getMailerMessage()?->toString());
+        self::assertStringContainsString('Deleted on', (string) self::getMailerMessage()?->toString());
 
         $this->json('GET', '/api/auth/me');
         self::assertResponseStatusCodeSame(401);

@@ -8,8 +8,8 @@ use App\Entity\AccountDeletion;
 use App\Entity\AccountDevice;
 use App\Entity\InactivityNotice;
 use App\Entity\User;
+use App\Mail\AccountMail;
 use App\Privacy\AccountPurge;
-use App\Security\SecurityMail;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Mime\Email;
@@ -75,8 +75,8 @@ final class AccountLifecycleTest extends KernelTestCase
             $subjects[$mail->getTo()[0]->getAddress()] = $mail->getSubject();
         }
         self::assertSame([
-            'ada@example.com' => SecurityMail::build(SecurityMail::PAUSED, 'a@example.com', 'b@example.com', '', $own)->getSubject(),
-            'bob@example.com' => SecurityMail::build(SecurityMail::PAUSED, 'a@example.com', 'b@example.com', '', $default)->getSubject(),
+            'ada@example.com' => self::getContainer()->get(AccountMail::class)->build(AccountMail::PAUSED, $own, 'b@example.com')->getSubject(),
+            'bob@example.com' => self::getContainer()->get(AccountMail::class)->build(AccountMail::PAUSED, $default, 'b@example.com')->getSubject(),
         ], $subjects);
     }
 

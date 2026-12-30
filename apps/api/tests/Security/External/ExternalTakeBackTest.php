@@ -19,7 +19,7 @@ final class ExternalTakeBackTest extends ExternalTestCase
         $this->reset();
 
         self::assertSame(0, $this->logins());
-        self::assertStringContainsString("Fake no longer opens your account.\n", $this->texts());
+        self::assertStringContainsString("Fake no longer opens your account\n", $this->texts());
         self::assertSame('link_needed', $this->enter('thief')['error'] ?? null);
     }
 

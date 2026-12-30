@@ -19,6 +19,7 @@ description: "Role tokens in tokens.css, the edition in project.css, components 
   `public/logo-light.svg` and `logo-dark.svg` (yours) are the app's mark on each theme. The back
   office shows the dark one, and takes its colours from
   `apps/api/public/admin-assets/project.css` (yours): repeat a dark `--accent` there.
+  The account mails join the light one as a PNG, made when the API image is built.
   Check each colour you add: 4.5:1 for text, 3:1 for lines and icons.
 - `src/app/shared/ui/` holds the shared components; icons come from Tabler Icons:
   `<app-icon [icon]="IconHome" />`, see https://tabler.io/icons.

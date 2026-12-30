@@ -20,6 +20,7 @@ x-api-environment: &api-environment
   # The app reads and writes rows, nothing more: the migrations run as the owner of the tables.
   DATABASE_URL: mysql://${DATABASE_USER:?error}:${DATABASE_PASSWORD:?error}@database:3306/${DATABASE_NAME:?error}?serverVersion=${MARIADB_VERSION:?error}.0-MariaDB&charset=utf8mb4
   CONTAINER_USER: ${PROJECT_NAME:?error}
+  PROJECT_ENV: ${PROJECT_ENV:?error}
 
 services:
   caddy:
