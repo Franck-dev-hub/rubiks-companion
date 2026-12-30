@@ -1,6 +1,6 @@
 ---
 name: cube-driver
-description: "Each smart cube is a driver behind one interface, Bluetooth runs in the browser."
+description: "Each smart cube is a driver behind one interface, Bluetooth runs through Web Bluetooth or an app's own."
 related:
   - ../roadmap/1-cube-connection.md
   - ../roadmap/later.md
@@ -34,10 +34,10 @@ That object sits on a flat client, addressed by device id and UUID: each app wri
 
 - Linux desktop: `apps/desktop/src/project.ts` calls `extendWindow()`, which links the `webbluetooth` module in the main process and exposes `window.cubeBluetooth` to the page through a preload script.
   The module goes through the system's Bluetooth, because Chromium's never gets the cube's moves on Linux.
-- The device chooser of the browser is replaced by the list of the cube panel, with a cancel button.
-  A search ends after 30 seconds without a choice, on the usual failure message.
-- The address of the cube is the one the system gives for the chosen device.
-  The app asks the user only when the system gives none.
+  - The device chooser of the browser is replaced by the list of the cube panel, with a cancel button.
+    A search ends after 30 seconds without a choice, on the usual failure message.
+  - The address of the cube is the one the system gives for the chosen device.
+    The app asks the user only when the system gives none.
 - Android app: `android-bluetooth.ts` builds the flat client on the `BleClient` of `@capacitor-community/bluetooth-le`.
   The driver installs it only when `window.nativeShell?.platform` is `android` and the `BluetoothLe` plugin is there: an older app build stays unsupported.
   The phone's own device list opens, with no name filter, because the plugin accepts one name prefix and would hide the other brands.
