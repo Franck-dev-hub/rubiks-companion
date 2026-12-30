@@ -22,7 +22,7 @@ describe('curveOf', () => {
     expect(curve.dots.match(/M/g)).toHaveLength(5);
     expect(curve.lines.map(({ kind }) => kind)).toEqual(['pb', 'ao5']);
     expect(curve.lines[0].records.map(({ time }) => time)).toEqual([2000, 1900]);
-    expect(curve.lines[1].path.match(/[MC]/g)).toHaveLength(2);
+    expect(curve.lines[1].path.match(/[ML]/g)).toHaveLength(2);
     expect(draw([], 0)).toBeNull();
   });
 
@@ -61,6 +61,40 @@ describe('curveOf', () => {
     expect(draw(solved, 100)!.ticks.at(-1)!.time).toBeLessThan(4000);
   });
 
+  it('goes straight through every value, not only the records', () => {
+    const solved = [2000, 2000, 2000, 2000, 2000, 1000, 1000, 3000, 3000, 3000].map((time, day) =>
+      solve(day, time),
+    );
+    const series = seriesOf('ao5', solved);
+    const { path } = draw(solved, 10)!.lines[1];
+    const heights = [...path.matchAll(/[ML][\d.]+ ([\d.]+)/g)].map(([, y]) => Number(y));
+    const averages = series.values.filter((value) => typeof value === 'number');
+
+    expect(heights).toHaveLength(averages.length);
+    // Higher on the screen is slower: the line rises and falls as the averages do.
+    averages.slice(1).forEach((value, index) => {
+      const slower = Math.sign(value - averages[index]);
+      expect(Math.sign(heights[index] - heights[index + 1])).toBe(slower);
+    });
+  });
+
+  it('gives one point to the averages of a day', () => {
+    const day = (at: number) =>
+      [2000, 3000, 2500, 2000, 3000, 1500, 3500].map((time, index) =>
+        solve(at + index / 1000, time),
+      );
+    const { path } = draw([...day(0), ...day(10)], 10)!.lines[1];
+
+    expect(path.match(/[ML]/g)).toHaveLength(2);
+  });
+
+  it('stays on the last value during two years without a solve', () => {
+    const before = Array.from({ length: 20 }, (_, day) => solve(day, day < 10 ? 2000 : 4000));
+    const { path } = draw([...before, solve(750, 1000), solve(751, 1000)], 760)!.lines[1];
+
+    expect(path.match(/H/g)).toHaveLength(1);
+  });
+
   it('draws solves done at the same moment', () => {
     const curve = draw([solve(1, 2000), solve(1, 2000)], 1)!;
 
@@ -74,7 +108,7 @@ describe('curveOf', () => {
     );
     const curve = draw(solved, 400)!;
 
-    expect(curve.lines[1].path.match(/[MC]/g)!.length).toBeLessThanOrEqual(350);
+    expect(curve.lines[1].path.match(/[ML]/g)!.length).toBeLessThanOrEqual(350 / 8 + 1);
     expect(curve.dots.length).toBeLessThan(solved.length * 10);
   });
 
