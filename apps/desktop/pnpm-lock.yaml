@@ -188,6 +188,9 @@ importers:
       electron-updater:
         specifier: ^6.8.11
         version: 6.8.11(supports-color@7.2.0)
+      webbluetooth:
+        specifier: ^7.1.1
+        version: 7.1.1
     devDependencies:
       '@types/node':
         specifier: ^26.6.12
@@ -317,6 +320,73 @@ packages:
 
   '@types/responselike@1.0.3':
     resolution: {integrity: sha512-H/+L+UkTV33uf49PH5pCAUBVPNj2nDBXTN+qS1dOwyyg24l3CcicicCA7ca+HMvJBZcFgl5r8e+RR6elsb4Lyw==}
+
+  '@types/web-bluetooth@0.0.22':
+    resolution: {integrity: sha512-4O7kU0Ut0irZvFyk3EvgDrzFYBQI80Puhkb65I7eV6WTZX4iOo5zoDrEfjDBRB7x5Stz31csoHO4hAjSiRTALw==}
+
+  '@webbluetooth/webbluetooth-darwin-arm64@7.1.1':
+    resolution: {integrity: sha512-SWlRpZi/lceqmi0VXTrd8OnkPHh8LKnGmgZtbrDJ921zFQ0fXl1iKPk14GQnrP/qhy348cWY2p6atKXGp7663Q==}
+    engines: {node: '>= 12.22.0 < 13 || >= 14.17.0 < 15 || >= 15.12.0 < 16 || >= 16.0.0'}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@webbluetooth/webbluetooth-darwin-x64@7.1.1':
+    resolution: {integrity: sha512-0dGGUrOfOkXaikOHw2LFmDBj166188Vjc3O0KCosIgtx6jXIqPQCmB/M+cRZrnLXIlMpXQ/HWHl+NpqA9aCzng==}
+    engines: {node: '>= 12.22.0 < 13 || >= 14.17.0 < 15 || >= 15.12.0 < 16 || >= 16.0.0'}
+    cpu: [x64]
+    os: [darwin]
+
+  '@webbluetooth/webbluetooth-linux-arm-gnueabihf@7.1.1':
+    resolution: {integrity: sha512-2NUi9GD95IaxtDi8o26m+0LOwnpHudD8lqd3RgZK0W36tAOGIhW7ofLubmsI/vhMqiTLeNjFLQD5T2Zhdaa7NQ==}
+    engines: {node: '>= 12.22.0 < 13 || >= 14.17.0 < 15 || >= 15.12.0 < 16 || >= 16.0.0'}
+    cpu: [arm]
+    os: [linux]
+
+  '@webbluetooth/webbluetooth-linux-arm64-gnu@7.1.1':
+    resolution: {integrity: sha512-RrLBgtbgE84Tgu1Drgyk5TT6BxEJqrHnovdMmDHX0cGewoH1NJgnZ8fXizizQ9rrVbGBVWwY3xlAUX2E2pmQFg==}
+    engines: {node: '>= 12.22.0 < 13 || >= 14.17.0 < 15 || >= 15.12.0 < 16 || >= 16.0.0'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [glibc]
+
+  '@webbluetooth/webbluetooth-linux-arm64-musl@7.1.1':
+    resolution: {integrity: sha512-kUfH4r0y8io7EtY81UBsgk2PFA0d3Ai4rbuJxFfy19zaAIk/oIH4aZVyLCCYoMFrsxRnAC8ervGXuLf+M0WF7A==}
+    engines: {node: '>= 12.22.0 < 13 || >= 14.17.0 < 15 || >= 15.12.0 < 16 || >= 16.0.0'}
+    cpu: [arm64]
+    os: [linux]
+    libc: [musl]
+
+  '@webbluetooth/webbluetooth-linux-x64-gnu@7.1.1':
+    resolution: {integrity: sha512-Tf9IMNn3G6IfnOOYZMQUEoFziamydD9TC8zVV7YhHSW/JSZlAvrHc70/8YQ3A58NbAUPr24lhogHoDFDzNSHUw==}
+    engines: {node: '>= 12.22.0 < 13 || >= 14.17.0 < 15 || >= 15.12.0 < 16 || >= 16.0.0'}
+    cpu: [x64]
+    os: [linux]
+    libc: [glibc]
+
+  '@webbluetooth/webbluetooth-linux-x64-musl@7.1.1':
+    resolution: {integrity: sha512-ofFNrY11r/zuvohkoRD5N3AwMmx2lynnqpdIX4y3KUnxJLjO2sf//D/EvXBokBGuGS3QL3vg6GK/HjtavvYA0Q==}
+    engines: {node: '>= 12.22.0 < 13 || >= 14.17.0 < 15 || >= 15.12.0 < 16 || >= 16.0.0'}
+    cpu: [x64]
+    os: [linux]
+    libc: [musl]
+
+  '@webbluetooth/webbluetooth-win32-arm64-msvc@7.1.1':
+    resolution: {integrity: sha512-pXJZRJTCZ8DkxVQCxNc2ZzQ7sFh1WGnWrwTRkkroLz/U80GvxN4GqUKPtm4Rk19wT7COaqxlSFmyaG0k8ePwmg==}
+    engines: {node: '>= 12.22.0 < 13 || >= 14.17.0 < 15 || >= 15.12.0 < 16 || >= 16.0.0'}
+    cpu: [arm64]
+    os: [win32]
+
+  '@webbluetooth/webbluetooth-win32-ia32-msvc@7.1.1':
+    resolution: {integrity: sha512-xE/iQBfShyyK9W93VtA49LN2LATMNTlDIqB6Et5J/I5DPkNU4LDvWBXXhyRbQ96tLvaR5BO0t2Vk1Uj9giWGJA==}
+    engines: {node: '>= 12.22.0 < 13 || >= 14.17.0 < 15 || >= 15.12.0 < 16 || >= 16.0.0'}
+    cpu: [ia32]
+    os: [win32]
+
+  '@webbluetooth/webbluetooth-win32-x64-msvc@7.1.1':
+    resolution: {integrity: sha512-5zMHjgbXA980xQnsf3UVlIOkbKsK/7DC+lD0UhuOQrSGHLS0adYCl0ix0WO0I+lPtV4V3Iv+gQHscV1CoUf2Mw==}
+    engines: {node: '>= 12.22.0 < 13 || >= 14.17.0 < 15 || >= 15.12.0 < 16 || >= 16.0.0'}
+    cpu: [x64]
+    os: [win32]
 
   '@xmldom/xmldom@0.8.15':
     resolution: {integrity: sha512-/5NV/vDALVFDXgLmfsy9TRCBlKwO2LNBFzpzvb9iIj+jR+eSc6DLYYvVOdivT/jm7MtU6TebYuRmzEOI7w40UA==}
@@ -1195,6 +1265,10 @@ packages:
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
 
+  webbluetooth@7.1.1:
+    resolution: {integrity: sha512-E02UXIXUydJOftsOOEXE9nWBS48c3y0tIrq9kCLMu0vp7QyFbkreyw10fvA2Vgj3BUNdhaEwix5NjybHqrZbaw==}
+    engines: {node: '>= 12.22.0 < 13 || >= 14.17.0 < 15 || >= 15.12.0 < 16 || >= 16.0.0'}
+
   webcrypto-core@1.9.2:
     resolution: {integrity: sha512-gsXecm82UQNlTBURJGuqOWy1Ww08S3kZUcr3aOJS02Pk0xLtkfeUAVC0u0xhgdonFme80edSJUIJyuvL/7250Q==}
 
@@ -1426,6 +1500,38 @@ snapshots:
   '@types/responselike@1.0.3':
     dependencies:
       '@types/node': 26.6.12
+
+  '@types/web-bluetooth@0.0.22': {}
+
+  '@webbluetooth/webbluetooth-darwin-arm64@7.1.1':
+    optional: true
+
+  '@webbluetooth/webbluetooth-darwin-x64@7.1.1':
+    optional: true
+
+  '@webbluetooth/webbluetooth-linux-arm-gnueabihf@7.1.1':
+    optional: true
+
+  '@webbluetooth/webbluetooth-linux-arm64-gnu@7.1.1':
+    optional: true
+
+  '@webbluetooth/webbluetooth-linux-arm64-musl@7.1.1':
+    optional: true
+
+  '@webbluetooth/webbluetooth-linux-x64-gnu@7.1.1':
+    optional: true
+
+  '@webbluetooth/webbluetooth-linux-x64-musl@7.1.1':
+    optional: true
+
+  '@webbluetooth/webbluetooth-win32-arm64-msvc@7.1.1':
+    optional: true
+
+  '@webbluetooth/webbluetooth-win32-ia32-msvc@7.1.1':
+    optional: true
+
+  '@webbluetooth/webbluetooth-win32-x64-msvc@7.1.1':
+    optional: true
 
   '@xmldom/xmldom@0.8.15': {}
 
@@ -2390,6 +2496,21 @@ snapshots:
   utf8-byte-length@1.0.5: {}
 
   util-deprecate@1.0.2: {}
+
+  webbluetooth@7.1.1:
+    dependencies:
+      '@types/web-bluetooth': 0.0.22
+    optionalDependencies:
+      '@webbluetooth/webbluetooth-darwin-arm64': 7.1.1
+      '@webbluetooth/webbluetooth-darwin-x64': 7.1.1
+      '@webbluetooth/webbluetooth-linux-arm-gnueabihf': 7.1.1
+      '@webbluetooth/webbluetooth-linux-arm64-gnu': 7.1.1
+      '@webbluetooth/webbluetooth-linux-arm64-musl': 7.1.1
+      '@webbluetooth/webbluetooth-linux-x64-gnu': 7.1.1
+      '@webbluetooth/webbluetooth-linux-x64-musl': 7.1.1
+      '@webbluetooth/webbluetooth-win32-arm64-msvc': 7.1.1
+      '@webbluetooth/webbluetooth-win32-ia32-msvc': 7.1.1
+      '@webbluetooth/webbluetooth-win32-x64-msvc': 7.1.1
 
   webcrypto-core@1.9.2:
     dependencies:
