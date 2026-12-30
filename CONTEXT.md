@@ -42,7 +42,7 @@ _Avoid_: scramble mode, origin
 
 **Solve**:\
 One timed attempt on a scrambled cube of the user, from the start signal to the stop signal of its timing source.\
-It keeps its scramble, its time, its penalty and its timing source, and its moves when a smart cube timed it.\
+It keeps its scramble, its time, its penalty and its timing source, and its moves when a smart cube was connected in a 3x3x3 event.\
 _Avoid_: attempt, run
 
 **Timing source**:\

@@ -1,4 +1,5 @@
 import { Injectable, OnDestroy, computed, inject, signal } from '@angular/core';
+import { SolveMove } from '../../shared/solves/solve';
 import { SolvesService } from '../../shared/solves/solves.service';
 import { ScrambleState } from './scramble/scramble-state.service';
 import { TimerSettingsService } from '../../core/timer-settings.service';
@@ -16,6 +17,7 @@ export class TimerClock implements OnDestroy {
   private readonly time = signal(0);
   readonly now = this.time.asReadonly();
   private frame: number | null = null;
+  private movesSince: (startedAt: number) => SolveMove[] | null = () => null;
 
   readonly phase = computed(() => this.state().phase);
   readonly running = computed(() => this.phase() === 'running');
@@ -33,8 +35,14 @@ export class TimerClock implements OnDestroy {
     this.dispatch({ type: 'cancel' });
   }
 
+  // The connected cube's moves of a solve the keys or the screen stop.
+  movesWith(movesSince: (startedAt: number) => SolveMove[] | null): void {
+    this.movesSince = movesSince;
+  }
+
   dispatch(event: TimerEvent): void {
-    const { state, finished } = transition(this.state(), event, this.settings.inspection());
+    const before = this.state();
+    const { state, finished } = transition(before, event, this.settings.inspection());
     this.current.set(state);
     this.time.set(performance.now());
 
@@ -42,7 +50,14 @@ export class TimerClock implements OnDestroy {
       // Read before startAfresh clears it.
       const scramble = this.scramble.scrambleOfSolve();
       this.scramble.startAfresh();
-      void this.solves.add({ scramble, ...finished, source: 'manual' });
+      void this.solves.add({
+        scramble,
+        timeMs: finished.timeMs,
+        penalty: finished.penalty,
+        source: finished.source ?? 'manual',
+        moves:
+          finished.moves ?? (before.phase === 'running' ? this.movesSince(before.startedAt) : null),
+      });
     }
 
     this.tick();

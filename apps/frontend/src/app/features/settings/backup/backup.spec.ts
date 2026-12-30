@@ -60,6 +60,20 @@ describe('backup', () => {
     });
   });
 
+  it('keeps the timed moves of a smart cube solve (CA12)', () => {
+    const timed: Solve = {
+      ...solve,
+      source: 'smart-cube',
+      moves: [
+        { move: 'D', atMs: 0 },
+        { move: "R'", atMs: 12_340 },
+      ],
+    };
+    const saved = { ...empty, cubes: [cube], sessions: [mine.session], solves: [timed] };
+
+    expect(readBackup(writeBackup(saved, 3_000))?.solves).toEqual([timed]);
+  });
+
   it('brings everything to a new device, in place of its unused cube', async () => {
     const { backup } = device();
     await TestBed.inject(SolvesService).load();
@@ -102,6 +116,8 @@ describe('backup', () => {
     ['a missing list', file.replace('"drills":[],', '')],
     ['a wrong time', file.replace('12340', '"fast"')],
     ['an unknown event', file.replaceAll('"event":"333"', '"event":"9x9"')],
+    ['moves without their time', file.replace('"moves":null', '"moves":["R"]')],
+    ['a move with a wrong time', file.replace('"moves":null', '"moves":[{"move":"R","atMs":"0"}]')],
   ])('refuses %s', (_, content) => {
     expect(readBackup(file)).not.toBeNull();
     expect(readBackup(content)).toBeNull();

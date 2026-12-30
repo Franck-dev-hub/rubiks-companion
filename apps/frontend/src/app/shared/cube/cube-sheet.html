@@ -107,21 +107,21 @@
           </div>
           <div class="cube-sheet__row">
             <span class="cube-sheet__option">
-              <span class="cube-sheet__label" id="stop-on-solved-label">{{
-                'settings.smartCube.stopOnSolved' | transloco
+              <span class="cube-sheet__label" id="cube-timer-label">{{
+                'settings.smartCube.cubeTimer' | transloco
               }}</span>
               <span class="cube-sheet__hint">{{
-                'settings.smartCube.stopOnSolvedHint' | transloco
+                'settings.smartCube.cubeTimerHint' | transloco
               }}</span>
             </span>
             <button
               type="button"
               role="switch"
               class="cube-sheet__switch"
-              aria-labelledby="stop-on-solved-label"
-              [class.cube-sheet__switch--checked]="settings.stopOnSolved()"
-              [attr.aria-checked]="settings.stopOnSolved()"
-              (click)="settings.stopOnSolved.set(!settings.stopOnSolved())"
+              aria-labelledby="cube-timer-label"
+              [class.cube-sheet__switch--checked]="settings.cubeTimer()"
+              [attr.aria-checked]="settings.cubeTimer()"
+              (click)="settings.cubeTimer.set(!settings.cubeTimer())"
             >
               <span class="cube-sheet__knob"></span>
             </button>

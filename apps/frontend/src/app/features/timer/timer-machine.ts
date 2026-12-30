@@ -1,4 +1,4 @@
-import { Penalty } from '../../shared/solves/solve';
+import { Penalty, SolveMove, TimingSource } from '../../shared/solves/solve';
 
 // Hold time before a release starts the timer, so a short tap starts nothing.
 export const ARMING_DELAY_MS = 300;
@@ -11,12 +11,16 @@ export type TimerState =
   // byCube: the smart cube started the inspection, which then ends on its own at 17 seconds.
   | { phase: 'inspecting'; inspectionStart: number; awaitingRelease: boolean; byCube?: boolean }
   | { phase: 'holding'; since: number; inspectionStart: number | null; byCube?: boolean }
-  | { phase: 'running'; startedAt: number; penalty: Penalty }
+  | { phase: 'running'; startedAt: number; penalty: Penalty; byCube?: boolean }
   | { phase: 'stopped'; timeMs: number; penalty: Penalty; awaitingRelease: boolean };
 
-// The cube's events: inspect on the move that reaches the scramble, start on the next one.
+// The cube's events: inspect on the move that reaches the scramble, start on the next one, stop once solved.
 export type CubeEvent =
-  { type: 'inspect'; at: number } | { type: 'start'; at: number } | { type: 'expire'; at: number };
+  | { type: 'inspect'; at: number }
+  | { type: 'start'; at: number }
+  | { type: 'expire'; at: number }
+  // The page times the solve from its moves, on the cube's clock when the cube started it.
+  | { type: 'stop'; timeMs: number; moves: SolveMove[] | null };
 
 export type TimerEvent =
   { type: 'press'; at: number } | { type: 'release'; at: number } | { type: 'cancel' } | CubeEvent;
@@ -24,6 +28,9 @@ export type TimerEvent =
 export interface FinishedSolve {
   timeMs: number;
   penalty: Penalty;
+  // Set by the cube's events only: the keys and the screen time a manual solve.
+  source?: TimingSource;
+  moves?: SolveMove[] | null;
 }
 
 export interface Transition {
@@ -56,7 +63,12 @@ export function transition(
     return state.phase === 'running' ? next(state) : next(INITIAL_TIMER_STATE);
   }
 
-  if (event.type === 'inspect' || event.type === 'start' || event.type === 'expire') {
+  if (
+    event.type === 'inspect' ||
+    event.type === 'start' ||
+    event.type === 'expire' ||
+    event.type === 'stop'
+  ) {
     return fromCube(state, event, withInspection);
   }
 
@@ -153,20 +165,49 @@ function fromCube(state: TimerState, event: CubeEvent, withInspection: boolean):
             state.inspectionStart === null
               ? 'none'
               : inspectionPenalty(event.at - state.inspectionStart),
+          byCube: true,
         });
       }
 
       // With inspection, only an inspection started first lets the cube start the timer.
       return !withInspection && waiting
-        ? next({ phase: 'running', startedAt: event.at, penalty: 'none' })
+        ? next({ phase: 'running', startedAt: event.at, penalty: 'none', byCube: true })
         : next(state);
+
+    case 'stop': {
+      if (state.phase !== 'running') {
+        return next(state);
+      }
+
+      // Timed by the cube only from its start to its stop: a hand on either end keeps the device's time.
+      const finished: FinishedSolve = {
+        timeMs: event.timeMs,
+        penalty: state.penalty,
+        source: state.byCube === true ? 'smart-cube' : 'manual',
+        moves: event.moves,
+      };
+
+      // No key is held: the next press starts a new cycle.
+      return {
+        state: {
+          phase: 'stopped',
+          timeMs: finished.timeMs,
+          penalty: finished.penalty,
+          awaitingRelease: false,
+        },
+        finished,
+      };
+    }
 
     case 'expire':
       return (state.phase === 'inspecting' || state.phase === 'holding') &&
         state.byCube === true &&
         state.inspectionStart !== null &&
         event.at - state.inspectionStart >= INSPECTION_LIMIT_MS
-        ? { state: INITIAL_TIMER_STATE, finished: { timeMs: 0, penalty: 'DNF' } }
+        ? {
+            state: INITIAL_TIMER_STATE,
+            finished: { timeMs: 0, penalty: 'DNF', source: 'smart-cube', moves: [] },
+          }
         : next(state);
   }
 }

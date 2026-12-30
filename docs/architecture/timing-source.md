@@ -26,11 +26,16 @@ A move of the scramble never starts it: the cube must be in the exact scramble s
 With inspection on, the move that reaches the scramble starts the inspection and the next move starts the timer.\
 An inspection the cube started ends as a DNF, recorded with a time of 0, after 17 seconds without a move.\
 Holding then releasing the space bar still starts the timer, cube connected or not.\
+One option of the cube panel, off by default, lets the cube start and stop the timer: off, everything is by hand.\
 No start, by the cube or by hand, while a panel covers the timer.
 
-The smart cube times on its own clock, fitted to the device's by linear regression over the solve's moves, as csTimer does.\
+A connected 3x3x3 records the moves of each solve while the timer runs, whoever started or stopped it, option on or off.\
+Each move keeps its time in whole milliseconds since the start of the timer.\
+A solve is `smart-cube` only when the cube started and stopped the timer, else `manual`: a hand on either end keeps the device's time.
+
+A solve timed by the cube uses its clock, fitted to the device's by linear regression over the solve's moves, as csTimer does.\
 GAN clocks drift and Bluetooth adds a varying delay: the fit removes both.\
-With too few moves to fit, it falls back on the device's clock, from the first move received to the solved state received.
+With too few moves to fit, every move falls back on the device's clock together, so the last one gives the solve's time.
 
 ## Why
 

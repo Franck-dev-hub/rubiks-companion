@@ -124,9 +124,10 @@ describe('smart cube timer', () => {
       phase: 'running',
       startedAt: 2_000,
       penalty: 'none',
+      byCube: true,
     });
     expect(run([press(0), release(500), press(3_000), release(3_100), start(5_000)]).state).toEqual(
-      { phase: 'running', startedAt: 5_000, penalty: 'none' },
+      { phase: 'running', startedAt: 5_000, penalty: 'none', byCube: true },
     );
   });
 
@@ -135,6 +136,7 @@ describe('smart cube timer', () => {
       phase: 'running',
       startedAt: 1_100,
       penalty: 'none',
+      byCube: true,
     });
   });
 
@@ -193,6 +195,7 @@ describe('smart cube timer', () => {
       phase: 'running',
       startedAt: 3_100,
       penalty: 'none',
+      byCube: true,
     });
   });
 
@@ -200,18 +203,61 @@ describe('smart cube timer', () => {
     const { state } = run([inspect(1_000)], true);
 
     expect(transition(state, expire(17_999), true)).toEqual({ state, finished: null });
+    const dnf = { timeMs: 0, penalty: 'DNF', source: 'smart-cube', moves: [] };
     expect(transition(state, expire(18_000), true)).toEqual({
       state: INITIAL_TIMER_STATE,
-      finished: { timeMs: 0, penalty: 'DNF' },
+      finished: dnf,
     });
     expect(
       transition(run([inspect(1_000), press(10_000)], true).state, expire(18_000), true),
-    ).toEqual({ state: INITIAL_TIMER_STATE, finished: { timeMs: 0, penalty: 'DNF' } });
+    ).toEqual({ state: INITIAL_TIMER_STATE, finished: dnf });
   });
 
   it('never ends an inspection started by hand', () => {
     const { state } = run([press(0), release(200)], true);
 
     expect(transition(state, expire(30_000), true).state).toBe(state);
+  });
+
+  describe('stopped by the solved cube', () => {
+    const moves = [
+      { move: 'D', atMs: 0 },
+      { move: "R'", atMs: 6_543 },
+    ];
+    const stop: TimerEvent = { type: 'stop', timeMs: 6_543, moves };
+
+    it('records a smart cube solve with its time and moves after a start by the cube', () => {
+      const result = run([inspect(1_000), start(16_000), stop], true);
+
+      expect(result.finished).toEqual({
+        timeMs: 6_543,
+        penalty: '+2',
+        source: 'smart-cube',
+        moves,
+      });
+      expect(result.state).toEqual({
+        phase: 'stopped',
+        timeMs: 6_543,
+        penalty: '+2',
+        awaitingRelease: false,
+      });
+    });
+
+    it('records a manual solve after a start by hand, with no key left to release', () => {
+      const result = run([press(0), release(500), stop, press(20_000)]);
+
+      expect(result.state.phase).toBe('holding');
+      expect(run([press(0), release(500), stop]).finished).toEqual({
+        timeMs: 6_543,
+        penalty: 'none',
+        source: 'manual',
+        moves,
+      });
+    });
+
+    it('stops nothing that does not run', () => {
+      expect(run([stop]).finished).toBeNull();
+      expect(run([inspect(1_000), stop], true).state.phase).toBe('inspecting');
+    });
   });
 });
