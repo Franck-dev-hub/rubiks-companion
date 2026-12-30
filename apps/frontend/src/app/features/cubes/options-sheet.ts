@@ -35,6 +35,7 @@ import { SolvingMethod, hasMethods } from '../../shared/training/solving-method'
 import { Icon } from '../../shared/ui/icon/icon';
 import { NET_AREA } from './net-area';
 import { focusItem } from './focus-item';
+import { hasBluetooth } from '../../shared/cube/cube-driver';
 
 export const NAME_MAX_LENGTH = 40;
 
@@ -125,8 +126,7 @@ export class OptionsSheet {
   protected readonly puzzle = signal<Puzzle>('333');
   protected readonly smart = signal(false);
 
-  // Firefox and Safari have no Web Bluetooth: the cube is marked smart, but pairs in Chrome or Edge.
-  protected readonly bluetooth = 'bluetooth' in navigator || window.cubeBluetooth !== undefined;
+  protected readonly bluetooth = hasBluetooth();
   protected readonly pencil = IconPencil;
   protected readonly puzzles = PUZZLES;
   protected readonly shapes = PUZZLE_SHAPES;

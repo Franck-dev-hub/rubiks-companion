@@ -6,7 +6,7 @@ import { BluetoothOffError } from './native-bluetooth';
 import { IDENTITY, Quaternion, conjugate, multiply } from './quaternion';
 
 export type CubeStatus = 'unsupported' | 'idle' | 'connecting' | 'connected' | 'lost';
-export type ConnectFailure = 'failed' | 'bluetoothOff';
+export type ConnectFailure = 'failed' | 'bluetoothOff' | 'permission';
 
 @Injectable({ providedIn: 'root' })
 export class SmartCubeService {
@@ -94,7 +94,7 @@ export class SmartCubeService {
       this.status.set('idle');
       // Closing the browser's device chooser is a choice, not a failure.
       if (!(error instanceof DOMException && error.name === 'NotFoundError')) {
-        this.failure.set(error instanceof BluetoothOffError ? 'bluetoothOff' : 'failed');
+        this.failure.set(failureOf(error));
       }
     } finally {
       this.addressFor.set(null);
@@ -150,6 +150,16 @@ export class SmartCubeService {
     this.subscription = null;
     this.link = null;
   }
+}
+
+function failureOf(error: unknown): ConnectFailure {
+  if (error instanceof BluetoothOffError) {
+    return 'bluetoothOff';
+  }
+
+  return error instanceof DOMException && error.name === 'NotAllowedError'
+    ? 'permission'
+    : 'failed';
 }
 
 export function bluetoothAddress(text: string): string | null {

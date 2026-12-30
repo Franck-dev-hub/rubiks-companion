@@ -1245,6 +1245,7 @@
     "reconnect": "Ricollega",
     "failed": "Il collegamento non è riuscito. Accendi il cubo, tienilo vicino e riprova.",
     "bluetoothOff": "Il Bluetooth è spento o assente. Attivalo, poi riprova.",
+    "permission": "Il Bluetooth non è consentito. Consenti l'accesso ai dispositivi nelle vicinanze nelle impostazioni Android dell'app, poi riprova.",
     "unsupported": "Richiede Chrome o Edge.",
     "linux": "Non supportato. App desktop in costruzione.",
     "battery": "Batteria {{ percent }}%",

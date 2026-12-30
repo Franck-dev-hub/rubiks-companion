@@ -16,7 +16,7 @@ Each platform wraps it, and only the Bluetooth transport behind the cube driver 
 |---|---|---|---|
 | 1 | Web app, on a computer and on Android | None | Web Bluetooth, in Chrome or Edge |
 | 2 | Linux desktop | Electron | The system's Bluetooth through `webbluetooth`, as a second transport |
-| 3 | Android | Capacitor | A native Bluetooth plugin, as a second transport |
+| 3 | Android | Capacitor | `@capacitor-community/bluetooth-le`, as a second transport |
 
 The web app comes first: the wrappers start once the smart cube pairs in Chrome.\
 No Apple build: no iPhone or macOS app, and no Apple developer account.

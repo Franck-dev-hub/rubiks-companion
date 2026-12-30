@@ -38,7 +38,13 @@ That object sits on a flat client, addressed by device id and UUID: each app wri
   A search ends after 30 seconds without a choice, on the usual failure message.
 - The address of the cube is the one the system gives for the chosen device.
   The app asks the user only when the system gives none.
-- A connection failure carries its reason, `failed` or `bluetoothOff`, and the panel shows one message per reason.
+- Android app: `android-bluetooth.ts` builds the flat client on the `BleClient` of `@capacitor-community/bluetooth-le`.
+  The driver installs it only when `window.nativeShell?.platform` is `android` and the `BluetoothLe` plugin is there: an older app build stays unsupported.
+  The phone's own device list opens, with no name filter, because the plugin accepts one name prefix and would hide the other brands.
+  The device id is the MAC address, so the app never asks for it.
+  The "Nearby devices" permission is asked on the first connection, not at start.
+  `apps/android/bluetooth-manifest.mjs` declares the scan `neverForLocation` on each build: without it, Android 12 and later show an empty list.
+- A connection failure carries its reason, `failed`, `bluetoothOff` or `permission` (Android, permission refused), and the panel shows one message per reason.
 
 ## Why
 
