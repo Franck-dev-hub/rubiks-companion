@@ -13,6 +13,11 @@
           </button>
         } @else if (guide.scrambled()) {
           <span class="scramble-bar__scrambled">{{ 'smartCube.scrambled' | transloco }}</span>
+        } @else if (guide.failed()) {
+          {{ 'smartCube.solveFailed' | transloco }}
+          <button type="button" class="scramble-bar__link" (click)="guide.retry()">
+            {{ 'timer.retry' | transloco }}
+          </button>
         } @else if (guidePath(); as path) {
           {{ path }}
         } @else {
