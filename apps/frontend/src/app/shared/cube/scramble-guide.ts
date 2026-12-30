@@ -7,6 +7,8 @@ import { SmartCubeService } from './smart-cube.service';
 
 const TURNS: Record<string, number> = { '': 1, '2': 2, "'": 3 };
 const OUTER_TURN = /^[URFDLB][2']?$/;
+// A way still unknown after this long is told as failed, though a late one still shows.
+const SOLVE_TIMEOUT_MS = 15_000;
 
 function quarterTurns(move: string): number {
   return TURNS[move.slice(1)] ?? 0;
@@ -70,11 +72,14 @@ export class ScrambleGuide {
   private kept: readonly string[] = [];
   // Of the path as first given.
   private length = 0;
+  private timeout: ReturnType<typeof setTimeout> | undefined;
   // null without a state to compare with: the path then tells alone.
   private readonly atTarget = signal<boolean | null>(null);
 
   // null while there is nothing to follow, or while the way is being worked out.
   readonly path = signal<string[] | null>(null);
+  // true when the last way asked for failed, or has not come within the timeout.
+  readonly failed = signal(false);
   readonly scrambled = computed(() => this.atTarget() ?? this.path()?.length === 0);
   // The time of the move that brings the cube to the scramble.
   readonly reached = new Subject<number>();
@@ -83,7 +88,18 @@ export class ScrambleGuide {
 
   constructor() {
     const moves = this.cube.moves.subscribe((move) => this.onMove(move));
-    inject(DestroyRef).onDestroy(() => moves.unsubscribe());
+    inject(DestroyRef).onDestroy(() => {
+      moves.unsubscribe();
+      clearTimeout(this.timeout);
+    });
+  }
+
+  // Works the way out again from the cube as it is now, dropping a way worked out for an older state.
+  retry(): void {
+    if (this.scramble !== null) {
+      this.path.set(null);
+      void this.workOut(this.kept);
+    }
   }
 
   follow(scramble: string | null): void {
@@ -157,7 +173,13 @@ export class ScrambleGuide {
     this.working = false;
     this.kept = [];
     this.length = path?.length ?? 0;
+    this.settle(path, false);
+  }
+
+  private settle(path: string[] | null, failed: boolean): void {
+    clearTimeout(this.timeout);
     this.path.set(path);
+    this.failed.set(failed);
   }
 
   // From the cube to where the kept path starts, or all the way without one.
@@ -167,15 +189,18 @@ export class ScrambleGuide {
     this.kept = kept;
     this.from = this.cube.facelets();
     this.working = true;
+    this.failed.set(false);
+    clearTimeout(this.timeout);
+    this.timeout = setTimeout(() => this.failed.set(true), SOLVE_TIMEOUT_MS);
     try {
       const way = await this.solve(this.cube.facelets(), start);
       if (request === this.request) {
-        this.path.set(joined(way, kept));
+        this.settle(joined(way, kept), false);
         this.length = this.path()?.length ?? 0;
       }
     } catch {
       if (request === this.request) {
-        this.path.set(null);
+        this.settle(null, true);
       }
     } finally {
       if (request === this.request) {

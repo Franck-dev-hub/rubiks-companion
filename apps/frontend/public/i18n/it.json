@@ -1268,6 +1268,7 @@
     "solved": "Risolto",
     "movesLeft": "Mosse rimaste",
     "working": "Calcolo delle mosse…",
+    "solveFailed": "Il calcolo delle mosse non è riuscito. Riprova, o ricarica la pagina se l'errore persiste.",
     "follow": "Collega il tuo cubo per seguire la soluzione, mossa dopo mossa."
   },
   "timerOptions": {
