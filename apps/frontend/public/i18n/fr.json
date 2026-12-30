@@ -1247,7 +1247,7 @@
     "bluetoothOff": "Le Bluetooth est éteint ou absent. Allumez-le, puis réessayez.",
     "permission": "Le Bluetooth n'est pas autorisé. Autorisez l'accès aux appareils à proximité dans les réglages Android de l'app, puis réessayez.",
     "unsupported": "Nécessite Chrome ou Edge.",
-    "linux": "Pas pris en charge. Application de bureau en construction.",
+    "linux": "Pas pris en charge dans le navigateur : installez l'application de bureau.",
     "battery": "Batterie {{ percent }} %",
     "model": "Modèle",
     "software": "Logiciel",

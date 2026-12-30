@@ -10,7 +10,12 @@
             "An algorithm also plays at half speed",
             "A session ends on its results and the cases to work on",
             "Your times save to a file and load back",
-            "You can create an account and protect it with a code"
+            "You can create an account and protect it with a code",
+            "A path guides your training, step by step",
+            "You pick your method, and the path follows it",
+            "A time can be typed in by hand",
+            "A dashboard sums up your progress",
+            "The smart cube connects in the Linux and Android apps"
         ],
         "es": [
             "El cronómetro empieza con el primer movimiento del cubo conectado",
@@ -21,7 +26,12 @@
             "Un algoritmo también se reproduce a media velocidad",
             "Una sesión termina con sus resultados y los casos por trabajar",
             "Tus tiempos se guardan en un archivo y se vuelven a cargar",
-            "Puedes crear una cuenta y protegerla con un código"
+            "Puedes crear una cuenta y protegerla con un código",
+            "Una ruta guía tu entrenamiento, paso a paso",
+            "Eliges tu método, y la ruta lo sigue",
+            "Un tiempo se puede introducir a mano",
+            "Un panel resume tus progresos",
+            "El cubo conectado funciona en las apps de Linux y Android"
         ],
         "fr": [
             "Le chrono démarre au premier mouvement du cube connecté",
@@ -32,7 +42,12 @@
             "Un algorithme se joue aussi à demi-vitesse",
             "Une séance finit sur ses résultats et ses cas à retravailler",
             "Vos temps s'enregistrent dans un fichier et se rechargent",
-            "Vous pouvez créer un compte et le protéger par un code"
+            "Vous pouvez créer un compte et le protéger par un code",
+            "Un parcours guide votre entraînement, étape par étape",
+            "Vous choisissez votre méthode, et le parcours la suit",
+            "Un temps peut se saisir à la main",
+            "Un tableau de bord résume vos progrès",
+            "Le cube connecté fonctionne dans les apps Linux et Android"
         ],
         "it": [
             "Il cronometro parte alla prima mossa del cubo connesso",
@@ -43,7 +58,12 @@
             "Un algoritmo si riproduce anche a metà velocità",
             "Una sessione finisce con i risultati e i casi da rivedere",
             "I tuoi tempi si salvano in un file e si ricaricano",
-            "Puoi creare un account e proteggerlo con un codice"
+            "Puoi creare un account e proteggerlo con un codice",
+            "Un percorso guida il tuo allenamento, passo dopo passo",
+            "Scegli il tuo metodo, e il percorso lo segue",
+            "Un tempo si può inserire a mano",
+            "Una dashboard riassume i tuoi progressi",
+            "Il cubo connesso funziona nelle app Linux e Android"
         ]
     }
 }
