@@ -1,6 +1,6 @@
 import type { BleClientInterface } from '@capacitor-community/bluetooth-le';
 import { androidBluetooth, hasAndroidBluetooth } from './android-bluetooth';
-import { BluetoothOffError, addressOf, nativeBluetooth } from './native-bluetooth';
+import { addressOf, nativeBluetooth } from './native-bluetooth';
 import { NativeShell } from '../../core/platform/native-shell';
 
 const SERVICE = '6e400001-b5a3-f393-e0a9-e50e24dc4179';
@@ -104,10 +104,7 @@ describe('androidBluetooth', () => {
     const fake = fakeBle();
     fake.ble.isEnabled.mockResolvedValue(false);
 
-    await expect(request(nativeBluetooth(androidBluetooth(fake.load)))).rejects.toBeInstanceOf(
-      BluetoothOffError,
-    );
-    expect(fake.ble.requestDevice).not.toHaveBeenCalled();
+    await expect(androidBluetooth(fake.load).available()).resolves.toBe(false);
   });
 
   it("turns a closed list into NotFoundError, as Chrome's chooser", async () => {
