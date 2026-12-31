@@ -5,6 +5,7 @@ related:
   - server-install.md
   - release-flow.md
   - operate.md
+  - mail-provider.md
   - ../architecture/proxy.md
 ---
 
@@ -39,10 +40,12 @@ Install it once an rc has pushed `:preprod`: before that, its agent logs one reg
    APP_SECRET=<random>
    DATABASE_PASSWORD=<openssl rand -hex 24>
    DATABASE_OWNER_PASSWORD=<openssl rand -hex 24>
+   TOTP_KEY=<openssl rand -hex 32>
    PREPROD_AUTH_USER=<user>
    PREPROD_AUTH_HASH='<hash of step 2>'
    ```
 
+   Add the mails too: see the mail provider note.\
    The single quotes keep compose from reading the `$` of the hash as variables.\
    The deploy refuses to run while one of these values is missing, empty or `change-me`.
 4. In `~/Server/proxy/dynamic.yml`, add the router and the service of the preprod, under the existing `routers` and `services`:

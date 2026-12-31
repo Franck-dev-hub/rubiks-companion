@@ -1,6 +1,6 @@
 ---
 name: platforms
-description: "One Angular app: a web app first, then Electron for Linux and Capacitor for Android."
+description: "One Angular app, wrapped by Electron on computers and by Capacitor on Android."
 related:
   - browser-support.md
   - cube-driver.md
@@ -12,14 +12,14 @@ related:
 The Angular app is the one code base.\
 Each platform wraps it, and only the Bluetooth transport behind the cube driver changes from one to the other.
 
-| Order | Platform | Wrapper | Bluetooth |
-|---|---|---|---|
-| 1 | Web app, on a computer and on Android | None | Web Bluetooth, in Chrome or Edge |
-| 2 | Linux desktop | Electron | The system's Bluetooth through `webbluetooth`, as a second transport |
-| 3 | Android | Capacitor | `@capacitor-community/bluetooth-le`, as a second transport |
+| Platform | Wrapper | Bluetooth |
+|---|---|---|
+| Web app, on a computer and on Android | None | Web Bluetooth, in Chrome or Edge |
+| Linux desktop | Electron | The system's Bluetooth through `webbluetooth`, as a second transport |
+| Windows and macOS desktop | Electron | Web Bluetooth of Electron's Chromium, not tried with a cube |
+| Android | Capacitor | `@capacitor-community/bluetooth-le`, as a second transport |
 
-The web app comes first: the wrappers start once the smart cube pairs in Chrome.\
-No Apple build: no iPhone or macOS app, and no Apple developer account.
+No iPhone app, and no Apple developer account: the Mac app is not signed by Apple.
 
 ## Why
 

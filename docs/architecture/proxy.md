@@ -38,5 +38,5 @@ Prod is reachable from the home network and the VPN only: the box does not forwa
 
 ## Revisit if
 
-- Open registration works (`../roadmap/later.md`): the app then goes public, through the public nginx of the server, as card-vault's preprod.
+- The app opens to the public: it then goes through the public nginx of the server, as card-vault's preprod.
 - The server stops using Traefik: Caddy would then need its own TLS, behind a proxy shared with card-vault.

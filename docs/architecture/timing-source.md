@@ -31,6 +31,7 @@ No start, by the cube or by hand, while a panel covers the timer.
 
 A connected 3x3x3 records the moves of each solve while the timer runs, whoever started or stopped it, option on or off.\
 Each move keeps its time in whole milliseconds since the start of the timer.\
+A time typed by hand has no signal, and its solve is marked `typed`.\
 A solve is `smart-cube` only when the cube started and stopped the timer, else `manual`: a hand on either end keeps the device's time.
 
 A solve timed by the cube uses its clock, fitted to the device's by linear regression over the solve's moves, as csTimer does.\
