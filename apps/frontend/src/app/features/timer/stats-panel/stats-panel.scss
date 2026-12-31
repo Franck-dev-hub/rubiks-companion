@@ -1,4 +1,3 @@
-@use '../../../../styles/landscape';
 @use '../../../../styles/interaction';
 @use '../../../../styles/sheet';
 
@@ -276,9 +275,8 @@
   }
 }
 
-@include landscape.phone {
-  .stats-panel,
-  .stats-panel__toggle {
-    display: none;
-  }
+// The time takes the whole screen of a phone on its side.
+.stats-panel--sideways,
+.stats-panel__toggle--sideways {
+  display: none;
 }

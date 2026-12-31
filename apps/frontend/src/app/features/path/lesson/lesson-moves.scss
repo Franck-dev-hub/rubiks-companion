@@ -27,16 +27,17 @@ $wide: '(min-width: 56rem)';
 }
 
 .lesson-moves {
+  // Never lower than the cube: at a strong zoom, the page scrolls instead of the cube covering the text.
   &__scene {
     display: grid;
     flex: 1 1 0;
     place-items: center;
     width: 100%;
-    min-height: 0;
   }
 
+  // Its height, a sixth less than its width, stays near 40% of the screen.
   &__cube {
-    max-width: var(--story-cube);
+    max-width: min(var(--story-cube), 52dvh);
   }
 
   &__side {

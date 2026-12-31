@@ -4,6 +4,7 @@ import { NavigationEnd, Router } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { APP_PAGES } from './app.pages';
 import { FocusModeService } from './core/focus-mode.service';
+import { TimerSettingsService } from './core/timer-settings.service';
 
 const [TIMER, ...OTHERS] = APP_PAGES.map((page) => page.path);
 
@@ -12,6 +13,7 @@ const [TIMER, ...OTHERS] = APP_PAGES.map((page) => page.path);
 export class LandscapeTimer {
   private readonly router = inject(Router);
   private readonly focusMode = inject(FocusModeService);
+  private readonly settings = inject(TimerSettingsService);
   private readonly url = toSignal(
     this.router.events.pipe(
       filter((event) => event instanceof NavigationEnd),
@@ -24,9 +26,13 @@ export class LandscapeTimer {
   constructor() {
     effect(() => {
       const landscape = this.focusMode.landscape();
+      const enabled = this.settings.landscapeTimer();
       const [, language, page, ...rest] = this.url().split(/[/?#]/);
       untracked(() => {
-        if (landscape) {
+        if (!enabled) {
+          // Turned off on the timer: stay there, with its menus.
+          this.cameFrom = null;
+        } else if (landscape) {
           this.goToTimer(language, rest.length === 0 ? page : '');
         } else {
           this.goBack(page);

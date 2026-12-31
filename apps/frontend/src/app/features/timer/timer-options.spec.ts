@@ -32,7 +32,7 @@ describe('TimerOptions', () => {
 
   it('offers the countdown only once inspection is on, and turns it off', () => {
     const switches = () => element.querySelectorAll<HTMLButtonElement>('[role="switch"]');
-    expect(switches()).toHaveLength(1);
+    expect(switches()).toHaveLength(2);
 
     switches()[0].click();
     fixture.detectChanges();
@@ -56,7 +56,21 @@ describe('TimerOptions', () => {
     TestBed.tick();
 
     expect(localStorage.getItem('rubiks-companion.time-entry')).toBe('typed');
-    expect(element.querySelector('[role="switch"]')).toBeNull();
+    expect(element.querySelector('[aria-labelledby="inspection-label"]')).toBeNull();
+  });
+
+  it('turns the landscape timer off, on this device', () => {
+    const landscape = element.querySelector<HTMLButtonElement>(
+      '[aria-labelledby="landscape-timer-label"]',
+    );
+    expect(landscape?.getAttribute('aria-checked')).toBe('true');
+
+    landscape?.click();
+    fixture.detectChanges();
+    TestBed.tick();
+
+    expect(landscape?.getAttribute('aria-checked')).toBe('false');
+    expect(localStorage.getItem('rubiks-companion.landscape-timer')).toBe('off');
   });
 
   it('leads to the app settings', () => {

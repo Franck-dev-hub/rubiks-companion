@@ -133,6 +133,30 @@ describe('StatsPage', () => {
     expect(element.querySelector('.time-curve__average--ao12')).not.toBeNull();
   });
 
+  it('gives the curve and the calendar a table, which follows the period', async () => {
+    await render(30);
+    const rows = (chart: string) =>
+      element.querySelectorAll(`app-${chart} .chart-table__table tbody tr`).length;
+    for (const toggle of element.querySelectorAll<HTMLButtonElement>('.chart-table__toggle')) {
+      toggle.click();
+    }
+    fixture.detectChanges();
+    expect(element.querySelector('.chart-table__toggle')?.getAttribute('aria-expanded')).toBe(
+      'true',
+    );
+    expect(
+      [...element.querySelectorAll('app-time-curve .chart-table__head')].map((e) => e.textContent),
+    ).toEqual(['Date', 'Solves', 'Best', 'ao5', 'ao12', 'ao100']);
+    expect(rows('time-curve')).toBe(30);
+    expect(rows('practice-calendar')).toBe(30);
+
+    click('.period-fields__preset', '7 d');
+
+    expect(rows('time-curve')).toBe(6);
+    // The calendar keeps the whole day the period starts in.
+    expect(rows('practice-calendar')).toBe(7);
+  });
+
   it('shows any two dates, starting from those of the solves', async () => {
     await render(30);
     const [from, to] = element.querySelectorAll<HTMLInputElement>('input[type="date"]');

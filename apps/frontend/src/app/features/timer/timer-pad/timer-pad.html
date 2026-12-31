@@ -74,10 +74,16 @@
       }
     </span>
   }
+  <span class="visually-hidden" role="status">
+    @if (announcement(); as said) {
+      {{ said.key | transloco: { time: said.time } }}
+    }
+  </span>
 </div>
 <!-- Keys built at run time, for the key check. -->
 <!--
   t(timer.inspection.inspecting, timer.inspection.plus-two, timer.inspection.dnf,
   timer.inspection.plus-twoHint, timer.inspection.dnfHint, timer.inspection.call,
-  timer.hint.touch, timer.hint.keys, timer.hint.release)
+  timer.hint.touch, timer.hint.keys, timer.hint.release,
+  timer.announce.time, timer.announce.plusTwo, timer.announce.dnf)
 -->

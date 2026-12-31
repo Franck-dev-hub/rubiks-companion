@@ -64,6 +64,11 @@
       "save": "Salva",
       "empty": "Scrivi prima un tempo.",
       "impossible": "I secondi arrivano a 59."
+    },
+    "announce": {
+      "time": "Tempo {time}",
+      "plusTwo": "Tempo {time}, penalità +2",
+      "dnf": "Tempo {time}, DNF"
     }
   },
   "settings": {
@@ -72,6 +77,8 @@
     "inspectionHint": "15 secondi per osservare il cubo.",
     "countdown": "Mostra il conto alla rovescia",
     "countdownHint": "Disattivato: come in gara.",
+    "landscapeTimer": "Timer in orizzontale",
+    "landscapeTimerHint": "Telefono in orizzontale: ogni scheda porta al timer a schermo intero.",
     "timeEntry": {
       "title": "Tempi",
       "timer": "Cronometro",
@@ -854,6 +861,13 @@
       "empty": "Nessun caso cronometrato per ora",
       "emptyText": "Allenati su un set: qui vedrai cosa ti rallenta.",
       "emptyPeriod": "Nessun esercizio in questo periodo."
+    },
+    "table": {
+      "show": "Mostra la tabella",
+      "date": "Data",
+      "solves": "Risoluzioni",
+      "best": "Migliore",
+      "drills": "Esercizi"
     }
   },
   "trainer": {

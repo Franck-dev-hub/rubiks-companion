@@ -6,6 +6,7 @@
     type="button"
     class="stats-panel__toggle"
     [class.stats-panel__toggle--focused]="focused()"
+    [class.stats-panel__toggle--sideways]="focusMode.sideways()"
     [attr.aria-expanded]="!panelCollapsed()"
     [attr.aria-label]="(panelCollapsed() ? 'timer.expandPanel' : 'timer.collapsePanel') | transloco"
     [attr.title]="(panelCollapsed() ? 'timer.expandPanel' : 'timer.collapsePanel') | transloco"
@@ -18,6 +19,7 @@
   #panel
   class="stats-panel"
   [class.stats-panel--focused]="focused()"
+  [class.stats-panel--sideways]="focusMode.sideways()"
   [class.stats-panel--dragging]="drag() !== null"
   [style.height.px]="drag()?.height"
   [style.bottom.px]="drag()?.bottom"

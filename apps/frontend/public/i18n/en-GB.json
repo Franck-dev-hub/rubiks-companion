@@ -64,6 +64,11 @@
       "save": "Save",
       "empty": "Type a time first.",
       "impossible": "Seconds only go up to 59."
+    },
+    "announce": {
+      "time": "Time {time}",
+      "plusTwo": "Time {time}, penalty +2",
+      "dnf": "Time {time}, DNF"
     }
   },
   "settings": {
@@ -72,6 +77,8 @@
     "inspectionHint": "15 seconds to look at the cube.",
     "countdown": "Show the countdown",
     "countdownHint": "Off: as in competition.",
+    "landscapeTimer": "Landscape timer",
+    "landscapeTimerHint": "Phone on its side: every tab leads to the full-screen timer.",
     "timeEntry": {
       "title": "Times",
       "timer": "Timer",
@@ -854,6 +861,13 @@
       "empty": "No timed case yet",
       "emptyText": "Train on a set: you will see here what slows you down.",
       "emptyPeriod": "No drill over this period."
+    },
+    "table": {
+      "show": "Show the table",
+      "date": "Date",
+      "solves": "Solves",
+      "best": "Best",
+      "drills": "Drills"
     }
   },
   "trainer": {

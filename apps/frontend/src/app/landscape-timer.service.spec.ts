@@ -4,6 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
 import { FocusModeService } from './core/focus-mode.service';
+import { TimerSettingsService } from './core/timer-settings.service';
 import { LandscapeTimer } from './landscape-timer.service';
 
 @Component({ template: '' })
@@ -37,7 +38,10 @@ describe('LandscapeTimer', () => {
     await settle();
   }
 
-  beforeEach(() => landscape.next({ matches: false }));
+  beforeEach(() => {
+    localStorage.clear();
+    landscape.next({ matches: false });
+  });
 
   it('goes to the timer from a tab, and back once upright', async () => {
     const router = await open('/fr/cubes');
@@ -71,6 +75,26 @@ describe('LandscapeTimer', () => {
     await hold(true);
     TestBed.inject(FocusModeService).busy.set(true);
 
+    await hold(false);
+
+    expect(router.url).toBe('/fr/timer');
+  });
+
+  it('leaves every tab alone once the setting is off', async () => {
+    localStorage.setItem('rubiks-companion.landscape-timer', 'off');
+    const router = await open('/fr/stats');
+
+    await hold(true);
+
+    expect(router.url).toBe('/fr/stats');
+  });
+
+  it('stays on the timer when the setting is turned off there', async () => {
+    const router = await open('/fr/cubes');
+    await hold(true);
+
+    TestBed.inject(TimerSettingsService).landscapeTimer.set(false);
+    await settle();
     await hold(false);
 
     expect(router.url).toBe('/fr/timer');
