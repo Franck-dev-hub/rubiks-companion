@@ -1,44 +1,52 @@
-import { Component, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import {
+  Component,
+  ElementRef,
+  Injector,
+  afterNextRender,
+  computed,
+  inject,
+  output,
+  signal,
+  viewChildren,
+} from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { LanguageService } from '../../../core/i18n/language.service';
 import { CubesService } from '../../../shared/cubes/cubes.service';
 import { EventId, eventById } from '../../../shared/cubes/events';
+import { BackupService } from '../backup/backup.service';
 import { CsTimerSession, parseCsTimer } from './cstimer';
 import { CsTimerImportService, ImportReport } from './cstimer-import.service';
+import { ImportCard, ImportRow, NEW, SKIP } from './import-card';
 
-const NEW = 'new';
-const SKIP = 'skip';
-
-interface Row {
-  session: CsTimerSession;
-  // A trainer goes to the 3x3x3, if the user imports it at all.
-  event: EventId;
-  // A cube id, NEW or SKIP.
-  cube: string;
-  // A session id or NEW.
-  target: string;
-}
-
-// The steps of a csTimer import: the file, where each of its sessions goes, then what came in.
+// One way in for every file: a backup is loaded at once, a csTimer export first asks where its sessions go.
 @Component({
-  selector: 'app-cstimer-import',
-  imports: [RouterLink, TranslocoPipe],
-  templateUrl: './cstimer-import.html',
-  styleUrl: './cstimer-import.scss',
+  selector: 'app-times-import',
+  imports: [ImportCard, TranslocoPipe],
+  templateUrl: './times-import.html',
+  styleUrl: './times-import.scss',
 })
-export class CsTimerImport {
-  protected readonly language = inject(LanguageService).language;
+export class TimesImport {
   private readonly cubes = inject(CubesService);
   private readonly importer = inject(CsTimerImportService);
+  private readonly backup = inject(BackupService);
 
-  protected readonly NEW = NEW;
-  protected readonly SKIP = SKIP;
+  readonly finished = output();
+
   protected readonly fileName = signal<string | null>(null);
   protected readonly invalid = signal(false);
-  protected readonly rows = signal<Row[]>([]);
+  protected readonly rows = signal<ImportRow[]>([]);
+  // One card open at a time, above the others.
+  protected readonly opened = signal<number | null>(null);
+  protected readonly order = computed(() => {
+    const [opened, places] = [this.opened(), [...this.rows().keys()]];
+
+    return opened === null ? places : [opened, ...places.filter((index) => index !== opened)];
+  });
+  private readonly cards = viewChildren<ElementRef<HTMLElement>>('card');
+  private readonly injector = inject(Injector);
   protected readonly phase = signal<'choose' | 'importing' | 'done' | 'failed'>('choose');
   protected readonly report = signal<ImportReport | null>(null);
+  // An object, for a backup that brings no new solve is one too.
+  protected readonly restored = signal<{ solves: number } | null>(null);
   protected readonly total = computed(() =>
     this.rows().reduce((sum, row) => sum + row.session.solves.length, 0),
   );
@@ -56,20 +64,40 @@ export class CsTimerImport {
       return;
     }
 
-    const sessions = parseCsTimer(await file.text());
     this.fileName.set(file.name);
-    this.invalid.set(sessions === null);
-    this.rows.set((sessions ?? []).map((session) => this.defaultRow(session)));
+    this.invalid.set(false);
+    this.rows.set([]);
+    this.opened.set(null);
+    this.phase.set('importing');
+    try {
+      const content = await file.text();
+      const solves = await this.backup.restore(content);
+      if (solves !== null) {
+        this.restored.set({ solves });
+        this.phase.set('done');
+
+        return;
+      }
+      const sessions = parseCsTimer(content);
+      this.invalid.set(sessions === null);
+      this.rows.set((sessions ?? []).map((session) => this.defaultRow(session)));
+      this.phase.set('choose');
+    } catch {
+      this.phase.set('failed');
+    }
   }
 
-  protected cubesFor(row: Row): { id: string; name: string | null; puzzle: string }[] {
-    const puzzle = eventById(row.event).puzzle;
-
-    return this.cubes.cubes().filter((cube) => cube.puzzle === puzzle);
-  }
-
-  protected sessionsFor(row: Row): { id: string; name: string | null }[] {
-    return row.cube === NEW || row.cube === SKIP ? [] : this.cubes.sessionsOf(row.cube, row.event);
+  // The card changes place: the focus and the view follow it.
+  protected toggle(index: number): void {
+    this.opened.set(this.opened() === index ? null : index);
+    afterNextRender(
+      () => {
+        const card = this.cards()[this.order().indexOf(index)]?.nativeElement;
+        card?.querySelector('button')?.focus({ preventScroll: true });
+        card?.scrollIntoView({ block: 'nearest' });
+      },
+      { injector: this.injector },
+    );
   }
 
   protected setCube(index: number, cube: string): void {
@@ -78,6 +106,10 @@ export class CsTimerImport {
 
   protected setTarget(index: number, target: string): void {
     this.update(index, (row) => ({ ...row, target }));
+  }
+
+  protected setName(index: number, name: string): void {
+    this.update(index, (row) => ({ ...row, name }));
   }
 
   protected async run(): Promise<void> {
@@ -91,6 +123,7 @@ export class CsTimerImport {
               session: row.session,
               event: row.event,
               cubeId: row.cube === NEW ? null : row.cube,
+              cubeName: row.name.trim() || row.session.name,
               sessionId: row.target === NEW ? null : row.target,
             })),
         ),
@@ -102,7 +135,7 @@ export class CsTimerImport {
   }
 
   // A cube named as the csTimer session is taken as the same one, else a new cube is made.
-  private defaultRow(session: CsTimerSession): Row {
+  private defaultRow(session: CsTimerSession): ImportRow {
     const event = session.event ?? '333';
     const puzzle = eventById(event).puzzle;
     const same = this.cubes
@@ -112,14 +145,20 @@ export class CsTimerImport {
       );
     const cube = session.event === null ? SKIP : (same?.id ?? NEW);
 
-    return { session, event, cube, target: this.firstSession(cube, event) };
+    return {
+      session,
+      event,
+      cube,
+      target: this.firstSession(cube, event),
+      name: session.name,
+    };
   }
 
   private firstSession(cube: string, event: EventId): string {
     return cube === NEW || cube === SKIP ? NEW : (this.cubes.sessionsOf(cube, event)[0]?.id ?? NEW);
   }
 
-  private update(index: number, change: (row: Row) => Row): void {
+  private update(index: number, change: (row: ImportRow) => ImportRow): void {
     this.rows.update((rows) => rows.map((row, at) => (at === index ? change(row) : row)));
   }
 }

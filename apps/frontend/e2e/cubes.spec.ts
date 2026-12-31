@@ -92,13 +92,14 @@ test('takes the data out as a file, then brings it back to an empty browser', { 
 
   await page.goto('/fr/settings');
   const saved = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Télécharger' }).click();
+  await page.locator('app-solves-section').getByRole('button', { name: 'Exporter' }).click();
   const file = await (await saved).path();
 
   const other = await (await browser.newContext({ locale: 'fr-FR' })).newPage();
   await signIn(other);
   await other.goto('/fr/settings');
-  await other.locator('app-backup-rows input').setInputFiles(file);
+  await other.getByRole('button', { name: 'Importer' }).click();
+  await other.locator('app-times-import input').setInputFiles(file);
   await expect(other.getByText('Sauvegarde rechargée')).toBeVisible();
   await other.goto('/fr/cubes');
   await expect(other.locator('.cube-card__fold').filter({ hasText: 'Mon GAN' })).toBeVisible();

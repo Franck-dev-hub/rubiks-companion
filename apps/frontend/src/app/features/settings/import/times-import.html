@@ -1,0 +1,116 @@
+<div class="times-import">
+  @switch (phase()) {
+    @case ('done') {
+      @if (restored(); as count) {
+        <p class="times-import__report" role="status">
+          {{ 'backup.restored' | transloco: { count: count.solves } }}
+        </p>
+      }
+      @if (report(); as done) {
+        <p class="times-import__report" role="status">
+          {{ 'import.imported' | transloco: { count: done.imported } }}
+          @if (done.duplicates > 0) {
+            {{ 'import.duplicates' | transloco: { count: done.duplicates } }}
+          }
+          @if (done.unreadable > 0) {
+            {{ 'import.unreadable' | transloco: { count: done.unreadable } }}
+          }
+        </p>
+      }
+      <button type="button" class="times-import__primary" (click)="finished.emit()">
+        {{ 'import.finish' | transloco }}
+      </button>
+    }
+    @default {
+      <p class="times-import__intro">{{ 'import.intro' | transloco }}</p>
+
+      <label class="times-import__file">
+        <input
+          class="times-import__input"
+          type="file"
+          [disabled]="phase() === 'importing'"
+          accept=".txt,.json,text/plain,application/json"
+          (change)="onFile($event)"
+        />
+        <svg
+          aria-hidden="true"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M6 3h8l4 4v14H6z" />
+          <path d="M14 3v4h4" />
+        </svg>
+        <span class="times-import__file-text">
+          @if (fileName(); as name) {
+            <span class="times-import__file-name">{{ name }}</span>
+            @if (!invalid() && (rows().length > 0 || phase() === 'choose')) {
+              <span class="times-import__file-detail">{{
+                'import.summary' | transloco: { sessions: rows().length, solves: total() }
+              }}</span>
+            }
+          } @else {
+            <span class="times-import__file-name">{{ 'import.choose' | transloco }}</span>
+          }
+        </span>
+        @if (fileName() !== null) {
+          <span class="times-import__change">{{ 'import.change' | transloco }}</span>
+        }
+      </label>
+      @if (invalid()) {
+        <p class="times-import__error" role="alert">{{ 'import.invalid' | transloco }}</p>
+      }
+
+      @if (phase() === 'failed') {
+        <p class="times-import__error" role="alert">{{ 'import.failed' | transloco }}</p>
+      }
+
+      @if (rows().length > 0) {
+        <ol class="times-import__rows">
+          @for (index of order(); track index) {
+            @let row = rows()[index];
+            <li
+              #card
+              class="times-import__row"
+              [class.times-import__row--open]="opened() === index"
+            >
+              <app-import-card
+                [row]="row"
+                [open]="opened() === index"
+                (toggled)="toggle(index)"
+                (cube)="setCube(index, $event)"
+                (target)="setTarget(index, $event)"
+                (name)="setName(index, $event)"
+              />
+            </li>
+          }
+        </ol>
+
+        <button
+          type="button"
+          class="times-import__primary"
+          [disabled]="count() === 0 || phase() === 'importing'"
+          (click)="run()"
+        >
+          {{
+            (phase() === 'importing' ? 'import.importing' : 'import.submit')
+              | transloco: { count: count() }
+          }}
+        </button>
+      } @else {
+        <h3 class="times-import__source">{{ 'import.fromCsTimer' | transloco }}</h3>
+        <ol class="times-import__steps">
+          <li>{{ 'import.step1' | transloco }}</li>
+          <li>{{ 'import.step2' | transloco }}</li>
+          <li>{{ 'import.step3' | transloco }}</li>
+          <li>{{ 'import.step4' | transloco }}</li>
+        </ol>
+      }
+    }
+  }
+</div>

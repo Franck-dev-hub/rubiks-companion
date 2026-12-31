@@ -40,7 +40,7 @@ describe('CsTimerImportService', () => {
     const selected = cubes.cube()?.id;
 
     const report = await importer.run([
-      { session: BLUE, event: '333', cubeId: null, sessionId: null },
+      { session: BLUE, event: '333', cubeId: null, cubeName: 'Blue cube', sessionId: null },
     ]);
 
     expect(report).toEqual({ imported: 2, duplicates: 0, unreadable: 1 });
@@ -60,17 +60,32 @@ describe('CsTimerImportService', () => {
 
   it('adds nothing when the same file comes again', async () => {
     const cubeId = cubes.cube()!.id;
-    await importer.run([{ session: BLUE, event: '333', cubeId, sessionId: null }]);
+    await importer.run([{ session: BLUE, event: '333', cubeId, cubeName: '', sessionId: null }]);
 
-    const again = await importer.run([{ session: BLUE, event: '333', cubeId, sessionId: null }]);
+    const again = await importer.run([
+      { session: BLUE, event: '333', cubeId, cubeName: '', sessionId: null },
+    ]);
 
     expect(again).toEqual({ imported: 0, duplicates: 2, unreadable: 1 });
+  });
+
+  it('puts two csTimer sessions in one new cube when they share its name', async () => {
+    const place = { event: '333' as const, cubeId: null, sessionId: null };
+
+    await importer.run([
+      { ...place, session: BLUE, cubeName: 'GAN 12' },
+      { ...place, session: { ...BLUE, name: 'PLL' }, cubeName: 'gan 12' },
+    ]);
+
+    const made = cubes.cubes().filter((each) => each.name?.toLowerCase() === 'gan 12');
+    expect(made).toHaveLength(1);
+    expect(cubes.sessionsOf(made[0].id, '333').map((each) => each.name)).toEqual([null, 'PLL']);
   });
 
   it('opens a session named after the csTimer one on a cube already there', async () => {
     const cubeId = cubes.cube()!.id;
 
-    await importer.run([{ session: BLUE, event: '333oh', cubeId, sessionId: null }]);
+    await importer.run([{ session: BLUE, event: '333oh', cubeId, cubeName: '', sessionId: null }]);
 
     expect(cubes.sessionsOf(cubeId, '333oh').map((session) => session.name)).toEqual([
       null,

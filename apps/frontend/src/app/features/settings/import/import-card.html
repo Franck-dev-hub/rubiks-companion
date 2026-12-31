@@ -1,0 +1,91 @@
+<button
+  type="button"
+  class="import-card__head"
+  [attr.aria-expanded]="open()"
+  (click)="toggled.emit()"
+>
+  <span class="import-card__top">
+    <app-cube-icon class="import-card__icon" [cube]="icon()" [paint]="paint()" />
+    <span class="import-card__place" [class.import-card__place--skipped]="row().cube === SKIP">
+      @if (row().cube === SKIP) {
+        {{ 'import.skipped' | transloco }}
+      } @else if (chosen(); as kept) {
+        {{ kept.name ?? ('puzzles.' + kept.puzzle | transloco) }}
+      } @else {
+        {{ 'import.toNewCube' | transloco }}
+      }
+    </span>
+  </span>
+  <span class="import-card__name">{{ row().session.name }}</span>
+  <span class="import-card__detail">{{
+    'import.solves' | transloco: { count: row().session.solves.length }
+  }}</span>
+  <span class="import-card__pills">
+    @if (row().session.event === null) {
+      <span class="import-card__pill import-card__pill--training">{{
+        'app.pages.trainer' | transloco
+      }}</span>
+    }
+    @for (best of bests(); track best.kind) {
+      <span class="import-card__pill" [class]="'import-card__pill--' + best.kind"
+        >{{ best.kind === 'pb' ? 'PB' : best.kind }} {{ best.time }}</span
+      >
+    }
+  </span>
+</button>
+@if (open()) {
+  <span class="import-card__choices">
+    <label class="import-card__choice">
+      {{ 'import.cube' | transloco }}
+      <select
+        class="import-card__control"
+        [value]="row().cube"
+        (change)="cube.emit($any($event.target).value)"
+      >
+        @for (each of cubes(); track each.id) {
+          <option [value]="each.id" [selected]="row().cube === each.id">
+            {{ each.name ?? ('puzzles.' + each.puzzle | transloco) }}
+          </option>
+        }
+        <option [value]="NEW" [selected]="row().cube === NEW">
+          {{ 'import.toNewCube' | transloco }}
+        </option>
+        <option [value]="SKIP" [selected]="row().cube === SKIP">
+          {{ 'import.skip' | transloco }}
+        </option>
+      </select>
+    </label>
+    @if (row().cube === NEW) {
+      <label class="import-card__choice">
+        {{ 'import.cubeName' | transloco }}
+        <input
+          class="import-card__control"
+          type="text"
+          autocomplete="off"
+          [attr.maxlength]="nameMaxLength"
+          [placeholder]="row().session.name"
+          [value]="row().name"
+          (input)="name.emit($any($event.target).value)"
+        />
+      </label>
+    } @else if (row().cube !== SKIP) {
+      <label class="import-card__choice">
+        {{ 'import.session' | transloco }}
+        <select
+          class="import-card__control"
+          [value]="row().target"
+          (change)="target.emit($any($event.target).value)"
+        >
+          @for (session of sessions(); track session.id) {
+            <option [value]="session.id" [selected]="row().target === session.id">
+              {{ session.name ?? ('sessions.default' | transloco) }}
+            </option>
+          }
+          <option [value]="NEW" [selected]="row().target === NEW">
+            {{ 'import.newSession' | transloco: { name: row().session.name } }}
+          </option>
+        </select>
+      </label>
+    }
+  </span>
+}

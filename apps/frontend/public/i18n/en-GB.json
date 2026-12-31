@@ -12,10 +12,10 @@
   },
   "localData": {
     "device": "Your times, cubes and training stay on the device where you record them.",
-    "saved": "Backup downloaded",
+    "saved": "Times exported",
     "beta": {
       "warning": "App under construction, an update may erase your times and your account.",
-      "save": "Back up my times",
+      "save": "Export my times",
       "close": "Close"
     }
   },
@@ -81,7 +81,6 @@
     }
   },
   "settings": {
-    "title": "Settings",
     "inspection": "Inspection (competition mode)",
     "inspectionHint": "15 seconds to look at the cube.",
     "countdown": "Show the countdown",
@@ -260,23 +259,26 @@
     "clockBack": "Back side"
   },
   "import": {
-    "title": "Import from csTimer",
-    "hint": "Bring in your csTimer history.",
+    "title": "Import my times",
+    "open": "Import",
+    "intro": "Choose a Rubik's Companion backup or a csTimer export. The times are added to those on this device.",
+    "fromCsTimer": "From csTimer",
     "step1": "Open csTimer in another tab.",
     "step2": "In Export, save your times to a file.",
-    "step3": "Choose that file below.",
+    "step3": "Choose that file above.",
     "step4": "Say where each session goes.",
     "choose": "Choose the file",
     "change": "Change",
     "summary": "{sessions, plural, one {# session} other {# sessions}}, {solves, plural, one {# solve} other {# solves}}",
-    "invalid": "This file is not a csTimer export.",
+    "invalid": "File not recognised. Choose a Rubik's Companion backup or a csTimer export.",
     "solves": "{count, plural, one {# solve} other {# solves}}",
-    "notWca": "A trainer, not a WCA event: imported as 3x3x3.",
     "cube": "Cube",
     "session": "Session",
-    "newCube": "New cube: {name}",
+    "toNewCube": "New cube",
+    "cubeName": "Cube name",
     "newSession": "New session: {name}",
     "skip": "Don't import",
+    "skipped": "Not imported",
     "submit": "{count, plural, =0 {Nothing to import} one {Import # solve} other {Import # solves}}",
     "importing": "Importing…",
     "imported": "{count, plural, =0 {No solve imported.} one {# solve imported.} other {# solves imported.}}",
@@ -1311,14 +1313,9 @@
     "reset": "Back to the first view"
   },
   "backup": {
-    "save": "Back up your times",
-    "download": "Download",
-    "restore": "Load a backup",
-    "restoreHint": "It is added to what this device already holds.",
-    "choose": "Choose",
-    "restored": "{count, plural, =0 {Backup loaded, no new time.} one {Backup loaded, # time added.} other {Backup loaded, # times added.}}",
-    "invalid": "This file is not a Rubik's Companion backup.",
-    "failed": "The backup could not be loaded. Try again."
+    "save": "Export my times",
+    "download": "Export",
+    "restored": "{count, plural, =0 {Backup loaded, no new time.} one {Backup loaded, # time added.} other {Backup loaded, # times added.}}"
   },
   "filters": {
     "title": "Filters",
