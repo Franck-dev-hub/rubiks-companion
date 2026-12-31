@@ -1,5 +1,5 @@
 {
-    "version": "b943fbd",
+    "version": "b69d151",
     "answers": {
         "name": "Rubik's Companion",
         "slug": "rubiks-companion",
@@ -1143,7 +1143,7 @@
         "apps/desktop/.gitignore": "87cc8ebab011d12cedd2f8141ef5f42e78a23973e6ba0a033a968a215888a50a",
         "apps/desktop/electron-builder.yml": "5bc18b1cc8770b8ffef3fea344a7e03daeddf07765a092155491e679be8c8999",
         "apps/desktop/manifest.mjs": "3e0f2628809e2d83dd09d6a4bf81377f6c3a314ddb38fd85c960483021bb132c",
-        "apps/desktop/package.mjs": "fcdbda2bb8287d375c4e4d65e7cefb6841941695a9dea75d84081dc36496e2a6",
+        "apps/desktop/package.mjs": "902ffb3a71080d0c2bbf0eb31b15f392ac87c0593d0d95904038886c20ee0611",
         "apps/desktop/src/external-login.ts": "0d00337ad4beb6df2cf8493008a76a86c19d54b19bb0291d9d5b916e4debba5a",
         "apps/desktop/src/main.ts": "d747f5299c0af6f555dd6fe75797efae700a3ad7fbe5f321d156c8e70bb79299",
         "apps/desktop/src/preload.ts": "c76bd58d3eb9e9f840cb71984263374eb09b4a972ce97f28cec2b3779e465018",
@@ -1491,7 +1491,7 @@
         "docs/base/i18n.md": "71b304bae487f49aef17701b4fe36380d160f7ef8e811756c847f8e31f9018c4",
         "docs/base/index.md": "9e0c0e43592c14038d4ef75b9ae7dd95358510f844013f8b65b1ae49293b47d6",
         "docs/base/manual-steps.md": "4734044576bc5fa96b34fcea194ca8c1a434bb4193f97fff9751fd23f7323e2d",
-        "docs/base/native-builds.md": "c8fdafd01a638210b8e2995a7d6dee8e4c6fbc259e6ca9f523d7dd043874f6fc",
+        "docs/base/native-builds.md": "cdb6f53a9cc036d957727715ebe56dc4a3f995a7f3b0fe90e77940d95e84780e",
         "docs/base/options.md": "bb9455fbba09d88de0e13f896452c89527dde7432cd8f8c941579cb78fcbd522",
         "docs/base/processing-register.md": "faf43f50429d0c34c82917f59b6bb2cfdc262e4f6fbe71056afe2f6f7c4e1bb8",
         "docs/base/proxy.md": "52ef7eaf658ffaa0b7dd64832135fcfec79a5d1ed28ee624bc75ace122f379bc",
