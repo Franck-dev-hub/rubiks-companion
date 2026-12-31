@@ -601,7 +601,6 @@
     },
     "different": "Aller à une étape",
     "cube": {
-      "reset": "Remettre la vue",
       "play": "Revoir les gestes",
       "restart": "Remettre le cube à neuf",
       "rewind": "Revenir au départ"

@@ -10,6 +10,15 @@
         [angle]="angle()"
       />
       <app-cube-arrows class="algorithm-player__arrows" [turntable]="turntable" />
+      <button
+        class="algorithm-player__reset"
+        type="button"
+        [attr.aria-label]="'cubeView.reset' | transloco"
+        [title]="'cubeView.reset' | transloco"
+        (click)="turntable.reset()"
+      >
+        <app-icon class="algorithm-player__icon" [icon]="icons.resetView" />
+      </button>
     }
   </div>
   <div class="algorithm-player__controls">

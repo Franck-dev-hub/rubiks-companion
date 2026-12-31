@@ -10,7 +10,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { IconRotate, IconX } from '@tabler/icons-angular';
+import { IconFocusCentered, IconX } from '@tabler/icons-angular';
 import { TimerSettingsService } from '../../../core/timer-settings.service';
 import { scrambledFacelets } from '../../../shared/cube/cube-pattern';
 import { CubeArrows } from '../../../shared/cube/cube-arrows';
@@ -36,7 +36,7 @@ export class PreviewSheet {
   protected readonly turntable = viewChild(CubeTurntable);
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 
-  protected readonly icons = { close: IconX, reset: IconRotate };
+  protected readonly icons = { close: IconX, reset: IconFocusCentered };
   protected readonly views = ['flat', '3d'] as const;
   readonly isOpen = signal(false);
   protected readonly solid = computed(() => this.scramble.previewed()?.puzzle === '333');

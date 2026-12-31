@@ -601,7 +601,6 @@
     },
     "different": "Go to a step",
     "cube": {
-      "reset": "Reset the view",
       "play": "Play the moves again",
       "restart": "Solve the cube again",
       "rewind": "Back to the start"
