@@ -990,6 +990,7 @@
     "train": "Allenati",
     "average": "Media",
     "targetTime": "obiettivo {time}",
+    "verdict": "Riuscito",
     "nextReview": "Prossimo ripasso:",
     "showCard": "Rivedi la scheda",
     "otherCases": "Altri casi",

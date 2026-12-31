@@ -19,9 +19,11 @@ import { ALGORITHM_SETS, TrainerCase } from '../../shared/training/algorithm-set
 import { CaseCard } from './case-card';
 import { CasePicture } from './case-picture';
 import { randomCross, randomRest } from './cross-solver';
+import { Drill } from '../../core/drill';
 import { DrillsService, NewDrill, SETUP_GENERATOR } from '../../shared/training/drills.service';
 import { BOX_DELAYS_DAYS, CaseProgress } from '../../shared/training/leitner';
 import { CaseNames } from './case-names.service';
+import { drillExit } from './drill-exit';
 import { filterNamed } from './library';
 import { CaseResult, SessionEnd, time } from './session-end';
 import { SessionItem, TrainingSessionService } from './training-session.service';
@@ -69,29 +71,16 @@ export class DrillPage {
   protected readonly driver = inject(TOUCH_SCREEN) ? 'touch' : 'keys';
   protected readonly time = time;
   protected readonly caseLabel = inject(CaseNames).label;
-  protected readonly target = computed(() => {
-    const item = this.item();
-
-    return item === null ? null : this.drills.target(item.set.id, item.trainerCase.id);
-  });
+  protected readonly backIn = (progress: CaseProgress) => BOX_DELAYS_DAYS[progress.box];
+  // Frozen when the timer stops, before the drill is saved and counts in its own target.
+  protected readonly target = signal<number | null>(null);
   protected readonly underTarget = computed(() => {
     const target = this.target();
 
     return target !== null && this.elapsed() <= target;
   });
-  protected readonly quitLink = computed(() => {
-    if (this.set() === 'due') {
-      return ['/trainer'];
-    }
-
-    return ['/trainer', this.set(), ...(this.caseId() === undefined ? [] : ['case'])];
-  });
-  protected readonly quitParams = computed(() =>
-    this.caseId() === undefined ? null : { caseId: this.caseId() },
-  );
-  protected readonly title = computed(() =>
-    this.set() === 'due' ? 'trainer.review' : `trainer.sets.${this.set()}.name`,
-  );
+  protected readonly saved = signal(0);
+  protected readonly exit = computed(() => drillExit(this.set(), this.caseId()));
 
   protected readonly results = signal<readonly CaseResult[]>([]);
   protected readonly more = computed(() =>
@@ -111,6 +100,9 @@ export class DrillPage {
   private startedAt = 0;
   private recognisedAt = 0;
   private frame = 0;
+  private previousMs: number | null = null;
+  // Saved when the timer stops, so leaving the page in any way keeps it.
+  private saving: Promise<Drill> | null = null;
   // The first drill of a case counts. Failed or slow, the case comes back once at the end.
   private readonly attempted = new Set<string>();
 
@@ -170,9 +162,9 @@ export class DrillPage {
   }
 
   private quit(): void {
-    const [root, ...rest] = this.quitLink();
-    void this.router.navigate(['/', this.language.language(), root.slice(1), ...rest], {
-      queryParams: this.quitParams(),
+    const [root, ...rest] = this.exit().link;
+    void this.router.navigate([`/${this.language.language()}${root}`, ...rest], {
+      queryParams: this.exit().params,
     });
   }
 
@@ -192,10 +184,19 @@ export class DrillPage {
         cancelAnimationFrame(this.frame);
         this.executionMs.set(at - this.recognisedAt);
         this.elapsed.set(at - this.startedAt);
-        this.outcome.set(this.drills.preview(this.newDrill(false)));
-        this.phase.set('result');
+        this.stop();
         break;
     }
+  }
+
+  private stop(): void {
+    const { set, trainerCase } = this.item()!;
+    this.target.set(this.drills.target(set.id, trainerCase.id));
+    this.previousMs = this.drills.lastTimeOf(trainerCase.id);
+    this.outcome.set(this.drills.preview(this.newDrill()));
+    this.saving = this.drills.add(this.newDrill());
+    this.saved.update((saved) => saved + 1);
+    this.phase.set('result');
   }
 
   protected async finish(failed: boolean): Promise<void> {
@@ -207,8 +208,9 @@ export class DrillPage {
     const item = this.item()!;
     const { id } = item.trainerCase;
     const passed = !failed && (this.target() === null || this.underTarget());
-    const previousMs = this.drills.lastTimeOf(id);
-    await this.drills.add(this.newDrill(failed));
+    const { previousMs } = this;
+    // Failed rewrites the saved drill, so it counts once.
+    await this.saving!.then((drill) => (failed ? this.drills.markFailed(drill) : undefined));
     if (this.caseId() !== undefined) {
       this.queue.update((queue) => [...queue, item]);
     } else if (!this.attempted.has(id)) {
@@ -231,10 +233,6 @@ export class DrillPage {
     this.attempted.clear();
     this.queue.update((queue) => [...queue, ...more]);
     await this.prepare();
-  }
-
-  protected backIn(progress: CaseProgress): number {
-    return BOX_DELAYS_DAYS[progress.box];
   }
 
   private async start(): Promise<void> {
@@ -279,7 +277,7 @@ export class DrillPage {
     }
   }
 
-  private newDrill(failed: boolean): NewDrill {
+  private newDrill(): NewDrill {
     const item = this.item()!;
 
     return {
@@ -287,7 +285,7 @@ export class DrillPage {
       setId: item.set.id,
       recognitionMs: this.recognitionMs(),
       executionMs: this.executionMs(),
-      failed,
+      failed: false,
     };
   }
 

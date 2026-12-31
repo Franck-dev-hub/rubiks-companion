@@ -187,6 +187,12 @@
     font-variant-numeric: tabular-nums;
   }
 
+  &__verdict {
+    margin: 0;
+    font-weight: 600;
+    text-align: center;
+  }
+
   &__outcome {
     display: flex;
     align-items: center;

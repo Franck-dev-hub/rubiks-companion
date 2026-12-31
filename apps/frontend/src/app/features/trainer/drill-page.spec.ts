@@ -77,6 +77,7 @@ describe('DrillPage', () => {
     space(3_500);
     space(4_000);
     await key('r');
+    await settle(fixture, () => element.querySelector('.drill__setup') !== null);
     const drills = await (await store).all('drills');
     expect(drills.map((drill) => drill.failed).sort()).toEqual([false, false, false, true]);
   });
@@ -119,7 +120,8 @@ describe('DrillPage', () => {
     (element.querySelector('.drill__secondary') as HTMLButtonElement).click();
     await settle(fixture, () => element.querySelector('.case-card') !== null);
 
-    expect((await (await store).all('drills'))[1].failed).toBe(true);
+    const drills = await (await store).all('drills');
+    expect(drills.map((drill) => drill.failed)).toEqual([false, true]);
     expect(element.querySelector('.drill__progress')?.textContent?.trim()).toBe('2 / 5');
   });
 
@@ -163,19 +165,37 @@ describe('DrillPage', () => {
     expect(element.querySelector('.drill__progress')?.textContent?.trim()).toBe('1 / 2');
   });
 
-  it('drills one case again and again from its page', async () => {
-    const { fixture, element, space } = await render('pll', 'pll/y');
+  it('saves the drill when the timer stops, before any button', async () => {
+    const { element, space } = await render('pll-2look', undefined, ['pll/t']);
     space(1_000);
     space(1_500);
     space(2_000);
+    let drills: Drill[] = [];
+    for (let tries = 0; tries < 50 && drills.length < 2; tries += 1) {
+      await new Promise((resolve) => setTimeout(resolve, 10));
+      drills = await (await store).all('drills');
+    }
+
+    expect(drills[1]).toEqual(expect.objectContaining({ caseId: 'pll/t', failed: false }));
+    expect(element.querySelector('.drill__verdict')?.textContent?.trim()).toBe('Passed');
+  });
+
+  it('drills one case again and again from its page', async () => {
+    const { fixture, element, space } = await render('pll', 'pll/y');
+    const count = () => element.querySelector('.drill__progress')?.textContent?.trim();
+    space(1_000);
+    space(1_500);
+    space(2_000);
+    expect(count()).toBe('1 drill');
     (element.querySelector('.drill__primary') as HTMLButtonElement).click();
     await settle(fixture, () => element.querySelector('.drill__setup') !== null);
 
-    expect(element.querySelector('.drill__progress')?.textContent?.trim()).toBe('1 drill');
+    expect(count()).toBe('1 drill');
     space(3_000);
     space(3_500);
     space(4_000);
     expect(element.querySelector('.drill__heading')?.textContent?.trim()).toBe('Y-perm');
+    expect(count()).toBe('2 drills');
   });
 });
 

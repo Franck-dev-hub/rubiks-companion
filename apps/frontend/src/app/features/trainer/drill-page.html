@@ -2,17 +2,17 @@
   <header class="drill__bar">
     <a
       class="drill__back"
-      [routerLink]="[quitLink()[0] | appLink, ...quitLink().slice(1)]"
-      [queryParams]="quitParams()"
+      [routerLink]="[exit().link[0] | appLink, ...exit().link.slice(1)]"
+      [queryParams]="exit().params"
     >
       <app-icon class="drill__icon" [icon]="icons.quit" />
       {{ 'trainer.quit' | transloco }}
       <kbd class="drill__key">{{ 'trainer.keys.escape' | transloco }}</kbd>
     </a>
-    <span class="drill__title">{{ title() | transloco }}</span>
+    <span class="drill__title">{{ exit().title | transloco }}</span>
     @if (caseId() !== undefined) {
       <span class="drill__progress">{{
-        'trainer.drillCount' | transloco: { count: position() }
+        'trainer.drillCount' | transloco: { count: saved() }
       }}</span>
     } @else if (phase() !== 'done' && total() > 0) {
       <span class="drill__progress">{{ position() + 1 }} / {{ queue().length }}</span>
@@ -20,7 +20,7 @@
   </header>
 
   @if (phase() !== 'done' && phase() !== 'card' && phase() !== 'result') {
-    <h1 class="visually-hidden">{{ title() | transloco }}</h1>
+    <h1 class="visually-hidden">{{ exit().title | transloco }}</h1>
   }
   <p class="visually-hidden" aria-live="polite">
     @if (phase() === 'result' && item(); as item) {
@@ -84,6 +84,7 @@
               }
             </div>
           </dl>
+          <p class="drill__verdict">{{ 'trainer.verdict' | transloco }}</p>
           @if (outcome(); as outcome) {
             <p class="drill__outcome">
               <app-icon class="drill__icon" [icon]="icons.calendar" />
