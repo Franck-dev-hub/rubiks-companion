@@ -70,6 +70,14 @@
     "changelog": {
       "title": "Novedades",
       "version": "Versión {version}"
+    },
+    "entry": {
+      "title": "Acceso a la preproducción",
+      "intro": "Introduzca el usuario y la contraseña de entrada de la preproducción, los que pide el navegador.",
+      "refused": "La preproducción rechaza este usuario o esta contraseña: introduzca los correctos.",
+      "user": "Usuario",
+      "password": "Contraseña",
+      "submit": "Entrar"
     }
   },
   "placeholders": {

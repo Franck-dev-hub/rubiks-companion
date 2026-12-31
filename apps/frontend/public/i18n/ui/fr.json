@@ -70,6 +70,14 @@
     "changelog": {
       "title": "Nouveautés",
       "version": "Version {version}"
+    },
+    "entry": {
+      "title": "Accès à la préproduction",
+      "intro": "Saisissez l'identifiant et le mot de passe d'entrée de la préproduction, ceux que demande le navigateur.",
+      "refused": "La préproduction refuse cet identifiant ou ce mot de passe : saisissez les bons.",
+      "user": "Identifiant",
+      "password": "Mot de passe",
+      "submit": "Entrer"
     }
   },
   "placeholders": {

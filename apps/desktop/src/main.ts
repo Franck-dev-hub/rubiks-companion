@@ -2,7 +2,7 @@ import { BrowserWindow, app, ipcMain, shell } from 'electron';
 import path from 'node:path';
 import { handleExternalLogin } from './external-login';
 import { extendWindow } from './project';
-import { readToken, saveToken } from './token-vault';
+import { readSecret, saveSecret } from './token-vault';
 import { followUpdates } from './updates';
 import { ORIGIN, registerScheme, serveWebApp } from './web-protocol';
 
@@ -53,10 +53,12 @@ function open(): void {
 ipcMain.on('shell:config', (event) => {
   event.returnValue = { apiOrigin: API_ORIGIN, version: app.getVersion() };
 });
-ipcMain.handle('shell:read-token', () => readToken());
-ipcMain.handle('shell:save-token', (_event, token: unknown) =>
-  saveToken(typeof token === 'string' ? token : null),
-);
+for (const secret of ['token', 'entry'] as const) {
+  ipcMain.handle(`shell:read-${secret}`, () => readSecret(secret));
+  ipcMain.handle(`shell:save-${secret}`, (_event, value: unknown) =>
+    saveSecret(secret, typeof value === 'string' ? value : null),
+  );
+}
 
 // One window per user: a second launch brings the first one back.
 if (!app.requestSingleInstanceLock()) {

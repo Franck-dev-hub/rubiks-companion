@@ -38,6 +38,8 @@ describe('ExternalLoginService', () => {
       version: '1.0.0',
       readToken: () => Promise.resolve(null),
       saveToken: () => Promise.resolve(),
+      readEntry: () => Promise.resolve(null),
+      saveEntry: () => Promise.resolve(),
       externalLogin,
     };
   };

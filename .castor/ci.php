@@ -101,6 +101,10 @@ function light(
     if (\function_exists('tests\main_e2e')) {
         $steps['browser'] = \tests\main_e2e(...);
     }
+    // The preprod option brings it.
+    if (\function_exists('tests\preprod_gate')) {
+        $steps['preprod'] = \tests\preprod_gate(...);
+    }
     $rows = [];
     foreach ($steps as $name => $step) {
         $stepStart = microtime(true);
@@ -123,6 +127,9 @@ function full(): void
     frontend();
     backend();
     docker();
+    if (\function_exists('tests\preprod_gate')) {
+        \tests\preprod_gate();
+    }
     if (\function_exists('tests\e2e')) {
         \tests\e2e();
     }

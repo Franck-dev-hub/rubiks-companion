@@ -9,6 +9,8 @@ contextBridge.exposeInMainWorld('nativeShell', {
   version: config.version,
   readToken: (): Promise<string | null> => ipcRenderer.invoke('shell:read-token'),
   saveToken: (token: string | null): Promise<void> => ipcRenderer.invoke('shell:save-token', token),
+  readEntry: (): Promise<string | null> => ipcRenderer.invoke('shell:read-entry'),
+  saveEntry: (entry: string | null): Promise<void> => ipcRenderer.invoke('shell:save-entry', entry),
   updates: {
     downloadOnly: ipcRenderer.sendSync('shell:download-only') as boolean,
     // The download may end before the page listens: it asks for one already done too.

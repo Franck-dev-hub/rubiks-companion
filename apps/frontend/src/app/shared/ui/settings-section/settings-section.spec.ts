@@ -16,6 +16,7 @@ class Host {}
 
 describe('SettingsSection', () => {
   afterEach(() => {
+    vi.useRealTimers();
     vi.unstubAllGlobals();
     Reflect.deleteProperty(Element.prototype, 'scrollIntoView');
   });
@@ -42,6 +43,10 @@ describe('SettingsSection', () => {
   });
 
   it('flashes only the section reached last', async () => {
+    // On a busy machine, the real flash can end before the test looks at it.
+    vi.useFakeTimers({
+      toFake: ['setTimeout', 'clearTimeout', 'requestAnimationFrame', 'cancelAnimationFrame'],
+    });
     vi.stubGlobal('matchMedia', () => ({ matches: true }));
     Element.prototype.scrollIntoView = vi.fn();
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
@@ -49,6 +54,7 @@ describe('SettingsSection', () => {
     fixture.detectChanges();
     const page = fixture.nativeElement as HTMLElement;
     const flashing = () => {
+      vi.advanceTimersToNextFrame();
       fixture.detectChanges();
 
       return [...page.querySelectorAll('.settings-section--flash h2')].map((title) =>
@@ -58,8 +64,8 @@ describe('SettingsSection', () => {
     const router = TestBed.inject(Router);
 
     await router.navigate([], { fragment: 'appearance' });
-    await vi.waitFor(() => expect(flashing()).toEqual(['Appearance']));
+    expect(flashing()).toEqual(['Appearance']);
     await router.navigate([], { fragment: 'security' });
-    await vi.waitFor(() => expect(flashing()).toEqual(['Security']));
+    expect(flashing()).toEqual(['Security']);
   });
 });
