@@ -990,6 +990,7 @@
     "train": "Entrenar",
     "average": "Media",
     "targetTime": "objetivo {time}",
+    "verdict": "Superado",
     "nextReview": "Próximo repaso:",
     "showCard": "Ver la ficha",
     "otherCases": "Otros casos",

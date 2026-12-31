@@ -149,4 +149,11 @@ export class DrillsService {
 
     return drill;
   }
+
+  // The same drill, so it counts once.
+  async markFailed(drill: Drill): Promise<void> {
+    const failed = { ...drill, failed: true, updatedAt: this.now() };
+    await (await this.store).put('drills', failed);
+    this.drills.update((drills) => drills.map((each) => (each.id === drill.id ? failed : each)));
+  }
 }

@@ -990,6 +990,7 @@
     "train": "Train",
     "average": "Average",
     "targetTime": "target {time}",
+    "verdict": "Passed",
     "nextReview": "Next review:",
     "showCard": "Show the case",
     "otherCases": "Other cases",

@@ -19,7 +19,10 @@
       display: grid;
       flex: 1;
       grid-template:
-        'picture times' auto 'name outcome' auto 'algorithm actions' auto / minmax(0, 2fr)
+        'picture times' auto 'picture verdict' auto 'name outcome' auto 'algorithm actions' auto / minmax(
+          0,
+          2fr
+        )
         minmax(0, 3fr);
       align-content: center;
       align-items: center;
@@ -45,6 +48,10 @@
 
     &__times {
       grid-area: times;
+    }
+
+    &__verdict {
+      grid-area: verdict;
     }
 
     &__outcome {

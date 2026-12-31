@@ -990,6 +990,7 @@
     "train": "M'entraîner",
     "average": "Moyenne",
     "targetTime": "cible {time}",
+    "verdict": "Réussi",
     "nextReview": "Prochaine révision :",
     "showCard": "Revoir la fiche",
     "otherCases": "Autres cas",
