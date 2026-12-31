@@ -57,6 +57,9 @@ The desktop and Android builds embed the web app and call the site's API with a 
 - The page runs on `app://rubiks-companion`, the origin the API's CORS list names.
 - The token sits in the OS keyring, or in a file only the user can read on a desktop without one.
 - `src/project.ts` is the project's own: `extendWindow()` gets the window before its page loads, to answer its events or give the page a door of its own, with `window.webContents.session.registerPreloadScript()`.
+- A package only some systems load is named in `leftOut` of `package.json`, by system: `"leftOut": { "mac": ["some-package"], "win": ["some-package"] }`.
+  A native one left in the Mac app breaks its build: its binary fits one processor, the app holds two.
+- Chromium keeps the languages of `public/i18n/`, and `en-US`: its 50 others weigh 45 MB on Windows.
 - `build/icon.png` is the project's own, 512 px: replace it with the app's logo.
 - The Windows installer is not signed: SmartScreen warns on its first launch.
 - The Mac app has an ad-hoc signature only: macOS refuses its first launch until the user allows it in System Settings > Privacy & Security.

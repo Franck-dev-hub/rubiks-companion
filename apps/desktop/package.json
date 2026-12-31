@@ -15,6 +15,16 @@
     "electron-updater": "^6.8.11",
     "webbluetooth": "^7.1.1"
   },
+  "leftOut": {
+    "mac": [
+      "webbluetooth",
+      "@webbluetooth/*"
+    ],
+    "win": [
+      "webbluetooth",
+      "@webbluetooth/*"
+    ]
+  },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "electron": "^45.8.2",
