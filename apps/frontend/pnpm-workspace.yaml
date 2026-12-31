@@ -14,7 +14,7 @@ minimumReleaseAgeExclude:
 
 # transloco-keys-manager, a lint-time tool, pins versions with known advisories: drop once it updates.
 overrides:
-  glob: ^15.0.9
+  glob: ^15.0.14
   css-what: ^8.1.0
   domutils: ^4.1.2
   minimatch: ^11.0.25
