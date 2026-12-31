@@ -11,7 +11,7 @@ An option sits on the screen it changes, not in a list of settings.
 
 | Option | Where |
 |---|---|
-| Inspection, countdown, scramble mode | The timer's options, from the gear in its bar |
+| Inspection, countdown, scramble mode, timer in landscape | The timer's options, from the gear in its bar |
 | Automatic cube timer, flat or 3D view, gyroscope | The smart cube panel, from the Bluetooth button |
 | Stats beside the timer | The stats block, from its own gear |
 | Theme, language, csTimer import | The Settings page |
@@ -19,6 +19,8 @@ An option sits on the screen it changes, not in a list of settings.
 - Every block with options shows a button to reach them: never a hidden gesture only.
 - The Settings page keeps only what acts on no single screen.
 - The timer's options end with a link to the Settings page.
+- The timer in landscape, on by default, sends a phone laid on its side to the timer; off, every page stays, and the timer keeps its menus.
+  Its gear shows at rest, so the option stays reachable on its side.
 
 ## Why
 
