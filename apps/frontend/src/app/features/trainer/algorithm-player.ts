@@ -8,15 +8,15 @@ import {
   input,
   signal,
   untracked,
-  viewChild,
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import {
   IconChevronLeft,
   IconChevronRight,
+  IconFocusCentered,
   IconPlayerPause,
   IconPlayerPlay,
-  IconRotate,
+  IconPlayerSkipBack,
 } from '@tabler/icons-angular';
 import { CubeArrows } from '../../shared/cube/cube-arrows';
 import { CubeTurntable } from '../../shared/cube/cube-turntable';
@@ -51,7 +51,8 @@ export class AlgorithmPlayer {
     forward: IconChevronRight,
     pause: IconPlayerPause,
     play: IconPlayerPlay,
-    restart: IconRotate,
+    resetView: IconFocusCentered,
+    restart: IconPlayerSkipBack,
   };
   protected readonly colours = FACE_FILLS;
   protected readonly moves = computed(() => this.algorithm().split(' '));
@@ -72,7 +73,6 @@ export class AlgorithmPlayer {
     return facelets === undefined ? null : focusOnStep(this.look(), this.trainerCase(), facelets);
   });
 
-  private readonly turntable = viewChild(CubeTurntable);
   private readonly queue = new TurnQueue();
   // The step the waiting turns lead to.
   private target = 0;
@@ -111,10 +111,8 @@ export class AlgorithmPlayer {
     }
   }
 
-  // The view turned by hand comes back too.
   protected restart(): void {
     this.goTo(0);
-    this.turntable()?.reset();
   }
 
   protected goTo(step: number): void {

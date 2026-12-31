@@ -23,6 +23,25 @@
     }
   }
 
+  &__reset {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    right: 0;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-control);
+    background: none;
+    color: var(--color-muted);
+    cursor: pointer;
+
+    @include interaction.hover;
+  }
+
   &__controls {
     // Above the empty foot of the cube, which would take the clicks.
     position: relative;

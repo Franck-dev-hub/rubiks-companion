@@ -601,7 +601,6 @@
     },
     "different": "Vai a un passo",
     "cube": {
-      "reset": "Ripristina la vista",
       "play": "Rivedi i gesti",
       "restart": "Torna al cubo finito",
       "rewind": "Torna all'inizio"

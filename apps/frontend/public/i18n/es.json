@@ -601,7 +601,6 @@
     },
     "different": "Ir a un paso",
     "cube": {
-      "reset": "Restablecer la vista",
       "play": "Ver de nuevo los gestos",
       "restart": "Volver al cubo resuelto",
       "rewind": "Volver al principio"
