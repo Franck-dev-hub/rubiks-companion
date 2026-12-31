@@ -1,7 +1,7 @@
 # Rubik's Companion
 
-Rubik's Companion times and records Rubik's cube solves, and syncs the history between devices.\
-The timer runs from the keyboard, a touch screen, or a connected device (BLE).
+Rubik's Companion times and records Rubik's cube solves, trains the cases and shows the progress.\
+The timer runs from the keyboard, a touch screen, or a smart cube over Bluetooth.
 
 The plan is in the [roadmap](docs/roadmap/index.md).
 

@@ -47,6 +47,7 @@ _Avoid_: attempt, run
 
 **Timing source**:\
 What sends the start and stop signals of a solve: `manual` (keyboard or touch) or `smart-cube`.\
+A time typed by hand has none: its solve says `typed`.\
 _Avoid_: input, mode
 
 **Inspection**:\

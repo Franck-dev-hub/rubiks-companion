@@ -12,6 +12,8 @@ Run the `Release to prod` workflow from the Actions tab, with an earlier final t
 It points `:prod` back at the images of that version, and refuses an rc tag.\
 Only `Franck-dev-hub` can run it: a run started by another account is skipped.
 
+The earliest version to go back to is `v0.2.0`: the ones before ran on PostgreSQL.
+
 Migrations do not roll back.\
 Before each release, the server dumps the running database into `~/Server/backups/rubiks-companion/`, and keeps the last 7 dumps.\
 Each dump is named after the version that ran before the release.\
