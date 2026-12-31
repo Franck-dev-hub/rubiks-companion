@@ -14,6 +14,7 @@ import {
   STICKER_COLOURS,
   Session,
   StickerColour,
+  NAME_MAX_LENGTH,
 } from '../../shared/cubes/cube';
 import {
   PALETTE,
@@ -36,8 +37,6 @@ import { Icon } from '../../shared/ui/icon/icon';
 import { NET_AREA } from './net-area';
 import { focusItem } from './focus-item';
 import { hasBluetooth } from '../../shared/cube/cube-driver';
-
-export const NAME_MAX_LENGTH = 40;
 
 // The options of a cube or a session, and the forms that create them.
 @Component({

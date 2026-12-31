@@ -10,6 +10,15 @@
       "stats": "Stats"
     }
   },
+  "localData": {
+    "device": "Vos temps, vos cubes et votre entraînement restent sur l'appareil où vous les enregistrez.",
+    "saved": "Temps exportés",
+    "beta": {
+      "warning": "Application en construction, une mise à jour est susceptible d'effacer vos temps et votre compte.",
+      "save": "Exporter mes temps",
+      "close": "Fermer"
+    }
+  },
   "timer": {
     "settings": "Options du chrono",
     "scrambleLoading": "Mélange en cours de génération…",
@@ -72,7 +81,6 @@
     }
   },
   "settings": {
-    "title": "Réglages",
     "inspection": "Inspection (mode compétition)",
     "inspectionHint": "15 secondes pour observer le cube.",
     "countdown": "Afficher le décompte",
@@ -251,23 +259,26 @@
     "clockBack": "Côté arrière"
   },
   "import": {
-    "title": "Importer depuis csTimer",
-    "hint": "Reprendre l'historique de csTimer.",
+    "title": "Importer mes temps",
+    "open": "Importer",
+    "intro": "Choisissez une sauvegarde de Rubik's Companion ou un export csTimer. Les temps s'ajoutent à ceux de cet appareil.",
+    "fromCsTimer": "Depuis csTimer",
     "step1": "Ouvrez csTimer dans un autre onglet.",
     "step2": "Dans Export, enregistrez vos temps dans un fichier.",
-    "step3": "Choisissez ce fichier ci-dessous.",
+    "step3": "Choisissez ce fichier ci-dessus.",
     "step4": "Dites où ranger chaque session.",
     "choose": "Choisir le fichier",
     "change": "Changer",
     "summary": "{sessions, plural, one {# session} other {# sessions}}, {solves, plural, one {# résolution} other {# résolutions}}",
-    "invalid": "Ce fichier n'est pas un export csTimer.",
+    "invalid": "Fichier non reconnu",
     "solves": "{count, plural, one {# résolution} other {# résolutions}}",
-    "notWca": "Un entraîneur, pas une épreuve WCA : importé en 3x3x3.",
     "cube": "Cube",
     "session": "Session",
-    "newCube": "Nouveau cube : {name}",
+    "toNewCube": "Nouveau cube",
+    "cubeName": "Nom du cube",
     "newSession": "Nouvelle session : {name}",
     "skip": "Ne pas importer",
+    "skipped": "Non importé",
     "submit": "{count, plural, =0 {Rien à importer} one {Importer # résolution} other {Importer # résolutions}}",
     "importing": "Import en cours…",
     "imported": "{count, plural, =0 {Aucune résolution importée.} one {# résolution importée.} other {# résolutions importées.}}",
@@ -1302,15 +1313,9 @@
     "reset": "Remettre la vue de départ"
   },
   "backup": {
-    "save": "Sauvegarder vos temps",
-    "saveHint": "Vos cubes, vos temps et votre entraînement, dans un fichier.",
-    "download": "Télécharger",
-    "restore": "Recharger une sauvegarde",
-    "restoreHint": "Elle s'ajoute à ce qui est déjà sur cet appareil.",
-    "choose": "Choisir",
-    "restored": "{count, plural, =0 {Sauvegarde rechargée, aucun nouveau temps.} one {Sauvegarde rechargée, # temps ajouté.} other {Sauvegarde rechargée, # temps ajoutés.}}",
-    "invalid": "Ce fichier n'est pas une sauvegarde de Rubik's Companion.",
-    "failed": "Le chargement a échoué. Réessayez."
+    "save": "Exporter mes temps",
+    "download": "Exporter",
+    "restored": "{count, plural, =0 {Sauvegarde rechargée, aucun nouveau temps.} one {Sauvegarde rechargée, # temps ajouté.} other {Sauvegarde rechargée, # temps ajoutés.}}"
   },
   "filters": {
     "title": "Filtres",

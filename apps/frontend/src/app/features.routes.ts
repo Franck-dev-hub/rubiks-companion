@@ -70,10 +70,4 @@ export const FEATURE_ROUTES: Routes = [
     loadComponent: () => import('./features/solve/solve-page').then((page) => page.SolvePage),
     data: flush,
   },
-  {
-    path: 'settings/import',
-    canMatch: [signedIn],
-    loadComponent: () =>
-      import('./features/settings/import/cstimer-import').then((page) => page.CsTimerImport),
-  },
 ];

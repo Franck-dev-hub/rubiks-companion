@@ -10,19 +10,24 @@
       (valueChange)="choose($event)"
     />
   </div>
-  <a
-    class="settings-section__row solves-section__import"
-    [routerLink]="['/', language(), 'settings', 'import']"
-  >
-    <span class="solves-section__text">
-      <span class="settings-section__label">{{ 'import.title' | transloco }}</span>
-      <span class="solves-section__hint">{{ 'import.hint' | transloco }}</span>
-    </span>
-    <svg class="solves-section__chevron" aria-hidden="true" viewBox="0 0 16 16">
-      <path d="M6 3l5 5-5 5" />
-    </svg>
-  </a>
-  <app-backup-rows />
+  <div class="settings-section__row">
+    <span class="settings-section__label">{{ 'import.title' | transloco }}</span>
+    <app-button variant="secondary" (click)="importing.set(true)">{{
+      'import.open' | transloco
+    }}</app-button>
+  </div>
+  <div class="settings-section__row">
+    <span class="settings-section__label">{{ 'backup.save' | transloco }}</span>
+    <app-button variant="secondary" (click)="download()">{{
+      'backup.download' | transloco
+    }}</app-button>
+  </div>
 </app-settings-section>
+<app-dialog class="solves-import" [heading]="'import.title' | transloco" [(open)]="importing">
+  <!-- Made anew at each opening: it starts again from the choice of a file. -->
+  @if (importing()) {
+    <app-times-import (finished)="importing.set(false)" />
+  }
+</app-dialog>
 <!-- Keys built at run time, for the key check. -->
 <!-- t(settings.methods.lbl, settings.methods.cfop, settings.methods.zz, settings.methods.roux, settings.methods.petrus, settings.noMethod) -->

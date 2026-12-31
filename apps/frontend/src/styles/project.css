@@ -176,6 +176,11 @@ html:has(.trainer__due, .set-page__session, .set-page__mark, .case-card__foot) {
   color: inherit;
 }
 
+/* The dialog of the base has one width: the cards of an import need more. */
+.solves-import:has(app-import-card) .dialog {
+  width: min(60rem, calc(100% - 2 * var(--space-4)));
+}
+
 /* The stats panel changes height between its steps: its pictures are cropped below the top, never stretched, so its text stays still while rows slide into view. */
 ::view-transition-old(stats-panel),
 ::view-transition-new(stats-panel) {

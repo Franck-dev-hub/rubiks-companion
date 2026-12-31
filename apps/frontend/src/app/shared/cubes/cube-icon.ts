@@ -33,7 +33,7 @@ import { fitsShape, regionsOf } from './puzzle-shape';
   `,
 })
 export class CubeIcon {
-  readonly cube = input.required<Cube>();
+  readonly cube = input.required<Pick<Cube, 'puzzle' | 'icon'>>();
   // Colours being painted, shown in place of the saved ones.
   readonly paint = input<string[] | null>(null);
 

@@ -12,6 +12,9 @@ export const STICKER_COLOURS: readonly StickerColour[] = [
   'white',
 ];
 
+// Of a cube or a session.
+export const NAME_MAX_LENGTH = 40;
+
 // The six faces of the cube-shaped puzzles, in cube notation.
 export type CubeFace = 'U' | 'L' | 'F' | 'R' | 'B' | 'D';
 
