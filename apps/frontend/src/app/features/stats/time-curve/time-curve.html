@@ -110,6 +110,7 @@
         </button>
       }
     </div>
+    <app-chart-table [columns]="table().columns" [rows]="table().rows" />
   } @else {
     <p class="time-curve__empty">{{ 'stats.curve.empty' | transloco }}</p>
   }

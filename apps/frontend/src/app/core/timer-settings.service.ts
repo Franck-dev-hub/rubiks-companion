@@ -14,6 +14,7 @@ const SCRAMBLES_KEY = 'rubiks-companion.scrambles';
 const CUBE_VIEW_KEY = 'rubiks-companion.cube-view';
 // A new key: the app wrote "on" under the old stop-on-solved one at each opening, so it tells no choice.
 const CUBE_TIMER_KEY = 'rubiks-companion.cube-timer';
+const LANDSCAPE_TIMER_KEY = 'rubiks-companion.landscape-timer';
 
 export type CubeViewMode = 'flat' | '3d';
 
@@ -32,6 +33,8 @@ export class TimerSettingsService {
   );
   // A connected cube starts and stops the timer, with no key to press.
   readonly cubeTimer = signal(localStorage.getItem(CUBE_TIMER_KEY) === 'on');
+  // Off for a phone fixed on its side: every page stays, with its menus.
+  readonly landscapeTimer = signal(localStorage.getItem(LANDSCAPE_TIMER_KEY) !== 'off');
 
   constructor() {
     effect(() => localStorage.setItem(TIME_ENTRY_KEY, this.timeEntry()));
@@ -40,6 +43,7 @@ export class TimerSettingsService {
     effect(() => localStorage.setItem(SCRAMBLES_KEY, this.scrambles()));
     effect(() => localStorage.setItem(CUBE_VIEW_KEY, this.cubeView()));
     effect(() => localStorage.setItem(CUBE_TIMER_KEY, this.cubeTimer() ? 'on' : 'off'));
+    effect(() => localStorage.setItem(LANDSCAPE_TIMER_KEY, this.landscapeTimer() ? 'on' : 'off'));
   }
 }
 

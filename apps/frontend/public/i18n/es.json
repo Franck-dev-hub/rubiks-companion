@@ -64,6 +64,11 @@
       "save": "Guardar",
       "empty": "Escribe primero un tiempo.",
       "impossible": "Los segundos llegan hasta 59."
+    },
+    "announce": {
+      "time": "Tiempo {time}",
+      "plusTwo": "Tiempo {time}, penalización +2",
+      "dnf": "Tiempo {time}, DNF"
     }
   },
   "settings": {
@@ -72,6 +77,8 @@
     "inspectionHint": "15 segundos para observar el cubo.",
     "countdown": "Mostrar la cuenta atrás",
     "countdownHint": "Desactivada: como en competición.",
+    "landscapeTimer": "Cronómetro en horizontal",
+    "landscapeTimerHint": "Teléfono en horizontal: cada pestaña lleva al cronómetro a pantalla completa.",
     "timeEntry": {
       "title": "Tiempos",
       "timer": "Cronómetro",
@@ -854,6 +861,13 @@
       "empty": "Ningún caso cronometrado por ahora",
       "emptyText": "Entrena un conjunto: aquí verás lo que te frena.",
       "emptyPeriod": "Ningún ejercicio en este periodo."
+    },
+    "table": {
+      "show": "Ver la tabla",
+      "date": "Fecha",
+      "solves": "Resoluciones",
+      "best": "Mejor",
+      "drills": "Ejercicios"
     }
   },
   "trainer": {

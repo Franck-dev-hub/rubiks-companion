@@ -1,0 +1,46 @@
+@use '../../../styles/action';
+
+.chart-table {
+  &__toggle {
+    @include action.quiet;
+
+    margin-top: 8px;
+    padding-inline: 0;
+  }
+
+  &__scroll {
+    overflow-x: auto;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__head,
+  &__name,
+  &__cell {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--color-line);
+    white-space: nowrap;
+  }
+
+  &__head {
+    color: var(--color-ink-soft);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: end;
+  }
+
+  &__head:first-child,
+  &__name {
+    padding-left: 0;
+    font-weight: 600;
+    text-align: start;
+  }
+
+  &__cell {
+    text-align: end;
+  }
+}

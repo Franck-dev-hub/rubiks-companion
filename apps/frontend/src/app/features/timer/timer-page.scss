@@ -15,7 +15,8 @@
   }
 
   // Hidden behind the full-screen pad while timing, and from screen readers too.
-  &--focused .timer-page__bar {
+  &--focused .timer-page__bar,
+  &--focused .timer-page__corner {
     visibility: hidden;
   }
 
@@ -154,6 +155,14 @@
 
     &__body {
       padding: 0;
+    }
+
+    // The way to the options once the bar is gone, on the side the time leaves empty.
+    &__corner {
+      position: absolute;
+      bottom: 16px;
+      left: calc(20px + env(safe-area-inset-left));
+      z-index: 1;
     }
 
     // Over the empty side of the time, which takes the whole height.

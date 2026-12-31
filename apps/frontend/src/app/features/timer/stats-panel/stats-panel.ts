@@ -69,7 +69,7 @@ export class StatsPanel {
   private readonly moreSentinel = viewChild<ElementRef<HTMLElement>>('moreSentinel');
   private readonly historyList = viewChild(HistoryList);
   protected readonly panelCollapsed = signal(localStorage.getItem(PANEL_COLLAPSED_KEY) === 'true');
-  private readonly focusMode = inject(FocusModeService);
+  protected readonly focusMode = inject(FocusModeService);
   private readonly changes = inject(ChangeDetectorRef);
   // A phone's panel unfolds in steps: the latest solve, the latest three, then the whole history.
   protected readonly statsLevel = signal<StatsLevel>(storedLevel());

@@ -3,6 +3,7 @@ import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { formatDates } from '../../../shared/charts/date-range';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { ChartCard } from '../../../shared/charts/chart-card';
+import { ChartTable } from '../../../shared/charts/chart-table';
 import { ChartPoint, ChartPointer } from '../../../shared/charts/chart-pointer';
 import { ChartTip } from '../../../shared/charts/chart-tip';
 import { measuredWidth } from '../../../shared/charts/measured-width';
@@ -11,6 +12,7 @@ import { midnight } from '../../../shared/solves/practice-days';
 import { formatCentiseconds, formatResult } from '../../../shared/solves/solve-time';
 import { Series, SeriesKind, Solved } from '../series';
 import { HEIGHT, curveOf, tickLabel } from './curve-geometry';
+import { curveRows } from './curve-table';
 
 // The sides of the card, which the host measures with it.
 const PADDING = 32;
@@ -20,7 +22,7 @@ type Shown = SeriesKind | 'solve';
 // Every solve over time, the averages through them and the records. The key hides what is in the way.
 @Component({
   selector: 'app-time-curve',
-  imports: [ChartCard, ChartPointer, ChartTip, TranslocoPipe],
+  imports: [ChartCard, ChartPointer, ChartTable, ChartTip, TranslocoPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './time-curve.html',
   styleUrl: './time-curve.scss',
@@ -72,6 +74,10 @@ export class TimeCurve {
         .find(({ kind }) => kind === 'pb')
         ?.records.at(-1) ?? null,
   );
+  // The averages the key shows, which the tip and the table give.
+  private readonly averages = computed(() =>
+    this.series().filter(({ kind }) => kind !== 'pb' && !this.hidden().has(kind)),
+  );
   private readonly pointer = signal<ChartPoint | null>(null);
   protected readonly near = computed(() => {
     const [pointer, curve] = [this.pointer(), this.curve()];
@@ -81,13 +87,31 @@ export class TimeCurve {
     const point = curve.points.reduce((a, b) =>
       Math.abs(b.x - pointer.x) < Math.abs(a.x - pointer.x) ? b : a,
     );
-    const averages = this.series()
-      .filter(({ kind }) => kind !== 'pb' && !this.hidden().has(kind))
+    const averages = this.averages()
       .map(({ kind, values }) => ({ kind, value: values[point.index] }))
       .filter(({ value }) => value !== null)
       .map(({ kind, value }) => `${kind} ${formatResult(value)}`);
 
     return { ...point, averages: averages.join(', ') };
+  });
+  protected readonly table = computed(() => {
+    const averages = this.averages();
+    const day = new Intl.DateTimeFormat(this.language(), { dateStyle: 'medium' });
+
+    return {
+      columns: [
+        this.transloco.translate('stats.table.date'),
+        this.transloco.translate('stats.table.solves'),
+        this.transloco.translate('stats.table.best'),
+        ...averages.map(({ kind }) => kind),
+      ],
+      rows: curveRows(this.solved(), averages, this.stats.range()).map((row) => [
+        day.format(row.day),
+        String(row.count),
+        formatResult(row.best),
+        ...row.averages.map(formatResult),
+      ]),
+    };
   });
   protected readonly time = formatCentiseconds;
   protected readonly tickLabel = tickLabel;

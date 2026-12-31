@@ -69,6 +69,18 @@
     } @else {
       <app-timer-pad />
     }
+
+    @if (focusMode.sideways()) {
+      <button
+        type="button"
+        class="timer-page__icon-button timer-page__corner"
+        aria-haspopup="dialog"
+        [attr.aria-label]="'timer.settings' | transloco"
+        (click)="openOptions()"
+      >
+        <app-icon class="timer-page__glyph" [icon]="settingsIcon" />
+      </button>
+    }
   </div>
 
   <app-stats-panel

@@ -151,4 +151,33 @@ describe('TimerPage', () => {
       );
     });
   });
+
+  describe('on a phone on its side', () => {
+    const turn = (): void => {
+      page.landscape.next(true);
+      fixture.detectChanges();
+    };
+
+    it('keeps the screen for the timer, with a gear to its options', async () => {
+      await createPage();
+      turn();
+
+      expect(element.querySelector('.timer-page--focus-mode')).not.toBeNull();
+      expect(element.querySelector('.stats-panel--sideways')).not.toBeNull();
+      (element.querySelector('.timer-page__corner') as HTMLButtonElement).click();
+      fixture.detectChanges();
+
+      expect(element.querySelector('.timer-options')?.hasAttribute('open')).toBe(true);
+    });
+
+    it('keeps its menus and its solves once the landscape timer is off', async () => {
+      localStorage.setItem('rubiks-companion.landscape-timer', 'off');
+      await createPage();
+      turn();
+
+      expect(element.querySelector('.timer-page--focus-mode')).toBeNull();
+      expect(element.querySelector('.stats-panel--sideways')).toBeNull();
+      expect(element.querySelector('.timer-page__corner')).toBeNull();
+    });
+  });
 });

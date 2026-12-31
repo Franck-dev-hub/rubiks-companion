@@ -15,7 +15,7 @@
     (focus)="open.set(true)"
   />
 </label>
-<p class="visually-hidden" aria-live="polite">
+<p class="visually-hidden" role="status" aria-atomic="true">
   @if (listed()) {
     {{ 'trainer.results' | transloco: { count: count() } }}
   }

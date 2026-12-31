@@ -78,6 +78,26 @@
       }
     }
 
+    <div class="timer-options__row">
+      <span class="timer-options__text">
+        <span class="timer-options__label" id="landscape-timer-label">{{
+          'settings.landscapeTimer' | transloco
+        }}</span>
+        <span class="timer-options__hint">{{ 'settings.landscapeTimerHint' | transloco }}</span>
+      </span>
+      <button
+        type="button"
+        role="switch"
+        class="timer-options__switch"
+        aria-labelledby="landscape-timer-label"
+        [class.timer-options__switch--checked]="settings.landscapeTimer()"
+        [attr.aria-checked]="settings.landscapeTimer()"
+        (click)="settings.landscapeTimer.set(!settings.landscapeTimer())"
+      >
+        <span class="timer-options__knob"></span>
+      </button>
+    </div>
+
     <fieldset class="timer-options__group">
       <legend class="timer-options__legend">{{ 'settings.scrambles.title' | transloco }}</legend>
       <div class="timer-options__segments" appThumb>

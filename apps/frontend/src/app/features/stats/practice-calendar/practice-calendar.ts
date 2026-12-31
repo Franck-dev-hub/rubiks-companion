@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
-import { TranslocoPipe } from '@jsverse/transloco';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { LanguageService } from '../../../core/i18n/language.service';
 import { ChartCard } from '../../../shared/charts/chart-card';
+import { ChartTable } from '../../../shared/charts/chart-table';
 import { ChartPoint, ChartPointer } from '../../../shared/charts/chart-pointer';
 import { ChartTip } from '../../../shared/charts/chart-tip';
 import { measuredWidth } from '../../../shared/charts/measured-width';
@@ -20,7 +21,7 @@ const PADDING = 32;
 // Each day's practice, solves and drills, every cube together: a drill belongs to none.
 @Component({
   selector: 'app-practice-calendar',
-  imports: [ChartCard, ChartPointer, ChartTip, TranslocoPipe],
+  imports: [ChartCard, ChartPointer, ChartTable, ChartTip, TranslocoPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './practice-calendar.html',
   styleUrl: './practice-calendar.scss',
@@ -30,6 +31,7 @@ export class PracticeCalendar {
   private readonly drills = inject(StatsScope).drills;
   private readonly range = inject(StatsPeriod).range;
   private readonly language = inject(LanguageService).language;
+  private readonly transloco = inject(TranslocoService);
   private readonly hostWidth = measuredWidth();
 
   readonly now = input.required<number>();
@@ -111,6 +113,19 @@ export class PracticeCalendar {
         ) ?? null);
   });
   protected readonly monthDays = MONTH_DAYS;
+  // The days practised, as the drawing shows them: those without practice are counted by its text.
+  protected readonly table = computed(() => {
+    return {
+      columns: [
+        this.transloco.translate('stats.table.date'),
+        this.transloco.translate('stats.table.solves'),
+        this.transloco.translate('stats.table.drills'),
+      ],
+      rows: this.cells()
+        .filter(({ outside, solves, drills }) => !outside && solves + drills > 0)
+        .map(({ start, solves, drills }) => [this.date(start), String(solves), String(drills)]),
+    };
+  });
 
   protected point(at: ChartPoint | null): void {
     this.pointer.set(at);

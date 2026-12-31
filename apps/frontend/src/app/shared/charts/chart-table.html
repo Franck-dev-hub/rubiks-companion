@@ -1,0 +1,37 @@
+@if (rows().length > 0) {
+  <button
+    type="button"
+    class="chart-table__toggle"
+    [attr.aria-expanded]="open()"
+    [attr.aria-controls]="id"
+    (click)="open.set(!open())"
+  >
+    {{ 'stats.table.show' | transloco }}
+  </button>
+  @if (open()) {
+    <div class="chart-table__scroll" [id]="id">
+      <table class="chart-table__table">
+        <thead>
+          <tr>
+            @for (column of columns(); track $index) {
+              <th class="chart-table__head" scope="col">{{ column }}</th>
+            }
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of rows(); track $index) {
+            <tr>
+              @for (cell of row; track $index) {
+                @if ($first) {
+                  <th class="chart-table__name" scope="row">{{ cell }}</th>
+                } @else {
+                  <td class="chart-table__cell">{{ cell }}</td>
+                }
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+}

@@ -103,7 +103,7 @@
     @if (editing()) {
       <div class="set-page__mark">
         <div class="set-page__mark-head">
-          <p class="set-page__selected" aria-live="polite">
+          <p class="set-page__selected" role="status" aria-atomic="true">
             {{ 'trainer.states.selected' | transloco: { count: selected().length } }}
           </p>
           <button class="set-page__tool" type="button" (click)="toggleAll()">

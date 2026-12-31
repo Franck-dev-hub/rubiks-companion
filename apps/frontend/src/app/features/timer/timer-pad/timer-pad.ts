@@ -13,6 +13,13 @@ import { TimerClock } from '../timer-clock.service';
 import { TimerInput } from '../timer-input.service';
 import { TimerState } from '../timer-machine';
 import { TimerSettingsService } from '../../../core/timer-settings.service';
+import { Penalty } from '../../../shared/solves/solve';
+
+const ANNOUNCEMENTS: Record<Penalty, string> = {
+  none: 'timer.announce.time',
+  '+2': 'timer.announce.plusTwo',
+  DNF: 'timer.announce.dnf',
+};
 
 // The time, and the inspection countdown: held, tapped or clicked to drive the timer.
 @Component({
@@ -41,6 +48,21 @@ export class TimerPad {
       ? inspectionView(this.clock.now() - state.inspectionStart, this.settings.countdown())
       : null;
   });
+
+  // Read once at the stop: the running time has role="timer", which says nothing.
+  protected readonly announcement = computed(
+    () => {
+      const state = this.clock.state();
+
+      return state.phase === 'stopped'
+        ? {
+            key: ANNOUNCEMENTS[state.penalty],
+            time: formatCentiseconds(Math.floor(state.timeMs / 10)),
+          }
+        : null;
+    },
+    { equal: (a, b) => a?.key === b?.key && a?.time === b?.time },
+  );
 
   private displayOf(state: TimerState, now: number): string {
     switch (state.phase) {
