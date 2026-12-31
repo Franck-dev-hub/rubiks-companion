@@ -10,6 +10,15 @@
       "stats": "Estadísticas"
     }
   },
+  "localData": {
+    "device": "Tus tiempos, tus cubos y tu entrenamiento se quedan en el dispositivo donde los registras.",
+    "saved": "Copia descargada",
+    "beta": {
+      "warning": "Aplicación en construcción, una actualización puede borrar tus tiempos y tu cuenta.",
+      "save": "Guardar mis tiempos",
+      "close": "Cerrar"
+    }
+  },
   "timer": {
     "settings": "Opciones del cronómetro",
     "scrambleLoading": "Generando una mezcla…",
@@ -1303,7 +1312,6 @@
   },
   "backup": {
     "save": "Guardar tus tiempos",
-    "saveHint": "Tus cubos, tiempos y entrenamiento, en un archivo.",
     "download": "Descargar",
     "restore": "Cargar una copia",
     "restoreHint": "Se añade a lo que ya hay en este dispositivo.",

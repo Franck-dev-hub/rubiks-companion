@@ -18,6 +18,7 @@ import { LanguageService } from './core/i18n/language.service';
 import { ThemeService } from './core/theme/theme.service';
 import { flushRoute } from './flush-route';
 import { LandscapeTimer } from './landscape-timer.service';
+import { DataNotice } from './shared/data-notice/data-notice';
 import { AccountPanel } from './shared/ui/account-panel/account-panel';
 import { AppNav, NAV_COLLAPSED_KEY, NavItem } from './shared/ui/app-nav/app-nav';
 import { NativeNotices } from './shared/ui/native-notices/native-notices';
@@ -28,7 +29,16 @@ const OLD_COLLAPSED_KEY = 'rubiks-companion.sidebar-collapsed';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, TranslocoPipe, TopBar, AppNav, AccountPanel, ToastOutlet, NativeNotices],
+  imports: [
+    RouterOutlet,
+    TranslocoPipe,
+    TopBar,
+    AppNav,
+    AccountPanel,
+    ToastOutlet,
+    NativeNotices,
+    DataNotice,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   host: { class: 'shell', '[class.shell--focus]': 'focusMode.on()' },

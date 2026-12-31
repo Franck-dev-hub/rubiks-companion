@@ -1,0 +1,19 @@
+@if (shown()) {
+  <aside class="data-notice" role="status">
+    <p class="data-notice__text">
+      {{ 'localData.beta.warning' | transloco }}
+    </p>
+    <div class="data-notice__actions">
+      <app-button variant="ghost" (click)="close()">{{
+        'localData.beta.close' | transloco
+      }}</app-button>
+      <a
+        class="data-notice__link"
+        [routerLink]="['/', language.language(), 'settings']"
+        fragment="solves"
+        (click)="close()"
+        >{{ 'localData.beta.save' | transloco }}</a
+      >
+    </div>
+  </aside>
+}

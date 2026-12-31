@@ -13,12 +13,18 @@ import { BackupService } from './backup.service';
   styleUrl: './backup-rows.scss',
 })
 export class BackupRows {
-  protected readonly backup = inject(BackupService);
+  private readonly backup = inject(BackupService);
   private readonly toasts = inject(ToastService);
   private readonly transloco = inject(TranslocoService);
 
   protected readonly busy = signal(false);
   protected readonly failure = signal<'invalid' | 'failed' | null>(null);
+
+  // The browser does not tell when the file is written: the message comes once the download starts.
+  protected async download(): Promise<void> {
+    await this.backup.save();
+    this.toasts.show(this.transloco.translate('localData.saved'), { tone: 'success' });
+  }
 
   protected async onFile(event: Event): Promise<void> {
     const input = event.target as HTMLInputElement;

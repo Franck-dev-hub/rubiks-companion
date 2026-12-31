@@ -10,6 +10,15 @@
       "stats": "Stats"
     }
   },
+  "localData": {
+    "device": "Your times, cubes and training stay on the device where you record them.",
+    "saved": "Backup downloaded",
+    "beta": {
+      "warning": "App under construction, an update may erase your times and your account.",
+      "save": "Back up my times",
+      "close": "Close"
+    }
+  },
   "timer": {
     "settings": "Timer options",
     "scrambleLoading": "Generating a scramble…",
@@ -1303,7 +1312,6 @@
   },
   "backup": {
     "save": "Back up your times",
-    "saveHint": "Your cubes, times and training, in one file.",
     "download": "Download",
     "restore": "Load a backup",
     "restoreHint": "It is added to what this device already holds.",

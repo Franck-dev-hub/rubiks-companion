@@ -8,6 +8,7 @@ import { DownloadFormat, DownloadsService } from '../../core/downloads/downloads
 import { LanguageService } from '../../core/i18n/language.service';
 import { LEGAL_PAGES } from '../../core/legal/legal-pages';
 import { ThemeService } from '../../core/theme/theme.service';
+import { beforeV1 } from '../../shared/data-notice/before-v1';
 import { Icon } from '../../shared/ui/icon/icon';
 import { SiteHeader } from '../../shared/ui/site-header/site-header';
 import { DOWNLOADS } from './downloads';
@@ -57,6 +58,7 @@ export class LandingPage {
     this.account.signUpPath ? [...this.root(), this.account.signUpPath] : null,
   );
 
+  protected readonly beforeV1 = beforeV1();
   protected readonly features = ['timer', 'trainer', 'stats', 'smartCube'];
   // A theme picked by hand: a <picture> only follows the system's.
   protected readonly theme = computed(() => (this.themes.dark() ? 'dark' : 'light'));

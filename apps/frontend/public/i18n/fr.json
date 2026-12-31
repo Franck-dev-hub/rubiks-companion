@@ -10,6 +10,15 @@
       "stats": "Stats"
     }
   },
+  "localData": {
+    "device": "Vos temps, vos cubes et votre entraînement restent sur l'appareil où vous les enregistrez.",
+    "saved": "Sauvegarde téléchargée",
+    "beta": {
+      "warning": "Application en construction, une mise à jour est susceptible d'effacer vos temps et votre compte.",
+      "save": "Sauvegarder mes temps",
+      "close": "Fermer"
+    }
+  },
   "timer": {
     "settings": "Options du chrono",
     "scrambleLoading": "Mélange en cours de génération…",
@@ -1303,7 +1312,6 @@
   },
   "backup": {
     "save": "Sauvegarder vos temps",
-    "saveHint": "Vos cubes, vos temps et votre entraînement, dans un fichier.",
     "download": "Télécharger",
     "restore": "Recharger une sauvegarde",
     "restoreHint": "Elle s'ajoute à ce qui est déjà sur cet appareil.",

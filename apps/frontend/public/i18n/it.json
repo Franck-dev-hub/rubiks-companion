@@ -10,6 +10,15 @@
       "stats": "Statistiche"
     }
   },
+  "localData": {
+    "device": "I tuoi tempi, i tuoi cubi e il tuo allenamento restano sul dispositivo dove li registri.",
+    "saved": "Backup scaricato",
+    "beta": {
+      "warning": "App in costruzione, un aggiornamento può cancellare i tuoi tempi e il tuo account.",
+      "save": "Salva i miei tempi",
+      "close": "Chiudi"
+    }
+  },
   "timer": {
     "settings": "Opzioni del timer",
     "scrambleLoading": "Generazione della mescolata…",
@@ -1303,7 +1312,6 @@
   },
   "backup": {
     "save": "Salva i tuoi tempi",
-    "saveHint": "I tuoi cubi, tempi e allenamento, in un file.",
     "download": "Scarica",
     "restore": "Carica un backup",
     "restoreHint": "Si aggiunge a ciò che c'è già su questo dispositivo.",

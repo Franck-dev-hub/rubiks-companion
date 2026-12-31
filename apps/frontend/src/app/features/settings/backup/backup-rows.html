@@ -1,9 +1,6 @@
 <div class="settings-section__row">
-  <span class="backup-rows__text">
-    <span class="settings-section__label">{{ 'backup.save' | transloco }}</span>
-    <span class="backup-rows__hint">{{ 'backup.saveHint' | transloco }}</span>
-  </span>
-  <app-button variant="secondary" (click)="backup.save()">{{
+  <span class="settings-section__label">{{ 'backup.save' | transloco }}</span>
+  <app-button variant="secondary" (click)="download()">{{
     'backup.download' | transloco
   }}</app-button>
 </div>
