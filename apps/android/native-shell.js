@@ -8,6 +8,28 @@
     return bridge.nativePromise(plugin, method, options);
   };
   var downloads = config.apiOrigin + '/downloads/android/';
+  var readSecret = function (key) {
+    return call('SecureStoragePlugin', 'get', { key: key }).then(
+      function (result) {
+        return result.value || null;
+      },
+      // The plugin rejects a missing key.
+      function () {
+        return null;
+      },
+    );
+  };
+  var saveSecret = function (key, value) {
+    var saved =
+      value === null
+        ? call('SecureStoragePlugin', 'remove', { key: key })
+        : call('SecureStoragePlugin', 'set', { key: key, value: value });
+
+    return saved.then(
+      function () {},
+      function () {},
+    );
+  };
   var listeners = [];
   var ready = null;
 
@@ -45,26 +67,17 @@
     apiOrigin: config.apiOrigin,
     version: config.version,
     readToken: function () {
-      return call('SecureStoragePlugin', 'get', { key: 'token' }).then(
-        function (result) {
-          return result.value || null;
-        },
-        // The plugin rejects a missing key.
-        function () {
-          return null;
-        },
-      );
+      return readSecret('token');
     },
     saveToken: function (token) {
-      var saved =
-        token === null
-          ? call('SecureStoragePlugin', 'remove', { key: 'token' })
-          : call('SecureStoragePlugin', 'set', { key: 'token', value: token });
-
-      return saved.then(
-        function () {},
-        function () {},
-      );
+      return saveSecret('token', token);
+    },
+    // The entry login of the preprod, a second key beside the token.
+    readEntry: function () {
+      return readSecret('entry');
+    },
+    saveEntry: function (entry) {
+      return saveSecret('entry', entry);
     },
     updates: config.updates
       ? {

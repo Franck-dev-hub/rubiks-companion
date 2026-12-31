@@ -138,6 +138,26 @@ jobs:
           cache-from: type=gha,scope=${{ matrix.name }}
           cache-to: type=gha,mode=max,scope=${{ matrix.name }}
 
+  preprod:
+    name: Preprod gate
+    needs: versions
+    # Docker on the runner itself: the test starts the preprod Caddy.
+    runs-on: ubuntu-latest
+    env:
+      CASTOR_RUNTIME: host
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Only with the preprod option: a job condition cannot read the files.
+      - uses: castor-php/setup-castor@2a495b8c91f00be6768ad8a040ba8634c797d386 # v1.1.0
+        if: hashFiles('docker/caddy/proxy.preprod.Caddyfile') != ''
+        with:
+          version: v${{ fromJSON(needs.versions.outputs.env).CASTOR_VERSION }}
+
+      - name: Check the preprod gate
+        if: hashFiles('docker/caddy/proxy.preprod.Caddyfile') != ''
+        run: castor tests:preprod-gate
+
   e2e:
     name: E2E (Playwright)
     needs: versions

@@ -70,6 +70,14 @@
     "changelog": {
       "title": "What's new",
       "version": "Version {version}"
+    },
+    "entry": {
+      "title": "Preproduction access",
+      "intro": "Enter the entry login and password of the preproduction, the ones the browser asks for.",
+      "refused": "The preproduction refuses this login or password: enter the right ones.",
+      "user": "Login",
+      "password": "Password",
+      "submit": "Enter"
     }
   },
   "placeholders": {

@@ -25,6 +25,8 @@ describe('AuthService in a native build', () => {
 
         return Promise.resolve();
       },
+      readEntry: () => Promise.resolve(null),
+      saveEntry: () => Promise.resolve(),
     };
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting()],
